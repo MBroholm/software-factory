@@ -15,6 +15,8 @@ assert.equal(f.trackingPlan(qa,comments,events,[pr],a).target,'Your QA');
 assert.equal(f.trackingPlan(qa,comments,events,[{...pr,state:'closed'}],a).target,'Your QA');
 assert.equal(f.trackingPlan(qa,comments,events,[{...pr,state:'closed',merged:true,merged_at:'2026-11-27T11:30:00Z'}],a).target,'Done');
 assert.equal(f.trackingPlan({...qa,state:'closed'},comments,events,[pr],a).target,'Done');
+const pendingState={...a,status:'terminal',effects:[{kind:'state',status:'pending',content:{state:'Your QA'}}]};
+assert.equal(f.trackingPlan({...qa,state:'closed'},comments,events,[pr],pendingState).target,null);
 assert.throws(()=>f.trackingPlan(fixture.issue,comments,events,[pr],a));
 // Explicit owner approval and a new manual handoff bind rework to the existing open PR.
 const reapproved=[...events,{id:60,event:'labeled',label:{name:'Approved'},actor:{id:owner},created_at:'2026-11-27T12:00:00Z'}];

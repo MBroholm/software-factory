@@ -118,7 +118,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "return [{json: {status:'skipped_held', control:$input.first().json}}];"
+        "jsCode": "const control = $input.first().json;\nconst holdingExecution = control.execution_id;\nreturn [{json: {\n  status: 'skipped_held',\n  work_completed: false,\n  holding_execution_id: holdingExecution,\n  issue_number: control.issue_number,\n  failure_diagnostic_api: holdingExecution ? '/api/v1/executions/' + encodeURIComponent(holdingExecution) : null,\n  control,\n}}];"
       }
     },
     {

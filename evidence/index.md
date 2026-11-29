@@ -1,6 +1,6 @@
 # Basic A evidence index
 
-**Current tally: four of five genuine runs.** Two Basic A runs and two operational Basic B runs are linked below.
+**Current tally: five of five genuine runs.** Two Basic A runs and three operational Basic B runs are linked below.
 
 **2026-11-26 snapshot: two genuine issue/PR-linked tasks demonstrated.** US1–US4 implementation and
 story/guard/recovery validation are recorded below. The final-project minimum is **five** real
@@ -104,3 +104,5 @@ US2 fixture evidence adds no real-run or operational-adoption claim.
 - [First operational Basic B run](basic-b-real-run.md): issue #13 reached automatic PR #14 and owner merge after an audited credential recovery. Three of five genuine project runs are now recorded.
 
 - [Second operational Basic B run](basic-b-real-run.md#second-operational-basic-b-run): issue #15 incorporated owner feedback, then reached automatic PR #16, owner merge, and Done. Four of five genuine runs are recorded.
+
+- [Third operational Basic B run](basic-b-real-run.md#third-operational-basic-b-run). Issue #19 reached automatic PR #20, owner merge, and Done. Five genuine runs are recorded.

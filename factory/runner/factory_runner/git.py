@@ -13,10 +13,13 @@ class Git:
         e={'PATH':'/usr/local/bin:/usr/bin:/bin','HOME':str(self.config.work_root),'LANG':'C.UTF-8','GIT_TERMINAL_PROMPT':'0',
            'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'credential.helper','GIT_CONFIG_VALUE_0':str(self.config.git_helper) if transport else ''}
         return e
-    def run(self,args,path=None,transport=False,check=True):
+    def remaining(self):
         remaining=min(60,self.deadline-time.monotonic()) if getattr(self,'deadline',None) else 60
         if remaining<=0:raise TimeoutError('Git observation budget exhausted')
-        r=subprocess.run(['git',*args],cwd=path or self.config.checkout,env=self.env(transport),capture_output=True,timeout=remaining)
+        return remaining
+
+    def run(self,args,path=None,transport=False,check=True):
+        r=subprocess.run(['git',*args],cwd=path or self.config.checkout,env=self.env(transport),capture_output=True,timeout=self.remaining())
         if check and r.returncode: raise RuntimeError('Git operation failed: '+args[0])
         return r.stdout.decode('utf-8',errors='strict').rstrip('\n')
     def path(self,p): return self.config.work_root/'tasks'/str(p['issue_number'])
@@ -30,8 +33,8 @@ class Git:
         elif self.run(['rev-parse','FETCH_HEAD'])!=p['base_sha']: raise RuntimeError('base moved; fresh approval snapshot required')
         path=self.path(p); path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
         private=self.config.work_root/'manifests'; private.mkdir(exist_ok=True,mode=0o700)
-        if p['predecessor']:
-            manifest=p['manifest']
+        manifest=p['manifest']
+        if p['predecessor'] and manifest is not None:
             previous=json.loads((private/(p['predecessor']+'.json')).read_text())
             if previous['attempt']!=p['predecessor'] or previous['repository']!=p['repository'] or previous['task']!=p['issue_number'] or not path.is_dir():
                 raise RuntimeError('missing attributable predecessor work')
@@ -43,7 +46,17 @@ class Git:
             metadata={**previous,'attempt':attempt,'predecessor':p['predecessor']}
             (private/(attempt+'.json')).write_text(canonical(metadata))
             return path
-        if path.exists() or self.run(['show-ref','--verify','refs/heads/'+p['branch']],check=False) or self.run(['ls-remote','--heads','origin','refs/heads/'+p['branch']],transport=True):
+        if p['predecessor']:
+            predecessor=p['predecessor']
+            artifacts=(private/(predecessor+'.json'),self.config.work_root/'snapshots'/predecessor,
+                       self.config.work_root/'attempts'/predecessor)
+            if p['authorization']['kind']!='retry' or any(os.path.lexists(item) for item in artifacts):
+                raise RuntimeError('missing predecessor manifest with uncertain work; owner recovery required')
+        branch_ref='refs/heads/'+p['branch']
+        registrations=self.run(['worktree','list','--porcelain','-z']).split('\0')
+        local_ref=self.run(['for-each-ref','--format=%(refname)',branch_ref]).splitlines()
+        if (os.path.lexists(path) or f'worktree {path.resolve()}' in registrations or branch_ref in local_ref
+                or self.run(['ls-remote','--heads','origin',branch_ref],transport=True)):
             raise RuntimeError('existing branch/worktree requires owner recovery')
         self.run(['worktree','add','-b',p['branch'],str(path),p['base_sha']])
         metadata={'task':p['issue_number'],'repository':p['repository'],'attempt':attempt,'predecessor':p['predecessor'],
@@ -96,11 +109,26 @@ class Git:
         if head!=manifest['head_sha'] or head==p['base_sha'] or not self.run(['diff','--name-only',p['base_sha'],head],path): raise RuntimeError('no diff or changed head')
         self.run(['merge-base','--is-ancestor',p['base_sha'],head],path)
         return head
-    def push(self,p,attempt,manifest):
+    def push(self,p,attempt,manifest,dispatch):
         path=self.path(p)
         head=self.validate_push_candidate(p,manifest)
         if self.run(['ls-remote','--heads','origin','refs/heads/'+p['branch']],path,True): raise RuntimeError('remote branch exists; hold for attribution')
-        self.run(['push','origin',head+':refs/heads/'+p['branch']],path,True)
+        args = ['git','push','origin',head+':refs/heads/'+p['branch']]
+        with dispatch() as allowed:
+            if not allowed:
+                return None
+            remaining = self.remaining()
+            process = subprocess.Popen(args,cwd=path,env=self.env(True),
+                                       stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        with process:
+            try:
+                status = process.wait(timeout=remaining)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+                raise
+        if status:
+            raise RuntimeError('Git operation failed: push')
         remote=self.run(['ls-remote','--heads','origin','refs/heads/'+p['branch']],path,True)
         if remote.split()[0]!=head: raise RuntimeError('push readback mismatch')
         return head

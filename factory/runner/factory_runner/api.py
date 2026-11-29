@@ -84,15 +84,43 @@ def create_app(ledger, bearer, repository, owner_id, models, dispatch=None, read
         if p['repository']!=repository or p['owner_author_id']!=owner_id or p['model_config'] not in models: raise ValueError('target/model not allowed')
         if ready is not None and not ready(): raise Conflict('startup reconciliation required')
         status,a=ledger.reserve(id,p); return response(status,{**a,'generation':ledger.slot()['generation']})
-    @app.post('/v1/attempts/{id}/start')
-    async def start(id,request:Request):
-        identity(id); status,a=ledger.accept(id,await body(request,'start'))
+    def accept_start(id, start_body):
+        status,a=ledger.accept(id,start_body)
         if status==202 and dispatch:
             try: dispatch(id)
             except Exception:
                 ledger.hold(id,'dispatch acknowledgement unknown')
                 return response(503,{'error':'accepted; dispatch unknown; reconcile same attempt'})
         return response(status,a)
+    @app.post('/v1/attempts/{id}/start')
+    async def start(id,request:Request):
+        identity(id)
+        return accept_start(id, await body(request,'start'))
+    @app.post('/v1/attempts/{id}/recover-start')
+    async def recover_start(id,request:Request):
+        identity(id)
+        start_body = await body(request,'start')
+        attempt = ledger.get(id)
+        if not attempt['start_body']:
+            effects = {effect['kind']: effect for effect in attempt['effects']}
+            building, marker = effects.get('building', {}), effects.get('attempt', {})
+            marker_id = start_body['building']['marker_comment_id']
+            if (building.get('status') != 'confirmed'
+                    or building.get('external') != {'state': 'Building', 'issue_number': attempt['issue_number']}
+                    or marker.get('status') != 'confirmed' or marker.get('external') != {'comment_id': marker_id}):
+                raise Conflict('reserved submission needs owner recovery')
+            if github is None:
+                return response(503, {'error': 'independent source verifier unavailable'})
+            try:
+                github.verify(attempt['payload'], marker_id=marker_id)
+                remote_marker = github.read(f"issues/comments/{marker_id}")
+                if remote_marker['body'] != marker['content']['body']:
+                    raise ValueError('marker content differs from receipt')
+                if attempt['payload']['authorization']['kind'] == 'retry':
+                    github.verify_retry(ledger.get(attempt['predecessor']), attempt['payload'])
+            except Exception:
+                raise Conflict('reserved approval or exact attempt marker cannot be confirmed') from None
+        return accept_start(id, start_body)
     @app.put('/v1/attempts/{id}/cancellation')
     async def cancel(id,request:Request):
         identity(id); status,a=ledger.cancel(id,await body(request,'cancellation'))

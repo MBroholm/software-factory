@@ -5,12 +5,18 @@ from jsonschema import Draft202012Validator
 from .config import diagnostic
 
 SCHEMA=json.loads(Path(__file__).with_name('agent-result.json').read_text())
+
+def require_question_content(question):
+    if question is not None and any(not question[field].strip() for field in ('text', 'context')):
+        raise ValueError('blank question or decision context')
+
 def validate_outcome(value):
     try:
         Draft202012Validator(SCHEMA).validate(value)
         kind=value['outcome']
         if (kind=='question')!=(value['question'] is not None): raise ValueError('question condition')
         if (kind=='stuck')!=(value['stuck_reason'] is not None): raise ValueError('stuck condition')
+        require_question_content(value['question'])
     except Exception as exc: raise ValueError('invalid structured agent outcome') from exc
     return value
 
@@ -25,4 +31,6 @@ def public_outcome(value,secrets=()):
         if isinstance(v,list): return [clean(x) for x in v]
         if isinstance(v,dict): return {k:clean(x) for k,x in v.items()}
         return v
-    return clean(value)
+    cleaned = clean(value)
+    require_question_content(cleaned['question'])
+    return cleaned

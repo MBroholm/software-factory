@@ -22,11 +22,12 @@ function builder(kind){
  const response=name=>`$('${name}').first().json`,val=name=>response(name)+'.body',vals=name=>`pages($('${name}').all().map(i=>i.json))`;
  function receipt(name,previous,statuses){code(name,`const r=${response(previous)};demand(${JSON.stringify(statuses)}.includes(r.statusCode),'Unconfirmed ${previous}; retain guard/slot');return [{json:Array.isArray(r.body)?{entries:r.body}:r.body}];`,'Require expected acknowledgement; timeout/unknown response holds without blind retries.');}
  code('No work',"return [{json:{acknowledged:true,outcome:'no_work',issue_number:null}}];",'Release only this execution guard; durable runner reservation remains unchanged.');connect('No work','Require acknowledged completion');
- function context(issueExpression){
-  const n=structuredClone(w.nodes.find(n=>n.name==='Acquire control'));n.name='Set issue context';n.id=hash(kind+':context').slice(0,32);
+ function context(issueExpression, label="issue"){
+  const n=structuredClone(w.nodes.find(n=>n.name==='Acquire control'));n.name='Set '+label+' context';n.id=hash(kind+':context'+(label==='issue'?'':':'+label)).slice(0,32);
   n.parameters.filters.conditions=[{keyName:'id',condition:'eq',keyValue:"={{ $('Prepare acquisition').first().json.id }}"},{keyName:'busy',condition:'isTrue'},{keyName:'execution_id',condition:'eq',keyValue:'={{ $execution.id }}'}];
   n.parameters.columns.value={issue_number:`={{ ${issueExpression} }}`};n.notes='Set selected issue diagnostic only while this execution owns the workflow guard.';w.nodes.push(n);
-  code('Check issue context',`const rows=$input.all().map(i=>i.json),r=rows[0],e=$('Prepare acquisition').first().json;demand(rows.length===1 && r.id===e.id && r.key==='global' && r.busy===true && r.execution_id===e.execution_id && r.started_at===e.started_at && r.issue_number===${issueExpression},'Issue context unconfirmed');return [{json:r}];`,'Read update receipt and verify exact execution/issue ownership before writes.');chain('Set issue context','Check issue context');
+  const check='Check '+label+' context';
+  code(check,`const rows=$input.all().map(i=>i.json),r=rows[0],e=$('Prepare acquisition').first().json;demand(rows.length===1 && r.id===e.id && r.key==='global' && r.busy===true && r.execution_id===e.execution_id && r.started_at===e.started_at && r.issue_number===${issueExpression},'Issue context unconfirmed');return [{json:r}];`,'Read update receipt and verify exact execution/issue ownership before writes.');chain(n.name,check);
  }
  function finish(){
   for(const name of ['Verify release ownership','Check release receipt','Confirm idle']){const n=w.nodes.find(n=>n.name===name);n.parameters.jsCode=n.parameters.jsCode.replace('row.issue_number !== expected.issue_number',"row.issue_number !== $('Require acknowledged completion').first().json.issue_number");}
@@ -36,7 +37,7 @@ function builder(kind){
    'Read control':'Read singleton workflow interlock; this does not own the runner task slot.',
    'Validate entry':'Validate exactly one well-typed global row. Unknown control state stops.',
    'Already held':'Skip work if another execution holds the guard; never expire or reset it.',
-   'Report existing hold':'Report diagnostic hold without clearing it.',
+   'Report existing hold':'Report skipped work with holding execution, selected issue and private execution lookup. Leave both reservations untouched.',
    'Prepare acquisition':'Capture execution ID and time for compare-and-set acquisition.',
    'Acquire control':'Acquire idle guard conditionally; requires production workflow concurrency=1.',
    'Check acquire receipt':'Verify typed acquisition response before external work.',

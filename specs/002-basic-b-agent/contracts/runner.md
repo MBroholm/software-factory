@@ -62,6 +62,11 @@ No blind repeat POST. If a completed response is lost, later GET returns the sam
 result. Result reads do not consume or acknowledge it. Collection is replay-safe until explicit
 release; retain result after release for stale-poll reconciliation.
 
+After the final pre-push remote read, the worker orders Git process spawn against recorded
+cancellation using the ledger writer lock. If cancellation wins, the push intent is confirmed
+as `not_issued`. The lock is released before waiting for Git. A push already spawned retains
+its intent and requires exact reconciliation if the outcome becomes uncertain.
+
 For done, require successful push confirmation, matching result SHA and PR association before
 QA/release. An empty branch/no PR diff is Stuck with actual diagnostic, not claimed independent
 code verification. For question/stuck, confirm comment and target labels then release. Closure
@@ -126,3 +131,14 @@ checkout with fingerprints; credentials/config stay separately owner-managed. Re
 original absolute paths, matching retained history, new destinations and recorded owner decision.
 Missing/different ledger history requires owner reconciliation; restore cannot rewind it. Resume
 is explicit and requires a fully drained/reconciled runner.
+
+`POST /v1/attempts/{id}/recover-start` accepts the same body as start. It
+requires confirmed Building and attempt-marker receipts and independently
+revalidates the original approval and exact remote marker before a first
+acceptance. It uses the existing start transaction, response codes and replay
+rules. Missing or ambiguous receipts require owner reconciliation.
+
+Use the `closure_state` effect for a cancelled attempt's Done transition.
+A prior publication `state` effect remains in the history and still must
+be reconciled. Release also recognizes an existing legacy Done `state`
+effect for cancelled attempts.

@@ -7,7 +7,7 @@ from .results import validate_outcome
 
 class Codex:
     def __init__(self,config): self.config=config
-    def run(self,prompt,path,attempt):
+    def run(self,prompt,path,attempt,launch):
         private=self.config.work_root/'attempts'/attempt
         private.mkdir(parents=True,exist_ok=False,mode=0o700)
         output=private/'result.json'; schema=Path(__file__).with_name('agent-result.json')
@@ -18,7 +18,8 @@ class Codex:
           '--model',self.config.model_id,'--cd',str(path),'--output-schema',str(schema),
           '--output-last-message',str(output),'--json','-']
         # Supervision/whole-tree timeout is owned by systemd, independent of API lifetime.
-        process=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env)
+        with launch():
+            process=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=env)
         process.stdin.write(prompt.encode()); process.stdin.close()
         # Stream and bound retained diagnostics; continue draining after cap to avoid deadlock.
         with (private/'diagnostics.private').open('wb') as log:

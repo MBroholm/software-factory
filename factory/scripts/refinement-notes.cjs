@@ -11,7 +11,7 @@ module.exports = [
       ['Read control', 'Reads up to two rows from the mapped control table. The next node requires exactly one valid global row; reading two exposes accidental duplicates.'],
       ['Validate entry', 'Checks the control row structure and chooses held or acquire. Missing, duplicate or malformed rows stop the workflow before remote work.'],
       ['Already held', 'True: preserve the existing hold and exit. False: attempt acquisition.', true],
-      ['Report existing hold', 'Reports skipped_held with the existing execution/issue context. Does not update the row, call GitHub/Gemini or release another execution\'s hold.'],
+      ['Report existing hold', 'Reports skipped_held with the holding execution, selected issue and private execution lookup. Does not update the row, call GitHub/Gemini or release another execution\'s hold.'],
       ['Prepare acquisition', 'Builds this execution\'s guard context: execution ID, start time and no selected issue yet. No table or remote write occurs here.'],
       ['Acquire control', 'Updates the idle global row to busy=true with this execution\'s context. An unsuccessful or uncertain update must not authorize remote work.'],
       ['Check acquire receipt', 'Checks that the update returned exactly the expected busy row and execution context. Stops if acquisition was not acknowledged.'],

@@ -25,123 +25,123 @@
       "expected": "Building before submit; async acceptance; issue-N result; one PR; owner decides merge",
       "coverage": "US1/4, SC-001/006",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Two genuine operational issue/PR loops (#13/#14 and #15/#16) include owner merge and Done. The first preserved a denied publication and audited recovery. The Phase 8 operational issue/PR loop #19/#20 also reached owner merge and Done."
     },
     {
       "exercise": "Non-owner issue, stale source, AI/answer as initial approval",
       "expected": "No start; visible refusal/hold for ambiguity",
       "coverage": "FR-001/002",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Isolated Reserve skipped a non-owner and failed closed on edited source and derived authorization (1799–1801). The disposable ledger remained empty and there were no writes."
     },
     {
       "exercise": "Valid structured question and marked owner answer",
       "expected": "One question; Waiting; scoped answer becomes Approved; new invocation includes full context",
       "coverage": "US2, SC-002",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "The Phase 8 replay remains recorded. The linked isolated scheduler later used one real SQLite ledger across Waiting, a verified and consumed answer, a distinct worker invocation with the full question/answer/approved context, and released QA (1812–1816)."
     },
     {
       "exercise": "Non-owner/unrelated/edited/stale/multiple answers or changed scope",
       "expected": "No unauthorized continuation; owner resolution or renewed refinement/approval",
       "coverage": "D2, SC-002",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "With a real fixture question collected to Waiting, scheduled Refine ignored non-owner, unrelated and stale replies, held edited and competing replies, and routed changed scope to Ideas without creating an answer claim or approval (1805–1811)."
     },
     {
       "exercise": "Concurrent/duplicate reservation/start; lost HTTP reply",
       "expected": "Same UUID/payload result, one worker; conflict rejected; slot retained",
       "coverage": "FR-003/009, SC-003",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Scheduled replay exercised initial/occupied queues; separate Ubuntu controller restart retained the original invocation and refused duplicate dispatch. Phase 10 additionally exercised eight concurrent HTTP starts against a live isolated loopback API, with one dispatch. Concurrent delivery through the scheduled n8n container remains unrun. During Phase 9, a scheduled start dropped its acknowledged response after real worker dispatch (1793). Exact replay returned 200, with the same cgroup invocation, deadline and slot generation; Reserve did no work while occupied (1795)."
     },
     {
       "exercise": "Duplicate collection; lost comment/label/PR response",
       "expected": "Reconcile journal/markers, no duplicate POST or false state; hold uncertainty",
       "coverage": "FR-006/009, SC-003",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Prior replays covered existing PR and question reconciliation, including a lost PR response. Linked scheduled fixtures exercised lost PR, result-comment and final label-removal responses (1790–1792, 1817–1821). They held uncertainty and reconciled exact remote state without duplicate writes. Partial label transitions also have local fail-closed coverage."
     },
     {
       "exercise": "Kill API before accept/dispatch, while coding, after push/result",
       "expected": "Reconcile named unit/ledger; no second start; interrupted work Stuck and owner retry",
       "coverage": "D3, SC-003/004",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Separate controller restart and local runner faults covered accepted/live/interrupted and delivered state. Phase 10 interrupted and restarted a live isolated API process before acceptance and interrupted it after committed acceptance, after dispatch, and before result response. The scheduler was outside those loopback fixtures. A real Worker was interrupted under its existing invocation, then scheduled Collect proved it stopped and published Stuck before release (1788–1789)."
     },
     {
       "exercise": "Restart host or worker; PID reuse; missing unit proof",
       "expected": "Interrupted becomes Stuck if stopped proven; otherwise hold, never assume free",
       "coverage": "FR-008/009",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Ubuntu controller restart against the same live unit passed; PID reuse and missing proof were exercised locally. A host reboot remains unrun."
     },
     {
       "exercise": "Failure, malformed outcome and full 30-minute timeout",
       "expected": "Whole process tree stops; deadline not reset; Stuck reason/partial work visible",
       "coverage": "SC-004",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "The earlier independent Ubuntu descendant test measured 1795.919 seconds. The linked systemd Worker timed out after 1795.037 seconds and scheduled Collect confirmed Stuck and empty-cgroup proof. A fresh simulated owner approval started a distinct retry with preserved predecessor history (1822–1824). Malformed-output coverage was local."
     },
     {
       "exercise": "Close before start, during coding/push/PR effect",
       "expected": "Cancellation persists; no new post-observation publication; reconcile earlier effects; stopped proof before release",
       "coverage": "SC-005",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Local coverage includes closure before dispatch and during active execution. The Phase 8 scheduled PR recheck observed closure before creation and held. In the linked scheduled fixture, closure arrived during the simulated PR POST and the response was lost. Cancellation held the slot until exact PR intent reconciliation (1790–1792). Phase 10 also verified pre-write closure for PRs and result, question, and failure comments. Local closure reconciled exact pending and confirmed QA, Waiting, and Stuck effects separately from Done and held an ambiguous mixed-label transition. No live external write was used."
     },
     {
       "exercise": "Reset/release workflow guard while worker active",
       "expected": "Durable reservation still blocks another build; collector can run after valid guard release",
       "coverage": "FR-011",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Four scheduled guard-held skips exposed the holding execution and issue (1782–1785). Recovery cleared a failed-start guard while its real worker retained the slot (1793–1795). Normal scheduled Collect release also preserved an active worker and prevented Reserve queue discovery (1797–1798)."
     },
     {
       "exercise": "Waiting/Stuck/QA release and priority arrival",
       "expected": "After confirmed effects/stopped state another task can run; answer/retry precedes ordinary work, never preempts",
       "coverage": "FR-015, SC-007",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Earlier replay and linked fixtures released after confirmed Waiting, Stuck and QA. Scheduled answer and timeout-retry reservations each took precedence over an older ordinary approval and kept other work from preempting the held slot. Actual Git worktree preservation is covered by local fixtures."
     },
     {
       "exercise": "Preserve dirty attributable work; conflicting branch/PR",
       "expected": "Known work reused, unknown conflicts owner-held; no reset/force-push",
       "coverage": "D3, FR-012",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Local real Git worktree fixtures covered attributable reuse and refusal on unknown provenance; scheduled matching/unrelated PR cases have partial coverage. Phase 10 ran the Worker against an actual conflicting dirty Git worktree: no model invocation, stopped Stuck, retained file and slot. A scheduled conflicting-worktree run remains unrun."
     },
     {
       "exercise": "GitHub outage/rate limit, runner outage or unknown write",
       "expected": "No blind retry/slot expiry; recover under pause/drain/inspect procedure",
       "coverage": "FR-009/010",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Isolated runner outage and audited operational GitHub PR denial were observed. Phase 11 covered an ambiguous HTTP 429 on PR creation in the local generated Collect graph. Live GitHub rate limiting and the full transport-failure matrix remain unrun. Phase 9 scheduled Track reads verified recovery and exhausted HTTP 502 on a loopback simulator (1780–1781)."
     },
     {
       "exercise": "Merge/unmerged PR close/QA rework and issue close",
       "expected": "Existing owner-review semantics retained, no advanced feedback automation",
       "coverage": "US4",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Operational merge/Done and scheduled closed issue replay passed. Unmerged closure and owner QA rework passed on local fake-adapter graphs."
     },
     {
       "exercise": "Backup/restore rehearsal",
       "expected": "Ledger/worktree/secret configuration recovered together without forgetting potentially live work",
       "coverage": "FR-009/013",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Isolated Ubuntu scratch backup/restore passed, including overwrite refusal and restored paused state. Operational restore was outside this exercise."
     },
     {
       "exercise": "Missing/wrong bearer; secret canary in diagnostics",
       "expected": "No unauthorized work/results; canary absent from public artifacts",
       "coverage": "FR-013",
       "local_status": "covered by fake-adapter/unit/native checks; see validation record",
-      "scheduled_or_provisioned_status": "not run"
+      "scheduled_or_provisioned_status": "Isolated private bearer rejection and a scheduled synthetic canary check passed. Simulated public comment omitted the canary in a separate graph run. No live public canary was posted."
     }
   ],
   "pending_tasks": [],
-  "genuine_task_count": 4,
+  "genuine_task_count": 5,
   "failures": [
     "Sandbox Python bridge timeout; approved local execution passed",
     "Sticky-note notes/content validation corrected",
@@ -561,6 +561,733 @@
       "pr": 16,
       "outcome": "owner merged; Done",
       "recovery": null
+    },
+    {
+      "issue": 19,
+      "pr": 20,
+      "outcome": "owner merged and issue moved to Done",
+      "recovery": "Earlier Track execution 11301 held after GitHub HTTP 502 on issue 17. The exact reset was not independently observed."
     }
-  ]
+  ],
+  "phase_8": {
+    "base_revision": "9149de14f0fdf6bb6a545a7bab764569f8392a8f",
+    "source_state": "Phase 8 working tree with exact source hashes for changed runtime and workflow artifacts",
+    "source_sha256": {
+      "factory/workflows/refine.json": "09319c8ae83d59e802a67361a7309f301c946ebbbde8d1bf5fa628c62f6a2e39",
+      "factory/workflows/reserve.json": "dda8a5f046efdb4f568bbec7bc66ec4da7b2eb1fc4141bc2c24096e67c6f9012",
+      "factory/workflows/track.json": "77d3bc2b59a3805716eea2f5203b37d8adbaf975d58016786329e64a7e312650",
+      "factory/workflows/collect.json": "e77c705d3002d42337d3cb09dc45cd8f009ea5307c6103ecdae4a168e06303f8",
+      "factory/scripts/collection-runtime.cjs": "8f74b87208505d4470ef75949cada7ef882f789efd8bf66fa57b2059d3814241",
+      "factory/scripts/build-collect.cjs": "cf4f95f973dfcf59606a3efed7ba6d6a9f529ba6a9af88ea4a2d3aa398fb13dc",
+      "factory/tests/basic-b-execution.cjs": "ec41c5ff7aef320fef6bfb6b9201baa4afdb6923f66ff353c366d767cdf35d57",
+      "factory/tests/basic-b-workflows.cjs": "29d518dffff773c344d579d77acfa9319a263b35d5841156e2ebc621fb873960",
+      "factory/runner/factory_runner/git.py": "725d30bae8bd44e02cca098e646794acf4cda2f7e030ba8d6b05850f2a254abc",
+      "factory/runner/factory_runner/ledger.py": "9881bee0c14995c5564448c21e23b21d0d60d2f0768395b13aa3a99400b2623e",
+      "factory/runner/factory_runner/results.py": "743000e2f95f76ad6ea224a5c36fe99ef2ed4209274cdaedd1869c410eed0673",
+      "factory/runner/factory_runner/worker.py": "97cedee3fd91ec834b12a142dc313e762c279e31fade9eef2e045a819ad5baee"
+    },
+    "runner_tests": {
+      "discovered": 90,
+      "passed": 89,
+      "skipped": 1,
+      "skip_reason": "opt-in actual Ubuntu elapsed deadline"
+    },
+    "native": {
+      "engine": "isolated n8n 2.48.8 VM",
+      "checks": 1699,
+      "core_wait_ms": [
+        10010,
+        30008
+      ],
+      "core_cancel_elapsed_ms": 502
+    },
+    "question_answer_scheduled_replay": {
+      "completed": [
+        {
+          "kind": "reserve",
+          "execution": "1760",
+          "requests": 21
+        },
+        {
+          "kind": "collect",
+          "execution": "1761",
+          "requests": 18
+        },
+        {
+          "kind": "collect",
+          "execution": "1762",
+          "requests": 1
+        },
+        {
+          "kind": "refine",
+          "execution": "1763",
+          "requests": 14
+        },
+        {
+          "kind": "reserve",
+          "execution": "1764",
+          "requests": 21
+        },
+        {
+          "kind": "reserve",
+          "execution": "1765",
+          "requests": 1
+        },
+        {
+          "kind": "collect",
+          "execution": "1766",
+          "requests": 23
+        },
+        {
+          "kind": "track",
+          "execution": "1767",
+          "requests": 7
+        }
+      ],
+      "observed": 106,
+      "errors": []
+    },
+    "fault_scheduled_replay": {
+      "completed": [
+        {
+          "kind": "reserve",
+          "execution": "1768",
+          "requests": 21,
+          "expected_error": false
+        },
+        {
+          "kind": "collect",
+          "execution": "1769",
+          "requests": 8,
+          "expected_error": true
+        },
+        {
+          "kind": "collect",
+          "execution": "1770",
+          "requests": 21,
+          "expected_error": false
+        },
+        {
+          "kind": "reserve",
+          "execution": "1771",
+          "requests": 21,
+          "expected_error": false
+        },
+        {
+          "kind": "collect",
+          "execution": "1772",
+          "requests": 7,
+          "expected_error": true
+        },
+        {
+          "kind": "reserve",
+          "execution": "1773",
+          "requests": 21,
+          "expected_error": false
+        },
+        {
+          "kind": "collect",
+          "execution": "1774",
+          "requests": 17,
+          "expected_error": false
+        },
+        {
+          "kind": "collect",
+          "execution": "1775",
+          "requests": 1,
+          "expected_error": false
+        },
+        {
+          "kind": "reserve",
+          "execution": "1776",
+          "requests": 21,
+          "expected_error": false
+        },
+        {
+          "kind": "collect",
+          "execution": "1777",
+          "requests": 23,
+          "expected_error": false
+        }
+      ],
+      "observed": 161,
+      "errors": []
+    },
+    "scheduled_environment": "isolated n8n 2.48.8 with a separate dedicated test Data Table and credential-free container-loopback HTTP replay. No worker or public service contacted",
+    "genuine_task_count": 5
+  },
+  "phase_9": {
+    "base_revision": "e84872c0049e08c3e4f99b2541a8bc0ba0634249",
+    "environment": "Working tree; Python 3.15.2, Node.js 24.19.0, isolated n8n 2.48.8 VM and scheduler with concurrency 1",
+    "source_workflow_sha256": {
+      "refine": "5c82376e1de64c62b2cc8c571c6acb15449cc1fe3381201a1a47f84b7c21e1ab",
+      "reserve": "02db4495c64f74e0e4a2ff234cf690fae10c8b704042ce5a3d2df24ec38cfc58",
+      "track": "7cce19548d7c1fdf0022d3e8f033c9f39ce373618a8a73fdad525935ec05ca07",
+      "collect": "3bea836f09bf2013069dc084725e7ea92633aaf665d2c20e0c7b29b0d8d53c2f"
+    },
+    "runner_tests": {
+      "passed": 89,
+      "skipped": 1,
+      "skip_reason": "opt-in isolated Ubuntu elapsed deadline"
+    },
+    "generated_graph_scenarios": 17,
+    "native_expression_and_pagination_checks": 1804,
+    "scheduled_track_read_recovery": {
+      "execution": 1780,
+      "issue": 17,
+      "issue_read_statuses": [
+        502,
+        200
+      ],
+      "discovery_pages": 2,
+      "label_mutations": 2,
+      "guard": "released"
+    },
+    "scheduled_track_read_exhaustion": {
+      "execution": 1781,
+      "issue": 17,
+      "issue_read_statuses": [
+        502,
+        502
+      ],
+      "writes": 0,
+      "guard": "held"
+    },
+    "scheduled_held_skips": {
+      "refine": 1782,
+      "reserve": 1783,
+      "track": 1784,
+      "collect": 1785
+    },
+    "fixture_environment": "Separate n8n test Data Table, five-second schedule, credential-free container-loopback HTTP simulator",
+    "fixture_cleanup": "All six temporary workflows removed; exact test guard reset after drain",
+    "retained_failure": "Execution 1778 recovered, but the initial exhaustion fixture inherited Done from recovery and did no work. A rerun with independent state passed.",
+    "initially_unrun_linked_acceptance": [
+      "Actual worker interruption with scheduled collection and stopped proof",
+      "In-flight external write with uncertain acknowledgement and cancellation",
+      "Elapsed worker timeout through scheduled Stuck collection, slot release, and a distinct owner-authorized retry"
+    ],
+    "initial_access_blocker": "The isolated runner account rejected SSH public-key authentication; host-side account switching required interactive authentication."
+  },
+  "linked_scheduled_acceptance": {
+    "base_revision": "e84872c0049e08c3e4f99b2541a8bc0ba0634249",
+    "environment": "Isolated Ubuntu user-systemd transient workers and disposable SQLite ledgers; isolated n8n 2.48.8 with a 12-second fixture schedule, separate test Data Table and credential-free container-loopback relay",
+    "scope": "Actual worker process, reconciler, API and ledger. GitHub, Git and Codex adapters are simulated. No configured runner ledger or GitHub writes.",
+    "source_workflow_sha256": {
+      "collect": "3bea836f09bf2013069dc084725e7ea92633aaf665d2c20e0c7b29b0d8d53c2f",
+      "reserve": "02db4495c64f74e0e4a2ff234cf690fae10c8b704042ce5a3d2df24ec38cfc58",
+      "refine": "5c82376e1de64c62b2cc8c571c6acb15449cc1fe3381201a1a47f84b7c21e1ab"
+    },
+    "scenarios": {
+      "interruption": {
+        "status": "released",
+        "release": {
+          "generation": 1,
+          "publication": {
+            "state": "Stuck"
+          },
+          "stopped_proof": {
+            "boot_id": "e1431571-e164-4c74-bb31-8091bd29edbd",
+            "cgroup_empty": true,
+            "invocation_id": "285aa3b63cdd4e2199fd8a678d6a04b1",
+            "unit_name": "t049-SC0Q9bYR1V-interruption-5bb8fa72-17be-5357-9c8e-9f282becac32.service"
+          }
+        },
+        "effects": [
+          {
+            "kind": "comment",
+            "status": "confirmed"
+          },
+          {
+            "kind": "dispatch",
+            "status": "confirmed"
+          },
+          {
+            "kind": "state",
+            "status": "confirmed"
+          }
+        ],
+        "calls": 22,
+        "executions": [
+          {
+            "id": "1788",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1789",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 2
+      },
+      "pr-race": {
+        "status": "released",
+        "release": {
+          "generation": 1,
+          "publication": {
+            "state": "Done"
+          },
+          "stopped_proof": {
+            "boot_id": "e1431571-e164-4c74-bb31-8091bd29edbd",
+            "cgroup_empty": true,
+            "invocation_id": "ec76b18ab20e4b7eaaf0b5025d0926a6",
+            "unit_name": "t049-SC0Q9bYR1V-pr-race-5bb8fa72-17be-5357-9c8e-9f282becac32.service"
+          }
+        },
+        "effects": [
+          {
+            "kind": "dispatch",
+            "status": "confirmed"
+          },
+          {
+            "kind": "pr",
+            "status": "confirmed"
+          },
+          {
+            "kind": "push",
+            "status": "confirmed"
+          },
+          {
+            "kind": "state",
+            "status": "confirmed"
+          }
+        ],
+        "calls": 34,
+        "executions": [
+          {
+            "id": "1790",
+            "status": "error",
+            "last": "Create review PR",
+            "error": "The connection to the server was closed unexpectedly, perhaps it is offline. You can retry the request immediately or wait and retry later."
+          },
+          {
+            "id": "1791",
+            "status": "error",
+            "last": "Closure release receipt",
+            "error": "Unconfirmed Closure release; retain guard/slot [line 41]"
+          },
+          {
+            "id": "1792",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 3,
+        "pr_posts": 1,
+        "closure_during_request": true,
+        "release_rejected_with_pending_intent": true
+      },
+      "start-lost": {
+        "calls": 39,
+        "executions": [
+          {
+            "id": "1793",
+            "status": "error",
+            "last": "Start attempt",
+            "error": "The connection to the server was closed unexpectedly, perhaps it is offline. You can retry the request immediately or wait and retry later."
+          },
+          {
+            "id": "1795",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1796",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 3,
+        "exact_start_replay": 200,
+        "same_invocation": true,
+        "same_deadline": true,
+        "slot_released_after_stopped_proof": true
+      },
+      "elapsed-live": {
+        "calls": 6,
+        "executions": [
+          {
+            "id": "1797",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1798",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 2,
+        "still_running": true,
+        "slot_preserved": true,
+        "same_invocation": true,
+        "same_deadline": true
+      },
+      "auth-negative": {
+        "calls": 21,
+        "executions": [
+          {
+            "id": "1799",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1800",
+            "status": "error",
+            "last": "Freeze approved input",
+            "error": "Approved source edited/deleted [line 41]"
+          },
+          {
+            "id": "1801",
+            "status": "error",
+            "last": "Freeze approved input",
+            "error": "Derived authorization is not initial approval [line 41]"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 3,
+        "approval_variants": {
+          "nonOwner": "no work",
+          "stale": "held",
+          "derived": "held",
+          "callsBeforeStart": 0
+        }
+      },
+      "elapsed-dry": {
+        "calls": 55,
+        "executions": [
+          {
+            "id": "1802",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1803",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1804",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 3,
+        "elapsedSeconds": 3.102965,
+        "scope": "Shortened rehearsal only; no full deadline credit"
+      },
+      "answer-negative": {
+        "calls": 61,
+        "executions": [
+          {
+            "id": "1805",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1806",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1807",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1808",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1809",
+            "status": "error",
+            "last": "Plan owner answer",
+            "error": "Edited answer requires owner recovery [line 41]"
+          },
+          {
+            "id": "1810",
+            "status": "error",
+            "last": "Plan owner answer",
+            "error": "Competing owner answers; owner resolution required [line 41]"
+          },
+          {
+            "id": "1811",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 7,
+        "answers": {
+          "outcomes": [
+            {
+              "name": "non-owner",
+              "execution": "1806",
+              "expectedHold": false
+            },
+            {
+              "name": "unrelated",
+              "execution": "1807",
+              "expectedHold": false
+            },
+            {
+              "name": "stale",
+              "execution": "1808",
+              "expectedHold": false
+            },
+            {
+              "name": "edited",
+              "execution": "1809",
+              "expectedHold": true
+            },
+            {
+              "name": "competing",
+              "execution": "1810",
+              "expectedHold": true
+            },
+            {
+              "name": "scope-change",
+              "execution": "1811",
+              "expectedHold": false
+            }
+          ],
+          "questionPublished": 1,
+          "authorizedContinuations": 0,
+          "changedScopeState": "Ideas"
+        }
+      },
+      "question-linked": {
+        "calls": 77,
+        "executions": [
+          {
+            "id": "1812",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1813",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1814",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1815",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1816",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 5,
+        "question_loop": {
+          "predecessor": "5bb8fa72-17be-5357-9c8e-9f282becac32",
+          "continuation": "2f0836f9-b55d-52d9-8c4b-5cee3fbf6770",
+          "consumedOnce": true,
+          "fullContext": true,
+          "ordinaryTaskPreempted": false,
+          "prNumber": 3,
+          "slotReleased": true
+        }
+      },
+      "comment-ack": {
+        "calls": 32,
+        "executions": [
+          {
+            "id": "1817",
+            "status": "error",
+            "last": "Post result marker",
+            "error": "The connection to the server was closed unexpectedly, perhaps it is offline. You can retry the request immediately or wait and retry later."
+          },
+          {
+            "id": "1818",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 2,
+        "reconciled": {
+          "prCount": 1,
+          "resultCommentCount": 1,
+          "status": "Your QA",
+          "slotReleased": true
+        },
+        "fixture_cleanup_incident": "Extra test tick 1819 failed at its runner read after relay shutdown. Exact drained guard cleared; two inactive fixture copies removed."
+      },
+      "label-ack": {
+        "calls": 36,
+        "executions": [
+          {
+            "id": "1820",
+            "status": "error",
+            "last": "Remove Building",
+            "error": "The connection to the server was closed unexpectedly, perhaps it is offline. You can retry the request immediately or wait and retry later."
+          },
+          {
+            "id": "1821",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 2,
+        "reconciled": {
+          "prCount": 1,
+          "resultCommentCount": 1,
+          "status": "Your QA",
+          "slotReleased": true
+        },
+        "fixture_schedule_seconds": 25
+      },
+      "elapsed": {
+        "calls": 55,
+        "executions": [
+          {
+            "id": "1822",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1823",
+            "status": "success",
+            "last": "Report completion"
+          },
+          {
+            "id": "1824",
+            "status": "success",
+            "last": "Report completion"
+          }
+        ],
+        "fixture_schedule_seconds": 25,
+        "guard_idle_after_cleanup": true,
+        "removed_workflow_copies": 3,
+        "worker_elapsed_seconds": 1795.037489,
+        "systemd_result": "timeout",
+        "worker_release": {
+          "generation": 1,
+          "publication": {
+            "state": "Stuck"
+          },
+          "stopped_proof": {
+            "boot_id": "e1431571-e164-4c74-bb31-8091bd29edbd",
+            "cgroup_empty": true,
+            "invocation_id": "35236d95121446fa82bb6ba4a6d93594",
+            "unit_name": "t049-SC0Q9bYR1V-elapsed-5bb8fa72-17be-5357-9c8e-9f282becac32.service"
+          }
+        },
+        "retry": {
+          "id": "0bfd8982-0366-5bef-a6bb-c36b5d8c7b3c",
+          "predecessor": "5bb8fa72-17be-5357-9c8e-9f282becac32",
+          "authorization": {
+            "approval_event": 105,
+            "approved_entered_at": "2026-11-27T12:00:00Z",
+            "id": "retry:5bb8fa72-17be-5357-9c8e-9f282becac32:105",
+            "initial_approval_event": 42,
+            "kind": "retry",
+            "references": [
+              42,
+              105
+            ]
+          },
+          "identity": {
+            "boot_id": "e1431571-e164-4c74-bb31-8091bd29edbd",
+            "invocation_id": "b4b93621cfd14432ae5605bb1a1b7d5a",
+            "unit_name": "t049-SC0Q9bYR1V-elapsed-0bfd8982-0366-5bef-a6bb-c36b5d8c7b3c.service"
+          }
+        },
+        "retry_generation": 2,
+        "retry_prioritized_over_older_ordinary_approval": true,
+        "fixture_retry_stopped_and_released": true
+      }
+    },
+    "cleanup": "Isolated n8n drained and guard idle. Temporary workflow copies, test units and both disposable directories removed. Configured test runner slot empty and unheld."
+  },
+  "phase_10": {
+    "working_tree_base_revision": "e84872c0049e08c3e4f99b2541a8bc0ba0634249",
+    "tested_working_tree_sha256": {
+      "factory/runner/factory_runner/api.py": "96c2b8b8d5ea965c26d2d602a8bbdb1f1c52767afeb3413a5b00eec62b2312f6",
+      "factory/runner/factory_runner/effects.py": "96666197383e46aea91c720c205462f6727873a7a853b30c285af5a2517e93f4",
+      "factory/runner/factory_runner/git.py": "725d30bae8bd44e02cca098e646794acf4cda2f7e030ba8d6b05850f2a254abc",
+      "factory/runner/factory_runner/ledger.py": "ad47c62649eff97e19b18385939a4aa4c18cc0b71217be096dcf310e102aeb33",
+      "factory/runner/factory_runner/reconciler.py": "f6643f294eaac250f1004af077592d608824e4206cf7a533cf401aa914eb4c36",
+      "factory/runner/factory_runner/recovery.py": "87e89a88d28a0706a245ab36a2ccc3beaf4c1277b8260fc3e5afd0bea02db9c3",
+      "factory/runner/factory_runner/worker.py": "3694f70991d4579d194a96956a1c55ed6d5b9f7bef97bfb80bfb08133e75cd71",
+      "factory/runner/tests/live_attempt_boundaries.py": "c15a103c0a3d5cd018cd47eded1e678bdd431a6b63b9d8a68fe79fb6d1e4d17c",
+      "factory/runner/tests/test_adapters.py": "c8745919fb758e613333d46f2fc67e0da3ed4b1ff251f86f2d1d873d9086703d",
+      "factory/tests/basic-b-workflows.cjs": "c2dc4284ddf0275c2b0cfed5563f77789efb42a6af4da8e66c7a3b1bed095b61",
+      "factory/workflows/reserve.json": "735a5d88965c22f637721413e909c0803061f2e2d2ba44c4ad15987d1471825c",
+      "factory/workflows/collect.json": "abc6ef9d1a9cb94334bf316e5a270770c5ec6b39a2d19a4240227d6413f9c502",
+      "factory/workflows/track.json": "d26103d16d3f8222497db699ac6731370797abdbd03409d9c251f777a4251cb9",
+      "factory/workflows/refine.json": "1623b38f06c40fef2e91cd9307920c30991e4034521bfc50ae78274343cf3814"
+    },
+    "environment": {
+      "local": "Fedora Linux 45, Python 3.15.2, Uvicorn 0.54.0, Node 24.19.0, Git 2.56.1",
+      "native": "isolated factory-guard-test n8n 2.48.8; concurrency 1; read-only synthetic VM/core checks"
+    },
+    "runner_tests": {
+      "passed": 92,
+      "skipped": 1,
+      "skip_reason": "opt-in actual Ubuntu deadline, retained Phase 9 evidence"
+    },
+    "graph_scenarios_passed": 31,
+    "native_expression_checks": {
+      "reserve": 1099,
+      "collect": 950,
+      "track": 354,
+      "refine": 172
+    },
+    "native_waits": {
+      "10_seconds_elapsed_ms": 10010,
+      "30_seconds_elapsed_ms": 30000,
+      "cancelled_elapsed_ms": 503,
+      "durable": false
+    },
+    "live_loopback": {
+      "before_acceptance": "Process exited before start transaction; original reserved attempt retained. Competing reservation returned 409. Eight exact concurrent starts returned one 202 and seven 200s, with one dispatch.",
+      "before_dispatch": "Process exited after accepted transaction; restart produced Stuck with stopped proof, original held generation and zero dispatches.",
+      "after_dispatch": "Process exited before HTTP acceptance response; restart retained the original invocation identity and stopped Stuck result, with one dispatch and no replacement.",
+      "before_result_response": "Process exited before delivering stored result; repeated reads after restart returned byte-equivalent JSON data and the same confirmed effects with one dispatch."
+    },
+    "limits": [
+      "Loopback API exercised actual subprocess exits and HTTP delivery with a temporary SQLite ledger and fake service, Codex, Git and GitHub adapters.",
+      "Conflicting-worktree fixture used real local Git and Worker with fake external transport. The Worker retained the dirty file, did not invoke the agent, and reported stopped Stuck without freeing the slot.",
+      "Phase 9 scheduled and elapsed observations remain evidence for Ubuntu supervision and n8n scheduling.",
+      "New scheduled or operational imports, a host reboot and live GitHub rate-limit/outage exercises were not performed for Phase 10."
+    ]
+  },
+  "phase_11_rate_limit": {
+    "base_revision": "e84872c0049e08c3e4f99b2541a8bc0ba0634249",
+    "working_tree_sha256": {
+      "factory/tests/basic-b-workflows.cjs": "4ca4584eff3918a1d98867d988a15026a69f9458d1724656de3e6fcbf68f877b",
+      "factory/workflows/collect.json": "abc6ef9d1a9cb94334bf316e5a270770c5ec6b39a2d19a4240227d6413f9c502",
+      "factory/runner/factory_runner/effects.py": "495b670c157aca34a8eb69d842ae4ef638d066d50e7292b79afe59125035867a",
+      "factory/runner/factory_runner/git.py": "919485031439824f59bd28724d34a1d2cb48c5362f538452892664ca126350e5",
+      "factory/runner/factory_runner/worker.py": "fee2920ff4170841889b249d6a5805ebffe758fb6322e2dc02744e00e09e3af6"
+    },
+    "environment": "Fedora Linux 45, Node 24.19.0, Python 3.15.2, Git 2.56.1. Local generated graph fixture with disposable SQLite and real runner ASGI handlers, simulated GitHub, and fake agent and service adapters.",
+    "command": "PYTHONPATH=factory/runner node factory/tests/basic-b-workflows.cjs --rate-limit",
+    "outcome": "PASS",
+    "observed": [
+      "Collect received HTTP 429 with Retry-After on PR creation and reported an unconfirmed write. The pending intent, Building label and reservation were retained, and the next guarded poll skipped.",
+      "After simulated owner guard recovery, a missing PR readback left the original intent and reservation unresolved. Collect issued no repeat POST.",
+      "Exact PR readback confirmed the original intent, moved the issue to Your QA, and released the reservation. The fixture observed one PR POST total."
+    ],
+    "limits": "Local simulator only. No live GitHub requests, n8n import or scheduled execution."
+  }
 }

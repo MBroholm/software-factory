@@ -30,8 +30,11 @@ class GitHub(Faults):
 
 class Codex(Faults):
     def __init__(self, result): super().__init__(); self.result=result; self.prompts=[]
-    def run(self, prompt, path, attempt):
-        self.hit('before_agent'); self.prompts.append(prompt); self.hit('after_agent')
+    def run(self, prompt, path, attempt, launch):
+        self.hit('before_agent')
+        with launch():
+            self.prompts.append(prompt)
+        self.hit('after_agent')
         return deepcopy(self.result)
 
 class Git(Faults):
@@ -44,7 +47,12 @@ class Git(Faults):
     def validate_push_candidate(self, payload, manifest):
         return manifest['head_sha']
 
-    def push(self, payload, attempt, manifest):
+    def push(self, payload, attempt, manifest, dispatch):
         self.hit('before_push')
         if not self.diff: raise RuntimeError('no diff')
-        self.pushes.append(attempt); self.hit('after_push'); return manifest['head_sha']
+        with dispatch() as allowed:
+            if not allowed:
+                return None
+            self.pushes.append(attempt)
+        self.hit('after_push')
+        return manifest['head_sha']

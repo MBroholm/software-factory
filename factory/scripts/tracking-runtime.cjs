@@ -71,7 +71,11 @@ function manualRework(issue,comments,events,pulls,a) {
 function trackingV2Plan(issue,comments,events,pulls,a) {
  const current=state(issue);
  demand(issue.user?.id===OWNER_ID && !issue.pull_request,'Invalid tracked v2 issue');
- if(issue.state==='closed')return {issue_number:issue.number,from:current,target:'Done',result:null,body:null};
+ if(issue.state==='closed'){
+  const pendingState=a?.effects.some(e=>e.kind==='state' && e.status!=='confirmed' && e.content?.state!=='Done');
+  // Collect must see the prior exact labels before Track can replace them with Done.
+  return {issue_number:issue.number,from:current,target:pendingState?null:'Done',result:null,body:null};
+ }
  demand(['Building','Your QA'].includes(current),'Old result cannot override renewed approval');
  demand(a && a.payload.issue_number===issue.number && a.payload.repository===REPOSITORY && !a.cancellation,'Missing/mismatched ledger result');
  if(a.payload.authorization.kind==='answer')validateContinuationComments(a.payload,comments);

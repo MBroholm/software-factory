@@ -191,3 +191,10 @@ count remains two; three additional genuine task runs are still required.
 ## Second operational Basic B run (2026-11-28)
 
 [Issue #15 and PR #16](basic-b-real-run.md#second-operational-basic-b-run) verified owner discussion captured in refinement, explicit approval, automated PR, owner merge, and Done. The project now has four genuine runs.
+
+## Third operational Basic B run (2026-11-29)
+
+[Issue #19 and PR #20](basic-b-real-run.md#third-operational-basic-b-run)
+verified explicit approval, automated PR creation, owner merge, and Done
+after the Phase 8 rollout. This completes the five genuine runs required for
+project evidence. T049 and T055 were subsequently completed with linked isolated scheduled evidence. See the [Basic B validation record](basic-b-validation.md) for the exercised boundaries and remaining variants.

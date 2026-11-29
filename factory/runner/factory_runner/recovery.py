@@ -82,6 +82,59 @@ class Recovery:
             c.execute('UPDATE reservation SET hold_reason=NULL WHERE attempt_id=?', (attempt,))
         return {'attempt':attempt, 'push':'not_issued', 'generation':slot['generation']}
 
+    def reconcile_landed_push(self, attempt, owner_record):
+        """Confirm an unresolved push by exact readback without changing the result."""
+        if not owner_record or not owner_record.strip() or len(owner_record) > 512:
+            raise ValueError('recorded owner recovery decision required')
+
+        def candidate(state):
+            slot, a = state['slot'], state['attempt']
+            if (not state['paused'] or slot['attempt_id'] != attempt
+                    or slot['hold_reason'] not in {None, 'unknown effect: push'}):
+                raise Conflict('paused matching reservation required')
+            result = a['result'] or {}
+            if a['status'] != 'terminal' or not (result.get('stopped_proof') or {}).get('cgroup_empty'):
+                raise Conflict('trusted terminal stopped proof required')
+            effect = next((e for e in a['effects'] if e['kind'] == 'push'), None)
+            if not effect or effect['status'] not in {'pending', 'unknown'}:
+                raise Conflict('unresolved push intent required')
+            branch = f"issue-{a['issue_number']}"
+            content = effect['content']
+            sha = content.get('sha')
+            if (a['repository'] != self.config.repository
+                    or a['payload']['branch'] != branch or not sha
+                    or content != {'sha': sha, 'head': branch, 'base': 'main'}
+                    or (result.get('pushed_sha') and result['pushed_sha'] != sha)
+                    or ((result.get('manifest') or {}).get('head_sha') not in {None, sha})):
+                raise Conflict('push intent does not match retained attempt')
+            return slot, a, effect, branch, sha
+
+        slot, a, effect, branch, sha = candidate(self.inspect())
+        self.reconciler.services.verify_drained()
+        git = self.reconciler.git
+        if git.run(['remote', 'get-url', 'origin']) != f"https://github.com/{a['repository']}.git":
+            raise Conflict('unexpected Git remote')
+        ref = 'refs/heads/' + branch
+        if git.run(['ls-remote', '--heads', 'origin', ref], transport=True).split() != [sha, ref]:
+            raise Conflict('remote push missing, divergent or ambiguous')
+        with self.ledger.tx() as c:
+            current = dict(self.ledger._owned(c, attempt, slot['generation']))
+            paused = bool(c.execute('SELECT paused FROM control WHERE id=1').fetchone()[0])
+            _, checked, latest, _, _ = candidate({'paused': paused, 'slot': current,
+                                                   'attempt': self.ledger._get(c, attempt)})
+            if latest != effect or checked['result'] != a['result'] or checked['cancellation'] != a['cancellation']:
+                raise Conflict('recovery evidence changed during readback')
+            now = self.ledger.clock()
+            evidence = {'owner_record': owner_record.strip(), 'original_effect': effect,
+                        'generation': slot['generation'], 'remote_ref': ref, 'remote_sha': sha,
+                        'stopped_proof': a['result']['stopped_proof'], 'observed_at': now}
+            c.execute('INSERT INTO push_recovery VALUES (?,?)', (attempt, canonical(evidence)))
+            c.execute("UPDATE effects SET status='confirmed', external=?, observed_at=? WHERE attempt_id=? AND kind='push'",
+                      (canonical({'sha': sha}), now, attempt))
+            c.execute("UPDATE reservation SET hold_reason=NULL WHERE attempt_id=? AND hold_reason='unknown effect: push'",
+                      (attempt,))
+        return {'attempt': attempt, 'push': 'confirmed', 'sha': sha, 'generation': slot['generation']}
+
     def reconcile_rejected_pr(self, attempt, receipt, owner_record):
         """Allow one new collector submission after a verified GitHub denial."""
         if not owner_record or not owner_record.strip() or len(owner_record)>512:

@@ -49,6 +49,15 @@ class LedgerAPI(unittest.TestCase):
         self.assertEqual(Ledger(self.path).get(self.id)['status'],'accepted')
         start['generation']=2
         self.assertEqual(self.req('POST',f'attempts/{self.id}/start',start).status_code,409)
+    def test_held_reservation_cannot_start(self):
+        self.reserve()
+        self.ledger.hold(self.id, 'unresolved handoff')
+        start = {'generation': 1, 'building': {'issue_number': 1, 'state': 'Building',
+                 'source_digest': self.p['source']['source_digest'], 'marker_comment_id': 77}}
+        self.assertEqual(self.req('POST', f'attempts/{self.id}/start', start).status_code, 409)
+        self.assertEqual(self.ledger.get(self.id)['status'], 'reserved')
+        self.assertEqual(self.calls, [])
+
     def test_journal_and_safe_release(self):
         self.reserve()
         effect={'phase':'intent','content':{'body':'review'},'external':None}
@@ -62,6 +71,30 @@ class LedgerAPI(unittest.TestCase):
         effect['external']['number']=2
         self.assertEqual(self.req('PUT',uri,effect).status_code,409)
         self.assertTrue(self.ledger.slot()['hold_reason'])
+    def test_exact_start_replays_after_release_and_slot_reassignment(self):
+        self.reserve()
+        start = {'generation': 1, 'building': {'issue_number': 1, 'state': 'Building',
+                 'source_digest': self.p['source']['source_digest'], 'marker_comment_id': 77}}
+        root = f'attempts/{self.id}'
+        self.assertEqual(self.req('POST', root+'/start', start).status_code, 202)
+        self.req('PUT', root+'/cancellation', {'reason': 'closed', 'closure_reference': 'issue:1:closed'})
+        proof = {'cgroup_empty': True}
+        self.ledger.finish(self.id, {'id': self.id+'-result', 'outcome': 'stuck', 'stopped_proof': proof})
+        self.ledger.effect(self.id, 'state', {'phase': 'intent', 'content': {'state': 'Done'}, 'external': None})
+        self.ledger.effect(self.id, 'state', {'phase': 'confirmed', 'content': {'state': 'Done'},
+                                             'external': {'state': 'Done', 'issue_number': 1}})
+        release = {'generation': 1, 'stopped_proof': proof, 'publication': {'state': 'Done'}}
+        self.assertEqual(self.req('POST', root+'/release', release).status_code, 200)
+        self.assertEqual(self.req('POST', root+'/start', start).status_code, 200)
+        next_payload = payload(2)
+        next_id = attempt_uuid(next_payload)
+        self.assertEqual(self.req('PUT', f'attempts/{next_id}/reservation', next_payload).status_code, 201)
+        response = self.req('POST', root+'/start', start)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['status'], 'released')
+        self.assertEqual(self.req('POST', root+'/start', {**start, 'generation': 2}).status_code, 409)
+        self.assertEqual(self.calls, [self.id])
+        self.assertEqual(self.ledger.slot()['attempt_id'], next_id)
     def test_limits_overrides_and_cancel(self):
         self.p['command']='whoami'; self.assertEqual(self.reserve().status_code,422)
         self.assertEqual(self.req('PUT',f'attempts/{self.id}/reservation',{'huge':'z'*262145}).status_code,413)

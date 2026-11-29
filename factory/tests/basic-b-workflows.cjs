@@ -5,7 +5,16 @@ const python=process.env.FACTORY_TEST_PYTHON||'factory/local/basic-b-venv/bin/py
 function setup(){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'basic-b-graph-')),db=path.join(tmp,'ledger.db');
  const world={time:'2026-11-27T11:00:00Z',issues:[clone(fixture.issue)],comments:[clone(fixture.comment)],events:clone(fixture.events),pulls:[],calls:[],writes:[],trace:[],row:{id:1,key:'global',busy:false,execution_id:'',issue_number:null,started_at:''},tmp,db};
- world.runner=request=>JSON.parse(execFileSync(python,['factory/runner/tests/bridge.py',db],{input:JSON.stringify({...request,github:{issues:world.issues,comments:world.comments,events:world.events}}),encoding:'utf8',timeout:10000}));
+ world.runner=request=>{
+  const input=path.join(tmp,'request.json');
+  fs.writeFileSync(input,JSON.stringify({...request,github:{issues:world.issues,comments:world.comments,events:world.events}}));
+  const fd=fs.openSync(input,'r');
+  try{
+   return JSON.parse(execFileSync(python,['factory/runner/tests/bridge.py',db],{
+    stdio:[fd,'pipe','pipe'],encoding:'utf8',timeout:10000
+   }));
+  }finally{fs.closeSync(fd);}
+ };
  return world;
 }
 let execution=0;const nativeSets=new Map();
@@ -61,6 +70,11 @@ function run(kind,w,fault=null){
     }else data=issue;
     if(method!=='GET')w.writes.push({name,method,url,body});response={statusCode,body:clone(data),headers:{}};
    }
+   if(fault?.status?.[name]){
+    const statusCode=fault.status[name];
+    response={statusCode,body:{message:statusCode===429?'Fixture rate limit':'Fixture gateway failure'},
+              headers:statusCode===429?{'retry-after':'60'}:{}};
+   }
    if(fault?.at===name && fault.after)throw Error('Lost acknowledgement after '+name);
    result=[{json:response}];
   }
@@ -72,7 +86,7 @@ function must(kind,w,fault){const r=run(kind,w,fault);assert.equal(r.error,null,
 function slot(w){return w.runner({method:'GET',path:'/v1/slot'}).body;}
 function build(w){must('reserve',w);const id=slot(w).attempt_id;assert(id);assert.equal(w.row.busy,false);assert.equal(w.issues[0].labels[0].name,'Building');assert(w.trace.indexOf('Reserve runner')<w.trace.indexOf('Add Building'));assert(w.trace.indexOf('Final Building issue')<w.trace.indexOf('Start attempt'));const a=w.runner({method:'GET',path:'/v1/attempts/'+id}).body;assert.equal(a.status,'dispatching');return id;}
 let count=0;
-function test(name,fn){if(process.argv.includes('--review-only') && !/v2 review|explicit owner manual/.test(name))return;if(process.argv.includes('--recovery-only') && !/stopped failure|lost failure|closed released/.test(name))return;const w=setup();try{fn(w);count++;console.log('PASS '+name);}finally{fs.rmSync(w.tmp,{recursive:true,force:true});}}
+function test(name,fn){if(process.argv.includes('--rate-limit') && !name.startsWith('rate limit'))return;if(process.argv.includes('--state-closure') && !name.startsWith('closure preserves'))return;if(process.argv.includes('--publication-closure') && !name.startsWith('closure cancels before publication'))return;if(process.argv.includes('--submission-recovery') && !name.startsWith('reserved submission recovery'))return;if(process.argv.includes('--review-only') && !/v2 review|explicit owner manual/.test(name))return;if(process.argv.includes('--recovery-only') && !/stopped failure|lost failure|closed released/.test(name))return;const w=setup();try{fn(w);count++;console.log('PASS '+name);}finally{fs.rmSync(w.tmp,{recursive:true,force:true});}}
 test('reserve async, blocked second task, supervised fake agent, exact PR, QA and safe release',w=>{
  const id=build(w);must('reserve',w);assert.equal(slot(w).attempt_id,id);
  w.runner({action:'worker',id});must('collect',w);assert.equal(slot(w).attempt_id,null);assert.equal(w.pulls.length,1);assert.equal(w.issues[0].labels[0].name,'Your QA');assert.equal(w.row.busy,false);
@@ -80,10 +94,69 @@ test('reserve async, blocked second task, supervised fake agent, exact PR, QA an
  w.pulls[0].state='closed';must('track',w);assert.equal(w.issues[0].labels[0].name,'Your QA');
  w.pulls[0].merged=true;w.pulls[0].merged_at='2026-11-27T12:00:00Z';must('track',w);assert.equal(w.issues[0].labels[0].name,'Done');
 });
+if(process.argv.includes('--submission-recovery') || process.argv.includes('--recovery')){
+ for(const boundary of ['Reserve runner','Add Building','Start attempt']){
+  test('reserved submission recovery at '+boundary,w=>{
+   const beforeStart=boundary==='Start attempt';
+   const fault=beforeStart?{at:boundary,before:()=>{throw Error('Interrupted before start');}}:{at:boundary,after:true};
+   assert(run('reserve',w,fault).error);
+   const original=slot(w), writes=w.writes.length;
+   assert(original.attempt_id);
+   w.row.busy=false;
+   const recovered=run('reserve',w);
+   assert.equal(w.writes.length,writes);
+   assert.equal(slot(w).attempt_id,original.attempt_id);
+   assert.equal(slot(w).generation,original.generation);
+   const attempt=w.runner({method:'GET',path:'/v1/attempts/'+original.attempt_id}).body;
+   if(beforeStart){
+    assert.equal(recovered.error,null,recovered.error?.stack);
+    assert.equal(attempt.status,'dispatching');
+    assert.equal(w.calls.filter(c=>c.name==='Recover reserved start').length,1);
+   }else{
+    assert.match(recovered.error?.message??'',/needs owner recovery/);
+    assert.equal(attempt.status,'reserved');
+   }
+  });
+ }
+}
 test('lost PR acknowledgement holds then reconciles exact existing PR without duplicate POST',w=>{
  const id=build(w);w.runner({action:'worker',id});const r=run('collect',w,{at:'Create review PR',after:true});assert(r.error);assert(w.row.busy);assert.equal(slot(w).attempt_id,id);assert.equal(w.pulls.length,1);
  // Simulate explicit owner guard recovery, preserving the independent ledger and remote effects.
  w.row.busy=false;must('collect',w);assert.equal(w.pulls.length,1);assert.equal(slot(w).attempt_id,null);
+});
+test('rate limit on PR creation holds intent and requires exact readback before release',w=>{
+ const id=build(w);
+ w.runner({action:'worker',id});
+ const pushResult=()=>w.runner({method:'GET',path:'/v1/attempts/'+id}).body;
+ const prEffect=()=>pushResult().effects.find(e=>e.kind==='pr');
+ const prPosts=()=>w.calls.filter(c=>c.name==='Create review PR' && c.method==='POST').length;
+ const failed=run('collect',w,{status:{'Create review PR':429}});
+ assert.match(failed.error?.message??'',/Unconfirmed Create review PR/);
+ assert.equal(failed.outputs.get('Create review PR')[0].json.statusCode,429);
+ assert.equal(prEffect().status,'pending');
+ assert.equal(slot(w).attempt_id,id);
+ assert.equal(prPosts(),1);
+ assert(w.row.busy);
+ assert.deepEqual(w.issues[0].labels.map(l=>l.name),['Building']);
+ assert.equal(must('collect',w).outputs.get('Report existing hold')[0].json.status,'skipped_held');
+
+ // The simulator applied the mutation before returning 429. Hide it from the
+ // recovering read first, then make the exact same PR visible for reconciliation.
+ const published=w.pulls.pop();
+ w.row.busy=false;
+ assert.match(run('collect',w).error?.message??'',/prior PR|unknown|uncertain/i);
+ assert.equal(prEffect().status,'pending');
+ assert.equal(slot(w).attempt_id,id);
+ assert.equal(prPosts(),1);
+
+ w.pulls.push(published);
+ w.row.busy=false;
+ must('collect',w);
+ assert.equal(prEffect().status,'confirmed');
+ assert.equal(prEffect().external.number,published.number);
+ assert.equal(prPosts(),1);
+ assert.equal(slot(w).attempt_id,null);
+ assert.deepEqual(w.issues[0].labels.map(l=>l.name),['Your QA']);
 });
 test('closure after stopped result records cancellation, Done and safe release',w=>{
  const id=build(w);w.runner({action:'worker',id});w.issues[0].state='closed';must('collect',w);assert.equal(w.pulls.length,0);assert.equal(slot(w).attempt_id,null);assert.equal(w.issues[0].labels[0].name,'Done');assert(w.runner({method:'GET',path:'/v1/attempts/'+id}).body.cancellation);
@@ -91,6 +164,28 @@ test('closure after stopped result records cancellation, Done and safe release',
 test('non-owner and stale approval do not launch',w=>{
  w.issues[0].user.id=9;must('reserve',w);assert.equal(slot(w).attempt_id,null);
  w.issues[0].user.id=202449424;w.issues[0].body='changed';assert(run('reserve',w).error);assert.equal(slot(w).attempt_id,null);
+});
+test('Track recovers a transient issue read and completes closure',w=>{
+ w.issues[0].state='closed';w.issues[0].labels=[{name:'Your QA'}];
+ must('track',w,{status:{'Read issue':502}});
+ assert.equal(w.issues[0].labels[0].name,'Done');assert.equal(w.row.busy,false);
+ assert.equal(w.calls.filter(c=>c.name==='Read issue retry' && c.method==='GET').length,1);
+ assert.deepEqual(w.writes.map(c=>c.name),['Add result state','Remove previous state']);
+});
+test('exhausted Track read retains the guard and every schedule reports a skip',w=>{
+ const id=build(w);w.issues[0].state='closed';
+ const failed=run('track',w,{status:{'Read issue':502,'Read issue retry':502}});
+ assert.match(failed.error?.message??'',/Read issue failed with HTTP 502/);
+ assert(!failed.trace.includes('Read comments'));assert(w.row.busy);
+ const held=clone(w.row),calls=w.calls.length;
+ for(const kind of ['refine','reserve','track','collect']){
+  const skip=must(kind,w).outputs.get('Report existing hold')[0].json;
+  assert.equal(skip.status,'skipped_held');assert.equal(skip.work_completed,false);
+  assert.equal(skip.holding_execution_id,held.execution_id);
+  assert.equal(skip.issue_number,w.issues[0].number);
+  assert.equal(skip.failure_diagnostic_api,'/api/v1/executions/'+held.execution_id);
+ }
+ assert.deepEqual(w.row,held);assert.equal(w.calls.length,calls);assert.equal(slot(w).attempt_id,id);
 });
 test('orphan Building blocks empty-ledger activation',w=>{w.issues[0].labels=[{name:'Building'}];assert(run('reserve',w).error);assert.equal(slot(w).attempt_id,null);});
 test('stale QA result cannot overwrite renewed owner Approved',w=>{
@@ -121,6 +216,80 @@ test('lost question acknowledgement reconciles one marker and releases only with
  w.row.busy=false;must('collect',w);assert.equal(slot(w).attempt_id,null);assert.equal(w.comments.filter(c=>c.body.startsWith('<!-- factory:question:v2')).length,1);
 });
 if(process.argv.includes('--recovery')) {
+ for(const boundary of ['Recheck issue before PR','Recheck issue before marker','Read before question','Read before failure']){
+  test('closure cancels before publication at '+boundary,w=>{
+   const id=build(w);
+   const outcome=boundary==='Read before question'?'question':boundary==='Read before failure'?'stuck':'done';
+   w.runner({action:'worker',id,outcome});
+   must('collect',w,{at:boundary,before:world=>{world.issues[0].state='closed';}});
+   assert.equal(w.pulls.length,boundary==='Recheck issue before marker'?1:0);
+   assert.equal(w.comments.filter(c=>/^<!-- factory:(result|question|failure):v2/.test(c.body)).length,0);
+   assert.equal(slot(w).attempt_id,null);
+   const a=w.runner({method:'GET',path:'/v1/attempts/'+id}).body;
+   assert(a.cancellation);
+   assert(!a.effects.some(e=>e.status!=='confirmed'));
+   assert.equal(w.issues[0].labels[0].name,'Done');
+  });
+ }
+ test('closure retains an in-flight PR until its exact receipt is confirmed',w=>{
+  const id=build(w);
+  w.runner({action:'worker',id});
+  assert(run('collect',w,{at:'Create review PR',after:true,before:world=>{world.issues[0].state='closed';}}).error);
+  w.row.busy=false;
+  assert.match(run('collect',w).error?.message??'',/Unconfirmed Closure release/);
+  const route='/v1/attempts/'+id;
+  const attempt=w.runner({method:'GET',path:route}).body;
+  const pending=attempt.effects.find(e=>e.kind==='pr');
+  assert(attempt.cancellation);
+  assert.equal(pending.status,'pending');
+  assert.equal(slot(w).attempt_id,id);
+  assert.equal(w.pulls.length,1);
+  const pr=w.pulls[0];
+  assert.equal(pr.body,pending.content.body);
+  assert.equal(pr.head.ref,pending.content.head);
+  assert.equal(pr.base.ref,pending.content.base);
+  assert.equal(pr.head.sha,attempt.result.pushed_sha);
+  assert.equal(w.runner({method:'PUT',path:route+'/effects/pr',body:{phase:'confirmed',content:pending.content,
+    external:{number:pr.number,sha:pr.head.sha}}}).statusCode,200);
+  w.row.busy=false;
+  must('collect',w);
+  assert.equal(slot(w).attempt_id,null);
+  assert.equal(w.pulls.length,1);
+  assert(!w.writes.some(x=>x.name==='Post result marker'));
+ });
+ for(const [outcome,target,remove,release] of [
+  ['done','Your QA','Remove Building','Release task reservation'],
+  ['question','Waiting for you','Remove question Building','Release Waiting reservation'],
+  ['stuck','Stuck','Failure remove source','Failure release']
+ ]){
+  for(const status of ['pending','confirmed']){
+   test('closure preserves '+status+' '+target+' state',w=>{
+    const id=build(w);
+    w.runner({action:'worker',id,outcome});
+    const interruption=status==='pending'?{at:remove,after:true}:{at:release,before:()=>{throw Error('Interrupted before release');}};
+    assert(run('collect',w,interruption).error);
+    const read=()=>w.runner({method:'GET',path:'/v1/attempts/'+id}).body;
+    assert.equal(read().effects.find(e=>e.kind==='state').status,status);
+    w.row.busy=false;
+    w.issues[0].state='closed';
+    must('collect',w);
+    const effects=read().effects;
+    assert.equal(effects.find(e=>e.kind==='state').external.state,target);
+    assert.equal(effects.find(e=>e.kind==='closure_state').external.state,'Done');
+    assert.equal(slot(w).attempt_id,null);
+   });
+  }
+ }
+ test('closure preserves an ambiguous earlier state and retains the slot',w=>{
+   const id=build(w);
+   w.runner({action:'worker',id});
+   assert(run('collect',w,{at:'Add Your QA',after:true}).error);
+   w.row.busy=false;
+   w.issues[0].state='closed';
+   assert.match(run('collect',w).error?.message??'',/Earlier publication state uncertain/);
+   assert.equal(slot(w).attempt_id,id);
+   assert(!w.writes.some(x=>x.name==='Closure add label'));
+ });
  test('stopped failure publishes once, releases Stuck and fresh owner retry preserves predecessor',w=>{
   const canary='fixture-secret-canary-not-a-real-credential';
   const id=build(w);w.runner({action:'worker',id,outcome:'stuck',redaction_canary:canary});must('collect',w);

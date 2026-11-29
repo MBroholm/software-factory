@@ -51,6 +51,42 @@ class Backup(unittest.TestCase):
         self.assertEqual(audit['original_effect']['status'], 'unknown')
         self.assertEqual(audit['owner_record'], 'owner decision')
 
+    def test_reconcile_landed_push_keeps_cancelled_failure_and_never_pushes(self):
+        p = payload()
+        attempt = attempt_uuid(p)
+        self.l.reserve(attempt, p)
+        sha = 'b' * 40
+        ref = 'refs/heads/' + p['branch']
+        effect = {'sha': sha, 'head': p['branch'], 'base': 'main'}
+        for phase in ('intent', 'unknown'):
+            self.l.effect(attempt, 'push', {'phase': phase, 'content': effect, 'external': None})
+        self.l.cancel(attempt, {'reason': 'issue closed', 'closure_reference': 'issue:1:closed'})
+        self.l.finish(attempt, {'id': attempt+'-result', 'outcome': 'stuck',
+                      'pushed_sha': None, 'stopped_proof': {'cgroup_empty': True}})
+        original = self.l.get(attempt)
+        calls = []
+        remote = ['']
+        def run(args, **kwargs):
+            calls.append(args[0])
+            return f"https://github.com/{p['repository']}.git" if args[0] == 'remote' else remote[0]
+        self.r.reconciler = SimpleNamespace(git=SimpleNamespace(run=run),
+                                           services=SimpleNamespace(verify_drained=lambda: True))
+        self.r.pause()
+        for value in ('', f"{'c'*40} {ref}", f"{sha} {ref}\n{sha} {ref}"):
+            remote[0] = value
+            with self.assertRaisesRegex(Conflict, 'remote push missing, divergent or ambiguous'):
+                self.r.reconcile_landed_push(attempt, 'owner confirmed the stopped attempt')
+            self.assertEqual(self.l.slot()['hold_reason'], 'unknown effect: push')
+        remote[0] = f"{sha}\t{ref}"
+        self.assertEqual(self.r.reconcile_landed_push(attempt, 'owner confirmed the stopped attempt')['sha'], sha)
+        updated = self.l.get(attempt)
+        self.assertEqual(updated['result'], original['result'])
+        self.assertEqual(updated['cancellation'], original['cancellation'])
+        self.assertEqual(updated['effects'][0]['external'], {'sha': sha})
+        self.assertEqual(self.l.slot()['attempt_id'], attempt)
+        self.assertIsNone(self.l.slot()['hold_reason'])
+        self.assertEqual(calls, ['remote', 'ls-remote'] * 4)
+
     def test_rejected_pr_recovery_requires_exact_denial_and_runs_once(self):
         p=payload()
         attempt=attempt_uuid(p)

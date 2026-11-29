@@ -97,3 +97,27 @@ this manual approval; original v2 runner results remain unchanged. This is an ex
 handoff, not a new runner invocation or automatic feedback processing. Further manual rework baselines use the latest accepted manual result SHA; keep the complete
 handoff/result history and the original runner PR marker. If scope, source, process ownership or remote effects are uncertain, stay
 paused. No owner approval, merge or operational import is performed by this procedure.
+
+### Worked example for issue #23 and PR #3
+
+1. Leave line-specific feedback on PR #3 and summarize the requested, in-scope
+   changes on issue #23. Keep an expanded request on the issue for fresh
+   refinement and explicit owner approval before rework.
+2. Pause and drain Refine, Reserve, Track and Collect. Inspect the private runner
+   slot and the attempt referenced by issue #23's v2 result. Require an empty,
+   unheld slot and a released, uncancelled done attempt with empty-cgroup proof
+   and confirmed effects. Record the owner takeover and exclusive worktree access.
+3. Check that PR #3 is the only PR for this repository's `issue-23` branch, is
+   open against this repository's `main`, retains its original v2 marker and
+   has the full SHA recorded by the latest accepted result. If they differ,
+   resolve the divergence while paused.
+4. Apply a fresh Approved label as the owner after the QA result, remove Your QA,
+   and record the resulting owner label event ID, actor ID and timestamp. Fetch
+   the issue, complete comments and complete issue event history after that change.
+   Construct the new v1 handoff using the commands in [manual coding](manual-coding.md#worked-same-pr-handoff).
+5. Post the exact generated handoff body as the owner. Add Building, remove
+   Approved, then read back the sole managed state and verify there are no other
+   Building issues. Confirm the handoff is unedited and the PR head still matches.
+   Keep the slot exclusive through the manual session. After the push and proof
+   that the manual session stopped, restore schedules for tracking and verify
+   that Your QA returns on the same PR with the fresh approval and new SHA.

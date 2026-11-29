@@ -27,6 +27,8 @@ else:
         Worker(ledger,GitHub(p),Git(),Codex(outcome()),Services()).dispatch(id)
     world=request.get('github')
     def read(path):
+        if path.startswith('issues/comments/'):
+            return next(c for c in world['comments'] if c['id']==int(path.rsplit('/',1)[1]))
         number=int(path.split('/')[1]);issue=next(i for i in world['issues'] if i['number']==number)
         if '/comments?' in path: return world['comments'] if 'page=1' in path else []
         if '/events?' in path: return [e for e in world['events'] if not e.get('issue') or e['issue']['number']==number] if 'page=1' in path else []

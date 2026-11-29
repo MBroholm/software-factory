@@ -187,3 +187,225 @@ reviewed schema and unit templates, which were included in the successful rerun.
 Scheduled protocol requests were checked against loopback responses; runner fault
 semantics were checked separately with disposable ledgers. A NAS reboot, real
 GitHub outages, and an operational run were not exercised.
+
+## Phase 8 convergence validation
+
+The working tree based on `9149de1` passed 89 runner tests with one opt-in
+Ubuntu deadline test skipped. All four workflow generators passed consistency
+checks after rebuilding the three exports that embed the changed collection
+source. The first combined check stopped on stale generated exports. After
+the rebuild, 14 generated workflow scenarios and 1,699 n8n 2.48.8 VM checks
+passed. A separate local rerun passed all 15 generated workflow scenarios
+with the added closure-at-PR-recheck regression. The core waits took 10,010 ms
+and 30,008 ms, and cancellation took
+502 ms. The VM used synthetic contexts on the isolated container.
+
+The linked question and continuation scenario ran on the isolated n8n
+scheduler in executions 1760–1767. Eight temporary workflow copies made 106
+ordered HTTP calls to a credential-free container-loopback simulator. The
+sequence reserved the original attempt, posted one question, released Waiting,
+persisted a matching owner answer before Approved, reserved a distinct
+continuation ahead of an ordinary task, skipped reserve while occupied, and
+collected one QA result. The simulator matched each request method, path and
+body against the local graph trace. The isolated Data Table guard was idle
+after each execution, and all eight fixture copies were removed. The scheduler
+replayed recorded runner responses. A separate local graph run used real
+temporary SQLite/API state to verify answer consumption, the new attempt's
+payload, and the absence of duplicate question publication.
+
+Scheduled fault executions 1768–1777 matched another 161 ordered loopback
+requests. Execution 1769 lost the PR create response after the simulated
+write. Execution 1770 reconciled that exact PR, omitted a second create, and
+released to QA. Execution 1772 observed closure between PR intent and create,
+issued no create, and held the guard. Both expected failures were verified
+against their own execution IDs before an isolated guard reset after drain.
+Executions 1773–1777 exercised stopped failure, Stuck release, and a distinct
+owner-authorized retry through QA. The initial fault harness launch found
+the earlier listener still bound, before any workflow import. The rerun
+used a fresh loopback port and closed its listener after the final request.
+All ten fixture copies were removed and the test guard read back idle.
+
+The acceptance matrix in `basic-b-results.json` records the scope and
+remaining gaps for each exercise. In particular, end-to-end scheduled faults
+with actual worker interruption, an in-flight external push or PR write, and
+the real timeout-to-Stuck retry chain have no linked acceptance receipt.
+The fifth genuine run subsequently completed after the Phase 8 rollout.
+See the [operational run record](basic-b-real-run.md#third-operational-basic-b-run).
+
+## Phase 9 convergence validation
+
+The working tree based on `e84872c0049e08c3e4f99b2541a8bc0ba0634249` passed
+all four workflow generator checks, 17 generated graph scenarios using SQLite
+and fake external effects, and 1,804 synthetic expression and pagination checks
+on the isolated n8n 2.48.8 VM. The 10- and 30-second native waits took 10,010
+and 30,008 ms. The Python 3.15.2 runner suite passed 89 of 90 tests with the
+opt-in Ubuntu elapsed deadline skipped. The first local graph run timed out in
+the sandbox's Python bridge. The outside-sandbox check then found Refine retained
+its old held output. After the generator was updated to use the shared guard
+report, the full native command passed.
+
+| Scheduled exercise | Execution | Observed outcome |
+| --- | --- | --- |
+| Track read recovery | 1780 | Issue #17 discovered on page two. A 502 followed by 200 on the exact issue GET allowed the simulated Done transition and final readback. One POST and one DELETE. Guard released. |
+| Track read exhaustion | 1781 | Exactly two 502s on the issue GET. Sanitized HTTP status at the response validation node, no mutations, guard retained for issue #17. |
+| Refine, Reserve, Track and Collect while held | 1782–1785 | Each stopped at Report existing hold with `skipped_held`, `work_completed: false`, issue #17, execution 1781 and its private API lookup. No HTTP calls from the skipped executions. Exact guard row retained through all four. |
+
+The six temporary copies used a five-second schedule, the separate Basic B test
+Data Table, and a credential-free HTTP listener bound to loopback inside
+`factory-guard-test`. Only schedule, table reference and HTTP origins/auth
+were changed from source. The fixture did not contact GitHub or a runner.
+The local SQLite graph additionally proved that a separately occupied runner
+slot survives the skip. The first scheduled attempt recovered the read (1778)
+but reused the resulting Done state in the exhaustion scenario, so that
+scenario ran as no-work. Both copies were removed. The passing rerun used
+independent issue state. After drain, the isolated guard was reset against the
+exact holding execution and all six temporary workflows were removed.
+
+The same-PR handoff example emitted the expected fresh approval and sole exact
+PR baseline using synthetic GitHub snapshots. The review fixtures validated
+tracking of that same PR. The upgrade procedure was checked by building the
+runner wheel with the existing locked environment, installing it in a scratch
+directory, loading its CLI and regenerating and checking four inactive mapped
+copies. Operational import and a service upgrade were outside this fixture.
+The PR #20 regression verified the authoritative branch and pushed SHA, retained
+pre-commit worktree wording in check provenance and matched an older journaled
+body byte for byte.
+
+T049 and T055 remained open at the initial Phase 9 checkpoint. The existing isolated Ubuntu user manager was shown
+as lingering, but direct SSH for `factory-test` was refused and host-side
+account switching requires interactive authentication. The scheduled n8n-only
+fixture could run independently. It could not link a real worker interruption,
+an in-flight external-write/cancellation race, or an elapsed timeout through
+Stuck and a fresh authorized retry. Earlier replay and separately observed
+runner timing remain recorded above and in the matrix.
+
+### Linked scheduled worker acceptance after access was restored
+
+The temporary restricted SSH key restored access to the existing isolated
+Ubuntu account. The configured test runner targeted `software-factory-test`
+and its own database and work root. Its slot was empty and unheld and there
+were no running attempt units. The fixtures used disposable ledgers and
+transient user units under that account. The reviewed runner's Worker,
+Reconciler, API, and ledger were exercised with fake Codex, Git and GitHub
+adapters. The generated n8n copies used a 12-second schedule, the dedicated
+isolated Data Table, and a credential-free container-loopback relay. The relay
+forwarded runner requests to the disposable ASGI app over SSH and simulated
+GitHub. Neither the configured runner ledger nor GitHub was written.
+
+| Exercise | Scheduled executions | Observed outcome |
+| --- | --- | --- |
+| Real worker interruption | 1788–1789 | Active collection reported no work and left the worker's reservation in place. After SIGKILL, collection matched the original invocation and its empty cgroup, published one Stuck failure, confirmed state and released the same generation. The guard read back idle. |
+| PR write acknowledgement lost across closure | 1790–1792 | A single PR POST reached the simulator with the exact pending intent. The issue closed while the response was in flight. The simulator retained the PR and dropped the response. After resetting the failed guard against execution 1790, collection recorded cancellation and read back stopped proof. Release was refused while the PR effect was pending. After exact body, branch, base and pushed SHA were checked and the original effect confirmed, collection released to Done with one PR and no result comment. |
+
+The preliminary interruption fixture also passed (1786–1787) with a transient
+shell process. The final interruption rerun and elapsed fixture used the real
+runner Worker entry point. The preliminary elapsed process was stopped before
+its deadline and is excluded from elapsed acceptance.
+
+| Additional scheduled exercise | Executions | Observed outcome |
+| --- | --- | --- |
+| Accepted start with its HTTP acknowledgement dropped | 1793, 1795–1796 | A committed HTTP 202 started one real worker. After the guard was cleared against the failed execution, an exact replay returned 200 with the same invocation and deadline. Reserve did no queue work while the slot was occupied. Collection released only after the original worker was stopped and Stuck was confirmed. |
+| Guard and slot independence during the elapsed run | 1797–1798 | Collect released the short guard while the cgroup was populated. Reserve observed the still-occupied slot before queue discovery. An exact start replay returned 200 without changing the invocation or deadline. |
+| Unauthorised candidates | 1799–1801 | Non-owner issue was skipped. Edited source and attempted use of derived authorization for initial approval stopped before reservation. No writes were issued, no attempt ran and the isolated guard was reset only after the expected failed executions were drained. |
+
+Host evidence used Python 3.14.4 and Ubuntu systemd 259.9. While active, the
+elapsed unit reported `RuntimeMaxSec=1795s`, `TimeoutStopSec=5s`, and
+`KillMode=control-group`. Its populated cgroup contained the actual Worker
+entry point, a shell and a sleep descendant.
+
+The shortened deadline rehearsal (1802–1804) exercised the Stuck, retry
+priority, and cleanup sequence with a 3.103-second systemd timeout. It was
+used to validate the fixture before the full-duration check.
+
+Scheduled negative answer cases (1805–1811) started from a real fixture
+worker's published question and released Waiting state. Non-owner, unrelated
+and stale replies did no work. Refine held edited and competing replies.
+Changed scope routed to Ideas with no approved continuation. The ledger
+recorded zero answer claims or subsequent attempts in these cases.
+
+The linked question loop (1812–1816) used a single disposable ledger for both
+real worker invocations. Collect published the question once and released
+Waiting. Refine independently verified the marked owner reply and durably
+claimed it before Approved. Reserve chose the continuation ahead of an older
+ordinary approval and did no queue work while that continuation owned the
+slot. The new worker's prompt contained the question context, exact answer and
+approved acceptance criteria. The claim was consumed once by the new attempt.
+Collect published one simulated PR, confirmed Your QA, and released the slot.
+
+Collect also reconciled a lost result-comment response (1817–1818) and a lost
+Building-label removal response (1820–1821). Each first execution left the
+guard and runner slot held. After exact guard recovery, the next collection
+verified the existing comment or already-completed QA state, issued no
+duplicate write for the lost response, and released with one PR and one
+result comment. The comment fixture queued an extra tick (1819) during
+teardown. It failed at its runner read after the relay closed. The test
+guard was reset against that exact drained execution and both inactive
+copies were deleted. Later fixtures used a 25-second schedule and waited
+for drain before closing the relay.
+
+The full-duration systemd run measured **1795.037 seconds** from the
+Worker process's monotonic start to exit and reported `Result=timeout`.
+Collect (1822) observed the original invocation and empty cgroup, published
+Stuck and released generation 1. With a fresh simulated owner approval,
+Reserve (1823) selected the retry ahead of an older ordinary approval. It
+started a distinct Worker invocation in generation 2 with the timed-out
+attempt as predecessor and the prior stopped result still readable. The
+fixture then stopped that retry and Collect (1824) confirmed its release.
+The final slot and guard were empty and unheld.
+
+T049 and T055 are complete. The linked evidence covers the scheduled Worker,
+uncertain-write and cancellation, question and answer, elapsed timeout, and
+release and priority scenarios. The matrix still identifies variants outside
+these fixtures, including a host reboot and live GitHub rate-limit and outage
+exercises. Final readback found no temporary workflows or fixture units and
+the configured test runner slot remained empty. Both disposable runner
+directories were removed after their evidence was captured.
+
+## Phase 10 acceptance boundaries
+
+Local validation used Fedora Linux 45, Python 3.15.2, Uvicorn 0.54.0,
+Node 24.19.0 and Git 2.56.1. The tested worktree is based on
+`e84872c0049e08c3e4f99b2541a8bc0ba0634249`; the exact tested runner, fixture
+and generated workflow fingerprints are in [the results matrix](basic-b-results.json).
+
+| Boundary | Observed result |
+| --- | --- |
+| Interrupted Reserve before Building, during the label transition, and before submission | All three cases kept the original slot and generation. The first two required owner receipt reconciliation. The last revalidated the confirmed Building and exact marker and dispatched the same attempt once. |
+| Concurrent delivery and API exit before acceptance | An isolated API subprocess exited before committing the start. After restart, a competing reservation returned 409. Eight concurrent exact HTTP starts returned one 202 and seven 200 responses with one dispatch. |
+| API exits before dispatch, after dispatch, and before result delivery | Before dispatch, committed acceptance led to stopped Stuck with zero launches. After dispatch, a lost acknowledgement retained the same invocation and stopped result with one launch. Lost result delivery replayed the original result and confirmed effects after restart. |
+| Closure before PR or comment write | Tested the PR, result marker, question and failure comment gates. Each recorded cancellation and avoided the new publication. A separate lost in-flight PR response left the slot held until the exact receipt was confirmed. |
+| Closure around QA, Waiting and Stuck | Pending effects with an exact sole remote label and confirmed effects remained in history alongside Done. Mixed labels remained unresolved and retained the slot. Track policy leaves exact pending labels available to Collect. |
+| Conflicting Git worktree | The Worker used an actual temporary Git worktree. It retained the dirty file, recorded stopped Stuck, preserved the slot and made no model call. |
+| Unknown landed push | An absent, divergent or ambiguous remote was rejected. The exact journaled SHA and branch were confirmed by read-only Git commands, with the stopped and cancelled result preserved. |
+
+The runner suite passed 92 tests and skipped its opt-in elapsed test, which
+has recorded Ubuntu evidence from Phase 9. All four generators matched their
+inactive JSON and 31 local generated-graph scenarios passed. The designated
+isolated n8n 2.48.8 container reported concurrency one and passed 2,575
+synthetic VM parameter and pagination checks, plus core Wait checks.
+No Phase 10 workflow was imported for these VM checks. The prior linked
+scheduled and elapsed runs remain the evidence for Ubuntu supervision and
+scheduler behavior. Host reboot, live GitHub rate-limit and outage variants,
+and concurrent delivery through scheduled n8n remain unrun.
+
+To repeat the local live API fixture, run
+`factory/local/basic-b-venv/bin/python factory/runner/tests/live_attempt_boundaries.py`.
+It binds an ephemeral loopback socket, uses disposable ledgers and fake
+adapters, and stops and reaps the API subprocesses.
+
+### Phase 11 isolated HTTP 429 exercise
+
+The local generated Collect graph ran against the real runner ASGI handlers and a
+disposable SQLite ledger on Fedora Linux 45 with Node 24.19.0, Python 3.15.2 and Git
+2.56.1. The [machine-readable record](basic-b-results.json) identifies base revision
+`e84872c0049e08c3e4f99b2541a8bc0ba0634249` and hashes the tested working-tree files.
+
+The simulator applied one PR POST and returned HTTP 429 with `Retry-After`. Collect
+reported an unconfirmed PR write, retained the pending intent and Building reservation,
+and skipped the next poll while the guard remained held. After simulated owner guard
+recovery, Collect first saw no PR and retained the reservation. Once the exact PR
+became visible, Collect confirmed the original intent, moved the issue to Your QA and
+released the reservation. The simulator counted one PR POST across all polls.
+
+Run the fixture with `PYTHONPATH=factory/runner node factory/tests/basic-b-workflows.cjs --rate-limit`.
+The exercise used simulated GitHub responses and no live or scheduled workflow execution.

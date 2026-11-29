@@ -79,3 +79,21 @@ class Execution(unittest.TestCase):
         with self.assertRaises(Conflict):self.ledger.confirm_stopped(self.id,{**proof,'invocation_id':'other'})
         self.ledger.confirm_stopped(self.id,proof)
         a=self.ledger.get(self.id);self.assertEqual(a['status'],'terminal');self.assertEqual(a['result']['stopped_proof'],proof)
+
+    def test_blank_question_fields_are_invalid(self):
+        for question in ({'text': ' \n', 'context': 'Decision'}, {'text': 'Why?', 'context': '\t'}):
+            with self.subTest(question=question), self.assertRaises(ValueError):
+                validate_outcome({**outcome('question'), 'question': question})
+
+    def test_question_made_blank_by_sanitization_becomes_stuck(self):
+        self.agent.result = {**outcome('question'), 'question': {'text': '\x00', 'context': 'Decision'}}
+        self.services.empty = False
+        self.worker.dispatch(self.id)
+        self.worker.run(self.id)
+        record = self.ledger.get(self.id)
+        self.assertEqual(record['status'], 'awaiting_stop')
+        self.assertEqual(record['result']['outcome'], 'stuck')
+        self.assertEqual(self.ledger.questions(), [])
+        self.services.empty = True
+        self.ledger.confirm_stopped(self.id, self.services.stopped(self.id))
+        self.assertEqual(self.ledger.get(self.id)['status'], 'terminal')

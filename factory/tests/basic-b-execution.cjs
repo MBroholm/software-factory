@@ -34,6 +34,28 @@ assert.throws(()=>f.collectionPlan(building,[comment,attempt],[pr,{...pr,number:
 assert.throws(()=>f.collectionPlan(building,[comment,{...attempt,updated_at:'changed'}],[],a));
 const pending={...a,effects:[{kind:'pr',status:'pending',content:{body:plan.pr_body}}]};
 assert.throws(()=>f.collectionPlan(building,[comment,attempt],[],pending));
+const worktree='/fixture/private/tasks/23';
+const pathResult={...a,result:{...a.result,
+ manifest:{artifacts:['/fixture/private/snapshots/'+a.id]},
+ summary:'The change is unstaged in the worktree. Documented clickable service links in '+worktree+'/README.md.',
+ checks:[{command:'python '+worktree+'/tests/check.py',outcome:'passed',
+  tested_revision:'pre-commit worktree',environment:'isolated Linux',
+  details:'Checked the unstaged change in [fixture]('+worktree+'/src/fixture.py)'}]}};
+const formatted=f.collectionPlan(building,[comment,attempt],[],pathResult);
+assert(!formatted.pr_body.includes(worktree));
+assert.match(formatted.pr_body,/Runner verified branch `issue-23` at pushed SHA `b{40}`/);
+assert.match(formatted.pr_body,/Documented clickable service links in README\.md/);
+assert(!formatted.pr_body.includes('The change is unstaged'));
+assert.match(formatted.pr_body,/Checks[\s\S]+Checked the unstaged change/);
+assert.match(formatted.pr_body,/\[fixture\]\(src\/fixture\.py\)/);
+assert.match(formatted.pr_body,/isolated Linux/);
+assert.match(formatted.pr_body,/pre-commit worktree/);
+const oldContent={...formatted.pr_content,body:formatted.pr_body.replace(/\n## Change summary\n[\s\S]*?(?=\n## Approved criteria)/,'')};
+const journaled={...pathResult,effects:[{kind:'pr',status:'pending',content:oldContent}]};
+const oldPR={...pr,body:oldContent.body};
+assert.equal(f.collectionPlan(building,[comment,attempt],[oldPR],journaled).pr_body,oldContent.body);
+assert.throws(()=>f.collectionPlan(building,[comment,attempt],[{...oldPR,body:formatted.pr_body}],journaled));
+assert.throws(()=>f.collectionPlan(building,[comment,attempt],[],journaled));
 assert.equal(f.collectionPlan({...building,state:'closed'},[comment,attempt],[],a).action,'cancel');
 assert.throws(()=>f.collectionPlan({...building,labels:[{name:'Approved'}]},[comment,attempt],[],a));
 console.log('Basic B protocol fixtures passed: approval, pagination, marker identity, exact PR, duplicate/lost collection and closure.');

@@ -54,3 +54,27 @@ worktree link, a publication-format issue to address separately.
 
 This is the fourth genuine project run. One further genuine issue and PR
 loop is required.
+
+## Third operational Basic B run
+
+[Issue #19](https://github.com/MBroholm/software-factory/issues/19) requested a
+homelab Docker dashboard evaluation centered on clickable service links.
+The owner approved the refined task in event `37608017707`. The factory
+opened [PR #20](https://github.com/MBroholm/software-factory/pull/20) at
+`5bea51c4ab92ed4ea421fec8fe2eff185909d7d2`. Only `product/ideas.md` changed.
+The owner merged the PR on 2026-11-29 at 11:52:14 UTC in
+`e84872c0049e08c3e4f99b2541a8bc0ba0634249`. Tracking moved the issue to Done.
+
+The agent reported passing whitespace and single-file checks and reviewing
+the diff against the acceptance criteria. It checked the unstaged changes
+based on `9149de1` on Linux 7.0.0-43-generic x86_64 and reported no unchecked
+criteria. The PR used a repository-relative file reference. The summary
+retained the pre-commit wording that the change was unstaged.
+
+Before refinement, Track execution 11301 held the shared guard after GitHub
+returned HTTP 502 reading closed issue #17. The failure occurred before a
+GitHub write. The exact guard reset was not independently observed. Issue #17
+and closed, unmerged PR #18 are excluded from the tally.
+
+This completes the fifth genuine project run, including two Basic A runs
+and three operational Basic B runs.

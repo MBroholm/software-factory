@@ -15,12 +15,24 @@ function collectionPlan(issue,comments,pulls,a) {
  // Unknown/nonterminal results cannot publish.
  if(a.result.outcome!=='done')return {action:'hold',issue_number:issue.number};
  const {pr,marker}=validateV2Association(issue,comments,pulls,a),r=a.result;
- const pr_body=`${marker}\nRefs #${issue.number}\n\n## Agent result\n${publicText(r.summary)}\n\nPushed SHA: ${r.pushed_sha}\n\n## Approved criteria and constraints\n${a.payload.specification}\n\n## Checks (agent-reported; not independently verified)\n${r.checks.map(c=>`- ${publicText(c.command)}: ${c.outcome}; revision ${publicText(c.tested_revision)}; environment ${publicText(c.environment)}; ${publicText(c.details)}`).join('\n') || 'No checks reported.'}\n\n## Unchecked criteria\n${r.unchecked_criteria.map(c=>'- '+publicText(c)).join('\n') || 'None reported by agent.'}\n\nOwner decides review and merge.\n`;
  const effect=a.effects.find(e=>e.kind==='pr');
- if(effect)demand(sortedJSON(effect.content)===sortedJSON({body:pr_body,head:a.payload.branch,base:'main',title:`Issue #${issue.number}: agent result`}), 'PR intent changed');
+ const snapshotSuffix='/snapshots/'+a.id;
+ const snapshot=r.manifest?.artifacts?.find(path=>path.startsWith('/') && path.endsWith(snapshotSuffix));
+ const worktree=snapshot && snapshot.slice(0,-snapshotSuffix.length)+'/tasks/'+issue.number;
+ const escaped=worktree?.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const reference=escaped && new RegExp('(?:file://)?'+escaped+'(?:/|(?=$|[\\s)`>"\']))','g');
+ const reviewText=value=>reference
+  ? publicText(value).replace(reference,match=>match.endsWith('/')?'':'.')
+  : publicText(value);
+ const summary=reviewText(r.summary).replace(/(^|[.!?]\s+|\n)(?:The (?:change|changes) (?:is|are) unstaged in the worktree\.)\s*/gi,'$1').trim();
+ // A formatting change applies only to new effects. Lost acknowledgements use the original receipt.
+ const pr_body=effect ? effect.content.body : `${marker}\nRefs #${issue.number}\n\n## Pushed result\nRunner verified branch \`${a.payload.branch}\` at pushed SHA \`${r.pushed_sha}\`.\n\n## Change summary\n${summary || "No change details reported by the agent."}\n\n## Approved criteria and constraints\n${a.payload.specification}\n\n## Checks (agent-reported; not independently verified)\n${r.checks.map(c=>`- ${reviewText(c.command)}: ${c.outcome}; revision ${reviewText(c.tested_revision)}; environment ${reviewText(c.environment)}; ${reviewText(c.details)}`).join('\n') || 'No checks reported.'}\n\n## Unchecked criteria\n${r.unchecked_criteria.map(c=>'- '+reviewText(c)).join('\n') || 'None reported by agent.'}\n\nOwner decides review and merge.\n`;
+ const pr_content={body:pr_body,head:a.payload.branch,base:'main',title:`Issue #${issue.number}: agent result`};
+ if(effect)demand(typeof pr_body==='string' && pr_body.startsWith(marker+'\nRefs #'+issue.number+'\n')
+  && sortedJSON(effect.content)===sortedJSON(pr_content), 'PR intent changed');
  if(pr)demand(pr.user?.id===OWNER_ID && pr.body===pr_body,'PR actor/body changed');
  if(!pr && effect)throw Error('Prior PR write unresolved; no blind POST retry');
- return {action:pr?'confirm_pr':'create_pr',issue_number:issue.number,pr_number:pr?.number??null,pr_body,pr_content:{body:pr_body,head:a.payload.branch,base:'main',title:`Issue #${issue.number}: agent result`},
+ return {action:pr?'confirm_pr':'create_pr',issue_number:issue.number,pr_number:pr?.number??null,pr_body,pr_content,
  result_body:`<!-- factory:result:v2 ${JSON.stringify({...attemptMetadata(a),result:r.id,sha:r.pushed_sha,pr_number:pr?.number??null})} -->\nResult ready for owner review. Checks are agent-reported.\n`,target:'Your QA'};
 }
 function failurePlan(issue,comments,a) {

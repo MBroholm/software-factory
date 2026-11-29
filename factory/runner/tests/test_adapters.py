@@ -1,4 +1,5 @@
 import json
+from contextlib import nullcontext
 import os
 import subprocess
 import tempfile
@@ -92,14 +93,88 @@ class GitContract(unittest.TestCase):
         self.git.run=adapter
     def run_git(self,args,path):
         return subprocess.run(['git',*args],cwd=path,capture_output=True,text=True,check=True).stdout.strip()
+    def test_retry_without_predecessor_work_creates_fresh_worktree(self):
+        predecessor = attempt_uuid(self.p)
+        retry = {**self.p, 'predecessor': predecessor, 'authorization': {'kind': 'retry'}}
+        attempt = 'fixture-retry'
+        path = self.git.prepare(retry, attempt)
+        self.assertEqual((path / 'fixture.txt').read_text(), 'base\n')
+        self.assertEqual(self.git.snapshot(retry, attempt)['predecessor'], predecessor)
+
+    def test_retry_without_manifest_refuses_existing_work(self):
+        predecessor = attempt_uuid(self.p)
+        path = self.git.prepare(self.p, predecessor)
+        (path / 'retained.txt').write_text('keep\n')
+        retry = {**self.p, 'predecessor': predecessor, 'authorization': {'kind': 'retry'}}
+        with self.assertRaisesRegex(RuntimeError, 'owner recovery'):
+            self.git.prepare(retry, 'fixture-retry')
+        self.assertEqual((path / 'retained.txt').read_text(), 'keep\n')
+
+    def test_retry_without_manifest_refuses_retained_invocation_artifacts(self):
+        predecessor = attempt_uuid(self.p)
+        (self.config.work_root / 'attempts' / predecessor).mkdir(parents=True)
+        retry = {**self.p, 'predecessor': predecessor, 'authorization': {'kind': 'retry'}}
+        with self.assertRaisesRegex(RuntimeError, 'owner recovery'):
+            self.git.prepare(retry, 'fixture-retry')
     def test_worktree_attribution_dirty_snapshot_and_no_discard(self):
         id=attempt_uuid(self.p); path=self.git.prepare(self.p,id)
         (path/'fixture.txt').write_text('changed\n');(path/'new.txt').write_text('retained\n')
         manifest=self.git.snapshot(self.p,id); self.assertEqual(manifest['base_sha'],self.p['base_sha'])
         self.assertTrue((Path(manifest['artifacts'][0])/'changes.patch').read_text())
-        with self.assertRaises(RuntimeError):self.git.push(self.p,id,manifest)
+        with self.assertRaises(RuntimeError):self.git.push(self.p,id,manifest,lambda: nullcontext(True))
         self.assertEqual((path/'new.txt').read_text(),'retained\n')
         with self.assertRaises(RuntimeError):self.git.prepare(self.p,id)
+    def test_push_dispatch_gate_runs_after_remote_read_and_can_prevent_spawn(self):
+        from unittest.mock import patch
+        attempt = attempt_uuid(self.p)
+        path = self.git.prepare(self.p, attempt)
+        (path/'fixture.txt').write_text('changed\n')
+        self.git.commit_result(self.p, self.git.snapshot(self.p, attempt))
+        manifest = self.git.snapshot(self.p, attempt)
+        observed = []
+        original = self.git.run
+
+        def read(args, *positional, **keywords):
+            if args[0] == 'ls-remote':
+                observed.append('remote read')
+            return original(args, *positional, **keywords)
+
+        def deny_dispatch():
+            self.assertEqual(observed, ['remote read'])
+            return nullcontext(False)
+
+        self.git.run = read
+        with patch('factory_runner.git.subprocess.Popen', wraps=subprocess.Popen) as spawn:
+            self.assertIsNone(self.git.push(self.p, attempt, manifest, deny_dispatch))
+        self.assertFalse(any(call.args[0][:2] == ['git','push'] for call in spawn.call_args_list))
+
+    def test_worker_preserves_conflicting_worktree_without_launching_agent(self):
+        from fakes import Codex as FakeCodex, GitHub as FakeGitHub, Services
+        from factory_runner.ledger import Ledger
+        from factory_runner.worker import Worker
+
+        attempt = attempt_uuid(self.p)
+        path = self.git.prepare(self.p, 'previous-owner-work')
+        conflict = path / 'retained.txt'
+        conflict.write_text('preserve this work\n')
+        ledger = Ledger(self.temp.name + '/ledger.db')
+        ledger.reserve(attempt, self.p)
+        ledger.accept(attempt, {'generation': 1, 'building': {
+            'issue_number': 1, 'state': 'Building',
+            'source_digest': self.p['source']['source_digest'], 'marker_comment_id': 77}})
+        agent = FakeCodex(outcome())
+        worker = Worker(ledger, FakeGitHub(self.p), self.git, agent, Services())
+        worker.dispatch(attempt)
+        worker.run(attempt)
+
+        result = ledger.get(attempt)['result']
+        self.assertEqual(result['outcome'], 'stuck')
+        self.assertIn('owner recovery', result['stuck_reason'])
+        self.assertTrue(result['stopped_proof']['cgroup_empty'])
+        self.assertFalse(agent.prompts)
+        self.assertEqual(conflict.read_text(), 'preserve this work\n')
+        self.assertEqual(ledger.slot()['attempt_id'], attempt)
+
     def test_runner_commits_completed_linked_worktree(self):
         attempt=attempt_uuid(self.p)
         path=self.git.prepare(self.p,attempt)
@@ -112,11 +187,11 @@ class GitContract(unittest.TestCase):
 
     def test_empty_branch_refused(self):
         id=attempt_uuid(self.p);self.git.prepare(self.p,id);manifest=self.git.snapshot(self.p,id)
-        with self.assertRaises(RuntimeError):self.git.push(self.p,id,manifest)
+        with self.assertRaises(RuntimeError):self.git.push(self.p,id,manifest,lambda: nullcontext(True))
     def test_changed_remote_refused(self):
         id=attempt_uuid(self.p);path=self.git.prepare(self.p,id)
         self.run_git(['remote','set-url','origin','https://example.invalid/other.git'],path)
-        with self.assertRaises(RuntimeError):self.git.push(self.p,id,self.git.snapshot(self.p,id))
+        with self.assertRaises(RuntimeError):self.git.push(self.p,id,self.git.snapshot(self.p,id),lambda: nullcontext(True))
 
     def test_continuation_reuses_only_unchanged_attributable_dirty_work(self):
         from copy import deepcopy
@@ -163,7 +238,7 @@ class PrivateBoundary(unittest.TestCase):
                 Path(argv[argv.index('--output-last-message')+1]).write_text(json.dumps(outcome()))
                 return Proc()
             with patch('factory_runner.codex.subprocess.Popen',side_effect=spawn):
-                Codex(c).run('approved input',Path(tmp),'attempt')
+                Codex(c).run('approved input',Path(tmp),'attempt',nullcontext)
             self.assertEqual(captured['prompt'],b'approved input')
             self.assertIn('workspace-write',captured['argv']);self.assertIn('explicit-model',captured['argv'])
             self.assertNotIn('GITHUB_TOKEN',captured['kwargs']['env']);self.assertNotIn('resume',captured['argv'])

@@ -99,3 +99,61 @@ this separately authorized manual result without rewriting the prior runner outc
 baseline, missing takeover history or remote divergence requires owner recovery. This procedure adds
 no automatic review-comment processing and authorizes no service/network provisioning or
 operational workflow import; follow the separate [adoption gates](operations.md).
+
+### Worked same-PR handoff
+
+Use the [review walkthrough](review.md#worked-example-for-issue-23-and-pr-3)
+to establish the predecessor and approval. For the example, set `approved.json`,
+`comments.json`, `events.json` and `branch-prs.json` to private snapshots of the
+current issue #23 in Approved, its complete comments/events, and all same-repository
+`issue-23` PRs including closed ones. Each file contains the GitHub response object
+or flattened array. Set `accepted.sha` to the full SHA from the latest accepted
+result marker. Keep the input snapshots and emitted handoff private. Run this from the staging
+checkout root, adjusting issue and PR numbers for your task.
+
+```bash
+node - <<'NODE' > handoff.txt
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const read = path => fs.readFileSync(path, 'utf8');
+const json = path => JSON.parse(read(path));
+const runtime = ['refinement-runtime', 'reservation-runtime'].map(name =>
+  read('factory/scripts/' + name + '.cjs').split('module.exports =')[0]).join('\n');
+const { approval, handoff } = vm.runInNewContext(
+  '(() => {' + runtime + '\nreturn { approval, handoff };})()');
+const issue = json('approved.json');
+const prs = json('branch-prs.json');
+assert.equal(issue.number, 23);
+assert.equal(prs.length, 1);
+assert.equal(prs[0].number, 3);
+assert.equal(prs[0].state, 'open');
+assert.equal(prs[0].head.sha, read('accepted.sha').trim());
+assert.equal(prs[0].head.repo.full_name, issue.repository_url.split('/repos/')[1]);
+assert.equal(prs[0].base.repo.full_name, prs[0].head.repo.full_name);
+const plan = approval(issue, json('comments.json'), json('events.json'));
+const result = handoff(plan, prs, new Date().toISOString());
+assert.equal(result.metadata.baseline_prs.length, 1);
+process.stdout.write(result.body);
+NODE
+```
+
+Review the emitted event, timestamps, refinement URL and digests against the
+captured approval and source. Post the exact body and establish Building as
+described in the review walkthrough. Before launching Codex, use the exclusively
+owned preserved worktree or an owner-controlled Fedora worktree on the same branch.
+Verify the checked-out branch and its clean baseline against the remote.
+
+```bash
+git fetch origin refs/heads/issue-23:refs/remotes/origin/issue-23
+test "$(git branch --show-current)" = issue-23
+test -z "$(git status --porcelain)"
+test "$(git rev-parse HEAD)" = "$(git rev-parse origin/issue-23)"
+# Compare HEAD with the full accepted SHA in the handoff before launching Codex.
+```
+
+Implement the approved feedback, run and record checks, and commit normally. Before
+pushing, verify the remote still points to the baseline and HEAD is its descendant.
+Push with `git push origin HEAD:refs/heads/issue-23`. Update PR #3 with the change and
+check report, retaining its original v2 marker and issue reference. Record material
+decisions on issue #23 and summarize any expanded scope there for fresh refinement.

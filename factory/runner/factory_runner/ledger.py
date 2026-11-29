@@ -111,12 +111,14 @@ class Ledger:
     def accept(self,id,b):
         validate('start',b)
         with self.tx() as c:
-            a=self._get(c,id); self._owned(c,id,b['generation'])
-            if a['cancellation']: raise Conflict('cancelled')
-            if b['building']['issue_number']!=a['issue_number'] or b['building']['source_digest']!=a['payload']['source']['source_digest']: raise Conflict('Building/source mismatch')
+            a=self._get(c,id)
             if a['start_body']:
                 if a['start_body']!=b: raise Conflict('start conflict')
                 return 200,a
+            slot = self._owned(c,id,b['generation'])
+            if slot['hold_reason']: raise Conflict('reservation held')
+            if a['cancellation']: raise Conflict('cancelled')
+            if b['building']['issue_number']!=a['issue_number'] or b['building']['source_digest']!=a['payload']['source']['source_digest']: raise Conflict('Building/source mismatch')
             if a['status']!='reserved': raise Conflict('not reserved')
             c.execute("UPDATE attempts SET status='accepted',accepted_at=?,start_body=? WHERE id=?",(self.clock(),canonical(b),id))
             return 202,self._get(c,id)

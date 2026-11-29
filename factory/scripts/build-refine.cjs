@@ -13,6 +13,9 @@ const artifacts = {prompt_sha256:hash(prompt),template_sha256:hash(template),run
 function hash(s) { return createHash('sha256').update(s).digest('hex'); }
 const guardNames = ['Manual isolated test','Poll inactive','Read control','Validate entry','Already held','Report existing hold','Prepare acquisition','Acquire control','Check acquire receipt','Read acquired control','Verify acquisition','Require acknowledged completion','Read before release','Verify release ownership','Release control','Check release receipt','Read released control','Confirm idle','Report completion'];
 workflow.nodes = workflow.nodes.filter(n => guardNames.includes(n.name));
+const holdReport = JSON.parse(read('factory/scripts/guard-template.json')).nodes
+  .find(n => n.name === 'Report existing hold');
+workflow.nodes.find(n => n.name === holdReport.name).parameters = holdReport.parameters;
 workflow.connections = Object.fromEntries(Object.entries(workflow.connections).filter(([name]) => guardNames.includes(name)));
 for (const name of ['Verify release ownership','Check release receipt','Confirm idle']) {
   const n = workflow.nodes.find(n => n.name === name);
