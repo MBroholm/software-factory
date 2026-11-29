@@ -1,4 +1,37 @@
-# Basic A permissions and publication boundaries
+# Software Factory permissions
+
+| Component | Separate credential and access | Authorized behavior |
+|---|---|---|
+| n8n orchestrator | Repository-scoped Issues read/write, Pull requests read/write, Contents read for the base ref, and Metadata read; private runner bearer credential | Reserve approved owner tasks, journal publication, create one review PR, collect and track. Contents writes and merges are outside this role. |
+| Dedicated Ubuntu runner account | Separate repository-scoped Contents read/write and Issues read; private Git credential helper and API token file | Revalidate issue/source, fetch and push issue-N without force, own private SQLite/worktrees and supervised worker units. No issue/PR writes. |
+| Codex | Owner-provisioned dedicated auth store and explicit allowlisted model identifier | Fresh noninteractive workspace-write invocation, approved scope, actual check reports. No runner bearer or GitHub token in prompt/environment; no push, PR, merge or service-manager use. |
+
+
+The owner explicitly approves task scope and decides what merges. The orchestrator uses the
+runner ledger to validate and claim one matching owner answer for previously approved unchanged
+scope. Changed scope returns to refinement and requires renewed owner approval.
+The runner supervises one dedicated per-attempt unit and journals its effects and cancellation.
+Use the [operations guide](operations.md) for stopped-state and uncertain-write recovery.
+
+Use separate repository-scoped credentials, a dedicated runner user and Codex auth store,
+a private bearer-authenticated runner origin, and an SSH tunnel to the loopback n8n editor.
+Configuration and saved credentials stay private. GitHub labels are a reviewed policy boundary
+because Issues write can change any label. Gemini receives bounded public task data and the
+reviewed refinement contract through saved Header Auth. Keep raw outputs, credentials, ledger,
+worktrees and instance exports private. Review any permission or autonomy changes with the owner.
+
+## Isolated testing and operational adoption
+
+Use designated test n8n, separate storage and control tables, scoped test credentials, and
+explicit test destinations. Verify these before executing native tests. The owner reviews the
+versioned JSON, manually imports the matching workflow package into operational n8n, verifies
+the mappings and published revision, and controls activation. See the [workflow mapping guide](workflow-mapping.md)
+and [constitution](../.specify/memory/constitution.md).
+
+## Historical permissions and implementation proposals
+
+<details><summary>Show retained permissions and provenance</summary>
+
 
 This documents the Basic A design and operating boundaries under constitution v2.0.0 and
 brief version 2 (2026-11-25). All three completed workflows have recorded story and guard/recovery validation;
@@ -158,3 +191,5 @@ Recovery bundles contain private ledger/worktree/checkouts and stay outside trac
 Restore requires paused/reconciled state, original absolute paths, matching retained history,
 verified stopped units and a recorded owner decision; ambiguous/older ledgers cannot be restored
 by this command. Owner provisioning, manual operational import and merge gates remain unchanged.
+
+</details>

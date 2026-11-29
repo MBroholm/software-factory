@@ -1,5 +1,7 @@
 # Guard and contract scenarios — T006
 
+Historical manual-factory fixture guide. Reproduce it against the source revision in the [evidence index](../../evidence/index.md). Follow [current test preparation](test-preparation.md) for the four-workflow package.
+
 This matrix remains the coverage specification. The skeleton setup and T008 procedures below
 are historical; current finished-workflow setup is in [US4 validation](us4-validation.md).
 The [T008 archive](historical/t008/README.md) preserves the superseded tools and original artifacts.

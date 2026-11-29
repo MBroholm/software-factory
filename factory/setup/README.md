@@ -39,6 +39,6 @@ If blank String cells become null, explicitly save empty strings in those two ce
 recheck. Keep workflows inactive until the read output has the required types and values.
 See [operations](../../docs/operations.md) for the full provisioning and recovery instructions.
 
-Copy the resulting table ID to `FACTORY_CONTROL_TABLE_ID` in `factory/local/test.env` or
+Copy the resulting table ID to `FACTORY_CONTROL_TABLE_ID` in `factory/local/isolated-fixtures.env` or
 `factory/local/operational.env`, then regenerate the matching local workflow JSON using
 [the mapping guide](../../docs/workflow-mapping.md). Table creation does not activate workflows.

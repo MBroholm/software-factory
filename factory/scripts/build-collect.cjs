@@ -1,5 +1,5 @@
 // Offline collection generator: all remote writes have durable intent and readback.
-const {builder}=require('./basic-b-builder.cjs');
+const {builder}=require('./workflow-builder.cjs');
 const b=builder('collect'),{code,connect,chain,cond,http,receipt,response:r,val:v,vals,context,base,runner}=b;
 http('Read runner slot',runner+'/slot',{runner:true},'Read durable singleton and holds. Empty slot permits no-work; unresolved execution is never inferred stopped.');receipt('Validate slot','Read runner slot',[200]);
 cond('Have reservation','={{ $json.attempt_id !== null }}','No reservation releases only this workflow guard. Otherwise poll same immutable attempt.');

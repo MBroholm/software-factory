@@ -1,7 +1,7 @@
 // Local owner-review regressions. No network, credentials or external writes.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const fixture=require('./basic-b-execution.cjs');
-const runtime=['refinement-runtime','reservation-runtime','basic-b-protocol','collection-runtime','question-runtime','tracking-runtime'].map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\n');
+const fixture=require('./check-attempt-protocol.cjs');
+const runtime=['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime','tracking-runtime'].map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\n');
 const f=vm.runInNewContext(`(()=>{${runtime}\nreturn {trackingPlan,attemptBody,attemptMetadata,collectionPlan,handoff,approval,baseline,analyze};})()`);
 const clone=x=>JSON.parse(JSON.stringify(x)),owner=202449424;
 const a={id:fixture.input.id,payload:fixture.input.payload,status:'released',cancellation:null,effects:[{status:'confirmed'}],result:{id:fixture.input.id+'-result',attempt:fixture.input.id,outcome:'done',pushed_sha:'b'.repeat(40),stopped_proof:{cgroup_empty:true},checks:[],unchecked_criteria:[]}};
@@ -46,4 +46,4 @@ assert.equal(f.baseline([pr,{...pr,number:2}],23)[0].number,2);
 const retried=clone(a);retried.payload.authorization={...a.payload.authorization,kind:'retry',approval_event:60};
 const retryComments=[fixture.comment,c(55,f.attemptBody(retried)),result];
 assert.equal(f.trackingPlan(qa,retryComments,reworkEvents,[pr],retried).target,'Your QA');
-console.log('Basic B review fixtures passed: v2 merge/closure, explicit manual rework, exact PR, safe predecessor and unchanged refinement.');
+console.log('Runner review fixtures passed: v2 merge/closure, explicit manual rework, exact PR, safe predecessor and unchanged refinement.');

@@ -53,17 +53,10 @@ actual outcomes and test-copy deltas; distinguish fixture results from real fact
 
 Only the owner grants initial task approval. Unchanged-scope work may resume after the owner's
 answer; expanded scope requires renewed explicit owner approval. This is accepted project
-policy and requires no instructor confirmation. Basic A retains in-session answers and manual
-rework/recovery; this policy does not add automated question handling or recovery. Owner review
-and merge authority remain unchanged. Completed tasks and valid evidence are preserved; run
-only missing or change-affected checks. The owner has authorized Basic B Setup, Foundation and
-US1, US2, US3 and US4 (T001–T038 in specs/002-basic-b-agent/tasks.md) on a separate implementation branch.
-This scope includes the private runner and inactive generated refine/reserve/collect/track artifacts,
-with local fake-adapter validation. It does not authorize service installation, credential or
-network provisioning, operational import/activation, or advanced implementation. US2 adds issue
-questions, durable answer-derived authorization and fresh scoped continuation. US3 adds local
-recovery, cancellation, explicit retry and coherent backup/restore tooling. US4 adds review
-compatibility and owner-controlled adoption documentation. The owner subsequently authorized continuing remaining Basic B tasks. This includes local
-T039–T041 validation tooling and T043/T045 evidence preparation. Provisioning, operational
-adoption and real-run gates still require the explicit owner actions described above;
-advanced work remains outside scope. Retain the isolated-test and manual adoption rules above.
+policy and requires no instructor confirmation. Preserve the earlier manual stage’s answer and
+recovery evidence. The owner retains review and merge authority. Preserve completed tasks and
+valid evidence and run missing or change-affected checks. The initial implementation authorizations and remaining owner gates
+are recorded in `specs/002-basic-b-agent/tasks.md` and `evidence/basic-b-adoption.md`.
+The historical authorizations cover the local implementation and validation tooling but do
+not authorize installing services, changing credentials or networking, operational adoption,
+or expanding to advanced functionality.

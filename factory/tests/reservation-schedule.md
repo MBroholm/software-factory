@@ -1,5 +1,7 @@
 # T032 isolated scheduled reservation
 
+Historical manual-factory fixture guide. Reproduce it against the source revision in the [evidence index](../../evidence/index.md). Follow [current test preparation](test-preparation.md) for the four-workflow package.
+
 Current policy (2026-11-26): imports, updates and execution in designated isolated dev/test
 n8n may be automated after T033 boundary verification, using test data, scoped credentials and
 designated test resources. No operational workflow replacement/activation or ordinary factory

@@ -1,5 +1,5 @@
 {
-  "name": "Basic B refine — US2 INACTIVE",
+  "name": "Factory Refine",
   "active": false,
   "nodes": [
     {
@@ -610,7 +610,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -760,7 +760,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -842,7 +842,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1069,7 +1069,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1151,7 +1151,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1233,7 +1233,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1306,7 +1306,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1376,7 +1376,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1446,7 +1446,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1528,7 +1528,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1633,7 +1633,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GEMINI_HEADER_CREDENTIAL",
-          "name": "Basic A Gemini x-goog-api-key"
+          "name": "Factory Gemini x-goog-api-key"
         }
       },
       "retryOnFail": false,
@@ -1779,7 +1779,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1861,7 +1861,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -1930,7 +1930,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GEMINI_HEADER_CREDENTIAL",
-          "name": "Basic A Gemini x-goog-api-key"
+          "name": "Factory Gemini x-goog-api-key"
         }
       },
       "retryOnFail": false,
@@ -2069,7 +2069,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2151,7 +2151,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2224,7 +2224,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2294,7 +2294,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2376,7 +2376,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2449,7 +2449,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2519,7 +2519,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2589,7 +2589,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2671,7 +2671,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2768,7 +2768,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_RUNNER_BEARER_CREDENTIAL",
-          "name": "Basic B private runner bearer"
+          "name": "Factory runner bearer"
         }
       },
       "retryOnFail": false,
@@ -2822,7 +2822,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -2904,7 +2904,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3056,7 +3056,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_RUNNER_BEARER_CREDENTIAL",
-          "name": "Basic B private runner bearer"
+          "name": "Factory runner bearer"
         }
       },
       "retryOnFail": false,
@@ -3126,7 +3126,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3208,7 +3208,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3281,7 +3281,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3351,7 +3351,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3421,7 +3421,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3503,7 +3503,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3585,7 +3585,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3649,7 +3649,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_RUNNER_BEARER_CREDENTIAL",
-          "name": "Basic B private runner bearer"
+          "name": "Factory runner bearer"
         }
       },
       "retryOnFail": false,
@@ -3719,7 +3719,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3801,7 +3801,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3874,7 +3874,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -3944,7 +3944,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -4014,7 +4014,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_GITHUB_HEADER_CREDENTIAL",
-          "name": "Basic B GitHub orchestrator"
+          "name": "Factory GitHub orchestrator"
         }
       },
       "retryOnFail": false,
@@ -4078,7 +4078,7 @@
       "credentials": {
         "httpHeaderAuth": {
           "id": "OWNER_SELECT_RUNNER_BEARER_CREDENTIAL",
-          "name": "Basic B private runner bearer"
+          "name": "Factory runner bearer"
         }
       },
       "retryOnFail": false,

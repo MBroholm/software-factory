@@ -1,5 +1,7 @@
 # US4 finished-workflow guard and recovery checks
 
+Historical manual-factory fixture guide. Reproduce it against the source revision in the [evidence index](../../evidence/index.md). Follow [current test preparation](test-preparation.md) for the four-workflow package.
+
 These are T026/T027 test tools, not a runner or operational recovery mechanism. Verify T033
 before use: only the designated n8n 2.48.8 instance `factory-guard-test`, its separate volume,
 loopback 5679, typed singleton and no active/running/waiting workflows. `tracking-api.cjs`

@@ -18,10 +18,10 @@ function mapWorkflow(source,config,changes=[]){
  const required=key=>{const value=config[key]?.trim();demand(value && !value.startsWith('OWNER_SELECT') && !value.startsWith('FILL_'),`Fill ${key} in the mapping .env file`);demand(/^[A-Za-z0-9_-]+$/.test(value),`Invalid ID in ${key}`);return value;};
  const w=structuredClone(source);w.active=false;
  demand(!w.id&&!w.versionId,'Expected portable source workflow without instance identity');
- const basicB=w.nodes.some(n=>Object.values(n.credentials??{}).some(c=>c.id==='OWNER_SELECT_RUNNER_BEARER_CREDENTIAL'));
+ const needsRunner=w.nodes.some(n=>Object.values(n.credentials??{}).some(c=>c.id==='OWNER_SELECT_RUNNER_BEARER_CREDENTIAL'));
  let runnerOrigin;
- if(basicB){
-  demand(config.FACTORY_TARGET==='operational','Use the separate Basic B fixture mapper for test copies');
+ if(needsRunner){
+  demand(config.FACTORY_TARGET==='operational','Use the isolated fixture mapper for test copies');
   runnerOrigin=privateRunnerOrigin(config.FACTORY_RUNNER_URL);
   const runnerId=required('FACTORY_RUNNER_CREDENTIAL_ID');
   demand(![config.FACTORY_GITHUB_CREDENTIAL_ID?.trim(),config.FACTORY_GEMINI_CREDENTIAL_ID?.trim()].includes(runnerId),
@@ -75,8 +75,8 @@ function main(args){
  demand(envFile,'Provide --env; no implicit environment or production fallback');
  demand(['all','refine','reserve','track','collect'].includes(workflow),'Invalid --workflow');
  const config=parseEnv(fs.readFileSync(path.resolve(root,envFile),'utf8'));
- demand(['test','operational'].includes(config.FACTORY_TARGET),'FACTORY_TARGET must be test or operational');
- const relativeOutput=path.join('factory/local/mapped',config.FACTORY_TARGET,'basic-b');
+ demand(config.FACTORY_TARGET==='operational','Operational mapping requires FACTORY_TARGET=operational');
+ const relativeOutput=path.join('factory/local/mapped','operational');
  const outputDir=path.join(root,relativeOutput);
  const files=new Map(),manifest={target:config.FACTORY_TARGET,active:false,workflows:{}};
  for(const name of workflow==='all'?['refine','reserve','track','collect']:[workflow]){

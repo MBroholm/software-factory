@@ -1,5 +1,5 @@
-// Offline Basic B reservation generator. No provisioning, import or activation.
-const {builder}=require('./basic-b-builder.cjs');
+// Offline factory reservation generator. No provisioning, import or activation.
+const {builder}=require('./workflow-builder.cjs');
 const b=builder('reserve'),{code,connect,chain,cond,http,receipt,response:r,val:v,vals,context,base,runner}=b;
 http('Read runner slot',runner+'/slot',{runner:true},'Authenticated durable slot read. A nonempty slot prevents selection even when Building labels disappear.');receipt('Validate slot','Read runner slot',[200]);
 cond('Slot empty',"={{ $json.attempt_id === null && $json.hold_reason === null }}",'Occupied/held runner slot releases this short guard as no-work, never expires the task reservation.');

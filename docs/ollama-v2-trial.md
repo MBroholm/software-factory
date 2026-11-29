@@ -1,5 +1,7 @@
 # T004 — one bounded v2 prompt trial
 
+Historical model trial. See the [current architecture](architecture.md) for the operational refinement provider.
+
 The owner approved preparing a prompt-only revision after the v1 semantic failures. This guide
 does not claim a passing trial. Preserve `factory/local/evaluation/` as the v1 baseline. T004
 stays unchecked, with dependent workflow integration stopped until evaluation/owner decision.

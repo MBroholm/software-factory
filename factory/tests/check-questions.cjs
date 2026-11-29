@@ -1,8 +1,8 @@
-// US2 pure contracts; generated-graph cases are exercised by basic-b-workflows.cjs.
+// US2 pure contracts; generated-graph cases are exercised by check-runner-workflows.cjs.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const fixture=require('./basic-b-execution.cjs');
+const fixture=require('./check-attempt-protocol.cjs');
 const source=fs.readFileSync('factory/scripts/refinement-runtime.cjs','utf8');
-const runtime=source.split('module.exports =')[0]+['reservation-runtime','basic-b-protocol','collection-runtime','question-runtime'].map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\n');
+const runtime=source.split('module.exports =')[0]+['reservation-runtime','attempt-protocol','collection-runtime','question-runtime'].map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\n');
 const f=vm.runInNewContext(`(()=>{${runtime}\nreturn {questionBody,questionPlan,answerPlan,continuationPayload,selectBuildCandidate,factoryComment,initialPayload,analyze,validateContinuationComments};})()`);
 const clone=x=>JSON.parse(JSON.stringify(x)),p=fixture.input.payload,id=fixture.input.id;
 const a={id,payload:p,status:'released',cancellation:null,effects:[],result:{id:id+'-result',attempt:id,outcome:'question',question:{text:'Which format?',context:'Choose approved format.'},stopped_proof:{cgroup_empty:true},manifest:{task:{repository:p.repository,issue_number:23},predecessor:null,branch:p.branch,base_sha:p.base_sha,head_sha:'b'.repeat(40),status_hash:'c'.repeat(64),patch_hash:'d'.repeat(64),artifacts:['/private/retained']}}};
@@ -32,5 +32,5 @@ const revision=f.analyze({...waiting,labels:[{name:'Ideas'}]},[fixture.comment,a
 assert(revision.work);assert(revision.comments.some(c=>c.id===90));
 f.validateContinuationComments(next.payload,[fixture.comment,attempt,question,answer]);
 assert.throws(()=>f.validateContinuationComments(next.payload,[fixture.comment,attempt,question,{...answer,body:'edited'}]));
-console.log('Basic B question fixtures passed: one question, strict answer, durable lineage, scope routing and continuation priority.');
+console.log('Question fixtures passed: one question, strict answer, durable lineage, scope routing and continuation priority.');
 module.exports={a,question,answer,waiting,attempt};

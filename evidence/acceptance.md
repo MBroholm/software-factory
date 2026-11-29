@@ -1,5 +1,7 @@
 # Basic A acceptance — T029
 
+Historical manual-factory acceptance snapshot. The [evidence index](index.md) and [project audit](project-audit.md) record later operational runs and current dispositions.
+
 **2026-11-26. T029 complete; T030 complete, with subsequent operational verification and real QA/Done evidence.**
 Initial assessment base: `c359fbde6a1b15335d596bc44f4792f9c4994234` (merged US4 PR #7).
 Consolidated with main `db6d35b1587468d0e136a8c95ddc35effb11952d` after owner merged PRs #10/#11.

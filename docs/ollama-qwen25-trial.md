@@ -1,5 +1,7 @@
 # T004 — final bounded local comparison: qwen2.5:7b
 
+Historical model trial. See the [current architecture](architecture.md) for the operational refinement provider.
+
 The owner selected another local candidate after the qwen3:4b-instruct v1 semantic failures and
 v2 truncation. This trial changes **only** the requested model, retaining prompt v2, template,
 schema, five fixtures, helpers and runtime settings. It is not another prompt-tuning iteration.

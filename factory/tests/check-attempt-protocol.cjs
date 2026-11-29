@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const refined=fs.readFileSync('factory/scripts/refinement-runtime.cjs','utf8');
 const shared=refined.split('function analyze(')[0]+refined.slice(refined.indexOf('function pages('),refined.indexOf('module.exports ='));
 const context={module:{exports:{}}};vm.createContext(context);
-vm.runInContext(shared+fs.readFileSync('factory/scripts/reservation-runtime.cjs','utf8').split('module.exports =')[0]+fs.readFileSync('factory/scripts/basic-b-protocol.cjs','utf8').split('module.exports =')[0]+fs.readFileSync('factory/scripts/collection-runtime.cjs','utf8').split('module.exports =')[0]+`\nmodule.exports={initialPayload,attemptUUID,attemptBody,attemptMetadata,collectionPlan,validateV2Association,sortedJSON,pages,sha256};`,context);
+vm.runInContext(shared+fs.readFileSync('factory/scripts/reservation-runtime.cjs','utf8').split('module.exports =')[0]+fs.readFileSync('factory/scripts/attempt-protocol.cjs','utf8').split('module.exports =')[0]+fs.readFileSync('factory/scripts/collection-runtime.cjs','utf8').split('module.exports =')[0]+`\nmodule.exports={initialPayload,attemptUUID,attemptBody,attemptMetadata,collectionPlan,validateV2Association,sortedJSON,pages,sha256};`,context);
 const f=context.module.exports;
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const owner=202449424,repo='MBroholm/software-factory';
@@ -58,5 +58,5 @@ assert.throws(()=>f.collectionPlan(building,[comment,attempt],[{...oldPR,body:fo
 assert.throws(()=>f.collectionPlan(building,[comment,attempt],[],journaled));
 assert.equal(f.collectionPlan({...building,state:'closed'},[comment,attempt],[],a).action,'cancel');
 assert.throws(()=>f.collectionPlan({...building,labels:[{name:'Approved'}]},[comment,attempt],[],a));
-console.log('Basic B protocol fixtures passed: approval, pagination, marker identity, exact PR, duplicate/lost collection and closure.');
+console.log('Attempt protocol fixtures passed: approval, pagination, marker identity, exact PR, duplicate/lost collection and closure.');
 module.exports={input,issue,comment,events};
