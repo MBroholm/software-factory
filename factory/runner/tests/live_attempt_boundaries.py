@@ -119,7 +119,7 @@ def dispatch_count(folder):
 
 
 def run():
-    with tempfile.TemporaryDirectory(prefix='basic-b-loopback-') as directory:
+    with tempfile.TemporaryDirectory(prefix='factory-loopback-') as directory:
         root = Path(directory)
         with server(root, 'before-accept') as (port, process):
             assert request(port, 'PUT', ROOT+'/reservation', payload())[0] == 201

@@ -1,5 +1,10 @@
 # Runtime refinement design — template/schema v1, prompt v3
 
+The operational Refine workflow uses the versioned prompt, template, and
+schema linked below. The adoption record covers the four-workflow package.
+The dated design and validation notes retain their original status.
+[Current architecture](architecture.md) · [Operational adoption](../evidence/basic-b-adoption.md)
+
 ## Ownership and scope
 
 `.specify/templates/` guides development specifications, plans and tasks. It is not a runtime

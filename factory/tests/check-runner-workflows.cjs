@@ -1,9 +1,9 @@
 // Execute the generated reserve/collect/track graphs against real SQLite API + fake externals.
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
-const fixture=require('./basic-b-execution.cjs'),clone=x=>JSON.parse(JSON.stringify(x));
-const python=process.env.FACTORY_TEST_PYTHON||'factory/local/basic-b-venv/bin/python';
+const fixture=require('./check-attempt-protocol.cjs'),clone=x=>JSON.parse(JSON.stringify(x));
+const python=process.env.FACTORY_TEST_PYTHON||'factory/local/runner-venv/bin/python';
 function setup(){
- const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'basic-b-graph-')),db=path.join(tmp,'ledger.db');
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'factory-graph-')),db=path.join(tmp,'ledger.db');
  const world={time:'2026-11-27T11:00:00Z',issues:[clone(fixture.issue)],comments:[clone(fixture.comment)],events:clone(fixture.events),pulls:[],calls:[],writes:[],trace:[],row:{id:1,key:'global',busy:false,execution_id:'',issue_number:null,started_at:''},tmp,db};
  world.runner=request=>{
   const input=path.join(tmp,'request.json');
@@ -336,6 +336,6 @@ if(process.argv.includes('--review')) {
   assert.deepEqual(w.runner({method:'GET',path:'/v1/attempts/'+id}).body.result,old.result);assert.equal(slot(w).attempt_id,null);
  });
 }
-console.log(`${count} generated Basic B graph scenarios passed using real SQLite/API and fake external effects.`);
+console.log(`${count} generated runner workflow scenarios passed using real SQLite/API and fake external effects.`);
 
-if(process.argv.includes('--native-fixtures')){fs.mkdirSync('factory/local/basic-b-native',{recursive:true});for(const [kind,set]of nativeSets)fs.writeFileSync(`factory/local/basic-b-native/${kind}-expressions.json`,JSON.stringify(set));}
+if(process.argv.includes('--native-fixtures')){fs.mkdirSync('factory/local/runner-native',{recursive:true});for(const [kind,set]of nativeSets)fs.writeFileSync(`factory/local/runner-native/${kind}-expressions.json`,JSON.stringify(set));}

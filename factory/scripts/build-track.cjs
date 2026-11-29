@@ -8,7 +8,7 @@ const w=JSON.parse(read('factory/scripts/guard-template.json'));
 w.nodes=w.nodes.filter(n=>!['Skeleton work boundary','Review and isolated testing only'].includes(n.name));
 delete w.connections['Skeleton work boundary'];
 const refinement=read('factory/scripts/refinement-runtime.cjs');
-const runtime=refinement.split('function analyze(')[0]+refinement.slice(refinement.indexOf('function pages('),refinement.indexOf('module.exports ='))+read('factory/scripts/reservation-runtime.cjs').split('module.exports =')[0]+read('factory/scripts/basic-b-protocol.cjs').split('module.exports =')[0]+read('factory/scripts/question-runtime.cjs').split('module.exports =')[0]+read('factory/scripts/tracking-runtime.cjs').split('module.exports =')[0];
+const runtime=refinement.split('function analyze(')[0]+refinement.slice(refinement.indexOf('function pages('),refinement.indexOf('module.exports ='))+read('factory/scripts/reservation-runtime.cjs').split('module.exports =')[0]+read('factory/scripts/attempt-protocol.cjs').split('module.exports =')[0]+read('factory/scripts/question-runtime.cjs').split('module.exports =')[0]+read('factory/scripts/tracking-runtime.cjs').split('module.exports =')[0];
 function add(name,type,parameters,notes){const n={id:hash('reserve:'+name).slice(0,32),name,type:'n8n-nodes-base.'+type,typeVersion:{code:2,httpRequest:4.2,if:2.2,stickyNote:1}[type],position:[0,0],parameters,notes};w.nodes.push(n);return n;}
 function code(name,body,notes){return add(name,'code',{mode:'runOnceForAllItems',jsCode:runtime+'\n'+body},notes);}
 function chain(...names){for(let i=1;i<names.length;i++)connect(names[i-1],names[i]);}
@@ -16,7 +16,7 @@ function connect(a,b,branch=0){w.connections[a]??={main:[]};w.connections[a].mai
 function http(name,url,{method='GET',body,paginated=false,runner=false}={},notes){const p={method,url,authentication:'genericCredentialType',genericAuthType:'httpHeaderAuth',sendHeaders:true,headerParameters:{parameters:[{name:'Accept',value:'application/vnd.github+json'},{name:'X-GitHub-Api-Version',value:'2026-03-10'}]},options:{timeout:10000,redirect:{redirect:{followRedirects:false}},response:{response:{responseFormat:'json',fullResponse:true,neverError:true}}}};
  if(body)Object.assign(p,{sendBody:true,specifyBody:'json',jsonBody:body});
  if(paginated){p.sendQuery=true;p.queryParameters={parameters:[{name:'per_page',value:'100'}]};p.options.pagination={pagination:{paginationMode:'updateAParameterInEachRequest',parameters:{parameters:[{type:'qs',name:'page',value:'={{ $pageCount + 1 }}'}]},paginationCompleteWhen:'other',completeExpression:'={{ $response.statusCode !== 200 || !Array.isArray($response.body) || $response.body.length < 100 }}',limitPagesFetched:true,maxRequests:100,requestInterval:200}};}
- return Object.assign(add(name,'httpRequest',p,notes),{credentials:{httpHeaderAuth:{id:runner?'OWNER_SELECT_RUNNER_BEARER_CREDENTIAL':'OWNER_SELECT_GITHUB_HEADER_CREDENTIAL',name:runner?'Basic B private runner bearer':'Basic B GitHub orchestrator'}},retryOnFail:false,executeOnce:true});}
+ return Object.assign(add(name,'httpRequest',p,notes),{credentials:{httpHeaderAuth:{id:runner?'OWNER_SELECT_RUNNER_BEARER_CREDENTIAL':'OWNER_SELECT_GITHUB_HEADER_CREDENTIAL',name:runner?'Factory runner bearer':'Factory GitHub orchestrator'}},retryOnFail:false,executeOnce:true});}
 const base='https://api.github.com/repos/MBroholm/software-factory';
 const vals=n=>`pages($('${n}').all().map(i=>i.json))`;
 const selected="$('Select tracked issue').first().json.issue";
@@ -84,7 +84,7 @@ http('Cancel closed attempt',"={{ 'http://RUNNER_PRIVATE_HOST:8787/v1/attempts/'
 code('Check closed cancellation',"const r=$input.first().json;demand([200,202].includes(r.statusCode),'Cancellation unconfirmed');return [{json:$('Read ready').first().json}];",'Cancellation acknowledgement is durable intent, not stopped proof. Leave pending publication labels for Collect to reconcile. Track can mark other closed issues Done; Collect owns safe slot release.');
 connect('Check closure cancellation','Cancel closed attempt');chain('Cancel closed attempt','Check closed cancellation','Have tracking work');connect('Check closure cancellation','Have tracking work',1);
 for(const name of ['Verify release ownership','Check release receipt','Confirm idle']) {const n=w.nodes.find(n=>n.name===name);n.parameters.jsCode=n.parameters.jsCode.replace('row.issue_number !== expected.issue_number',"row.issue_number !== $('Require acknowledged completion').first().json.issue_number");}
-w.name='Basic B track — US4 INACTIVE';w.active=false;w.pinData={};
+w.name='Factory Track';w.active=false;w.pinData={};
 const guard=JSON.parse(read('factory/workflows/reserve.json'));
 for(const n of w.nodes)if(!n.notes)n.notes=guard.nodes.find(x=>x.name===n.name)?.notes;
 let index=0;for(const n of w.nodes){if(!n.notes)throw Error('Missing notes '+n.name);n.position=[(index%7)*300,Math.floor(index/7)*230];index++;}

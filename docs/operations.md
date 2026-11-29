@@ -1,4 +1,218 @@
-# Basic A operations — setup, guard and manual recovery
+# Software Factory operations
+
+<a id="basic-b-preparation-cutover-and-rollback"></a>
+
+## Setup, cutover and rollback
+
+The four-workflow operational rollout and last recorded schedule checks are in the
+[adoption receipt](../evidence/basic-b-adoption.md). Verify current state before changes.
+Start with [source and setup](../factory/README.md), the [control-table guide](../factory/setup/README.md) and the [runner guide](../factory/runner/README.md).
+
+Before provisioning, verify the public GitHub repository and its existing labels.
+The maintained workflow sources target `MBroholm/software-factory` and owner numeric
+ID `202449424` (`factory/scripts/refinement-runtime.cjs`); Refine and Track also
+embed repository API paths in their builders. Match the runner's private
+`repository`, `owner_id`, and target identity/allowlist to that reviewed destination.
+The runner's example configuration uses an isolated test repository and placeholder
+owner ID, so supply the operational values deliberately. A different repository or
+owner requires a reviewed source/configuration change and regenerated workflows.
+
+Verify these exact managed label names exist before enabling schedules:
+`Ideas`, `Refining`, `Ready for approval`, `Approved`, `Building`,
+`Waiting for you`, `Stuck`, `Your QA`, and `Done`. Reuse existing labels and
+preserve unrelated labels. Confirm issue authorship and explicit owner approval
+against the configured owner identity before accepting work.
+
+For a new deployment, the owner prepares the private environment from
+`factory/.env.example`, sets the n8n encryption key, and starts the pinned n8n service
+from the reviewed checkout.
+
+```sh
+docker compose --env-file factory/.env -f factory/compose.yaml config --quiet
+docker compose --env-file factory/.env -f factory/compose.yaml up -d n8n
+docker compose --env-file factory/.env -f factory/compose.yaml ps n8n
+```
+
+For existing installations, retain the encryption key, Compose project and data volume.
+Open the [loopback editor through SSH](../factory/README.md#ssh-access) and verify the
+singleton control row and saved credentials. The owner provisions the dedicated
+unprivileged runner account, user manager with linger, reviewed units, private bridge
+and firewall. Supply separate runner and orchestrator credentials, a private bearer,
+the allowlisted model and Codex auth store, repository allowlist, bind address,
+ledger and work paths, and Git credential helper. Use the scoped permissions in
+[the component table](permissions.md).
+
+Run configured preflight without launching tasks. Retain private evidence of tool compatibility,
+private reachability and unauthorized rejection, manager/cgroup/deadline support, path ownership,
+scoped resources, and an empty or reconciled runner slot. Verify test instance identity, separate
+storage/control table, runner and all HTTP/credential destinations before any isolated import.
+Actual elapsed descendant deadline and bounded real Codex checks remain required before adoption.
+
+For cutover from the manual factory, the owner pauses/drains earlier schedules and inspects all Building issues, including
+closed/non-owner tasks and any manually started Fedora agent. Reconcile each actual process,
+branch, PR and uncertain write; a clear guard or empty new runner ledger cannot prove an old
+manual build stopped. Do not automatically adopt an earlier manual build as a runner attempt.
+
+Owner reviews all four generated JSON artifacts together in their PR, plus permission changes
+and validation gaps. Record reviewed source revision and SHA-256 fingerprints for refine,
+reserve, collect and track, private mapping references, preflight results and outstanding gates.
+Owner manually imports the matching four reviewed revisions, verifies every credential/control
+mapping, private runner address and configured model identifier, and compares imported execution
+parameters/connections/schedules with source, recording exact mapping deltas. Keep schedules
+inactive until all gates pass; never activate a mixed version set. Every later artifact change
+requires renewed review and matching manual operational import.
+
+For failure or rollback, pause all schedules and use the runner's configured `pause`, `drain`
+and `inspect` CLI commands. Drain does not terminate live work automatically; inspect durable
+attempt/unit/effect evidence and use recorded cancellation/reconciliation where appropriate.
+A closed issue or Done label is not stopped proof. Retain unknown effects and reservations until
+resolved. Only then may the owner manually restore previously reviewed workflow revisions and
+mappings. Never restore an older ledger to make the slot appear empty or delete retained work.
+Use coherent `backup`/`restore` tooling only with its paused/stopped history checks and a recorded
+owner decision; restore remains paused. Keep owner-managed configuration/secrets separately
+recoverable. Record failures, interventions and actual imported hashes without exposing secrets.
+
+<a id="upgrade-an-existing-basic-b-runner-and-workflow-package"></a>
+
+### Upgrade an existing runner and workflow package
+
+1. Start from the reviewed source revision in a separate staging checkout. Record
+   its full commit and the runner package fingerprint. Build the wheel with the
+   locked dependencies and reviewed backend in a staging virtual environment.
+   Retain the previous reviewed wheel and compatible workflow package for recovery.
+
+   ```bash
+   git rev-parse HEAD
+   for workflow in refine reserve track collect; do
+     node "factory/scripts/build-${workflow}.cjs" --check || exit 1
+   done
+   python -m pip install --require-hashes -r factory/runner/requirements.lock
+   python -m pip wheel --no-deps --no-build-isolation ./factory/runner --wheel-dir factory/local/runner-upgrade
+   sha256sum factory/local/runner-upgrade/*.whl factory/workflows/{refine,reserve,track,collect}.json
+   node factory/scripts/map-workflows.cjs --env factory/local/operational.env
+   node factory/scripts/map-workflows.cjs --env factory/local/operational.env --check
+   ```
+
+2. Pause new reservations, deactivate and drain all four workflow schedules, and
+   verify the shared guard is idle. If an accepted attempt remains, finish controlled
+   collection and effect reconciliation with the current revision while new reservations
+   are paused, then deactivate and drain again. Verify no manual Building session is
+   active. Run the following in the existing runner account's shell on Ubuntu.
+
+   ```bash
+   export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+   export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+   test -S "$XDG_RUNTIME_DIR/bus"
+   systemctl --user status factory-runner.service
+   runner_python="$HOME/factory-venv/bin/python"
+   runner_config="$HOME/.config/factory-runner/config.toml"
+   "$runner_python" -m factory_runner pause --config "$runner_config"
+   "$runner_python" -m factory_runner drain --config "$runner_config"
+   "$runner_python" -m factory_runner inspect --config "$runner_config"
+   systemctl --user list-units --all 'factory-attempt@*.service'
+   ```
+
+   Require `paused: true`, a null slot attempt ID, a null hold reason and no live
+   attempt service. Stop if these checks disagree. Preserve the ledger, dedicated
+   checkout, worktrees, auth and credentials in place. Keep the prior bundle and
+   use the [runner backup procedure](../factory/runner/README.md#private-recovery) when taking a fresh backup.
+
+3. Stop the existing API user service. Verify the staged wheel hash against the
+   review record, then install that exact wheel into the existing runner virtual
+   environment. Install updated pinned dependencies only if the reviewed lock
+   changed. If reviewed unit files changed, install them and use
+   `systemctl --user daemon-reload`.
+
+   ```bash
+   systemctl --user stop factory-runner.service
+   "$runner_python" -m pip install --no-deps --force-reinstall /absolute/staged/factory_runner-0.1.0-py3-none-any.whl
+   "$runner_python" -m factory_runner preflight --config "$runner_config"
+   systemctl --user start factory-runner.service
+   systemctl --user is-active factory-runner.service
+   "$runner_python" -m factory_runner inspect --config "$runner_config"
+   ```
+
+4. The owner manually imports all four matching inactive copies from
+   `factory/local/mapped/operational/`. Verify each saved export
+   against the mapping manifest, including executable parameters, connections,
+   schedule, private runner address, credentials and singleton control table.
+   With the guard idle and slot still empty and unheld, the owner resumes the
+   runner with `"$runner_python" -m factory_runner resume --config "$runner_config"`
+   and re-enables the matching set. Read back the first scheduled
+   executions for all four workflows, their completion or skip outputs, and the
+   current guard/slot. Record execution IDs, imported fingerprints and outcomes.
+
+If package install, preflight, import or readback fails, pause reservations and
+keep schedules inactive while reconciling any accepted work and uncertain effects.
+Once drained, stop the service and reinstall the previous reviewed package if it
+supports the existing ledger schema. The owner can then manually restore the
+matching previous workflow set. Keep the current ledger and retained worktrees.
+If compatibility or stopped/effect evidence is uncertain, stay paused and inspect
+before attempting recovery.
+
+A scheduled execution ending at `Report existing hold` reports `skipped_held`
+and `work_completed: false`. Use the holding execution ID and issue number from
+that output when inspecting the incident. In the private n8n instance, open the
+holding execution or use the reported execution API path with owner credentials. Add
+`?includeData=true` to inspect the failure record through the API. Read the final failed node and sanitized reason. Keep detailed execution payloads
+private. A skip leaves the shared guard and the independent runner slot in place.
+
+### Resolve a held workflow poll
+
+The workflow guard and runner slot have separate lifecycles. Pause new runner
+reservations and drain the workflow schedules. Compare the holding execution
+with the current control row, attempt ledger, issue state, branch and PR.
+Record which effects were acknowledged, confirmed by readback, or remain
+uncertain. Resolve the exact uncertain effect before releasing its ownership.
+When the owner can account for the stopped execution and its effects, repair
+only the reconciled guard state in the operational Data Table. Keep the runner
+reservation intact while it owns unfinished work. Resume deliberately and read
+back the first scheduled executions and the two ownership records. See the
+[control-table guide](../factory/setup/README.md) for the row fields.
+
+<a id="interrupted-basic-b-submission"></a>
+
+### Interrupted runner submission
+
+After draining the holding Reserve execution, inspect the original attempt and
+generation in the runner ledger before clearing the workflow guard. Keep the
+runner slot reserved. A subsequent Reserve tick can recover the same unsubmitted
+attempt when Building and the exact attempt comment both have confirmed receipts.
+The runner rechecks the current issue, approval, and comment before accepting.
+
+If either receipt is absent or pending, Reserve reports that the submission
+needs owner recovery. Inspect the failed execution and current GitHub labels,
+events and comments. Confirm a pending effect through the authenticated runner
+effect endpoint only after matching its original intent and exact remote
+receipt. If execution history proves the write was never issued, the owner may
+complete the original handoff under the same reservation with the schedules
+paused, recording intent before each external write and verifying each receipt.
+If the issue, approval, or effect cannot be verified, keep the reservation held
+for investigation. Never clear the runner slot to recover a workflow guard.
+
+For lost push acknowledgements, pause the runner and drain the workflows, then
+verify that the attempt is terminal and its unit has stopped. Use
+`python -m factory_runner reconcile-landed-push --config <private-config> --attempt <uuid>
+--owner-record <recovery-reference>` to confirm a pending or unknown push
+whose configured remote still has the exact journaled branch and SHA. The
+command audits the original intent and remote readback and leaves the recorded
+result and cancellation intact. Missing, divergent, or ambiguous remote state
+retains the hold. After an exact confirmation, collect the attempt normally
+while new reservations remain paused.
+
+When a closed factory issue still has a pending QA, Waiting, or Stuck state
+effect, Track records cancellation and leaves the labels for Collect to
+inspect. Collect confirms the earlier effect from the exact managed label
+before journaling the separate Done transition. If labels are missing or
+ambiguous, preserve the slot and verify the earlier effect from the retained
+execution and issue history before resuming collection.
+
+
+## Historical bootstrap records
+
+The following dated procedures document the manual factory, initial experiments, and earlier recovery exercises. Use the current procedures above for the operational runner.
+
+<details><summary>Show retained bootstrap procedures and evidence</summary>
 
 ## Current status — 2026-11-26
 
@@ -857,165 +1071,5 @@ their original evidence remains valid. Real issue #1 remains open/Building and #
 Owner merge of real PR #5 is recorded; a real automated QA/Done transition is not claimed.
 T029 acceptance consolidation is recorded in the acceptance ledger. T030 owner-reported manual import/publication is recorded in the version ledger above. That US4 checkpoint counted one real task; the current index counts two, leaving three toward five.
 
-## Basic B preparation, cutover and rollback
 
-Basic B local implementation is not deployment acceptance. T039–T045 track integrated isolated
-validation, real Ubuntu/Codex/deadline checks, adoption and genuine task evidence. Follow
-`specs/002-basic-b-agent/quickstart.md`; unavailable prerequisites remain pending. Do not substitute
-ordinary factory tasks or operational credentials for designated test resources.
-
-Before later owner-authorized provisioning, review the pinned runner install, dedicated
-unprivileged account, user manager/linger, unit templates and private bridge/firewall design.
-Owner supplies the explicit allowlisted model identifier and dedicated Codex auth store, separate
-runner Contents-write/Issues-read and orchestrator Issues/PR credentials, private bearer secret,
-repository allowlist, bind address, ledger/work paths and Git transport credential references.
-Review [permissions](permissions.md). Do not grant Workflows write implicitly. These are required
-inputs, not instructions to create accounts, services, credentials or network rules now.
-
-Run configured preflight without launching tasks. Retain private evidence of tool compatibility,
-private reachability and unauthorized rejection, manager/cgroup/deadline support, path ownership,
-scoped resources, and an empty or reconciled runner slot. Verify test instance identity, separate
-storage/control table, runner and all HTTP/credential destinations before any isolated import.
-Actual elapsed descendant deadline and bounded real Codex checks remain required before adoption.
-
-For cutover, owner pauses/drains Basic A schedules and inspects all Building issues, including
-closed/non-owner tasks and any manually started Fedora agent. Reconcile each actual process,
-branch, PR and uncertain write; a clear guard or empty new runner ledger cannot prove an old
-manual build stopped. Do not automatically adopt Basic A work as a runner attempt.
-
-Owner reviews all four generated JSON artifacts together in their PR, plus permission changes
-and validation gaps. Record reviewed source revision and SHA-256 fingerprints for refine,
-reserve, collect and track, private mapping references, preflight results and outstanding gates.
-Owner manually imports the matching four reviewed revisions, verifies every credential/control
-mapping, private runner address and configured model identifier, and compares imported execution
-parameters/connections/schedules with source, recording exact mapping deltas. Keep schedules
-inactive until all gates pass; never activate a mixed version set. Every later artifact change
-requires renewed review and matching manual operational import.
-
-For failure or rollback, pause all schedules and use the runner's configured `pause`, `drain`
-and `inspect` CLI commands. Drain does not terminate live work automatically; inspect durable
-attempt/unit/effect evidence and use recorded cancellation/reconciliation where appropriate.
-A closed issue or Done label is not stopped proof. Retain unknown effects and reservations until
-resolved. Only then may the owner manually restore previously reviewed workflow revisions and
-mappings. Never restore an older ledger to make the slot appear empty or delete retained work.
-Use coherent `backup`/`restore` tooling only with its paused/stopped history checks and a recorded
-owner decision; restore remains paused. Keep owner-managed configuration/secrets separately
-recoverable. Record failures, interventions and actual imported hashes without exposing secrets.
-
-### Upgrade an existing Basic B runner and workflow package
-
-1. Start from the reviewed source revision in a separate staging checkout. Record
-   its full commit and the runner package fingerprint. Build the wheel with the
-   locked dependencies and reviewed backend in a staging virtual environment.
-   Retain the previous reviewed wheel and compatible workflow package for recovery.
-
-   ```bash
-   git rev-parse HEAD
-   for workflow in refine reserve track collect; do
-     node "factory/scripts/build-${workflow}.cjs" --check || exit 1
-   done
-   python -m pip install --require-hashes -r factory/runner/requirements.lock
-   python -m pip wheel --no-deps --no-build-isolation ./factory/runner --wheel-dir factory/local/runner-upgrade
-   sha256sum factory/local/runner-upgrade/*.whl factory/workflows/{refine,reserve,track,collect}.json
-   node factory/scripts/map-workflows.cjs --env factory/local/operational.env
-   node factory/scripts/map-workflows.cjs --env factory/local/operational.env --check
-   ```
-
-2. Pause new reservations, deactivate and drain all four workflow schedules, and
-   verify the shared guard is idle. If an accepted attempt remains, finish controlled
-   collection and effect reconciliation with the current revision while new reservations
-   are paused, then deactivate and drain again. Verify no manual Building session is
-   active. Run the following in the existing runner account's shell on Ubuntu.
-
-   ```bash
-   export XDG_RUNTIME_DIR="/run/user/$(id -u)"
-   export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
-   test -S "$XDG_RUNTIME_DIR/bus"
-   systemctl --user status factory-runner.service
-   runner_python="$HOME/factory-venv/bin/python"
-   runner_config="$HOME/.config/factory-runner/config.toml"
-   "$runner_python" -m factory_runner pause --config "$runner_config"
-   "$runner_python" -m factory_runner drain --config "$runner_config"
-   "$runner_python" -m factory_runner inspect --config "$runner_config"
-   systemctl --user list-units --all 'factory-attempt@*.service'
-   ```
-
-   Require `paused: true`, a null slot attempt ID, a null hold reason and no live
-   attempt service. Stop if these checks disagree. Preserve the ledger, dedicated
-   checkout, worktrees, auth and credentials in place. Keep the prior bundle and
-   follow the coherent backup procedure above when taking a fresh backup.
-
-3. Stop the existing API user service. Verify the staged wheel hash against the
-   review record, then install that exact wheel into the existing runner virtual
-   environment. Install updated pinned dependencies only if the reviewed lock
-   changed. If reviewed unit files changed, install them and use
-   `systemctl --user daemon-reload`.
-
-   ```bash
-   systemctl --user stop factory-runner.service
-   "$runner_python" -m pip install --no-deps --force-reinstall /absolute/staged/factory_runner-0.1.0-py3-none-any.whl
-   "$runner_python" -m factory_runner preflight --config "$runner_config"
-   systemctl --user start factory-runner.service
-   systemctl --user is-active factory-runner.service
-   "$runner_python" -m factory_runner inspect --config "$runner_config"
-   ```
-
-4. The owner manually imports all four matching inactive copies from
-   `factory/local/mapped/operational/basic-b/`. Verify each saved export
-   against the mapping manifest, including executable parameters, connections,
-   schedule, private runner address, credentials and singleton control table.
-   With the guard idle and slot still empty and unheld, the owner resumes the
-   runner with `"$runner_python" -m factory_runner resume --config "$runner_config"`
-   and re-enables the matching set. Read back the first scheduled
-   executions for all four workflows, their completion or skip outputs, and the
-   current guard/slot. Record execution IDs, imported fingerprints and outcomes.
-
-If package install, preflight, import or readback fails, pause reservations and
-keep schedules inactive while reconciling any accepted work and uncertain effects.
-Once drained, stop the service and reinstall the previous reviewed package if it
-supports the existing ledger schema. The owner can then manually restore the
-matching previous workflow set. Keep the current ledger and retained worktrees.
-If compatibility or stopped/effect evidence is uncertain, stay paused and inspect
-before attempting recovery.
-
-A scheduled execution ending at `Report existing hold` reports `skipped_held`
-and `work_completed: false`. Use the holding execution ID and issue number from
-that output when inspecting the incident. In the private n8n instance, open the
-holding execution or use the reported execution API path with owner credentials. Add
-`?includeData=true` to inspect the failure record through the API. Read the final failed node and sanitized reason. Keep detailed execution payloads
-private. A skip leaves the shared guard and the independent runner slot in place.
-
-### Interrupted Basic B submission
-
-After draining the holding Reserve execution, inspect the original attempt and
-generation in the runner ledger before clearing the workflow guard. Keep the
-runner slot reserved. A subsequent Reserve tick can recover the same unsubmitted
-attempt when Building and the exact attempt comment both have confirmed receipts.
-The runner rechecks the current issue, approval, and comment before accepting.
-
-If either receipt is absent or pending, Reserve reports that the submission
-needs owner recovery. Inspect the failed execution and current GitHub labels,
-events and comments. Confirm a pending effect through the authenticated runner
-effect endpoint only after matching its original intent and exact remote
-receipt. If execution history proves the write was never issued, the owner may
-complete the original handoff under the same reservation with the schedules
-paused, recording intent before each external write and verifying each receipt.
-If the issue, approval, or effect cannot be verified, keep the reservation held
-for investigation. Never clear the runner slot to recover a workflow guard.
-
-For lost push acknowledgements, pause the runner and drain the workflows, then
-verify that the attempt is terminal and its unit has stopped. Use
-`python -m factory_runner reconcile-landed-push --config <private-config> --attempt <uuid>
---owner-record <recovery-reference>` to confirm a pending or unknown push
-whose configured remote still has the exact journaled branch and SHA. The
-command audits the original intent and remote readback and leaves the recorded
-result and cancellation intact. Missing, divergent, or ambiguous remote state
-retains the hold. After an exact confirmation, collect the attempt normally
-while new reservations remain paused.
-
-When a closed Basic B issue still has a pending QA, Waiting, or Stuck state
-effect, Track records cancellation and leaves the labels for Collect to
-inspect. Collect confirms the earlier effect from the exact managed label
-before journaling the separate Done transition. If labels are missing or
-ambiguous, preserve the slot and verify the earlier effect from the retained
-execution and issue history before resuming collection.
+</details>

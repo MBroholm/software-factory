@@ -1,5 +1,7 @@
 # US3 native validation
 
+Historical manual-factory fixture guide. Reproduce it against the source revision in the [evidence index](../../evidence/index.md). Follow [current test preparation](test-preparation.md) for the four-workflow package.
+
 Source: `factory/workflows/track.json`; generator: `factory/scripts/build-track.cjs`.
 T033 boundary verification and actual T023 results are in
 [evidence/review-validation.md](../../evidence/review-validation.md) and

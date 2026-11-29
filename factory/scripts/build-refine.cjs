@@ -6,7 +6,7 @@ const root = path.resolve(__dirname,'../..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const file = path.join(root,'factory/workflows/refine.json');
 const workflow = JSON.parse(fs.readFileSync(file,'utf8'));
-const runtime = ['refinement-runtime','reservation-runtime','basic-b-protocol','collection-runtime','question-runtime'].map(n=>read('factory/scripts/'+n+'.cjs').split('module.exports =')[0]).join('\n');
+const runtime = ['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime'].map(n=>read('factory/scripts/'+n+'.cjs').split('module.exports =')[0]).join('\n');
 const prompt = read('factory/prompts/refinement.md'), template = read('factory/templates/task.md');
 const schema = JSON.parse(read('factory/templates/refinement.schema.json'));
 const artifacts = {prompt_sha256:hash(prompt),template_sha256:hash(template),runtime_sha256:hash(runtime),schema_sha256:hash(JSON.stringify(schema))};
@@ -45,7 +45,7 @@ function http(name,url,{method='GET',body,paginated=false,gemini=false,runner=fa
     parameters.options.pagination = {pagination:{paginationMode:'updateAParameterInEachRequest',parameters:{parameters:[{type:'qs',name:'page',value:'={{ $pageCount + 1 }}'}]},
       paginationCompleteWhen:'other',completeExpression:'={{ $response.statusCode !== 200 || !Array.isArray($response.body) || $response.body.length < 100 }}',limitPagesFetched:true,maxRequests:100,requestInterval:200}};
   }
-  return add(name,'httpRequest',parameters,{credentials:{httpHeaderAuth:{id:runner?'OWNER_SELECT_RUNNER_BEARER_CREDENTIAL':gemini?'OWNER_SELECT_GEMINI_HEADER_CREDENTIAL':'OWNER_SELECT_GITHUB_HEADER_CREDENTIAL',name:runner?'Basic B private runner bearer':gemini?'Basic A Gemini x-goog-api-key':'Basic B GitHub orchestrator'}},retryOnFail:false,executeOnce:true});
+  return add(name,'httpRequest',parameters,{credentials:{httpHeaderAuth:{id:runner?'OWNER_SELECT_RUNNER_BEARER_CREDENTIAL':gemini?'OWNER_SELECT_GEMINI_HEADER_CREDENTIAL':'OWNER_SELECT_GITHUB_HEADER_CREDENTIAL',name:runner?'Factory runner bearer':gemini?'Factory Gemini x-goog-api-key':'Factory GitHub orchestrator'}},retryOnFail:false,executeOnce:true});
 }
 const base = 'https://api.github.com/repos/MBroholm/software-factory/issues';
 const issueURL = `('${base}/' + $('Plan revision').first().json.issue.number)`;
@@ -171,7 +171,7 @@ chain('Read before Ready','Comments before Ready','Validate before Ready','Add R
 chain('Check removed Ready','Read final issue','Read final comments','Success','Require acknowledged completion');
 connect('No work','Require acknowledged completion');
 add('Review and isolated testing only','stickyNote',{content:'## US2 — INACTIVE, owner manual import after review\nMap EVERY Data Table to the same isolated control table. Map GitHub, Gemini and separate private runner bearer credentials privately; configure the reviewed runner address. No token values in this JSON. Execute whole workflow only with all schedules paused/drained. No stranded-state recovery or write retries. See evidence/refinement-validation.md. Runtime prompt v3 / template v1 embedded by build-refine.cjs. Production activation remains gated.',height:300,width:750});
-workflow.name='Basic B refine — US2 INACTIVE'; workflow.active=false; workflow.pinData={};
+workflow.name='Factory Refine'; workflow.active=false; workflow.pinData={};
 // Document each operational node and group the canvas by purpose. No execution changes.
 const stages = require('./refinement-notes.cjs');
 const documented = new Set();

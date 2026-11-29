@@ -1,5 +1,10 @@
 # Isolated US1 native fault validation
 
+Historical manual-factory fixture guide. The commands below, including the old
+`prepare-test-artifacts.cjs` modes, apply to the revisions documented in the
+[T014 validation record](../../evidence/refinement-validation.md#t014-closeout-and-evidence-boundaries).
+For the four-workflow package in this checkout, follow [current test preparation](test-preparation.md).
+
 Current policy (2026-11-26): imports, updates and execution in designated isolated dev/test
 n8n may be automated after T033 boundary verification, using test data, scoped credentials and
 designated test resources. No operational workflow replacement/activation or ordinary factory

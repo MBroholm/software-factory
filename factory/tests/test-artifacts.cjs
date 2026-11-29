@@ -23,7 +23,7 @@ function readGenerated(file,command){
 module.exports={mapping,readGenerated};
 
 // Offline fixture mapping only: live identity/storage/credential scope still need readback.
-function basicB(source,config){
+function mapIsolatedWorkflow(source,config){
  const need=key=>{const v=config[key]?.trim();if(!v||/OWNER_SELECT|PLACEHOLDER|REPLACE|YOUR_/i.test(v))throw Error('Missing test mapping '+key);return v;};
  if(need('FACTORY_TARGET')!=='test'||need('FACTORY_TEST_INSTANCE')!=='factory-guard-test'||!/^http:\/\/(127\.0\.0\.1|localhost):5679\/?$/.test(need('N8N_BASE_URL')))throw Error('Unknown isolated n8n target');
  const id=key=>{const v=need(key);if(!/^[A-Za-z0-9_-]+$/.test(v))throw Error('Invalid ID '+key);return v;};
@@ -53,4 +53,4 @@ function basicB(source,config){
  }
  return w;
 }
-module.exports.basicB=basicB;
+module.exports.mapIsolatedWorkflow=mapIsolatedWorkflow;

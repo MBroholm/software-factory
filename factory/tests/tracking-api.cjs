@@ -45,10 +45,10 @@ async function install(){
  const before=await inspect();assert(!before.workflows.data.some(w=>w.active));assert(!before.running.data.length&&!before.waiting.data.length);
  assert.equal(before.rows.data.length,1);assert.equal(before.rows.data[0].busy,false);
  assert(!fs.existsSync(path.join(dir,'imported.json')),'Existing test registration: inspect instead of creating duplicate');
- const w=validate(JSON.parse(readGenerated('factory/local/us3/tracking-test-mapped.json','node factory/tests/prepare-test-artifacts.cjs --mapped')));
+ const w=validate(JSON.parse(readGenerated('factory/local/us3/tracking-test-mapped.json','node factory/tests/build-tracking-test.cjs --mapped')));
  const body={name:w.name,nodes:w.nodes,connections:w.connections,settings:w.settings};
  const result=await api('/api/v1/workflows','POST',body);
- save('imported.json',{id:result.id,versionId:result.versionId,source_sha256:hash(fs.readFileSync(path.join(root,'factory/workflows/track.json'))),mapped_sha256:hash(readGenerated('factory/local/us3/tracking-test-mapped.json','node factory/tests/prepare-test-artifacts.cjs --mapped'))});
+ save('imported.json',{id:result.id,versionId:result.versionId,source_sha256:hash(fs.readFileSync(path.join(root,'factory/workflows/track.json'))),mapped_sha256:hash(readGenerated('factory/local/us3/tracking-test-mapped.json','node factory/tests/build-tracking-test.cjs --mapped'))});
  const readback=await api('/api/v1/workflows/'+result.id);save('import-readback.json',readback);
  assert.deepEqual(readback.nodes,w.nodes);assert.deepEqual(readback.connections,w.connections);assert.equal(readback.active,false);
  console.log('Imported and verified NEW isolated workflow '+result.id+' revision '+readback.versionId);
@@ -59,7 +59,7 @@ async function publish(active){const r=registry();const current=await api('/api/
 }
 async function scheduled(){
  const r=registry(),current=await api('/api/v1/workflows/'+r.id);assert.equal(current.name,'TEST ONLY — US3 tracking');assert.equal(current.active,false);
- const w=validate(JSON.parse(readGenerated('factory/local/us3/tracking-test-mapped.json','node factory/tests/prepare-test-artifacts.cjs --mapped')));
+ const w=validate(JSON.parse(readGenerated('factory/local/us3/tracking-test-mapped.json','node factory/tests/build-tracking-test.cjs --mapped')));
  const n=w.nodes.find(n=>n.type.endsWith('.scheduleTrigger'));assert(n);n.disabled=false;
  n.notes='TEST ONLY: original source 60-second schedule, synthetic loopback only. Other workflows remain inactive; do not start manual work during scheduled observation.';
  const response=await api('/api/v1/workflows/'+r.id,'PUT',{name:w.name,nodes:w.nodes,connections:w.connections,settings:w.settings});

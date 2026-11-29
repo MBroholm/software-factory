@@ -18,10 +18,10 @@ limits=[v.split('=',1)[1] for v in info['Config'].get('Env',[]) if v.startswith(
 print('Production concurrency=1: '+('verified' if limits==['1'] else 'UNVERIFIED; scheduled execution prohibited'),flush=True)
 if '--require-concurrency-one' in sys.argv and limits!=['1']: raise SystemExit('Scheduled acceptance requires production concurrency=1')
 # Select libraries by exact designated container. The payload has no host paths or secrets.
-script=Path('factory/tests/check-basic-b-native-expressions.cjs').read_text()
+script=Path('factory/tests/check-runner-native-expressions.cjs').read_text()
 command='docker exec -i factory-guard-test node -e '+shlex.quote(script)
 for kind in ('reserve','collect','track','refine'):
-    fixture=Path('factory/local/basic-b-native')/(kind+'-expressions.json')
+    fixture=Path('factory/local/runner-native')/(kind+'-expressions.json')
     if not fixture.is_file(): raise SystemExit('Generate synthetic graph fixtures first')
     result=subprocess.run(ssh+[command],input=fixture.read_bytes(),capture_output=True,timeout=55)
     print(result.stdout.decode(),end='')

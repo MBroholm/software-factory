@@ -16,7 +16,7 @@ async function main(){
  try{
   for(const n of set.graph.nodes){assert(n.type.endsWith('.stickyNote')?n.parameters.content?.trim():n.notes?.trim(),'Missing notes '+n.name);if(n.type.endsWith('.wait')){assert.equal(n.parameters.options?.acceptsResumeRequest??false,false);assert.equal(n.parameters.unit,'seconds');assert(MAX_IN_PROCESS_WAIT_MS>30000,'Durable wait threshold');}}
   assert(set.graph.nodes.some(n=>n.type.endsWith('.stickyNote')&&/^[0-9]+\./.test(n.name)),'Numbered stages required');
-  const workflow=new Workflow({...structuredClone(set.graph),id:'offline-basic-b-us1',active:false,nodeTypes});
+  const workflow=new Workflow({...structuredClone(set.graph),id:'offline-runner-fixture',active:false,nodeTypes});
   for(const n of set.graph.nodes)workflow.getNode(n.name).parameters=structuredClone(n.parameters);
   for(const f of set.fixtures){
    const node=workflow.getNode(f.node),context={workflow,node,nodeType:nodeTypes.getByNameAndVersion(node.type),mode:'manual',runIndex:f.runIndex,runExecutionData:{resultData:{runData:f.runData}},connectionInputData:f.input,additionalKeys:{$execution:{id:f.execution_id}},executeData:{source:{main:f.source?[f.source]:[]}}};

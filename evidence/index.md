@@ -1,13 +1,15 @@
-# Basic A evidence index
+# Software Factory evidence index
 
 **Current tally: five of five genuine runs.** Two Basic A runs and three operational Basic B runs are linked below.
 
-**2026-11-26 snapshot: two genuine issue/PR-linked tasks demonstrated.** US1–US4 implementation and
+**Historical 2026-11-26 snapshot: two genuine issue/PR-linked tasks demonstrated.** US1–US4 implementation and
 story/guard/recovery validation are recorded below. The final-project minimum is **five** real
 runs: at least **three more** genuine issue/PR-linked tasks remain. Synthetic fixtures, isolated
 fault injections, repeated polls and bootstrap PRs do not increase that count. Basic B, final
 report/submission and full final-project acceptance are not claimed complete. Current operational
 tracking adoption and real QA/Done are recorded below; the earlier failure/recovery is retained.
+
+[Project audit](project-audit.md) records later GitHub readback of all five runs and the current repository dispositions. Dated snapshots below retain their original conclusions.
 
 ## Genuine task 1 — document SSH editor access
 

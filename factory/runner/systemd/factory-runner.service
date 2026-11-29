@@ -1,6 +1,6 @@
 # Review and install manually for a dedicated user. Never run from personal checkout.
 [Unit]
-Description=Private Basic B runner API
+Description=Private Software Factory runner API
 After=network-online.target
 [Service]
 Type=exec

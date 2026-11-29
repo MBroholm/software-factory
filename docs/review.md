@@ -1,5 +1,74 @@
 # Review and result tracking
 
+Start from Collect's issue handoff and verify the exact PR, branch and accepted head.
+Check the approved scope, actual test outcomes and unchecked criteria. Inspect the diff for
+secrets, workflow changes and permission changes. The owner decides whether to merge.
+
+<a id="basic-b-review-and-explicit-manual-qa-rework"></a>
+
+## Factory review and explicit manual QA rework
+
+The collector publishes `factory:result:v2` only for a stopped done result, exact runner-pushed
+SHA and uniquely marked PR. Tracking verifies the authenticated ledger and immutable attempt,
+source and result identities. Open or closed-unmerged PRs remain Your QA; detailed merged evidence
+moves QA to Done. New Approved state is never overwritten by an old result. A retry's current
+approval event, rather than its original initial approval, governs its review association.
+PR checks are **agent-reported** with actual command/outcome/revision/environment and unchecked
+criteria; schema validation is not independent testing. Owner review and merge remain mandatory.
+
+QA feedback does not start or resume a model. To perform manual rework, pause and drain all four
+schedules, verify the runner slot is empty, and reconcile every previous process and effect.
+The prior task must be released, stopped, done, not cancelled, with all effects confirmed. Record
+owner authorization to take over that task's preserved worktree; do not allow simultaneous runner
+or manual use. Keep the original v2 PR marker and historical comments intact.
+
+Obtain a fresh explicit owner Approved event after the published QA result. Changed scope first
+requires a new refinement and renewed approval. Record a new immutable `factory:handoff:v1`
+using the canonical handoff fields and the current approval, with exactly one baseline: the
+existing open PR number and its latest accepted result SHA. Add Building before removing
+Approved and read back the singleton state. This manual handoff must postdate the v2 attempt.
+An Approved label alone does not authorize reuse of an existing PR by the automated runner;
+leave schedules paused until the manual Building reservation is established.
+
+Launch manually as described in [manual coding](manual-coding.md), preserving the branch and PR.
+Report actual checks in the PR and record decisions on the issue. Tracking accepts only that
+same PR, same repository/branch/main base, with changed head and activity after the new approval.
+An unchanged baseline yields no completion; a different/duplicate PR, changed marker, unsafe
+predecessor or edited handoff holds for owner recovery. The tracker records a new v1 result for
+this manual approval; original v2 runner results remain unchanged. This is an explicit manual
+handoff, not a new runner invocation or automatic feedback processing. Further manual rework baselines use the latest accepted manual result SHA; keep the complete
+handoff/result history and the original runner PR marker. If scope, source, process ownership or remote effects are uncertain, stay
+paused. No owner approval, merge or operational import is performed by this procedure.
+
+### Worked example for issue #23 and PR #3
+
+These are example identifiers. Substitute the actual issue and PR from the result handoff.
+
+1. Leave line-specific feedback on PR #3 and summarize the requested, in-scope
+   changes on issue #23. Keep an expanded request on the issue for fresh
+   refinement and explicit owner approval before rework.
+2. Pause and drain Refine, Reserve, Track and Collect. Inspect the private runner
+   slot and the attempt referenced by issue #23's v2 result. Require an empty,
+   unheld slot and a released, uncancelled done attempt with empty-cgroup proof
+   and confirmed effects. Record the owner takeover and exclusive worktree access.
+3. Check that PR #3 is the only PR for this repository's `issue-23` branch, is
+   open against this repository's `main`, retains its original v2 marker and
+   has the full SHA recorded by the latest accepted result. If they differ,
+   resolve the divergence while paused.
+4. Apply a fresh Approved label as the owner after the QA result, remove Your QA,
+   and record the resulting owner label event ID, actor ID and timestamp. Fetch
+   the issue, complete comments and complete issue event history after that change.
+   Construct the new v1 handoff using the commands in [manual coding](manual-coding.md#worked-same-pr-handoff).
+5. Post the exact generated handoff body as the owner. Add Building, remove
+   Approved, then read back the sole managed state and verify there are no other
+   Building issues. Confirm the handoff is unedited and the PR head still matches.
+   Keep the slot exclusive through the manual session. After the push and proof
+   that the manual session stopped, restore schedules for tracking and verify
+   that Your QA returns on the same PR with the fresh approval and new SHA.
+
+
+<details><summary>Historical manual factory procedure</summary>
+
 Every PR needs an isolated branch, a clear change summary, acceptance criteria showing actual
 passed, failed and unrun results, checks actually executed, failures/retries and material human
 intervention. Review secrets, workflow JSON and permission changes as well as the code. The
@@ -64,60 +133,5 @@ conflicting labels and uncertain release retain the shared failure hold. Inspect
 and control state, record the incident, and let the owner choose recovery. Never retry an unknown
 POST, clear busy on a timer or infer successful completion. Follow [operations](operations.md).
 
-## Basic B review and explicit manual QA rework
 
-The collector publishes `factory:result:v2` only for a stopped done result, exact runner-pushed
-SHA and uniquely marked PR. Tracking verifies the authenticated ledger and immutable attempt,
-source and result identities. Open or closed-unmerged PRs remain Your QA; detailed merged evidence
-moves QA to Done. New Approved state is never overwritten by an old result. A retry's current
-approval event, rather than its original initial approval, governs its review association.
-PR checks are **agent-reported** with actual command/outcome/revision/environment and unchecked
-criteria; schema validation is not independent testing. Owner review and merge remain mandatory.
-
-QA feedback does not start or resume a model. To perform manual rework, pause and drain all four
-schedules, verify the runner slot is empty, and reconcile every previous process and effect.
-The prior task must be released, stopped, done, not cancelled, with all effects confirmed. Record
-owner authorization to take over that task's preserved worktree; do not allow simultaneous runner
-or manual use. Keep the original v2 PR marker and historical comments intact.
-
-Obtain a fresh explicit owner Approved event after the published QA result. Changed scope first
-requires a new refinement and renewed approval. Record a new immutable `factory:handoff:v1`
-using the canonical handoff fields and the current approval, with exactly one baseline: the
-existing open PR number and its latest accepted result SHA. Add Building before removing
-Approved and read back the singleton state. This manual handoff must postdate the v2 attempt.
-An Approved label alone does not authorize reuse of an existing PR by the automated runner;
-leave schedules paused until the manual Building reservation is established.
-
-Launch manually as described in [manual coding](manual-coding.md), preserving the branch and PR.
-Report actual checks in the PR and record decisions on the issue. Tracking accepts only that
-same PR, same repository/branch/main base, with changed head and activity after the new approval.
-An unchanged baseline yields no completion; a different/duplicate PR, changed marker, unsafe
-predecessor or edited handoff holds for owner recovery. The tracker records a new v1 result for
-this manual approval; original v2 runner results remain unchanged. This is an explicit manual
-handoff, not a new runner invocation or automatic feedback processing. Further manual rework baselines use the latest accepted manual result SHA; keep the complete
-handoff/result history and the original runner PR marker. If scope, source, process ownership or remote effects are uncertain, stay
-paused. No owner approval, merge or operational import is performed by this procedure.
-
-### Worked example for issue #23 and PR #3
-
-1. Leave line-specific feedback on PR #3 and summarize the requested, in-scope
-   changes on issue #23. Keep an expanded request on the issue for fresh
-   refinement and explicit owner approval before rework.
-2. Pause and drain Refine, Reserve, Track and Collect. Inspect the private runner
-   slot and the attempt referenced by issue #23's v2 result. Require an empty,
-   unheld slot and a released, uncancelled done attempt with empty-cgroup proof
-   and confirmed effects. Record the owner takeover and exclusive worktree access.
-3. Check that PR #3 is the only PR for this repository's `issue-23` branch, is
-   open against this repository's `main`, retains its original v2 marker and
-   has the full SHA recorded by the latest accepted result. If they differ,
-   resolve the divergence while paused.
-4. Apply a fresh Approved label as the owner after the QA result, remove Your QA,
-   and record the resulting owner label event ID, actor ID and timestamp. Fetch
-   the issue, complete comments and complete issue event history after that change.
-   Construct the new v1 handoff using the commands in [manual coding](manual-coding.md#worked-same-pr-handoff).
-5. Post the exact generated handoff body as the owner. Add Building, remove
-   Approved, then read back the sole managed state and verify there are no other
-   Building issues. Confirm the handoff is unedited and the PR head still matches.
-   Keep the slot exclusive through the manual session. After the push and proof
-   that the manual session stopped, restore schedules for tracking and verify
-   that Your QA returns on the same PR with the fresh approval and new SHA.
+</details>

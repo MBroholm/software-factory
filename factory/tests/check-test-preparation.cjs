@@ -1,50 +1,136 @@
-// Regression: reproducible offline packaging without any historical operator material.
-const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
-const {spawnSync}=require('node:child_process');
-const root=path.resolve(__dirname,'../..'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'factory-preparation-'));
-try {
- fs.cpSync(path.join(root,'factory'),path.join(temp,'factory'),{recursive:true,filter:file=>{
-  const relative=path.relative(path.join(root,'factory'),file);
-  return !relative.split(path.sep).some(part=>part==='local'||part==='__pycache__'||part==='.env'||part.startsWith('.env.')&&part!=='.env.example');
- }});
- function run(file,args=[],ok=true){
-  const result=spawnSync(process.execPath,['factory/tests/'+file,...args],{cwd:temp,encoding:'utf8'});
-  const output=result.stdout+result.stderr;
-  if(ok)assert.equal(result.status,0,output);else assert.notEqual(result.status,0,output);
-  return output;
- }
- assert(!fs.existsSync(path.join(temp,'factory/local')));
- assert.match(run('check-refinement-bridge.cjs',[],false),/prepare-test-artifacts.cjs/);
- assert.match(run('build-reservation-bridge.cjs',['--mapped'],false),/Copy factory\/config\/test.env.example/);
- const snapshots=()=>Object.fromEntries(fs.readdirSync(path.join(temp,'factory/tests')).filter(f=>f.endsWith('.json')).map(f=>[f,fs.readFileSync(path.join(temp,'factory/tests',f),'utf8')]));
- run('prepare-test-artifacts.cjs');
- const publicFiles=snapshots();
- run('prepare-test-artifacts.cjs',['--check']);
- assert.deepEqual(snapshots(),publicFiles);
- // Corrupt historical exports deliberately: builders must never consult them.
- fs.writeFileSync(path.join(temp,'factory/local/refine-us1-retry-mapped.json'),'invalid historical export');
- fs.writeFileSync(path.join(temp,'factory/local/us2/import-readback.json'),'invalid historical export');
- const config=path.join(temp,'test-config.env');
- fs.writeFileSync(config,'FACTORY_TARGET=test\nFACTORY_CONTROL_TABLE_ID=synthetic_table_123\n');
- for(const builder of ['build-refinement-bridge.cjs','build-reservation-bridge.cjs','build-refinement-schedule.cjs','build-reservation-schedule.cjs','build-tracking-test.cjs']){
-  run(builder,['--env',config]);run(builder,['--env',config,'--check']);
- }
- assert.deepEqual(snapshots(),publicFiles,'Machine-specific mapping changed public review artifacts');
- for(const file of ['refinement-native-bridge/workflow.json','refinement-native-bridge/schedule-mapped.json','us2/native-bridge/workflow.json','us2/native-bridge/schedule-mapped.json','us3/tracking-test-mapped.json']){
-  const graph=JSON.parse(fs.readFileSync(path.join(temp,'factory/local',file)));
-  assert.equal(graph.active,false);
-  for(const n of graph.nodes){
-   assert(!n.credentials);
-   if(n.type.endsWith('.dataTable'))assert.equal(n.parameters.dataTableId.value,'synthetic_table_123');
-   if(n.type.endsWith('.httpRequest'))assert(n.parameters.url.includes('http://127.0.0.1:')&&!n.parameters.url.includes('https://'));
+// Exercise the two public mapper CLIs in a disposable copy with synthetic inputs.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { createHash } = require('node:crypto');
+const { spawnSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '../..');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'factory-preparation-'));
+const workflows = ['refine', 'reserve', 'collect', 'track'];
+const prefix = 'factory/local/';
+const fixtureSecret = 'NO_SECRET_IN_MAPPED_OUTPUT';
+
+function run(file, args, expected = 0) {
+  const result = spawnSync(process.execPath, [file, ...args], { cwd: temp, encoding: 'utf8' });
+  assert.equal(result.status, expected, result.stdout + result.stderr + result.error);
+}
+
+function hash(text) {
+  return createHash('sha256').update(text).digest('hex');
+}
+
+function writeEnv(name, values) {
+  const file = path.join(temp, name);
+  fs.writeFileSync(file, Object.entries(values).map(([key, value]) => `${key}=${value}`).join('\n'));
+  return file;
+}
+
+function verifyOutput(target, directory) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.target, target);
+  assert.equal(manifest.active, false);
+  if (target === 'test') assert.equal(manifest.live_isolation_verified, false);
+  assert.deepEqual(Object.keys(manifest.workflows).sort(), workflows.toSorted());
+
+  for (const name of workflows) {
+    const file = path.join(directory, name + '.json');
+    const mapped = fs.readFileSync(file, 'utf8');
+    const source = fs.readFileSync(path.join(temp, 'factory/workflows', name + '.json'));
+    assert.equal(JSON.parse(mapped).active, false);
+    assert.equal(manifest.workflows[name].source_sha256, hash(source));
+    assert.equal(manifest.workflows[name].mapped_sha256, hash(mapped));
   }
- }
- fs.writeFileSync(config,'FACTORY_TARGET=operational\nFACTORY_CONTROL_TABLE_ID=synthetic_table_123\n');
- assert.match(run('prepare-test-artifacts.cjs',['--env',config],false),/FACTORY_TARGET=test/);
- fs.writeFileSync(config,'FACTORY_TARGET=test\nFACTORY_CONTROL_TABLE_ID=OWNER_SELECT_TABLE\n');
- assert.match(run('build-tracking-test.cjs',['--env',config],false),/placeholders are not accepted/);
- assert.match(run('build-refinement-bridge.cjs',['--env'],false),/requires a test configuration path/);
- const seed=path.join(temp,'factory/local/reservation-native-expression-fixtures.json');fs.unlinkSync(seed);
- assert.match(run('build-reservation-bridge.cjs',['--native-fixtures'],false),/check-reservation.cjs --native-fixtures/);
- console.log('PASS clean-checkout preparation/check; historical exports ignored; explicit mappings preserve public artifacts and fixture isolation; missing/invalid prerequisites rejected. No native/remote operations.');
-} finally {fs.rmSync(temp,{recursive:true,force:true});}
+
+  for (const name of fs.readdirSync(directory)) {
+    const file = path.join(directory, name);
+    assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+    assert(!fs.readFileSync(file, 'utf8').includes(fixtureSecret));
+  }
+}
+
+try {
+  fs.mkdirSync(path.join(temp, 'factory'));
+  for (const directory of ['scripts', 'tests', 'workflows']) {
+    fs.cpSync(path.join(root, 'factory', directory), path.join(temp, 'factory', directory), { recursive: true });
+  }
+  const operational = writeEnv('operational.env', {
+    FACTORY_TARGET: 'operational',
+    FACTORY_CONTROL_TABLE_ID: 'prod_table',
+    FACTORY_GITHUB_CREDENTIAL_ID: 'prod_github',
+    FACTORY_GEMINI_CREDENTIAL_ID: 'prod_model',
+    FACTORY_RUNNER_CREDENTIAL_ID: 'prod_runner',
+    FACTORY_RUNNER_URL: 'http://192.168.16.1:8787',
+    FACTORY_RUNNER_MODEL_CONFIG: 'fixture-model',
+    N8N_API_KEY: fixtureSecret,
+  });
+  const isolated = writeEnv('test.env', {
+    FACTORY_TARGET: 'test',
+    FACTORY_TEST_INSTANCE: 'factory-guard-test',
+    N8N_BASE_URL: 'http://localhost:5679',
+    FACTORY_CONTROL_TABLE_ID: 'test_table',
+    FACTORY_OPERATIONAL_CONTROL_TABLE_ID: 'prod_table',
+    FACTORY_OPERATIONAL_CREDENTIAL_IDS: 'prod_github,prod_model,prod_runner',
+    FACTORY_GITHUB_CREDENTIAL_ID: 'test_github',
+    FACTORY_GEMINI_CREDENTIAL_ID: 'test_model',
+    FACTORY_RUNNER_CREDENTIAL_ID: 'test_runner',
+    FACTORY_TEST_RUNNER_URL: 'http://127.0.0.1:8788',
+    FACTORY_TEST_GITHUB_URL: 'http://127.0.0.1:8790',
+    FACTORY_TEST_MODEL_URL: 'http://127.0.0.1:8791',
+    N8N_API_KEY: fixtureSecret,
+  });
+  const map = 'factory/scripts/map-workflows.cjs';
+  const prepare = 'factory/tests/prepare-test-artifacts.cjs';
+  run(map, ['--env', isolated], 1);
+  run(prepare, ['--isolated', '--env', operational], 1);
+  assert(!fs.existsSync(path.join(temp, prefix)));
+
+  const cases = [
+    { target: 'operational', file: map, args: ['--env', operational], oldPath: 'mapped/operational/basic-b' },
+    { target: 'test', file: prepare, args: ['--isolated', '--env', isolated], oldPath: 'basic-b-test' },
+  ];
+  for (const { target, file, args } of cases) {
+    const other = target === 'operational' ? 'test' : 'operational';
+    assert(!fs.existsSync(path.join(temp, prefix, 'mapped', target)));
+    run(file, args);
+    const directory = path.join(temp, prefix, 'mapped', target);
+    verifyOutput(target, directory);
+    if (target === 'operational') assert(!fs.existsSync(path.join(temp, prefix, 'mapped', other)));
+    else run(map, ['--env', operational, '--check']);
+  }
+
+  const directory = path.join(temp, prefix, 'mapped', 'operational');
+  const fullManifest = fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8');
+  const collect = path.join(directory, 'collect.json');
+  fs.unlinkSync(collect);
+  const selected = ['--env', operational, '--workflow', 'collect'];
+  run(map, selected);
+  run(map, [...selected, '--check']);
+  assert.equal(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'), fullManifest);
+  const selection = JSON.parse(fs.readFileSync(path.join(directory, 'collect-manifest.json'), 'utf8'));
+  assert.deepEqual(Object.keys(selection.workflows), ['collect']);
+  assert.equal(selection.workflows.collect.mapped_sha256, hash(fs.readFileSync(collect)));
+
+  for (const { target, file, args, oldPath } of cases) {
+    const checkArgs = [...args, '--check'];
+    run(file, checkArgs);
+    const current = path.join(temp, prefix, 'mapped', target, 'track.json');
+    const former = path.join(temp, prefix, oldPath, 'track.json');
+    fs.mkdirSync(path.dirname(former), { recursive: true });
+    fs.renameSync(current, former);
+    const original = fs.readFileSync(former, 'utf8');
+    run(file, checkArgs, 1);
+    assert(!fs.existsSync(current));
+    assert.equal(fs.readFileSync(former, 'utf8'), original);
+    fs.writeFileSync(current, 'stale');
+    run(file, checkArgs, 1);
+    assert.equal(fs.readFileSync(current, 'utf8'), 'stale');
+    run(file, args);
+    run(file, checkArgs);
+  }
+
+  console.log('PASS both mapper targets, manifests, permissions, selection, rejection and read-only checks.');
+} finally {
+  fs.rmSync(temp, { recursive: true, force: true });
+}
