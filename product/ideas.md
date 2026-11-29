@@ -8,3 +8,4 @@ The [project brief](../project-brief.md#scope) calls for a product in its own fo
 - **Household inventory** — Record items by room or storage box, search by name, and track items lent to friends.
 - **Garden journal** — Log plantings by bed, schedule watering reminders, and record harvest dates and yields.
 - **Flashcard trainer** — Create and edit decks, rate recall after each card, and review cards when they are due.
+- **Homelab Docker dashboard** — Open homelab services from one page without remembering port numbers. A first version could use Docker metadata to list running containers and show clickable links for web services with published ports. For example, if Jellyfin publishes host port 8096, its link could open `http://homelab:8096`. This is a feasible, small project and a good fit for a single-host homelab. The dashboard would need access to Docker metadata and a hostname reachable from the browser.
