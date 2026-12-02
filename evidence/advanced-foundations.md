@@ -2599,3 +2599,47 @@ than the journal's pending status; corrected the expectation and reran the suite
 Final real-deployment read-only recovery plan passed. No workflow JSON, runtime
 image or executor qualification changed. Owner review/apply, resume and a fresh
 explicit retry approval remain pending.
+
+### Retry reached Codex; oversized output and stream failure retained
+
+Owner no-create recovery released attempt 2128fa31-2758-5649-94ca-ebd62a926c1d.
+Fresh owner approval produced attempt 59b8abca-5637-5b98-a62c-0568e31e6a73,
+generation 2, agent job 4b4de285-da6d-48c6-9659-0c81161710d7. Its isolated network,
+quota, capability and container launched. Codex executed several inspection
+commands, then reported a stream disconnect before response.completed. Protected
+supervisor/payload exit codes were both 1; the structured result file is empty.
+The current 30-second per-request stream cap is a plausible contributor, not a
+proven upstream diagnosis. No implementation or verification success is claimed.
+
+The executor retained normal stopped proof and output_hold=true. Inspection found
+12,247,699 source bytes, exceeding the immutable 8 MiB output cap; a full inert
+snapshot is 12,472,320 bytes. Earlier tiny native fixtures did not expose this
+real-repository sizing mismatch. Collect execution 112 journaled a failure intent,
+but its POST was rejected at the API's readiness gate (503, broker writes paused)
+before a broker request or GitHub failure comment was issued. It retains busy=true
+and issue #23 remains Building. The terminal stuck result and reservation persist.
+
+Prepared the product policy/default with 32 MiB output capacity and a runner
+pre-staging guard that rejects an already oversized task before registration or
+model calls. Prepared a bounded 120-second gateway stream maximum, still bounded
+by the original job deadline and allowing shorter owner limits. These source
+changes are not installed; current private policy/package and images remain
+unchanged. New package review, configuration/mapping updates and qualification
+remain necessary before another approval.
+
+Added archive-failed-output.py for owner-only failed-result retention. It checks
+fresh exact stopped inspection, unchanged protected context, nonzero supervisor
+and payload exits, exact payload-log hash, empty result and retired capability.
+Apply records an explicit retention-only 32 MiB exception without changing the
+original execution policy/profile or stop proof, and saves the full inert failed
+snapshot. Successful/nonempty results are refused. Final actual-job dry run passed
+with applied=false, snapshot_bytes=12472320; no hold was cleared or artifact
+published by the agent. Subsequent owner-controlled Collect publication/release
+can use the existing failed result; it cannot reconstruct successful coding.
+
+Checks passed: 235 runner tests (one existing opt-in skip), 163 executor tests,
+and 25 gateway tests. Coverage includes rejecting oversized source before job
+registration, failure-only archival preserving all source/context/proof, refusal
+of running/changed/successful evidence, slower coding streams, original job
+bounds and shorter owner limits. No operational workflow import, guard reset,
+retry or approval was performed by the agent. Owner archival/recovery is pending.

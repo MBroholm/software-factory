@@ -55,9 +55,26 @@ class GatewayContracts(unittest.TestCase):
         self.assertIn(b'response.completed',result);self.assertTrue(self.transport.reply.closed)
         self.assertEqual(self.transport.calls[0][0]['model'],'gpt-6.1-sol')
         self.assertFalse(self.transport.calls[0][0]['store'])
-        self.assertLessEqual(self.transport.calls[0][1],30)
+        self.assertLessEqual(self.transport.calls[0][1],min(self.config.max_request_seconds,100))
         self.assertNotIn(self.token,repr(self.transport.calls))
         self.assertNotIn(self.credentials.access_token,repr(self.credentials))
+
+    def test_slow_stream_survives_old_30_second_cap_but_original_job_deadline_still_bounds_it(self):
+        def slow():
+            yield b'data: {"type":"response.in_progress"}\n\n'
+            self.mono+=40;self.now+=40
+            yield b'data: {"type":"response.completed"}\n\n'
+        self.transport.reply.chunks=slow
+        self.assertIn(b'response.completed',b''.join(self.open().chunks()))
+        self.assertEqual(self.transport.calls[0][1],100)
+        self.assertTrue(self.transport.reply.closed)
+
+    def test_owner_can_keep_shorter_request_limit_and_cannot_exceed_120_seconds(self):
+        from dataclasses import replace
+        self.gateway.config=replace(self.config,max_request_seconds=30)
+        self.open().close()
+        self.assertEqual(self.transport.calls[0][1],30)
+        with self.assertRaises(ValueError):replace(self.config,max_request_seconds=121)
 
     def test_routes_connect_redirect_login_query_and_absolute_url_rejected(self):
         for method,path in [('CONNECT','chatgpt.com:443'),('GET','/v1/models'),('POST','/login'),
@@ -179,10 +196,11 @@ class GatewayContracts(unittest.TestCase):
         with self.assertRaises(Denied):self.open()
         first.close()
         def expired():
-            self.mono+=31;self.now+=31;yield b'expired'
+            self.mono+=121;self.now+=121;yield b'expired'
         self.transport.reply=Reply();self.transport.reply.chunks=expired
         with self.assertRaises(Denied):b''.join(self.open().chunks())
         self.assertTrue(self.transport.reply.closed)
+        self.now=1000.;self.mono=100.
         def clock_jump():
             self.now-=10;yield b'uncertain'
         self.transport.reply=Reply();self.transport.reply.chunks=clock_jump

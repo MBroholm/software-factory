@@ -256,3 +256,34 @@ the normal owner resume command, activate the four workflows, and grant a fresh
 retry by replacing Stuck with Approved on the same issue. Do not retry the old
 execution or change the approved specification. There is no workflow JSON change,
 image replacement, native requalification, automatic retry or automatic approval.
+
+### Retain failed output when the source already exceeded the output limit
+
+A complete output snapshot includes unchanged repository files. The reviewed
+product policy now prepares 32 MiB output capacity; the runner refuses staging
+when the original task bundle already exceeds the configured output limit.
+Applying a changed policy requires reviewed configuration/mapping updates and
+qualification of the new execution package before a fresh approval.
+
+For an existing failed agent whose structured result is empty and whose complete
+source exceeds its original cap, `factory/scripts/archive-failed-output.py`
+provides a separate owner-only, 32 MiB retention exception. Default verifies only.
+Apply requires all workflows inactive/unpublished and no writers. It verifies the
+same stopped container/daemon, nonzero protected supervisor and payload exits,
+unchanged context, exact payload-log digest and retired capability. It preserves
+the original execution context/profile and stopped proof, records the archival
+exception, and publishes only the inert failed snapshot. It never certifies work,
+restarts coding or fabricates a report. Successful jobs and nonempty results are
+refused. This exception is not available through a task API.
+
+After owner review/apply, clear only the failed Collect execution's `busy` field,
+retain its other control context, and activate only Collect. It should publish
+the existing Stuck result and release the reservation. Deactivate Collect again
+once the issue reaches Stuck. Keep it Stuck until the corrected output policy and
+reviewed runtime package have been installed and qualified. Do not retry the old
+execution, approve another attempt, or return a workspace before output retention.
+
+Gateway coding streams now have a bounded 120-second request maximum, also capped
+by the original wall/monotonic job deadline. An owner may retain a shorter limit.
+This addresses slow individual coding responses; stream failure still fails closed
+and never grants an automatic retry.

@@ -49,7 +49,7 @@ class Config:
     cli_version:str=CLI_VERSION
     max_request_bytes:int=1024*1024
     max_response_bytes:int=8*1024*1024
-    max_request_seconds:int=30
+    max_request_seconds:int=120
     max_concurrent:int=4
     audit_root:Path|None=None
 
@@ -67,7 +67,7 @@ class Config:
             if self.audit_root==self.registry_path or self.audit_root.is_relative_to(self.registry_path) or self.auth_path.is_relative_to(self.audit_root):
                 raise ValueError('separate gateway audit authority required')
         if self.auth_path==self.registry_path or self.auth_path.is_relative_to(self.registry_path):raise ValueError('provider auth must stay outside capability registry')
-        for name,maximum in [('max_request_bytes',1024*1024),('max_response_bytes',8*1024*1024),('max_request_seconds',30),('max_concurrent',4)]:
+        for name,maximum in [('max_request_bytes',1024*1024),('max_response_bytes',8*1024*1024),('max_request_seconds',120),('max_concurrent',4)]:
             if type(getattr(self,name))!=int or not 0<getattr(self,name)<=maximum:raise ValueError('bounded gateway limits required')
 
     def mapping(self):return asdict(self)

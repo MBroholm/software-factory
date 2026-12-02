@@ -70,7 +70,7 @@ def main():
     subprocess.run(['git','-c','core.hooksPath=/dev/null','init','--bare',str(root/'runner-state/candidates')],check=True,capture_output=True,timeout=10,
         env={'PATH':os.defpath,'HOME':str(root),'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null'})
     paths.update(ledger='/var/lib/factory-runner/ledger.sqlite3',policy='/run/factory/policy.json')
-    limits={'cpu':1.0,'memory_mb':512,'pids':128,'scratch_bytes':16*1024*1024,'output_bytes':8*1024*1024,'stage_timeout':600}
+    limits={'cpu':1.0,'memory_mb':512,'pids':128,'scratch_bytes':16*1024*1024,'output_bytes':32*1024*1024,'stage_timeout':600}
     suites=[]
     for id,start,count in [('trusted-product-contract','/opt/factory/product-checks',12),('product-unit-tests','product/tests',6)]:
         suites.append({'id':id,'argv':['/usr/local/bin/python','-I','-B','/opt/factory/harness.py','--start-directory',start,'--report','/output/results.json'],

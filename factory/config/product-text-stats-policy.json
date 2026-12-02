@@ -7,7 +7,7 @@
   "limits": {
     "cpu": 1.0,
     "memory_mb": 512,
-    "output_bytes": 8388608,
+    "output_bytes": 33554432,
     "pids": 128,
     "scratch_bytes": 16777216,
     "stage_timeout": 600

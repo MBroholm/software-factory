@@ -258,6 +258,11 @@ class StageExecution:
         original_deadline=state['deadline']
         deadline=min(deadline,original_deadline-10)
         if cancelled() or deadline<=self.client.clock():raise ValueError('stage cancelled or expired before dispatch')
+        # Output snapshots contain the complete task tree, including unchanged
+        # source. Reject an impossible budget before registration or a model call.
+        output_limit=self.policy.data['limits']['output_bytes']
+        if task_receipt['byte_count']>=output_limit:
+            raise ValueError('complete task snapshot exceeds output budget; review policy before dispatch')
         generation=self.ledger.slot()['generation'];job=str(uuid.uuid4());artifact=str(uuid.uuid4())
         # The trusted executor consumes context.json from the accepted bundle and
         # checks this hash before mounting only task/ as the payload workspace.
