@@ -2434,3 +2434,19 @@ quiescent proven-stopped executor and unchanged reviewed main. The runner remain
 paused and all four workflows inactive. The owner-run --apply step is intentionally
 not performed by the agent. Gemini refinement, first Ideas-stage issue, explicit
 initial coding approval and the actual product task remain pending.
+
+### First operational refinement poll: pristine UI row initialization mismatch
+
+Owner activated only Refine and created Ideas issue #23. Execution 1 stopped at
+Validate entry, before guard acquisition or any remote operation. Issue #23 stayed
+Ideas with no comments; busy stayed false. Readback confirmed the initial UI's
+blank execution_id/started_at cells were null, whereas the reviewed strict guard
+requires strings. Earlier setup validation had incorrectly accepted those nulls.
+
+Corrected setup documentation to use literal setup strings for these two fields
+only on the pristine never-acquired row. The real guard code was exercised in a
+regression: nulls fail, setup strings pass, and acquisition replaces both with the
+real execution ID/ISO timestamp before remote work. Updated owner setup/preflight
+commands to reject null context fields early. No workflow code/JSON was changed,
+no guard was reset and no n8n row was written by the agent. Owner initialization
+of the two unused fields remains the next step; do not retry failed execution 1.

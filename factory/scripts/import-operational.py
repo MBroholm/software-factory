@@ -30,9 +30,9 @@ def main():
     if not state['paused'] or state['slot']['attempt_id'] or state['slot']['hold_reason']:raise ValueError('Paused empty unheld runner required')
     id=v['control_table_id']
     if not id.isalnum():raise ValueError('Valid control table ID required')
-    code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:db.prepare('SELECT id,name,active,activeVersionId FROM workflow_entity').all(),table:db.prepare('SELECT id,projectId FROM data_table WHERE id=?').get('"+id+"'),rows:db.prepare('SELECT key,busy FROM data_table_user_"+id+"').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));db.close();"
+    code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:db.prepare('SELECT id,name,active,activeVersionId FROM workflow_entity').all(),table:db.prepare('SELECT id,projectId FROM data_table WHERE id=?').get('"+id+"'),rows:db.prepare('SELECT key,busy,execution_id,started_at FROM data_table_user_"+id+"').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));db.close();"
     current=json.loads(run([*C,'exec','-T','n8n','node','-e',code]).stdout)
-    if current['writers'] or len(current['rows'])!=1 or current['rows'][0]!={'key':'global','busy':0}:
+    if current['writers'] or len(current['rows'])!=1 or current['rows'][0]['key']!='global' or current['rows'][0]['busy']!=0 or not all(isinstance(current['rows'][0][k],str) for k in ('execution_id','started_at')):
         raise ValueError('No active executions and one free global guard required')
     if len(current['workflows'])!=4 or any(w['active'] or w['activeVersionId'] for w in current['workflows']):
         raise ValueError('Exactly four inactive unpublished owner-imported workflows required')

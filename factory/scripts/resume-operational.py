@@ -26,9 +26,9 @@ def main():
     current=json.loads(run([*cli,'inspect','--config','/run/factory/runner.toml']).stdout)
     if not current['paused'] or current['slot']['attempt_id'] or current['slot']['hold_reason']:raise ValueError('Paused empty unheld runner required')
     table=v['control_table_id'];assert table.isalnum()
-    code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:db.prepare('SELECT id,name,active,activeVersionId,nodes,connections,settings FROM workflow_entity').all(),rows:db.prepare('SELECT key,busy FROM data_table_user_"+table+"').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));db.close();"
+    code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:db.prepare('SELECT id,name,active,activeVersionId,nodes,connections,settings FROM workflow_entity').all(),rows:db.prepare('SELECT key,busy,execution_id,started_at FROM data_table_user_"+table+"').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));db.close();"
     meta=json.loads(run([*C,'exec','-T','n8n','node','-e',code]).stdout)
-    if meta['writers'] or meta['rows']!=[{'key':'global','busy':0}] or len(meta['workflows'])!=4:raise ValueError('Four inactive workflows, no writers and one free guard required')
+    if meta['writers'] or (len(meta['rows'])!=1 or meta['rows'][0]['key']!='global' or meta['rows'][0]['busy']!=0 or not all(isinstance(meta['rows'][0][k],str) for k in ('execution_id','started_at'))) or len(meta['workflows'])!=4:raise ValueError('Four inactive workflows, no writers and one free guard required')
     for kind in ('refine','reserve','collect','track'):
         expected=json.loads((REPO/'factory/local/mapped/advanced/operational'/(kind+'.json')).read_bytes())
         matches=[w for w in meta['workflows'] if w['name']==expected['name'] and w['id']==v['workflow_ids'][kind]]

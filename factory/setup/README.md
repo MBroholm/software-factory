@@ -9,13 +9,19 @@ failure hold as part of setup. Duplicate rows block the workflows.
 
 For a new table, add these five user columns and exactly one initial row:
 
+Use the literal text `setup` for the two unused context fields in the initial
+UI-created row. n8n stores blank cells as null, which the strict guard rejects.
+The first successful acquisition replaces both setup values with the real
+execution ID and ISO timestamp before any remote work. This applies only to a
+pristine, never-acquired row; do not overwrite diagnostic context on used rows.
+
 | Column | Required type | Initial value |
 |---|---|---|
 | `key` | String | `global` |
 | `busy` | Boolean | `false` |
-| `execution_id` | String | Empty string |
+| `execution_id` | String | `setup` |
 | `issue_number` | Number | `null` |
-| `started_at` | String | Empty string |
+| `started_at` | String | `setup` |
 
 The owner tried CSV import and found no option to specify column types. CSV setup was
 removed because the workflow requires a Boolean and a nullable Number, as well as String
@@ -29,9 +35,9 @@ its JSON output. The five user fields must be:
 {
   "key": "global",
   "busy": false,
-  "execution_id": "",
+  "execution_id": "setup",
   "issue_number": null,
-  "started_at": ""
+  "started_at": "setup"
 }
 ```
 

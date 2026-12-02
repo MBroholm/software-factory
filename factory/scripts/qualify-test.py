@@ -24,10 +24,10 @@ subprocess.run([sys.executable,'factory/scripts/'+helper,'status'],check=True,st
 if operational:
  assert v['repository']=='MBroholm/software-factory' and v['operational_imported'] is True,'Owner-reviewed manual import required'
  table=v['control_table_id'];assert table.isalnum()
- code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:db.prepare('SELECT id,active,activeVersionId FROM workflow_entity').all(),rows:db.prepare('SELECT key,busy FROM data_table_user_"+table+"').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));db.close();"
+ code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:db.prepare('SELECT id,active,activeVersionId FROM workflow_entity').all(),rows:db.prepare('SELECT key,busy,execution_id,started_at FROM data_table_user_"+table+"').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));db.close();"
  meta=json.loads(call([*C,'exec','-T','n8n','node','-e',code]))
  assert {w['id'] for w in meta['workflows']}==set(v['workflow_ids'].values()) and all(not w['active'] and not w['activeVersionId'] for w in meta['workflows']),'All reviewed operational workflows must remain inactive'
- assert not meta['writers'] and meta['rows']==[{'key':'global','busy':0}],'No active writers and a free guard required'
+ assert not meta['writers'] and (len(meta['rows'])==1 and meta['rows'][0]['key']=='global' and meta['rows'][0]['busy']==0 and all(isinstance(meta['rows'][0][k],str) for k in ('execution_id','started_at'))),'No active writers and a free guard required'
 else:
  key=Path('factory/local/advanced-test/n8n-api-key').read_text().strip()
  def api(path):

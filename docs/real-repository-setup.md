@@ -172,3 +172,9 @@ A changed repository main requires regenerating/reviewing the product verifier
 baseline/policy before resume. After successful owner resume, activate only Refine
 for the first Ideas-stage specification test. Owner review/initial approval must
 still happen before Reserve may start coding.
+
+For the initial `factory_control` UI row, set `execution_id` and `started_at`
+to the literal string `setup`, with busy=false and issue_number empty. Blank UI
+cells become null and fail the strict guard. Acquisition replaces both setup
+strings before remote work. Never use this initialization to erase used/held
+execution context. See [the table schema](../factory/setup/README.md).

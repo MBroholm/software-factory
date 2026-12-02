@@ -40,9 +40,9 @@ def main():
     state=json.loads(run([*C,'exec','-T','runner','python','-m','factory_runner','--advanced','inspect','--config','/run/factory/runner.toml']))
     if not state['paused'] or state['slot']['attempt_id'] or state['slot']['hold_reason']:raise ValueError('Paused empty unheld runner required')
     table=v['control_table_id'];assert table.isalnum()
-    code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({active:db.prepare('SELECT id FROM workflow_entity WHERE active=1 OR activeVersionId IS NOT NULL').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all(),rows:db.prepare('SELECT key,busy FROM data_table_user_"+table+"').all()}));db.close();"
+    code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({active:db.prepare('SELECT id FROM workflow_entity WHERE active=1 OR activeVersionId IS NOT NULL').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all(),rows:db.prepare('SELECT key,busy,execution_id,started_at FROM data_table_user_"+table+"').all()}));db.close();"
     meta=json.loads(run([*C,'exec','-T','n8n','node','-e',code]))
-    if meta['active'] or meta['writers'] or meta['rows']!=[{'key':'global','busy':0}]:raise ValueError('Inactive workflows and free singleton guard required')
+    if meta['active'] or meta['writers'] or (len(meta['rows'])!=1 or meta['rows'][0]['key']!='global' or meta['rows'][0]['busy']!=0 or not all(isinstance(meta['rows'][0][k],str) for k in ('execution_id','started_at'))):raise ValueError('Inactive workflows and free singleton guard required')
     with sqlite3.connect((root/'executor-state/registry.sqlite3').as_uri()+'?mode=ro',uri=True) as db:
         if db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0]:raise ValueError('Fresh unstarted executor required for pool binding')
     image=a.executor_image
