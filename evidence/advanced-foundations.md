@@ -2378,3 +2378,15 @@ all four source generators match and whitespace checks pass. No workflow was
 imported or activated and the operational runner remains paused/non-admitting.
 Preparing the versioned implementation review PR before requesting manual
 operational import, as required by factory/AGENTS.md and Constitution I.
+
+Owner imported the four operational workflows in the editor, all inactive and
+unpublished with a free guard. Readback found node ID/layout regeneration and
+omitted default-valued parameters, plus missing workflow-level timezone and
+execution-saving settings. Connections and credential references matched, but
+this is not accepted as exact operational import. No imported workflow was run.
+Prepared a checked owner-run exact CLI import package with existing workflow IDs
+as its only artifact delta. The wrapper validates reviewed source/mapped hashes,
+correct project, rootless identity, paused empty slot, no active executions and
+inactive workflow state. Its read-only dry run passed; --apply remains the owner
+manual import step required by policy. No n8n DB write, import or activation was
+performed by the agent while preparing this repair.

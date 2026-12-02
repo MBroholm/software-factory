@@ -113,3 +113,27 @@ owner quota provisioning and native qualification remain required before coding.
 Owner review/manual matching workflow import and explicit task approval remain
 required. Do not copy isolated-test receipts, history or control tables into this
 operational deployment.
+
+### Preserve the reviewed settings during manual import
+
+The installed n8n editor may paste nodes/connections while generating new node
+IDs, moving their layout, omitting default parameters and leaving workflow-level
+timezone/execution-saving settings at the new-workflow defaults. That canvas
+import is not an exact readback of the mapped package. Keep it inactive.
+
+For the four existing inactive owner imports, use the owner-run CLI wrapper after
+reviewing the matching workflow revision in its PR:
+
+```sh
+python3 factory/scripts/import-operational.py --reviewed-commit 73059ec
+python3 factory/scripts/import-operational.py --apply --reviewed-commit 73059ec
+```
+
+The first command prepares/checks the local package without changing n8n. The
+second is the owner's manual import action: it verifies the reviewed source and
+mapped hashes, preserves existing workflow IDs, invokes n8n's own import CLI in
+the correct project with activation disabled, and restarts only n8n to refresh
+its saved metadata. It requires a paused empty unheld runner, a free singleton
+guard, no active executions and exactly four inactive unpublished workflows.
+It does not reset a guard, replace credentials, publish workflows or approve work.
+Verify saved nodes/connections/settings again after this command before proceeding.
