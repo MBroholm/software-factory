@@ -2497,3 +2497,17 @@ All 13 broker policy tests pass, including dry-run preservation, fresh entry
 following owner recovery, retired guard refusal and unsafe-recovery refusals.
 Live preflight correctly refuses while Refine remains active. Owner review,
 deactivation and explicit apply remain pending; no lease was retired by the agent.
+
+### First real-repository automated refinement completed
+
+After explicit owner lease recovery and fresh scheduling, issue #23 received one
+Gemini refinement comment (2026-12-02T14:36:47Z) and reached Ready for approval.
+Its source digest remains 9665ee0f8950e006ffd6bf9aa2cc4b03156f2f98c368c9711f87145c3b2b4418;
+reported usage was 1,059 prompt and 377 candidate tokens. No owner questions were
+produced. Subsequent execution 32 completed an ordinary no-work poll, released
+the control row and confirmed idle. Readback shows busy=false and no issue held.
+Operational runner preflight returned ok=true for the qualified package
+00e98054e754f922ee4c76439f35963dcf7dcafceb9125ebaf35eae895bbb115.
+Only Refine is active. Reserve, Collect and Track remain inactive. Real-repository
+automated refinement has now passed; initial owner coding approval, coding,
+independent product verification and product PR acceptance remain pending.
