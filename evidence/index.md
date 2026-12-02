@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Current Fedora Compose MVP:** see [advanced foundations](advanced-foundations.md)
+for the isolated issue #6 / PR #7 coding, independent verification, owner merge,
+paused tracking, quota reuse and qualified-readiness checks. Specification capture
+is manual; real-repository operational adoption remains pending. These isolated
+checks do not add to the historical genuine-run tally below.
+
 **Current tally: five of five genuine runs.** Two Basic A runs and three operational Basic B runs are linked below.
 
 **Historical 2026-11-26 snapshot: two genuine issue/PR-linked tasks demonstrated.** US1–US4 implementation and

@@ -1,0 +1,29 @@
+# Add only on factory-isolated with project factory-advanced-test. This creates
+# fresh test n8n data, never reuses or imports operational workflows/credentials.
+name: ${FACTORY_TEST_PROJECT:-factory-advanced-test}
+services:
+  n8n:
+    healthcheck: &test-health
+      interval: 1s
+      timeout: 3s
+      retries: 20
+      start_period: 1s
+    ports: !override ["127.0.0.1:5680:5678"]
+    environment:
+      N8N_EDITOR_BASE_URL: http://localhost:5680
+    labels: &test-labels
+      factory.target: isolated-test
+      factory.project: ${FACTORY_TEST_PROJECT:-factory-advanced-test}
+  runner:
+    healthcheck: *test-health
+    labels: *test-labels
+  executor:
+    healthcheck: *test-health
+    labels: *test-labels
+  model-gateway:
+    healthcheck: *test-health
+    labels: *test-labels
+volumes:
+  n8n_data:
+    name: ${FACTORY_TEST_N8N_VOLUME:-factory-advanced-test-n8n}
+    external: false

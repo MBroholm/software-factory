@@ -1,5 +1,17 @@
 # Workflow documentation
 
+## Current deployment documentation
+
+The current Fedora Compose coding MVP is documented in `README.md` (this
+directory), `../docs/architecture.md` and `../docs/real-repository-setup.md`.
+It uses runner-only GitHub custody, executor-only Engine authority and gateway-only
+ChatGPT sign-in. Its validated three-workflow deployment uses manual specification
+capture; do not describe automated refinement or real-repository adoption as passed.
+Host/systemd and backup runbooks are historical. Factory backup/restore and
+retired-state migration are removed; normal persistence and completed history remain.
+Keep current instructions separate from historical evidence and preserve the
+owner approval/manual operational import/activation/merge gates below.
+
 When implementing or changing n8n workflows in this directory:
 
 - Give every operational node a concise, plain-language `notes` explanation of its purpose.

@@ -48,18 +48,18 @@ The owner can authorize coding work without giving the agent access to host file
 
 ### User Story 3 - Operate and recover the containerized factory (Priority: P2)
 
-The owner can start and stop n8n and the containerized runner through Docker Compose, retain task history, and safely transition from the existing runner installation.
+The owner can start and stop n8n and the containerized runner through Docker Compose, retain task history, and recover the new deployment safely. The retired server installation has no retained state to import.
 
 **Why this priority**: A common lifecycle reduces host-specific setup and makes the advanced factory reproducible while retaining recovery controls.
 
-**Independent Test**: On a designated isolated host with documented prerequisites, start the factory, run a task, stop it during work, restart it, and verify exclusive ownership, retained history, and controlled recovery. Rehearse migration and rollback with representative existing state.
+**Independent Test**: On a designated isolated host with documented prerequisites, start the factory, run a task, stop it during work, restart it, and verify exclusive ownership, retained history, and controlled recovery. Verify retained current-format state and refusal of missing or rewound history.
 
 **Acceptance Scenarios**:
 
 1. **Given** a prepared host and private owner configuration, **When** the owner follows the documented Compose startup procedure, **Then** n8n and the containerized runner become available and accept work only after their readiness and isolation checks pass, without requiring the old host runner service.
 2. **Given** an active task, **When** the factory is stopped or unexpectedly interrupted and restarted, **Then** task and effect history survive, no duplicate attempt starts, and uncertain processes or writes remain held until reconciled.
 3. **Given** ordinary shutdown, **When** the owner takes the factory down, **Then** managed agent and verification processes stop within documented bounds and persistent history and credentials remain recoverable. Shutdown does not delete data.
-4. **Given** representative existing configuration, work and attempt history, **When** the owner rehearses migration or rollback, **Then** records remain traceable, only one runner owns the slot, and incompatible or uncertain state prevents task acceptance.
+4. **Given** a fresh Compose deployment with completed task history, **When** its services stop and restart, **Then** records remain traceable, only one runner owns the slot, and missing or rewound history cannot silently authorize duplicate work. Factory backup/restore is out of scope.
 
 ### Edge Cases
 
@@ -89,9 +89,9 @@ The owner can start and stop n8n and the containerized runner through Docker Com
 - **FR-011**: Trusted preparation MUST supply approved task inputs and required dependencies before restricted execution. Missing inputs MUST produce a visible question or failure without silently broadening the agent's access.
 - **FR-012**: The runner MUST be containerized and managed alongside n8n through documented Docker Compose startup and shutdown procedures. Required host preparation and private configuration MUST be explicit. Task acceptance MUST depend on verified readiness and isolation; routine operation MUST NOT depend on the previous host runner service.
 - **FR-013**: Task attempts, approval lineage, question/answer history, effect receipts, verification evidence, and retained work MUST survive ordinary shutdown and restart. Cancellation, deadlines, stopped-process proof, single-slot execution, and fail-stop recovery MUST remain enforced for agent and verification executions.
-- **FR-014**: The owner MUST have documented, rehearsed migration and rollback procedures using representative existing configuration and history. They MUST prevent simultaneous old/new runner ownership, preserve n8n data and encryption continuity, retain records, and leave uncertain or incompatible state paused.
+- **FR-014**: The owner MUST have documented startup and recovery procedures for a fresh Compose deployment. Ordinary persistence MUST preserve current and completed task history and exclusive ownership across restarts, refuse incompatible or rewound state, and leave uncertain state paused. Factory backup/restore and automatic schema snapshots are out of scope. Importing retired host/systemd state, converting old worktrees, legacy export and copied old n8n credential/encryption migration are out of scope.
 - **FR-015**: Existing owner-authorship eligibility, initial approval, unchanged-scope continuation, renewed approval for expanded scope, issue-specific branches, linked PRs, owner merge authority, and manual operational adoption of reviewed workflow JSON MUST be preserved. Container startup MUST NOT bypass owner review or automatically adopt changed operational workflows.
-- **FR-016**: Documentation, architecture, component permissions, and evidence MUST describe the advanced boundaries and lifecycle. Validation MUST cover positive work, verification failures, changed-test warnings, denied access, cancellation, restart, and migration; identify tested revision and environment; and distinguish isolated tests, genuine runs, and pending owner adoption.
+- **FR-016**: Documentation, architecture, component permissions, and evidence MUST describe the advanced boundaries and lifecycle. Validation MUST cover positive work, verification failures, changed-test warnings, denied access, cancellation, restart, and current-state recovery; identify tested revision and environment; and distinguish isolated tests, genuine runs, and pending owner adoption.
 
 ### Key Entities
 
@@ -99,7 +99,7 @@ The owner can start and stop n8n and the containerized runner through Docker Com
 - **Verification record**: Runner-owned evidence linked to an attempt and exact delivered source, including actual checks, outcomes, environment, and incomplete criteria.
 - **Change baseline**: Recorded source identity used to establish task changes and identify pre-existing tests and protected automation paths.
 - **Execution boundary**: The task's permitted files, model access, resource limits, and forbidden credentials and services, applying to agent or verification execution.
-- **Factory lifecycle record**: Configuration identity, persistent task/effect history, stopped-state evidence, and migration or rollback observations needed for safe operation.
+- **Factory lifecycle record**: Configuration identity, persistent task/effect history, stopped-state evidence, and restart/reconciliation observations needed for safe operation.
 
 ## Success Criteria *(mandatory)*
 
@@ -110,7 +110,7 @@ The owner can start and stop n8n and the containerized runner through Docker Com
 - **SC-003**: For every acceptance PR modifying, deleting, or renaming an existing test or changing repository automation, its issue receives Flagged and the PR contains the warning, while the issue retains its correct task state.
 - **SC-004**: All designated forbidden file, credential, privilege, and network probes fail for agent and untrusted test executions, while an allowed model interaction and a valid task completion succeed.
 - **SC-005**: The owner completes documented startup, shutdown, and restart on an isolated prepared host without the previous host runner service; all retained attempt/effect records remain traceable and zero duplicate workers or publications occur across the interruption scenarios.
-- **SC-006**: Migration and rollback rehearsals preserve all representative records and exclusive task ownership; every uncertain state remains paused with a documented recovery action.
+- **SC-006**: Ordinary stop/start preserves current and completed task/effect history and exclusive ownership, refuses missing or rewound state, and leaves uncertain state paused with a documented reconciliation action. No factory backup/restore acceptance is required.
 - **SC-007**: The owner can trace one genuine advanced task from approval through isolated execution, independent verification, PR review, and recorded outcome, with revision, environment, failures, and interventions retained. Operational evidence is recorded only after the required owner adoption gates.
 
 ## Assumptions
@@ -120,5 +120,9 @@ The owner can start and stop n8n and the containerized runner through Docker Com
 - The existing coding agent and approved model remain the starting point. Provider selection, additional models, memory, MCP tools, AI review, automatic QA feedback, metrics, and concurrent builds are outside this feature.
 - The model is an explicitly allowed external data recipient. Isolation prevents other destinations; it does not make task data sent to the approved model private from that provider.
 - One task runs at a time. The existing maximum 30-minute attempt lifetime remains; planning defines bounded verification and cleanup within the retained deadline and recovery guarantees.
-- Existing work and history are migration inputs, not disposable setup data. Destructive data removal is separate from ordinary shutdown.
+- The previous server deployment was removed and its backup was intentionally discarded. Start fresh; no old code, worktrees, task state or n8n data must be migrated. Preserve historical repository evidence as an archive. State created by the new deployment must survive ordinary shutdown.
 - Versioned implementation and isolated acceptance checks precede operational adoption. Owner provisioning, credential changes, matching manual workflow import, activation, and merge retain their existing review boundaries.
+
+## Owner scope correction
+
+The owner explicitly removed legacy migration and compatibility work from the active scope. Existing historical artifacts remain archived; they are not deployment inputs or acceptance prerequisites. Focus implementation on fresh Compose startup, ChatGPT sign-in, GPT-6.1-Sol at low effort, bounded execution, restart/recovery and one complete approved task.

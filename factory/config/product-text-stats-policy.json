@@ -1,0 +1,67 @@
+{
+  "agent_image": "docker.io/library/factory-agent@sha256:fe0e391f24834887140b016c024fc31a74826b452e95fba95e3e5ab0d609bfd7",
+  "excluded_paths": [],
+  "existing_test_paths": [
+    "product/tests/**"
+  ],
+  "limits": {
+    "cpu": 1.0,
+    "memory_mb": 512,
+    "output_bytes": 8388608,
+    "pids": 128,
+    "scratch_bytes": 16777216,
+    "stage_timeout": 600
+  },
+  "policy_id": "product-text-stats-v1",
+  "qualifying_paths": [
+    "product/**"
+  ],
+  "repository": "MBroholm/software-factory",
+  "reviewed_revision": "53ba9d0a2512767b0482b3b1aa2e895e8033df53",
+  "suites": [
+    {
+      "adapter": "unittest-json",
+      "allowed_skipped_tests": [],
+      "argv": [
+        "/usr/local/bin/python",
+        "-I",
+        "-B",
+        "/opt/factory/harness.py",
+        "--start-directory",
+        "/opt/factory/product-checks",
+        "--report",
+        "/output/results.json"
+      ],
+      "cwd": ".",
+      "environment": {},
+      "id": "trusted-product-contract",
+      "image": "factory-verifier@sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
+      "minimum_tests": 12,
+      "offline_prerequisites": [],
+      "timeout": 120
+    },
+    {
+      "adapter": "unittest-json",
+      "allowed_skipped_tests": [],
+      "argv": [
+        "/usr/local/bin/python",
+        "-I",
+        "-B",
+        "/opt/factory/harness.py",
+        "--start-directory",
+        "product/tests",
+        "--report",
+        "/output/results.json"
+      ],
+      "cwd": ".",
+      "environment": {},
+      "id": "product-unit-tests",
+      "image": "factory-verifier@sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
+      "minimum_tests": 6,
+      "offline_prerequisites": [],
+      "timeout": 120
+    }
+  ],
+  "target_kind": "operational",
+  "version": 1
+}

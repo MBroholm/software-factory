@@ -10,9 +10,22 @@ Private authenticated API, inaccessible from n8n, agent, tests and gateway. Use 
 | `POST /v1/jobs/{job_uuid}/start` | Registered immutable configuration hash. One launch claim only. Duplicate exact request returns current state; altered content conflicts. Persist intent before Engine create/start; lost acknowledgement is unknown. |
 | `GET /v1/jobs/{job_uuid}` | Identity, configuration/inspection hashes, state, bounded sanitized result summary, stopped receipt when proven, and immutable output artifact ID only after stopped proof and snapshot validation. A missing/foreign container is unknown unless a prior durable terminal receipt proves the exact job stopped. |
 | `POST /v1/jobs/{job_uuid}/stop` | Exact immutable identity and cancellation/deadline/owner reason. Stops all job descendants, never removes receipt/state. Idempotent observation of an already stopped exact job is allowed. |
+| `POST /v1/jobs/{job_uuid}/acknowledge-output` | Exact execution, immutable output artifact ID and bundle SHA-256 after runner download/validation. Require a proven stopped, currently non-running exact container, retired model capability and validated immutable output. Archive protected receipt files and return only the original quota subvolume, retaining inode/quota identity. Never remove registry/artifact history or follow task symlinks. Repeated acknowledgement cannot clear a reused workspace. Partial cleanup stays unavailable for manual reconciliation. |
 | `GET /v1/health` | Daemon/session identity, isolation-policy/image/limit readiness and reconciliation state. Process liveness is distinct from admission readiness. |
 
 A malicious runner client cannot select unrelated mounts or daemon resources through these fields. The executor itself remains trusted and holds powerful daemon authority; review its source/configuration as control-plane code. Persist registrations before external Engine effects and reconcile exact labels/container IDs before any replacement. Never restart an execution container or adopt an unrelated container merely sharing a name.
+
+Native proof collection and sealing retain their five-minute freshness window.
+An explicit owner-side `--qualify-readiness` command may accept the complete,
+fresh, confirmed collection while ordinary admission is disabled and the entire
+deployment is stopped/reconciled. This qualification binds the original evidence
+hash to the exact package, boot, daemon/session, gateway and authority-directory
+identities; it does not change observation timestamps or activate admission.
+It remains valid for that unchanged package and boot. Each admission still checks
+live daemon/gateway identity; each job enforces reviewed profiles, kernel quota
+denial and fixed network/capability rules. Package/configuration/boot/session or
+collection changes require new qualification; expired unqualified evidence is
+always refused. No HTTP caller can create or refresh a qualification.
 
 ## Runner ↔ executor artifact transfer
 

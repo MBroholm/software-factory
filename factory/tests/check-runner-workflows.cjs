@@ -19,7 +19,7 @@ function setup(){
 }
 let execution=0;const nativeSets=new Map();
 function run(kind,w,fault=null){
- const graph=JSON.parse(fs.readFileSync(`factory/workflows/${kind}.json`)),nodes=new Map(graph.nodes.map(n=>[n.name,n])),outputs=new Map();
+ const graph=require('./advanced/fake-broker.cjs').legacyGraph(JSON.parse(fs.readFileSync(`factory/workflows/${kind}.json`))),nodes=new Map(graph.nodes.map(n=>[n.name,n])),outputs=new Map();
  let name='Manual isolated test',input=[{json:{}}],error=null,previous=null;const runData={};const exec='graph-'+(++execution),trace=[];
  const env=()=>({$json:input[0]?.json,$input:{first:()=>input[0],all:()=>input},$execution:{id:exec},$:ref=>({first:()=>outputs.get(ref)?.[0],all:()=>outputs.get(ref)??[]})});
  const evaluate=v=>typeof v==='string'&&v.startsWith('={{')?vm.runInNewContext('('+v.slice(3,-2).trim()+')',env()):v;
@@ -47,7 +47,7 @@ function run(kind,w,fault=null){
     for(const r of selected)for(const [k,v]of Object.entries(p.columns.value))r[k]=evaluate(v);
    }result=selected.length?selected.map(r=>({json:clone(r)})):[{json:{}}];
   }else if(n.type.endsWith('.httpRequest')){
-   const url=evaluate(p.url),body=p.sendBody?evaluate(p.jsonBody):null,method=p.method;
+   const {url,body,method}=require('./advanced/fake-broker.cjs').decode(evaluate(p.url),p.method,p.sendBody?evaluate(p.jsonBody):null);
    w.calls.push({name,method,url,body});let response;
    if(url.startsWith('http://RUNNER_PRIVATE_HOST'))response=w.runner({method,path:new URL(url).pathname,body});
    else{

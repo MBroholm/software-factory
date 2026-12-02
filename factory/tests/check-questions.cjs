@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const fixture=require('./check-attempt-protocol.cjs');
 const source=fs.readFileSync('factory/scripts/refinement-runtime.cjs','utf8');
 const runtime=source.split('module.exports =')[0]+['reservation-runtime','attempt-protocol','collection-runtime','question-runtime'].map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\n');
-const f=vm.runInNewContext(`(()=>{${runtime}\nreturn {questionBody,questionPlan,answerPlan,continuationPayload,selectBuildCandidate,factoryComment,initialPayload,analyze,validateContinuationComments};})()`);
+const f=vm.runInNewContext(`(()=>{${runtime}\nreturn {questionBody,questionPlan,answerPlan,continuationPayload,selectBuildCandidate,factoryComment,initialPayload,analyze,validateContinuationComments,retryPayload,attemptMetadata};})()`);
 const clone=x=>JSON.parse(JSON.stringify(x)),p=fixture.input.payload,id=fixture.input.id;
 const a={id,payload:p,status:'released',cancellation:null,effects:[],result:{id:id+'-result',attempt:id,outcome:'question',question:{text:'Which format?',context:'Choose approved format.'},stopped_proof:{cgroup_empty:true},manifest:{task:{repository:p.repository,issue_number:23},predecessor:null,branch:p.branch,base_sha:p.base_sha,head_sha:'b'.repeat(40),status_hash:'c'.repeat(64),patch_hash:'d'.repeat(64),artifacts:['/private/retained']}}};
 const question={id:80,user:{id:202449424},body:f.questionBody(a),created_at:'2026-11-27T11:00:00Z',updated_at:'2026-11-27T11:00:00Z'};

@@ -6,7 +6,7 @@ const root = path.resolve(__dirname,'../..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const file = path.join(root,'factory/workflows/refine.json');
 const workflow = JSON.parse(fs.readFileSync(file,'utf8'));
-const runtime = ['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime'].map(n=>read('factory/scripts/'+n+'.cjs').split('module.exports =')[0]).join('\n');
+const runtime = ['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime','advanced-publication-runtime'].map(n=>read('factory/scripts/'+n+'.cjs').split('module.exports =')[0]).join('\n');
 const prompt = read('factory/prompts/refinement.md'), template = read('factory/templates/task.md');
 const schema = JSON.parse(read('factory/templates/refinement.schema.json'));
 const artifacts = {prompt_sha256:hash(prompt),template_sha256:hash(template),runtime_sha256:hash(runtime),schema_sha256:hash(JSON.stringify(schema))};
@@ -119,11 +119,11 @@ gate('Question revision',"$json.question_mode === true || $('Plan revision').fir
 http('Read question registry','http://RUNNER_PRIVATE_HOST:8787/v1/questions',{runner:true});
 http('Read Waiting issue',`={{ ${issueURL} }}`);
 http('Read Waiting comments',`={{ ${issueURL} + '/comments' }}`,{paginated:true});
-code('Plan owner answer',`demand($('Read question registry').first().json.statusCode===200 && $('Read Waiting issue').first().json.statusCode===200,'Question reads failed');const registry=${body('Read question registry')};demand(Array.isArray(registry),'Invalid question registry');const prior=registry.filter(a=>a.payload.issue_number===${plan}.issue.number && a.status==='released' && !a.question.consumed_by_attempt);demand(prior.length===1,'Missing/ambiguous released question');const decision=answerPlan(${body('Read Waiting issue')},${values('Read Waiting comments')},prior[0]);return [{json:{...decision,predecessor:prior[0].id}}];`);
+code('Plan owner answer',`demand($('Read question registry').first().json.statusCode===200 && $('Read Waiting issue').first().json.statusCode===200,'Question reads failed');const registry=${body('Read question registry')};demand(Array.isArray(registry),'Invalid question registry');const prior=registry.filter(a=>a.payload.issue_number===${plan}.issue.number && a.status==='released' && !a.question.consumed_by_attempt);demand(prior.length===1,'Missing/ambiguous released question');const decision=answerPlan(${body('Read Waiting issue')},${values('Read Waiting comments')},prior[0]);return [{json:{...decision,predecessor:prior[0].id,protocol_version:prior[0].payload.contract_version}}];`);
 gate('Have scoped answer',"$json.action === 'claim_answer'");
 gate('Changed answer scope',"$json.action === 'refine_changed_scope'");
 code('Report unanswered question',`const p=$('Plan owner answer').first().json;return [{json:{acknowledged:true,outcome:'no_work',issue_number:p.issue_number,question_decision:p.action,message:p.message??'Waiting for one matching owner answer.'}}];`);
-const answerPlanRef="$('Plan owner answer').first().json",answerURL=`'http://RUNNER_PRIVATE_HOST:8787/v1/attempts/' + ${answerPlanRef}.predecessor`;
+const answerPlanRef="$('Plan owner answer').first().json",answerURL=`'http://RUNNER_PRIVATE_HOST:8787/v1/attempts/'.replace('/v1/attempts/', ${answerPlanRef}.protocol_version === 2 ? '/v2/attempts/' : '/v1/attempts/') + ${answerPlanRef}.predecessor`;
 http('Persist scoped answer',`={{ ${answerURL} + '/answer' }}`,{runner:true,method:'PUT',body:`={{ ${answerPlanRef}.claim }}`});
 code('Verify answer claim',`const r=$input.first().json;demand(r.statusCode===200 && sortedJSON(r.body)===sortedJSON(${answerPlanRef}.claim),'Answer claim unconfirmed');return [{json:r.body}];`);
 http('Recheck answered issue',`={{ ${issueURL} }}`);
@@ -196,6 +196,7 @@ for (const node of workflow.nodes) {
 }
 workflow.nodes.find(n=>n.name==='Review and isolated testing only').position = [-480,-440];
 workflow.meta={basicA:{scope:'US1 T010-T014',prompt_version:'v3',template_version:'v1',...artifacts}};
+require('./broker-workflows.cjs').brokerize(workflow,'refine');
 const serialized=JSON.stringify(workflow,null,2)+'\n';
 if (process.argv.includes('--check')) {
   if (fs.readFileSync(file,'utf8')!==serialized) throw Error('Refine JSON differs from runtime sources; rebuild before review');

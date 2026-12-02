@@ -4,7 +4,7 @@ Research date: 2026-11-29. Sources describe capabilities; proposed controls belo
 
 ## 1. Preserve the runner core and replace its execution adapter
 
-**Decision:** Retain Python 3.12+, FastAPI, SQLite and the existing approval/effect ledger. Introduce versioned execution identities and a Docker executor adapter. Keep the legacy systemd adapter for historical receipt interpretation and rollback tooling; advanced mode never falls back to it. Use pinned Python/Node/Codex image builds and lockfiles, with image digests recorded at admission.
+**Decision:** Retain Python 3.12+, FastAPI, SQLite and the existing approval/effect ledger. Introduce versioned execution identities and a Docker executor adapter. Existing historical systemd code is outside the fresh deployment path; advanced mode never falls back to it and no new conversion or rollback tooling is required. Use pinned Python/Node/Codex image builds and lockfiles, with image digests recorded at admission.
 
 **Rationale:** `worker.py` currently launches Codex under systemd; `services.py`, `config.py`, `ledger.py`, and `reconciler.py` hardcode user-unit identity and cgroup proof. Merely packaging the API would leave the host worker dependency and would misinterpret container exits as legacy stopped proof.
 
@@ -66,12 +66,10 @@ Research date: 2026-11-29. Sources describe capabilities; proposed controls belo
 
 **Sources:** [Codex configuration](https://developers.openai.com/codex/config-reference/), [Codex authentication](https://developers.openai.com/codex/auth/). Review installed CLI capabilities as the first implementation check; do not infer compatibility solely from current web documentation.
 
-## 8. Durable lifecycle and reversible migration
+## 8. Durable lifecycle for a fresh deployment
 
-**Decision:** New advanced Compose overlay plus isolated acceptance override; existing base Compose storage names remain unchanged. Import a paused, coherent copy of old runner state into a separately versioned advanced store. Preserve old bundles read-only. Expose tagged historical systemd receipts alongside new Docker receipts; never fabricate one from the other. Move n8n storage between daemon ownership domains only through verified stopped backup/restore, retaining the encryption key. Rollback after advanced work requires a compatible paused export; do not restore stale history.
+**Decision (owner scope correction):** Deploy fresh private Compose state. Retain pause, normal persistent current/completed task history, exclusive ownership, and stale-history protection. Factory backup/restore and automatic schema snapshots were subsequently removed by explicit owner scope decision. Remove legacy import/export, old partial-worktree conversion and old n8n volume/encryption transfer from active implementation and acceptance. Historical evidence remains archived.
 
-**Rationale:** `recovery.py` currently validates path-specific coherent bundles. SQLite changes need explicit schema versions and transactional migrations. Compose service removal does not automatically clean dynamically created execution jobs, so executor shutdown must stop and inspect registered jobs before gateway removal, while job supervisors bound unexpected orphan lifetimes.
+**Rationale:** The old server installation and its backup no longer exist. Rebuilding compatibility for them has no deployment value. Dynamic-job cleanup, durable current task/effect history and explicit owner adoption remain necessary for the new factory.
 
-**Alternatives considered:** reusing old absolute worktree metadata without validation breaks Git registrations; switching Compose names can select an empty volume; `down -v` destroys state; old database restore after new effects forgets history.
-
-All research choices are resolved. Host support, image/CLI compatibility, credential provisioning, measured isolation and operational adoption are explicit implementation/acceptance gates rather than assumed passing results.
+**Remaining gates:** Native fresh Compose lifecycle, current-format recovery, ChatGPT/model compatibility, an isolated complete workflow journey, and owner-reviewed adoption. No old service or data is a prerequisite.

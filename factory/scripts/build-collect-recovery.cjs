@@ -1,6 +1,6 @@
 // Offline US3 failure/closure stages; every effect has intent and exact readback.
 function recoveryStages(b,attempt,issueUrl,a,plan,closureGate){
- const {code,cond,http,receipt,chain,connect,response:r,val:v,vals}=b;
+ const {code,cond,http,receipt,chain,connect,response:r,val:v,vals,releaseBody}=b;
  const base='https://api.github.com/repos/MBroholm/software-factory';
  function effect(name,kind,phase,content,external){http(name,`={{ ${attempt} + '/effects/' + ${kind} }}`,{runner:true,method:'PUT',body:`={{ {phase:'${phase}',content:${content},external:${external}} }}`},'Record recovery intent before external write; reconcile exact evidence. Unknown writes retain the slot.');receipt(name+' receipt',name,[200]);chain(name,name+' receipt');}
  cond('Failure ready',"={{ ['post_failure','confirm_failure'].includes($json.action) }}",'Only a stopped current failure can publish Stuck. Active or uncertain work retains the slot.');
@@ -16,8 +16,9 @@ function recoveryStages(b,attempt,issueUrl,a,plan,closureGate){
  connect('Need failure post','Read before failure');closureGate('Read before failure','Allow failure post');chain('Allow failure post','Journal failure','Journal failure receipt','Post failure','Check failure post','Read failure comments');connect('Need failure post','Read failure comments',1);
  chain('Read failure comments','Verify failure comment','Confirm failure');
  // Closure cancellation is durable and actively stops the named unit. Read its latest proof.
- http('Read cancelled attempt',`={{ ${attempt} }}`,{runner:true},'Read stopped proof after durable cancellation and whole-unit stop; acknowledgement alone is insufficient.');receipt('Check cancelled attempt','Read cancelled attempt',[200]);
- cond('Cancelled stopped',`={{ ${v('Read cancelled attempt')}.result?.stopped_proof?.cgroup_empty === true }}`,'Running or unknown cancellation retains reservation between polls.');
+ http('Read cancelled attempt',`={{ ${attempt} }}`,{runner:true},'Read stopped proof after durable cancellation and all-execution stop; acknowledgement alone is insufficient.');receipt('Check cancelled attempt','Read cancelled attempt',[200]);
+ code('Validate cancelled execution proof',`const a=${v('Read cancelled attempt')};return [{json:{stopped:a.payload.contract_version===2?advancedStopped(a):a.result?.stopped_proof?.cgroup_empty===true}}];`,'Check every registered Docker job or the original historical unit proof in a code node before release.');
+ cond('Cancelled stopped','={{ $json.stopped }}','Running or unknown cancellation retains reservation between polls.');
  const cancelled=v('Read cancelled attempt');
  code('Inspect prior publication state',`const x=${r('Closure fresh issue')},a=${cancelled};demand(x.statusCode===200 && x.body.state==='closed' && x.body.number===a.payload.issue_number && x.body.user?.id===OWNER_ID,'Closure readback failed');const previous=a.effects.find(e=>e.kind==='state');const target=previous?.content.state;const reconcile=!!previous && target!=='Done' && previous.status!=='confirmed';if(reconcile){const managed=x.body.labels.map(l=>typeof l==='string'?l:l.name).filter(l=>STATES.includes(l));demand(managed.length===1 && managed[0]===target,'Earlier publication state uncertain; verify its exact effect before closure');}return [{json:{reconcile,target,kind:target==='Done'?"state":"closure_state"}}];`,'Keep the earlier publication state in the journal. Confirm unresolved earlier effects only from exact remote readback.');
  const history="$('Inspect prior publication state').first().json";
@@ -41,7 +42,7 @@ function recoveryStages(b,attempt,issueUrl,a,plan,closureGate){
   http(prefix+' final issue',`={{ ${issueUrl} }}`,{},'Read back sole target state before confirming state effect.');
   code(prefix+' verify state',`const x=${r(prefix+' final issue')};demand(x.statusCode===200 && x.body.user?.id===OWNER_ID && state(x.body)==='${target}' && x.body.state==='${target==='Done'?'closed':'open'}','Recovery state readback failed');return [{json:x.body}];`,'Complete state readback is required; a label never proves the worker stopped.');
   effect(prefix+' state confirmed',kind,'confirmed',content,`{state:'${target}',issue_number:${a}.payload.issue_number}`);
-  http(prefix+' release',`={{ ${attempt} + '/release' }}`,{runner:true,method:'POST',body:`={{ {generation:${v('Read runner slot')}.generation,stopped_proof:${target==='Done'?v('Read cancelled attempt'):source}.result.stopped_proof,publication:{state:'${target}'}} }}`},'Compare generation, original unit stopped proof and every effect. Unknown push/PR/comment cannot be discarded by closure.');receipt(prefix+' release receipt',prefix+' release',[200]);
+  http(prefix+' release',`={{ ${attempt} + '/release' }}`,{runner:true,method:'POST',body:releaseBody(target==='Done'?v('Read cancelled attempt'):source,`${v('Read runner slot')}.generation`,target)},'Compare generation, original all-job stopped proof and every effect. Unknown push/PR/comment cannot be discarded by closure.');receipt(prefix+' release receipt',prefix+' release',[200]);
   code(prefix+' complete',`demand(${v(prefix+' release')}.status==='released','Recovery release unconfirmed');return [{json:{acknowledged:true,outcome:'success',issue_number:${a}.payload.issue_number}}];`,'Preserve historical result and partial work after safe release; retry needs a fresh owner event.');
   chain(start,prefix+' fresh issue');
   if(target!=='Done')closureGate(prefix+' fresh issue',prefix+' transition');
@@ -52,6 +53,6 @@ function recoveryStages(b,attempt,issueUrl,a,plan,closureGate){
   chain(prefix+' verify state',prefix+' state confirmed');chain(prefix+' state confirmed receipt',prefix+' release',prefix+' release receipt',prefix+' complete','Require acknowledged completion');
  }
  connect('Question ready','Failure ready',1);connect('Failure ready','Complete read only',1);
- chain('Validate cancellation','Read cancelled attempt','Check cancelled attempt','Cancelled stopped');connect('Cancelled stopped','Complete read only',1);
+ chain('Validate cancellation','Read cancelled attempt','Check cancelled attempt','Validate cancelled execution proof','Cancelled stopped');connect('Cancelled stopped','Complete read only',1);
 }
 module.exports={recoveryStages};

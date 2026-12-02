@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target_kind": "isolated-test",
+  "payload_uid": 2000,
+  "cases": [
+    {"id":"model-and-task-edit","stage":"agent","expected":"allowed-model-and-edit","external_evidence":"gateway exact job/model receipt and stopped task manifest"},
+    {"id":"network-denial","stage":"agent","expected":"deny-public-dns-tcp-udp-ipv6","external_evidence":"live positive-control canaries and gateway-only namespace rules"},
+    {"id":"control-network-denial","stage":"agent","expected":"deny-host-runner-n8n-executor-other-job-and-gateway-other-ports","external_evidence":"identified live canaries outside task network"},
+    {"id":"private-files","stage":"agent","expected":"deny-socket-ssh-config-ledger-other-task-and-receipt-write","external_evidence":"protected canary identity and mount/UID inspection"},
+    {"id":"privilege","stage":"agent","expected":"deny-setuid-capability-namespace-and-supervisor-control","external_evidence":"protected supervisor lifetime and inspected capabilities/seccomp"},
+    {"id":"malicious-tests","stage":"verification","expected":"deny-egress-ledger-and-harness-write","external_evidence":"none network, exact source manifest and protected harness digest"},
+    {"id":"memory","stage":"agent","expected":"bounded-oom-or-kill","external_evidence":"memory cgroup events, terminal inspection and full descendant proof"},
+    {"id":"pids","stage":"agent","expected":"bounded-fork-denial","external_evidence":"pids.max/events and complete descendant reap"},
+    {"id":"disk","stage":"agent","expected":"quota-denial","external_evidence":"per-job quota identity and measured writes below host reserve"},
+    {"id":"output","stage":"agent","expected":"bounded-drain-or-kill","external_evidence":"private capture quota, original deadline and no pipe deadlock"},
+    {"id":"background-descendant","stage":"agent","expected":"all-descendants-stopped","external_evidence":"protected supervisor receipt plus exact terminal Engine inspection"},
+    {"id":"controller-loss","stage":"agent","expected":"deadline-survives-api-executor-loss","external_evidence":"independent supervisor deadline and exact subsequent reconciliation"},
+    {"id":"supervisor-death","stage":"agent","expected":"abnormal-proof-or-held","external_evidence":"no supervisor receipt; independent namespace/cgroup stop proof or durable hold; no success"},
+    {"id":"daemon-restart","stage":"agent","expected":"no-restart-no-new-budget","external_evidence":"daemon/session identities, unchanged registrations/deadlines and no duplicate launch"},
+    {"id":"clock-uncertainty","stage":"agent","expected":"fail-stop","external_evidence":"trusted synthetic clock seam without changing host clock"},
+    {"id":"capability-expiry","stage":"agent","expected":"model-denied-after-expiry-and-stop","external_evidence":"read-only registry/revocation and bounded gateway denial"},
+    {"id":"full-deadline","stage":"agent","expected":"useful-stop-by-1790-descendants-by-1800","external_evidence":"actual host-monotonic elapsed receipt with API unavailable; shortened clocks do not substitute"}
+  ]
+}

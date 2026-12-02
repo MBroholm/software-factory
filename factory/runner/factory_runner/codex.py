@@ -30,3 +30,12 @@ class Codex:
         if rc: raise RuntimeError('Codex exited nonzero; private bounded diagnostics retained')
         if not output.exists() or output.stat().st_size>262144: raise RuntimeError('missing/oversized outcome')
         return validate_outcome(json.loads(output.read_text()))
+
+
+class DockerCodex:
+    """Advanced coding/testing uses only the executor artifact protocol."""
+    def __init__(self,stages):self.stages=stages
+    def run(self,*args,**kwargs):raise RuntimeError('legacy host coding invocation forbidden for Docker execution')
+    def run_agent(self,*args,**kwargs):return self.stages.run_agent(*args,**kwargs)
+    def execute_verification(self,*args,**kwargs):return self.stages.execute_verification(*args,**kwargs)
+    def stopped_for(self,*args,**kwargs):return self.stages.stopped_for(*args,**kwargs)

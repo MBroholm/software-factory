@@ -23,15 +23,16 @@ function v2marked(comments,kind,number) {
   const meta=JSON.parse(match[1]);demand(meta.repository===REPOSITORY && meta.issue===number && typeof meta.attempt==='string' && /^[a-f0-9]{64}$/.test(meta.specification_digest),'Invalid v2 identity');return {comment:c,meta};
  });
 }
-function initialPayload(issue,comments,events,baseSha,modelConfig) {
+function initialPayload(issue,comments,events,baseSha,modelConfig,contractVersion=1) {
+ demand([1,2].includes(contractVersion),'Unsupported reservation protocol');
  const plan=approval(issue,comments,events);
  demand(/^[a-f0-9]{40}$/.test(baseSha) && typeof modelConfig==='string' && modelConfig.length>0,'Missing configured base/model identifier');
  const refined=history(comments,issue).at(-1),spec=lf(refined.comment.body).split('\n').slice(1).join('\n');
  demand(!comments.some(c=>/^<!-- factory:(?:authorization|answer):v2/.test(lf(c.body))),'Derived authorization is not initial approval');
  checkHandoffs(comments,plan);
- demand(!v2marked(comments,'attempt',issue.number).some(m=>m.meta.initial_approval===plan.approval_event_id),'Approval already reserved');
- demand(!v2marked(comments,'question',issue.number).some(q=>Date.parse(q.comment.created_at)>Date.parse(refined.comment.created_at)),'Question continuation requires durable answer authorization; not initial approval');
- const p={contract_version:1,repository:REPOSITORY,issue_number:issue.number,owner_author_id:OWNER_ID,
+ demand(!(contractVersion===2?v3marked(comments,'attempt',issue.number):v2marked(comments,'attempt',issue.number)).some(m=>m.meta.initial_approval===plan.approval_event_id),'Approval already reserved');
+ demand(!(contractVersion===2?v3marked(comments,'question',issue.number):v2marked(comments,'question',issue.number)).some(q=>Date.parse(q.comment.created_at)>Date.parse(refined.comment.created_at)),'Question continuation requires durable answer authorization; not initial approval');
+ const p={contract_version:contractVersion,repository:REPOSITORY,issue_number:issue.number,owner_author_id:OWNER_ID,
  authorization:{id:`initial:${issue.number}:${plan.approval_event_id}`,kind:'initial',initial_approval_event:plan.approval_event_id,approved_entered_at:plan.approval_timestamp,references:[plan.approval_event_id]},
  source:{refinement_comment_id:plan.refinement_comment_id,refinement_body_sha256:plan.refinement_body_sha256,source_digest:plan.source_digest,specification_digest:sha256(spec),captured_comment_ids:refined.meta.captured_comment_ids},
  specification:spec,discussion:comments.filter(c=>c.user?.id===OWNER_ID && !/^(?:<!--\s*)?factory:/.test(lf(c.body))).map(c=>({id:c.id,body:c.body,body_sha256:sha256(c.body)})),
@@ -39,8 +40,8 @@ function initialPayload(issue,comments,events,baseSha,modelConfig) {
  demand(bytes(sortedJSON(p)).length<=262144,'Context too large; owner must split/refine');
  return {id:attemptUUID(p),payload:p,plan};
 }
-function attemptMetadata(a) {const p=a.payload;return {repository:p.repository,issue:p.issue_number,attempt:a.id,initial_approval:p.authorization.initial_approval_event,specification_digest:p.source.specification_digest};}
-function attemptBody(a){return `<!-- factory:attempt:v2 ${JSON.stringify(attemptMetadata(a))} -->\n## Automated build reservation\n\nBranch: ${a.payload.branch}; approved event: ${a.payload.authorization.initial_approval_event}. Runner acceptance follows Building and marker readback. The durable runner slot survives workflow guard release.\n`;}
+function attemptMetadata(a) {const p=a.payload;const meta={repository:p.repository,issue:p.issue_number,attempt:a.id,initial_approval:p.authorization.initial_approval_event,specification_digest:p.source.specification_digest};if(p.contract_version===2)Object.assign(meta,{protocol_version:2,execution_backend:'docker-v1',source_digest:p.source.source_digest});return meta;}
+function attemptBody(a){return `<!-- factory:attempt:v${a.payload.contract_version===2?3:2} ${JSON.stringify(attemptMetadata(a))} -->\n## Automated build reservation\n\nBranch: ${a.payload.branch}; approved event: ${a.payload.authorization.initial_approval_event}. Runner acceptance follows Building and marker readback. The durable runner slot survives workflow guard release.\n`;}
 function validateV2Association(issue,comments,pulls,a) {
  demand(a && a.payload.repository===REPOSITORY && a.payload.issue_number===issue.number && a.payload.owner_author_id===OWNER_ID,'Ledger task mismatch');
  const markers=v2marked(comments,'attempt',issue.number).filter(m=>m.meta.attempt===a.id);
@@ -55,6 +56,7 @@ function validateV2Association(issue,comments,pulls,a) {
  return {pr:candidates[0]??null,marker:prMarker};
 }
 function retryPayload(issue,comments,events,a,base,model,expectedState='Approved') {
+ if(a.payload.contract_version===2)return advancedRetryPayload(issue,comments,events,a,base,model,expectedState);
  demand(a.status==='released' && !a.cancellation && a.result?.outcome==='stuck' && a.result.stopped_proof?.cgroup_empty && a.effects.every(e=>e.status==='confirmed'),'Retry predecessor unresolved');
  const plan=approval(issue,comments,events,expectedState),failures=v2marked(comments,'failure',issue.number).filter(x=>x.meta.attempt===a.id);
  demand(failures.length===1 && sortedJSON(failures[0].meta)===sortedJSON({...attemptMetadata(a),result:a.result.id}),'Missing/changed retry failure');
@@ -71,5 +73,18 @@ function retryPayload(issue,comments,events,a,base,model,expectedState='Approved
  const initial=same?a.payload.authorization.initial_approval_event:plan.approval_event_id;
  p.authorization={id:`retry:${a.id}:${plan.approval_event_id}`,kind:'retry',initial_approval_event:initial,approval_event:plan.approval_event_id,approved_entered_at:plan.approval_timestamp,references:[initial,plan.approval_event_id]};
  return {id:attemptUUID(p),payload:p,plan};
+}
+function v3marked(comments,kind,number) {
+ return comments.filter(c=>lf(c.body).startsWith(`<!-- factory:${kind}:v3`)).map(c=>{
+  const m=lf(c.body).match(new RegExp(`^<!-- factory:${kind}:v3 (\\{[^\\n]+\\}) -->\\n`));
+  demand(m && c.user?.id===OWNER_ID && c.created_at===c.updated_at,'Invalid/edited v3 marker');
+  const meta=JSON.parse(m[1]);
+  demand(meta.repository===REPOSITORY && meta.issue===number && meta.protocol_version===2 && meta.execution_backend==='docker-v1'
+   && /^[a-f0-9-]{36}$/.test(meta.attempt??'') && /^[a-f0-9]{64}$/.test(meta.specification_digest??'') && /^[a-f0-9]{64}$/.test(meta.source_digest??''),'Invalid advanced marker identity');
+  return {comment:c,meta};
+ });
+}
+function attemptMarkers(comments,kind,number,a) {
+ return a.payload.contract_version===2?v3marked(comments,kind,number):v2marked(comments,kind,number);
 }
 module.exports = {sortedJSON,attemptUUID,v2marked,initialPayload,attemptMetadata,attemptBody,validateV2Association};

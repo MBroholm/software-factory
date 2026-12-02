@@ -7,7 +7,7 @@ from datetime import datetime
 from .contracts import digest, canonical, attempt_uuid
 from .config import secret
 
-def lf(s): return (s or '').replace('\r\n','\n').replace('\r','\n')
+def lf(s): return (s or '').replace('\r\n','\n').replace('\r','\n').replace('\r','\n')
 def jsjson(x): return json.dumps(x,ensure_ascii=False,separators=(',',':'))
 def timestamp(s): return datetime.fromisoformat(s.replace('Z','+00:00'))
 
@@ -36,7 +36,7 @@ class GitHub:
                 if len(ids)!=len(set(ids)): raise ValueError('duplicate GitHub pages')
                 return result
         raise ValueError('incomplete GitHub pagination')
-    def verify(self,p,building=True,marker_id=None,state_override=None):
+    def verify(self,p,building=True,marker_id=None,state_override=None,require_marker=True):
         if p['repository']!=self.config.repository or p['owner_author_id']!=self.config.owner_id: raise ValueError('target mismatch')
         number=p['issue_number']; issue=self.read(f'issues/{number}')
         if issue.get('pull_request') or issue['number']!=number or issue['user']['id']!=self.config.owner_id or issue['state']!='open': raise ValueError('issue no longer eligible')
@@ -69,7 +69,7 @@ class GitHub:
         if auth['kind']=='retry':
             failures=[]
             for comment in comments:
-                match=re.match(r'^<!-- factory:failure:v2 (\{[^\n]+\}) -->\n',comment['body'])
+                match=re.match(r'^<!-- factory:failure:v'+('3' if p.get('contract_version')==2 else '2')+r' (\{[^\n]+\}) -->\n',comment['body'])
                 if match:
                     metadata=json.loads(match[1])
                     if metadata.get('attempt')==p['predecessor']:
@@ -89,7 +89,7 @@ class GitHub:
             refinements.append((c,meta,text))
         if not refinements: raise ValueError('missing refinement')
         c,meta,text=max(refinements,key=lambda x:x[0]['id'])
-        if state_override is None and auth['kind']=='initial' and any(x['body'].startswith('<!-- factory:question:v2 ') and timestamp(x['created_at'])>timestamp(c['created_at']) for x in comments):
+        if state_override is None and auth['kind']=='initial' and any(re.match(r'^<!-- factory:question:v[23] ',x['body']) and timestamp(x['created_at'])>timestamp(c['created_at']) for x in comments):
             raise ValueError('question continuation cannot be inferred as initial approval')
         src=p['source']
         if c['id']!=src['refinement_comment_id'] or digest(c['body'])!=src['refinement_body_sha256'] or text!=p['specification'] or digest(text)!=src['specification_digest'] or timestamp(c['updated_at'])>=timestamp(event['created_at']): raise ValueError('approved specification changed')
@@ -103,13 +103,15 @@ class GitHub:
         for d in p['discussion']:
             actual=next((x for x in comments if x['id']==d['id']),None)
             if not actual or actual['user']['id']!=self.config.owner_id or actual['body']!=d['body'] or digest(actual['body'])!=d['body_sha256']: raise ValueError('discussion changed')
-        if building:
+        if building and require_marker:
             expected={'repository':p['repository'],'issue':number,'attempt':attempt_uuid(p),
                       'initial_approval':auth['initial_approval_event'],'specification_digest':src['specification_digest']}
+            version='3' if p.get('contract_version')==2 else '2'
+            if version=='3':expected.update(protocol_version=2,execution_backend='docker-v1',source_digest=src['source_digest'])
             markers=[]
             for comment in comments:
-                if not comment['body'].startswith('<!-- factory:attempt:v2'): continue
-                match=re.match(r'^<!-- factory:attempt:v2 (\{[^\n]+\}) -->\n',comment['body'])
+                if not comment['body'].startswith('<!-- factory:attempt:v'+version): continue
+                match=re.match(r'^<!-- factory:attempt:v'+version+r' (\{[^\n]+\}) -->\n',comment['body'])
                 if not match or comment['user']['id']!=self.config.owner_id or comment['created_at']!=comment['updated_at']:
                     raise ValueError('attempt marker edited/untrusted')
                 meta=json.loads(match[1])
@@ -117,7 +119,7 @@ class GitHub:
             if len(markers)!=1 or markers[0][1]!=expected or (marker_id is not None and markers[0][0]!=marker_id): raise ValueError('missing/mismatched immutable attempt marker')
         # A factory v2 marker is protocol evidence, never another human approval.
         for x in comments:
-            if auth['kind']=='initial' and re.match(r'^<!-- factory:(?:authorization|answer):v2',lf(x['body'])) and str(event['id']) in x['body']:
+            if auth['kind']=='initial' and re.match(r'^<!-- factory:(?:authorization|answer):v[23]',lf(x['body'])) and str(event['id']) in x['body']:
                 raise ValueError('ambiguous automated approval lineage')
         return True
 
@@ -139,3 +141,16 @@ class GitHub:
         if len(matches)!=1:raise ValueError('retry failure deleted')
         c=matches[0]
         if c['body']!=effect['content']['body'] or c['user']['id']!=self.config.owner_id or c['created_at']!=c['updated_at'] or timestamp(c['created_at'])>=timestamp(p['authorization']['approved_entered_at']):raise ValueError('retry failure edited or approval stale')
+
+
+class ScopedGitHub(GitHub):
+    """Source reads use only the fixed REST role, with no environment proxy."""
+    def __init__(self,config,transport):
+        self.transport=transport
+        super().__init__(config,read=self._scoped_read)
+    def _scoped_read(self,path):
+        from contextlib import nullcontext
+        with self.transport.bounded(self.deadline) if self.deadline is not None else nullcontext():
+            status,value=self.transport.request('GET',path)
+        if status!=200:raise ValueError('independent GitHub source unavailable')
+        return value

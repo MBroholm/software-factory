@@ -71,8 +71,8 @@ Advanced result includes source/candidate identity, immutable verification refer
 - Same request UUID plus identical content returns existing status/receipt; different content is conflict. An unknown write cannot be resent. Attempt-associated operations link to the existing effect journal; nonattempt refinement/guard operations have their own durable receipts.
 - `flagged` is an additive issue-label effect; it is never inserted into the exclusive state-label enumeration. Its warning binds to the same result and verification record.
 
-## Lifecycle and migration record
+## Lifecycle and recovery record
 
-Deployment identity; schema version; accepted runner image/policy/workflow hashes; persisted paused state; private path/volume map; exclusive ownership lock; source and destination manifest identities; bundle hashes; original legacy backend receipts; migration/rollback owner reference and actual outcomes.
+Deployment identity; current schema version; accepted runner image/policy/workflow hashes; persisted paused state; private storage paths; exclusive ownership lock; current package acceptance manifest, owner reference and actual restart/reconciliation outcomes.
 
-Migration copies coherent stopped state and validates repository/worktree registrations at new paths with explicit old/new path mapping. Preserve original manifests and append relocation receipts; do not silently regenerate history. Rollback without a compatible export of later advanced history is refused. Unknown old worker/process state prevents advanced resume. State schema migrations have transactional checks and a pre-migration backup; an older binary refuses newer writable schemas.
+Factory backup/restore and automatic schema snapshots are removed. Persistent state includes current and completed attempts, verification and publication/effect receipts. Normal startup validates the retained database and history fence; missing, incompatible or rewound history blocks resume. Future schema changes still require explicit version checks and transactional failure handling. Existing optional snapshot columns remain inert for schema compatibility; no snapshot files are created.

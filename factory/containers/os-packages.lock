@@ -1,0 +1,11 @@
+# Debian bookworm amd64: exact packages for the offline nftables bundle.
+nftables=1.0.6-2+deb12u2
+libnftables1=1.0.6-2+deb12u2
+libnftnl11=1.2.4-2
+libmnl0=1.0.4-3
+libxtables12=1.8.9-2
+libjansson4=2.14-2
+libedit2=3.1-20221030-2
+libbsd0=0.11.7-2
+libmd0=1.0.4-2
+libtinfo6=6.4-4

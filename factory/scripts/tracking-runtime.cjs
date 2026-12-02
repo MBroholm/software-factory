@@ -11,6 +11,7 @@ function marked(comments,kind,number) {
  });
 }
 function trackingPlan(issue,comments,events,pulls,ledger=null) {
+ if(ledger?.payload?.contract_version===2 || comments.some(c=>/^<!-- factory:attempt:v3\b/.test(lf(c.body))))return trackingV3Plan(issue,comments,events,pulls,ledger);
  if(comments.some(c=>/^<!-- factory:attempt:v2\b/.test(lf(c.body)))) {
   if(!manualRework(issue,comments,events,pulls,ledger))return trackingV2Plan(issue,comments,events,pulls,ledger);
  }

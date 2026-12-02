@@ -2,6 +2,8 @@
 import hashlib
 import json
 import uuid
+from copy import deepcopy
+from pathlib import Path
 from jsonschema import Draft202012Validator
 
 MAX_BODY = 256 * 1024
@@ -43,12 +45,15 @@ EFFECT=obj({'phase':{'enum':['intent','confirmed','unknown']},'content':CONTENT,
 STOP=obj({'cgroup_empty':{'const':True},'unit_name':string(100),'boot_id':string(100),'invocation_id':string(100)},['cgroup_empty'])
 RELEASE=obj({'generation':INT,'stopped_proof':STOP,'publication':obj({'state':{'enum':['Your QA','Waiting for you','Stuck','Done','Building','Ideas']},'pr_number':INT},['state'])})
 SCHEMAS={'answer':CLAIM,'reservation':RESERVATION,'start':START,'cancellation':CANCELLATION,'effect':EFFECT,'release':RELEASE}
+RESERVATION_V2=deepcopy(RESERVATION)
+RESERVATION_V2['properties']['contract_version']={'const':2}
+SCHEMAS['reservation_v2']=RESERVATION_V2
 
 def validate(kind, value):
     try:
         Draft202012Validator(SCHEMAS[kind],format_checker=Draft202012Validator.FORMAT_CHECKER).validate(value)
         if len(canonical(value).encode()) > MAX_BODY: raise ValueError('context too large')
-        if kind=='reservation':
+        if kind in ('reservation','reservation_v2'):
             a=value['authorization']
             if a['kind']=='initial':
                 if a['id']!=f"initial:{value['issue_number']}:{a['initial_approval_event']}" or a['references']!=[a['initial_approval_event']] or 'approval_event' in a or 'continuation' in value or 'history' in value or value['predecessor'] is not None or value['manifest'] is not None:
@@ -72,3 +77,33 @@ def validate(kind, value):
     except Exception as exc:
         raise ValueError('invalid '+kind+' contract') from exc
     return value
+
+# Advanced protocol is deliberately separate from historical v1 validation.
+from .advanced_contracts import validate as validate_advanced, strict_json
+from .advanced_contracts import SCHEMAS as ADVANCED_SCHEMAS
+SCHEMAS['release_v2']=obj({'generation':INT,
+    'stopped_proof':NULLABLE(ADVANCED_SCHEMAS['stopped_proof']),
+    'stopped_proofs':array(ADVANCED_SCHEMAS['stopped_proof'],100),
+    'publication':RELEASE['properties']['publication']})
+CONTENT['properties']['label']={'const':'Flagged'}
+EXTERNAL['properties']['label']={'const':'Flagged'}
+_agent=json.loads(Path(__file__).with_name('agent-result.json').read_text())
+_count={'type':'integer','minimum':0,'maximum':1000000}
+_counts=obj({**{k:_count for k in ('discovered','executed','passed','failed','errored','skipped')},
+    'test_ids':{'type':'array','items':string(1024),'maxItems':100000,'uniqueItems':True},
+    'skipped_test_ids':{'type':'array','items':string(1024),'maxItems':100000,'uniqueItems':True}})
+_suite=obj({'id':string(100),'argv':array(string(4096),100),'cwd':string(1024),'image':string(256),
+    'environment':string(256),'adapter':{'enum':['unittest-json','junit-xml']},
+    'verdict':{'enum':['passed','failed','incomplete']},'counts':_counts,'reason':NULLABLE(string(4096))},['id','verdict'])
+_public_verification=obj({'verification_id':{'type':'string','format':'uuid'},'candidate_sha':SHA,'tree_id':SHA,
+    'content_hash':HASH,'policy_hash':HASH,'target_kind':{'enum':['isolated-test','operational']},
+    'verdict':{'enum':['pending','running','passed','failed','incomplete','cancelled']},
+    'failure_reason':NULLABLE(string(4096)),'flagged_paths':array(string(4096),10000),'suites':array(_suite,100)})
+SCHEMAS['result_v2']=obj({**_agent['properties'],
+    'id':string(100),'attempt':{'type':'string','format':'uuid'},'protocol_version':{'const':2},'execution_backend':{'const':'docker-v1'},
+    'source':SOURCE,'candidate':NULLABLE(obj({'candidate_sha':SHA,'tree_id':SHA,'content_hash':HASH})),
+    'verification':NULLABLE(ADVANCED_SCHEMAS['verification_reference']),'runner_checks':NULLABLE(_public_verification),
+    'agent_reported_checks':_agent['properties']['checks'],'agent_reported_summary':string(4096),
+    'flagged':{'type':'boolean'},'pushed_sha':NULLABLE(SHA),'stopped_proof':NULLABLE(ADVANCED_SCHEMAS['stopped_proof']),
+    'stopped_proofs':array(ADVANCED_SCHEMAS['stopped_proof'],100),'not_dispatched':{'type':'boolean'},
+    'cancelled':{'type':'boolean'},'manifest':NULLABLE(MANIFEST),'check_provenance':string(256)})

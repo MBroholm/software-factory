@@ -22,3 +22,7 @@ Thumbs.db
 **/dist
 **/build
 **/*.egg-info
+
+# Additional Python environments used by advanced package builds.
+**/.venv
+**/venv

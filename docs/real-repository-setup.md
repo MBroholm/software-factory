@@ -1,0 +1,115 @@
+# Configure a real repository
+
+This is the next setup step after the isolated Fedora coding MVP. No real
+repository is configured yet. Keep the existing test deployment and history
+intact while preparing the reviewed destination. Nothing here authorizes initial
+task approval, merges or automatic operational workflow adoption.
+
+## 1. Select and inspect
+
+Record the GitHub repository URL, local checkout, owner numeric identity, default
+branch and reviewed base revision. Inspect its actual language, tests, dependencies
+and build commands before choosing verification rules. Start with one small task
+whose outcome is independently testable. Do not reuse the demo `bounds.py` policy.
+
+Specification capture is manual in this MVP. The exact specification must be
+recorded through the trusted renderer/source protocol before the owner explicitly
+approves it. An arbitrary Approved label alone is not a valid complete handoff.
+Automated refinement is separate work, not an already demonstrated feature.
+
+## 2. Prepare scoped access privately
+
+Prepare two distinct repository-scoped GitHub roles in the trusted runner:
+
+- Orchestration: Issues read/write, Pull requests read/write, Contents read and
+  required Metadata read.
+- Git transport: Contents read/write and Issues read, with required Metadata read.
+
+Keep token values out of chat, Git, environment examples and n8n. n8n receives
+only a runner bearer for reserve/collect/track. Existing ChatGPT sign-in belongs
+only to the model gateway. See [permissions](permissions.md) for all components.
+The owner creates or approves scoped access after the repository is selected;
+inspect available access before asking for new credentials.
+
+## 3. Review the verification policy
+
+Choose qualifying source paths, existing-test/automation paths, exact immutable
+agent/verifier images and offline prerequisites. Define independent test argv,
+working directory, output adapter, minimum test count, allowed skips, deadlines
+and resource/output limits. The verifier runs offline; required dependencies must
+be in its reviewed image. Record the reviewed base revision and resulting policy
+hash. Source/test changes that invalidate that policy require renewed review.
+
+## 4. Prepare matching deployment and workflow identities
+
+Create a separate deployment identity and private state/control-table/credential
+mappings for the real destination; do not retarget the old test ledger. Match
+repository, owner, policy, image/workflow hashes, fixed executor launch profiles
+and ownership records. Preserve the dedicated rootless Engine boundary.
+
+Review managed labels: Ideas, Refining, Ready for approval, Approved, Building,
+Waiting for you, Stuck, Your QA and Done. Preserve unrelated labels.
+The workflow operational source currently defaults to MBroholm/software-factory;
+a different repository/owner needs reviewed changes and regeneration, not merely
+a token or dotenv edit. See [mapping](workflow-mapping.md).
+
+Prepare matching inactive workflow artifacts and a source/mapped manifest. The
+owner reviews and manually imports the matching operational revision, verifies
+saved/published identity and mappings, then controls activation. Automated test
+imports do not waive this owner step. Keep automation paused during preparation.
+
+## 5. Qualify, approve and observe one task
+
+Run fresh native qualification for the exact prepared executor package/boot,
+verify an empty unheld slot and no uncertain effects, and record deliberate
+owner resume. Do not copy test qualification to a new deployment.
+The convenience `compose-test.py`, `qualify-test.py` and `recycle-test.py` commands
+are intentionally restricted to the prepared isolated test deployment; they are
+not operational adoption commands for the real repository.
+
+The owner explicitly approves the first task's recorded exact specification.
+Observe reservation, coding, independent verification, exact-SHA PR and review.
+The owner decides whether to merge; tracking verifies merge before Done. Record
+actual outcomes and interventions. Keep broader untested acceptance cases explicit.
+
+Factory backup/restore and retired-server migration are out of scope. Current and
+completed task history, immutable outputs, ownership and restart safety remain.
+
+## Prepared laptop deployment — text-statistics task
+
+The real-repository stack is prepared separately from the isolated MVP:
+`software-factory-operational`, editor <http://localhost:5678>. Its private pointer
+is `factory/local/operational/current.json`; its Compose environment is
+`factory/local/operational/deployment/compose.env`. For routine paused startup,
+use `python3 factory/scripts/compose-operational.py up`; use `status`, `inspect`,
+`pause` or `stop` for the corresponding owner action. This wrapper fixes the
+rootless context and operational identity. Plain base-file Compose startup does
+not include the full factory.
+
+The first policy is versioned in `factory/config/product-text-stats-policy.json`.
+It is specific to the proposed UTF-8 CLI at `product/text_stats.py`, invoked as
+`python -m product.text_stats FILE`, emitting JSON counts for lines, words and
+characters. It requires twelve image-owned contract tests plus at least six
+product unit tests, with no skipped tests. The immutable verifier compares all
+files outside `product/` against the reviewed base, so this task cannot publish
+factory changes. This is a task-specific restriction, not a permanent ban on
+factory self-improvement; a factory task needs its own reviewed policy/image.
+
+Owner setup in this fresh n8n instance:
+
+1. Create the local owner account at <http://localhost:5678>.
+2. Create Header Auth `Factory Runner Bearer`: header `Authorization`, value
+   `Bearer ` followed by the private contents of
+   `factory/local/operational/deployment/runner-private/orchestrator_bearer`.
+3. Create Header Auth `Factory Gemini x-goog-api-key`: header `x-goog-api-key`,
+   value the owner's refinement API key. Keep it private in n8n.
+4. Store the saved credential IDs, not their secret values, in
+   `factory/local/operational.env`. Its runner URL and task policy hash are already
+   prepared; its new control-table ID and credential IDs remain to be filled.
+
+No workflows have been imported or activated. Task admission is disabled and the
+runner slot is empty. The private task root is only a paused staging directory;
+owner quota provisioning and native qualification remain required before coding.
+Owner review/manual matching workflow import and explicit task approval remain
+required. Do not copy isolated-test receipts, history or control tables into this
+operational deployment.

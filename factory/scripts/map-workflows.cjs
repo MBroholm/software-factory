@@ -4,25 +4,28 @@ const fs=require('node:fs'),path=require('node:path'),{parseEnv}=require('node:u
 const root=path.resolve(__dirname,'../..');
 const hash=s=>createHash('sha256').update(s).digest('hex');
 function demand(ok,message){if(!ok)throw Error(message);}
-function privateRunnerOrigin(value){
+function privateRunnerOrigin(value,advanced=false){
  let url;
  try { url=new URL(value); } catch { throw Error('Fill FACTORY_RUNNER_URL with a private HTTP origin'); }
  const octets=url.hostname.split('.').map(Number);
  const [first,second]=octets;
  const privateAddress=octets.length===4 && (first===10 || (first===172 && second>=16 && second<=31) || (first===192 && second===168));
- demand(privateAddress && url.protocol==='http:' && url.pathname==='/' && !url.username && !url.password &&
+ demand((privateAddress || advanced&&url.hostname==='runner'&&url.port==='8787') && url.protocol==='http:' && url.pathname==='/' && !url.username && !url.password &&
   !url.search && !url.hash && url.port, 'FACTORY_RUNNER_URL must be a private IPv4 HTTP origin with an explicit port');
  return url.origin;
 }
 function mapWorkflow(source,config,changes=[]){
  const required=key=>{const value=config[key]?.trim();demand(value && !value.startsWith('OWNER_SELECT') && !value.startsWith('FILL_'),`Fill ${key} in the mapping .env file`);demand(/^[A-Za-z0-9_-]+$/.test(value),`Invalid ID in ${key}`);return value;};
+ const advanced=source.meta?.advanced?.protocol_version===2;
+ demand(advanced?config.FACTORY_MODE==='advanced':!config.FACTORY_MODE||config.FACTORY_MODE==='legacy','Explicit matching mapper mode required');
+ if(advanced)demand(!config.FACTORY_GITHUB_CREDENTIAL_ID?.trim(),'Advanced workflows must not map a GitHub credential');
  const w=structuredClone(source);w.active=false;
  demand(!w.id&&!w.versionId,'Expected portable source workflow without instance identity');
  const needsRunner=w.nodes.some(n=>Object.values(n.credentials??{}).some(c=>c.id==='OWNER_SELECT_RUNNER_BEARER_CREDENTIAL'));
  let runnerOrigin;
  if(needsRunner){
   demand(config.FACTORY_TARGET==='operational','Use the isolated fixture mapper for test copies');
-  runnerOrigin=privateRunnerOrigin(config.FACTORY_RUNNER_URL);
+  runnerOrigin=privateRunnerOrigin(config.FACTORY_RUNNER_URL,advanced);
   const runnerId=required('FACTORY_RUNNER_CREDENTIAL_ID');
   demand(![config.FACTORY_GITHUB_CREDENTIAL_ID?.trim(),config.FACTORY_GEMINI_CREDENTIAL_ID?.trim()].includes(runnerId),
    'Runner bearer requires its own saved credential');
@@ -38,7 +41,7 @@ function mapWorkflow(source,config,changes=[]){
   for(const [type,c]of Object.entries(n.credentials??{})){
    demand(type==='httpHeaderAuth','Unexpected credential type');
    const role={'OWNER_SELECT_GITHUB_HEADER_CREDENTIAL':'GITHUB','OWNER_SELECT_GEMINI_HEADER_CREDENTIAL':'GEMINI','OWNER_SELECT_RUNNER_BEARER_CREDENTIAL':'RUNNER'}[c.id];
-   demand(role,`Unexpected credential reference in ${n.name}`);
+   demand(role && (!advanced||role!=='GITHUB'),`Unexpected credential reference in ${n.name}`);
    const before={...c};
    c.id=required(`FACTORY_${role}_CREDENTIAL_ID`);
    c.name=config[`FACTORY_${role}_CREDENTIAL_NAME`]?.trim()||c.name;credentials++;
@@ -47,10 +50,15 @@ function mapWorkflow(source,config,changes=[]){
     const beforeUrl=n.parameters.url;
     const placeholder='http://RUNNER_PRIVATE_HOST:8787';
     demand(n.type.endsWith('.httpRequest') && typeof beforeUrl==='string' &&
-     beforeUrl.includes(placeholder+'/v1/'),'Unexpected runner destination in '+n.name);
+     (beforeUrl.includes(placeholder+'/v1/')||advanced&&beforeUrl.includes(placeholder+'/v2/')),'Unexpected runner destination in '+n.name);
     n.parameters.url=beforeUrl.replaceAll(placeholder,runnerOrigin);
     changes.push({node:n.name,field:'parameters.url',from:beforeUrl,to:n.parameters.url});
    }
+  }
+  if(advanced && n.type.endsWith('.code') && n.parameters.jsCode.includes('OWNER_CONFIGURE_POLICY_HASH')){
+   const policy=config.FACTORY_POLICY_HASH?.trim();demand(/^[a-f0-9]{64}$/.test(policy??''),'Configure exact FACTORY_POLICY_HASH');
+   n.parameters.jsCode=n.parameters.jsCode.replaceAll('OWNER_CONFIGURE_POLICY_HASH',policy);
+   changes.push({node:n.name,field:'parameters.jsCode',replace:'OWNER_CONFIGURE_POLICY_HASH',with:policy});
   }
   if(n.type.endsWith('.code') && n.parameters.jsCode.includes('OWNER_CONFIGURE_MODEL_ID')){
    const model=required('FACTORY_RUNNER_MODEL_CONFIG');
@@ -60,7 +68,7 @@ function mapWorkflow(source,config,changes=[]){
   }
  }
  demand(tables>0 && credentials>0,'Expected control and saved-credential mappings');
- demand(!/(OWNER_SELECT_|RUNNER_PRIVATE_HOST|OWNER_CONFIGURE_MODEL_ID)/.test(JSON.stringify(w)),'Unresolved mapping placeholder');
+ demand(!/(OWNER_SELECT_|RUNNER_PRIVATE_HOST|OWNER_CONFIGURE_MODEL_ID|OWNER_CONFIGURE_POLICY_HASH)/.test(JSON.stringify(w)),'Unresolved mapping placeholder');
  return w;
 }
 function main(args){
@@ -76,9 +84,9 @@ function main(args){
  demand(['all','refine','reserve','track','collect'].includes(workflow),'Invalid --workflow');
  const config=parseEnv(fs.readFileSync(path.resolve(root,envFile),'utf8'));
  demand(config.FACTORY_TARGET==='operational','Operational mapping requires FACTORY_TARGET=operational');
- const relativeOutput=path.join('factory/local/mapped','operational');
+ const relativeOutput=config.FACTORY_MODE==='advanced'?path.join('factory/local/mapped/advanced','operational'):path.join('factory/local/mapped','operational');
  const outputDir=path.join(root,relativeOutput);
- const files=new Map(),manifest={target:config.FACTORY_TARGET,active:false,workflows:{}};
+ const files=new Map(),manifest={target:config.FACTORY_TARGET,mode:config.FACTORY_MODE??'legacy',active:false,workflows:{}};
  for(const name of workflow==='all'?['refine','reserve','track','collect']:[workflow]){
   const source=fs.readFileSync(path.join(root,`factory/workflows/${name}.json`),'utf8');
   const changes=[];
