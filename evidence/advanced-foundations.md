@@ -2731,3 +2731,31 @@ Final preflight is ok=true for package
 all four workflows remain inactive, guard free, and no retry approval was granted.
 No runtime image, native qualification or workflow JSON changed in this correction.
 Owner workflow activation and fresh issue #23 retry approval remain pending.
+
+### First real-repository product task reached verified owner QA
+
+Fresh owner approval produced attempt 66fa8953-2865-539d-b9f9-76539449c7d6.
+GPT-6.1-Sol low via ChatGPT sign-in completed the text-statistics utility under the
+corrected qualified output/runtime package. Independent offline verification
+passed all 12 immutable trusted product contract tests and all 10 product unittest
+tests: zero failed, errored or skipped. The trusted outside-product baseline check
+passed; no flagged paths. Agent-reported uncertainty about unavailable Git metadata
+is retained separately in the PR and does not replace the independently passed
+image-owned baseline comparison.
+
+Verified/pushed candidate e0df3c872782bab042f2f7e79201fd514be7c4e9,
+verification 8db3ccd5-1d12-44c6-a9c9-a65a658f74a5, policy
+65188d002d0ae4d57cca6ccea4990b8d6484d718ac756163fc01177d1e15f20f.
+Collect execution 261 independently confirmed PR creation, result marker, Your QA
+label transition and task release, then completed and released its workflow guard.
+Actual PR: https://github.com/MBroholm/software-factory/pull/24. Issue #23 is Your QA;
+attempt status is released and reservation is empty/unheld. All GitHub effects were
+performed by the reviewed workflows; the agent did not manually publish or merge.
+
+Read/reviewed PR diff: changes only product/README.md, removal of product/ideas.md,
+new product/text_stats.py and product/tests/test_text_stats.py. It implements the
+stdlib UTF-8 CLI, original-newline character counting, expected error handling and
+tests. Real-repository automated refinement, explicit owner approval, coding,
+independent verification and PR/QA handoff have now passed together. Owner review,
+merge and tracking to Done remain pending. Earlier failures and recovery evidence
+remain retained; this does not establish unsupervised reliability across other tasks.
