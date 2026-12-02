@@ -2571,3 +2571,31 @@ recovery for this registered-but-never-created case remains necessary before a
 fresh coding attempt. This is not a successful coding/verification/PR run. All
 four n8n workflows remained active at last readback; owner deactivation is needed
 before recovery. Do not clear the attempt's hold, reset approval or replay it.
+
+### Prepared explicit no-create owner recovery
+
+Owner deactivated/unpublished all four workflows. Readback shows no active
+executions, busy=false, and unchanged issue context; runner admission is paused.
+Added recover-not-started.py for the exact held first-agent case. Default dry run
+passes against attempt 2128fa31-2758-5649-94ca-ebd62a926c1d and the executor's
+immutable not_started proof. No recovery mutation or GitHub publication was
+performed by the agent.
+
+Owner apply archives the exact unused registration, original failed result,
+no-create proof and fresh executor inventory through the existing deployment
+history fence. Historical phase records remain unchanged; only the active
+registration projection becomes empty after proof that creation was never issued.
+It preserves the failed outcome, independently authorizes the trusted Stuck
+comment/state transition through the existing broker policy, and releases only
+following confirmed effects. It leaves admission paused and grants no retry.
+No stopped proof, coding result or verification success is fabricated. Lost
+acknowledgments retain the slot and the original broker request for reconciliation.
+
+All 233 runner tests passed (one existing opt-in skip), including synthetic
+end-to-end failure publication/release, read-only preservation, original-history
+retention, unsafe proof/source/writer refusals, and lost-response no-repost
+coverage. Initial full-suite failure was a test expectation using intent rather
+than the journal's pending status; corrected the expectation and reran the suite.
+Final real-deployment read-only recovery plan passed. No workflow JSON, runtime
+image or executor qualification changed. Owner review/apply, resume and a fresh
+explicit retry approval remain pending.

@@ -221,3 +221,38 @@ reviewed source commit; the helper verifies all mapped source hashes and imports
 the four inactive workflows into their existing IDs. Then run the explicit owner
 resume helper and deliberately activate the four workflows. Keep existing task
 approval unchanged and allow a fresh scheduled poll; never replay the failure.
+
+### Recover a registered agent job whose container creation was never issued
+
+Use `factory/scripts/recover-not-started.py` only after inspecting a held first
+agent launch with an executor `container-create-not-issued` proof. Pause the
+runner, deactivate/unpublish all workflows, and keep the issue unchanged. The
+n8n control row must already be free; this command never resets it.
+
+The default is a verified plan. The owner supplies the exact attempt and a review
+record; `--apply` archives the unused registration, original result, fresh
+inventory and immutable no-create proof in the fenced history. It then removes
+that proven unused registration from the active execution projection. The
+original registration/phase records remain intact. The failed result remains
+Stuck and no stopped-container evidence or successful verification is invented.
+
+Apply publishes the trusted failure comment, transitions Building to Stuck, and
+releases the slot only after confirmed broker effects. Every external write is
+independently checked by the existing source/effect policy. Pending/unknown
+publication keeps the reservation and is never reposted by re-running this
+command. Published failure reconciliation then requires the exact original
+receipt. This recovery requires one unused first-agent registration, unchanged
+source, no candidate/partial work/push, a current accepted deployment package,
+no active writer and a fresh quiescent executor inventory. Other cases fail closed.
+
+```bash
+python3 factory/scripts/recover-not-started.py \
+  --attempt EXACT_ATTEMPT_UUID \
+  --owner-record 'Reviewed original attempt and exact no-create proof'
+```
+
+Review the plan and source, then add `--apply`. After `slot_released=true`, use
+the normal owner resume command, activate the four workflows, and grant a fresh
+retry by replacing Stuck with Approved on the same issue. Do not retry the old
+execution or change the approved specification. There is no workflow JSON change,
+image replacement, native requalification, automatic retry or automatic approval.
