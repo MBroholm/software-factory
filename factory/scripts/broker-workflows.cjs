@@ -36,8 +36,16 @@ function brokerize(workflow,kind){
    options:{timeout:20000,redirect:{redirect:{followRedirects:false}},response:{response:{responseFormat:'json',fullResponse:true,neverError:true}}}};
   if(old.options?.pagination){
    const pagination=structuredClone(old.options.pagination.pagination);
-   pagination.parameters={parameters:[{type:'body',name:'parameters',value:wrap(call('$pageCount + 1')+'.parameters')},{type:'body',name:'request_id',value:wrap(call('$pageCount + 1')+'.request_id')}]};
+   // The native internal resolver retains dynamic values captured inside the
+   // large translator IIFE. Keep pagination variables in small expressions
+   // over the original request instead. XOR the page index into the UUID's
+   // low 48 bits: page identities stay distinct without discarding entropy.
+   pagination.parameters={parameters:[
+    {type:'body',name:'parameters',value:'={{ ({...$request.body.parameters,page:$pageCount + 1}) }}'},
+    {type:'body',name:'request_id',value:"={{ $request.body.request_id.slice(0,24)+(BigInt('0x'+$request.body.request_id.slice(24)) ^ BigInt($pageCount)).toString(16).padStart(12,'0') }}"}
+   ]};
    p.options.pagination={pagination};
+   n.notes=(n.notes??'')+' Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete.';
   }
   n.parameters=p;n.credentials={httpHeaderAuth:{id:'OWNER_SELECT_RUNNER_BEARER_CREDENTIAL',name:'Factory runner bearer'}};
   n.retryOnFail=false;n.notes=(n.notes??'')+' Typed runner broker request; n8n holds no GitHub token. The runner independently checks source/effect identity; an unknown receipt retains the guard.';

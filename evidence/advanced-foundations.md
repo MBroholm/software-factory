@@ -2511,3 +2511,33 @@ Operational runner preflight returned ok=true for the qualified package
 Only Refine is active. Reserve, Collect and Track remain inactive. Real-repository
 automated refinement has now passed; initial owner coding approval, coding,
 independent product verification and product PR acceptance remain pending.
+
+### First operational Reserve: native broker pagination correction
+
+Owner approved issue #23 and activated the remaining workflows. Reserve execution
+35 acquired the n8n guard, then stopped at Read queue events with n8n's identical
+response limit. It made read-only broker calls; no coding reservation or attempt
+was created and issue #23 remains Approved. The control row remains held by 35,
+with no selected issue. Runner was paused before preparing the reviewed import.
+
+Reproduced the repeated first page using n8n 2.48.8's actual request-helper factory,
+internal VM resolver and native pagination loop with synthetic 201-row responses
+in a disposable network-disabled container. Prior tests evaluated expressions
+individually and missed the native internal resolver retaining the page inside
+the large translation expression. Small expressions now advance parameters.page
+from the original request and derive a distinct page request UUID by XORing the
+zero-based page counter into its low 48 bits. Other parameters, UUID version and
+variant, original first-page identity, and original UUID entropy are retained.
+No external authority or paging bound was expanded.
+
+Added the actual internal helper loop to maintained native regression tests for
+every paginated typed broker node. Final checks passed: 265 closed request/VM
+fixture checks, and native checks Refine 142, Reserve 54, Collect 93, Track 95.
+Each native multi-page case reads all 201 synthetic rows in three requests,
+preserves filters and uses distinct identities. All four generator checks passed.
+Compared generated graphs: only pagination expressions and associated notes
+changed (15/6/8/10 nodes). Prepared inactive operational mappings offline.
+Owner review and manual import of corrected JSON, control-row busy-only reset,
+explicit resume and deliberate activation remain pending. No failed execution
+was replayed, guard reset, operational workflow imported or task approved by the
+agent. Existing owner approval of issue #23 remains intact.

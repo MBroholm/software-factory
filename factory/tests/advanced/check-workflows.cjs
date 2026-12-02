@@ -38,8 +38,8 @@ for(const kind of ['refine','reserve','collect','track']){
   fixtures.push({...f,path:'jsonBody',expected});requests.push(expected);count++;
   const pagination=node.parameters.options.pagination?.pagination;
   if(pagination)for(const page of [0,1])for(const [index,p]of pagination.parameters.parameters.entries()){
-   const expected=JSON.parse(JSON.stringify(evaluate(p.value,f,{$pageCount:page})));
-   fixtures.push({...f,path:`options.pagination.pagination.parameters.parameters.${index}.value`,additionalKeys:{$pageCount:page},expected});count++;
+   const expected=JSON.parse(JSON.stringify(evaluate(p.value,f,{$pageCount:page,$request:{body:evaluate(node.parameters.jsonBody,f)}})));
+   fixtures.push({...f,path:`options.pagination.pagination.parameters.parameters.${index}.value`,additionalKeys:{$pageCount:page,$request:{body:evaluate(node.parameters.jsonBody,f)}},expected});count++;
   }
  }
  // Fill branch-only/static parameters with explicit synthetic data. These
@@ -61,8 +61,8 @@ for(const kind of ['refine','reserve','collect','track']){
   fixtures.push({...f,node:node.name,path:'jsonBody',expected,label:'synthetic-branch-parameter-only'});requests.push(expected);count++;covered.add(node.name);
   const pagination=node.parameters.options.pagination?.pagination;
   if(pagination)for(const page of [0,1])for(const [index,p]of pagination.parameters.parameters.entries()){
-   const expected=JSON.parse(JSON.stringify(evaluate(p.value,f,{$pageCount:page})));
-   fixtures.push({...f,node:node.name,path:`options.pagination.pagination.parameters.parameters.${index}.value`,additionalKeys:{$pageCount:page},expected,label:'synthetic-branch-parameter-only'});count++;
+   const expected=JSON.parse(JSON.stringify(evaluate(p.value,f,{$pageCount:page,$request:{body:evaluate(node.parameters.jsonBody,f)}})));
+   fixtures.push({...f,node:node.name,path:`options.pagination.pagination.parameters.parameters.${index}.value`,additionalKeys:{$pageCount:page,$request:{body:evaluate(node.parameters.jsonBody,f)}},expected,label:'synthetic-branch-parameter-only'});count++;
   }
  }
  assert.equal(covered.size,graph.nodes.filter(n=>n.parameters.url?.endsWith('/v2/github/dispatch')).length);

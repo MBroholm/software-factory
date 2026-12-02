@@ -208,3 +208,16 @@ require separate reconciliation; this command deliberately refuses them.
 After `lease_retired=true`, set only `busy=false` on the held global control row,
 preserving its execution/issue/start context. Reactivate only Refine for a fresh
 scheduled poll. No runner image replacement or resume is needed for this recovery.
+
+### Update reviewed workflows after a read-only Reserve failure
+
+If inspection proves Reserve failed before reservation, issue context or GitHub
+writes, pause admission and deactivate/unpublish all four workflows. Preserve
+execution history. The owner may clear only `busy` on the held control row after
+confirming no active writer or unknown effect. Keep its execution/start/issue
+context. Review the corrected JSON in the implementation PR and run
+`factory/scripts/import-operational.py --apply --reviewed-commit COMMIT` with the
+reviewed source commit; the helper verifies all mapped source hashes and imports
+the four inactive workflows into their existing IDs. Then run the explicit owner
+resume helper and deliberately activate the four workflows. Keep existing task
+approval unchanged and allow a fresh scheduled poll; never replay the failure.

@@ -31,6 +31,27 @@ async function main(){
    const input=[{json:{retry_delay_seconds:seconds}}];let requested=false;
    await wait.execute({getInputData:()=>input,getNodeParameter:(name)=>workflow.expression.getParameterValue(node.parameters[name],null,0,0,node.name,input,'manual'),putExecutionToWait:async(until,options)=>{assert.equal(options.acceptsResumeRequest,false);const delta=until.getTime()-Date.now();assert(Math.abs(delta-seconds*1000)<1000);assert(delta<MAX_IN_PROCESS_WAIT_MS);requested=true;}});assert(requested);checks++;
   }
+  const {getRequestHelperFunctions}=require(root+'/node_modules/n8n-core/dist/execution-engine/node-execution-context/utils/request-helpers/factory.js');
+  for(const node of set.graph.nodes.filter(n=>n.parameters.options?.pagination && n.parameters.url?.endsWith('/v2/github/dispatch'))){
+   const f=set.fixtures.find(f=>f.node===node.name);assert(f,'Missing paginated broker fixture');
+   const p=node.parameters.options.pagination.pagination,request={body:{}};
+   for(const parameter of p.parameters.parameters)request.body[parameter.name]=parameter.value;
+   const resolve=(value,item,run,execute,keys)=>workflow.expression.getParameterValue(value,{resultData:{runData:f.runData}},item,run,node.name,f.input,'manual',{$execution:{id:f.execution_id},...keys},execute);
+   const initial=resolve(node.parameters.jsonBody,0,0,undefined,{}),seen=[];
+   const fakeRequest=async(_type,options)=>{
+    const body=structuredClone(options.body);seen.push(body);
+    assert.deepEqual(body.parameters,{...initial.parameters,page:seen.length},node.name+': native HTTP page advances while preserving filters');
+    assert.match(body.request_id,/^[a-f0-9]{8}-[a-f0-9]{4}-5[a-f0-9]{3}-a[a-f0-9]{3}-[a-f0-9]{12}$/);
+    if(seen.length===1)assert.equal(body.request_id,initial.request_id);
+    assert.equal(new Set(seen.map(r=>r.request_id)).size,seen.length,node.name+': each page needs its own request identity');
+    return {statusCode:200,headers:{},body:Array.from({length:seen.length<3?100:1},(_,i)=>({id:100*(seen.length-1)+i+1}))};
+   };
+   const helpers=getRequestHelperFunctions(workflow,node,{}, {resultData:{runData:f.runData}},f.input);
+   const context={getExecutionCancelSignal:()=>undefined,helpers:{...helpers,requestWithAuthentication:fakeRequest}};
+   await helpers.requestWithAuthenticationPaginated.call(context,{uri:'http://synthetic-broker.invalid/v2/github/dispatch',method:'POST',body:initial,json:true},0,
+    {request,continue:'={{ !('+p.completeExpression.slice(3,-2)+') }}',requestInterval:0,maxRequests:100},'httpHeaderAuth');
+   assert.equal(seen.length,3,node.name+': all 201 synthetic rows must be read');checks+=3;
+  }
   console.log(`PASS ${set.graph.name}: ${checks} native VM typed-broker parameter checks. Synthetic inputs only.`);
  }finally{await Expression.disposeExpressionEngine();}
 }
