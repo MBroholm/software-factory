@@ -2673,3 +2673,34 @@ publication/release with unchanged failure result and stopped proofs, dry-run
 preservation, prior-intent refusal, active/writer/guard/output/proof mismatches,
 and lost acknowledgement retaining the slot with no second POST.
 Full runner suite passed: 239 tests, with one existing opt-in skip.
+
+### Corrected output/runtime package installed and natively qualified
+
+Owner recovered the exact unissued failure publication, confirmed Stuck, released
+the attempt/slot and cleared only busy. Verified all workflows inactive/unpublished,
+no active writer and an empty unheld runner slot. Paused the runner. Validated the
+saved failed agent output through the normal executor client, acknowledged its
+exact artifact and returned the quota workspace; original outputs/history remain.
+
+Installed operational runner
+2e9958c318e5b7372476432b7bc031553e1e805652301339957941879abaab16
+and gateway
+a5de557d74f89366916938d2e253f7bf5f3cda91e28f80ccdfb0ae72705f09cb.
+The reviewed product policy now has 32 MiB output and hash
+65188d002d0ae4d57cca6ccea4990b8d6484d718ac756163fc01177d1e15f20f.
+Private profiles/context matching were regenerated from that policy; admission
+stayed disabled. Executor image, product verifier/base revision and credentials
+are unchanged. Gateway was replaced with the bounded 120-second implementation;
+the executor records its exact new container/image identity. Prepared inactive
+workflow mappings for the new policy, without importing/activating them.
+
+All required native stages passed for the new package: both verifier profiles,
+GPT-6.1-Sol low via ChatGPT gateway, and agent isolation/network controls. Sealed
+and qualified the original fresh collection 8b554fb2-0a86-4eb7-93d2-a4d5901351e8,
+package 8562c5e07f65b19fa4313558fa7b3d2f6bc00a28a6eac5de35c8889a5c5180fe.
+No evidence timestamps were rewritten. Normal acknowledged-output retention
+verified all four stopped probe outputs and returned their workspaces. Services
+restarted healthy and paused; all workflows remain inactive. No ordinary coding
+retry or task approval occurred. Owner review/import of the new mapped policy,
+explicit resume and fresh retry approval remain pending. The first real product
+implementation, independent verification and PR remain unpassed.

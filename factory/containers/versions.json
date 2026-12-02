@@ -92,8 +92,12 @@
       "reviewed_revision": "53ba9d0a2512767b0482b3b1aa2e895e8033df53"
     },
     "runner": {
-      "reference": "factory-runner@sha256:beece823873c80b42d53af4c04c499adbc15e000b1be95016d03fdefdbdb6823",
-      "image_id": "sha256:beece823873c80b42d53af4c04c499adbc15e000b1be95016d03fdefdbdb6823"
+      "reference": "factory-runner@sha256:2e9958c318e5b7372476432b7bc031553e1e805652301339957941879abaab16",
+      "image_id": "sha256:2e9958c318e5b7372476432b7bc031553e1e805652301339957941879abaab16"
+    },
+    "gateway": {
+      "reference": "factory-gateway@sha256:a5de557d74f89366916938d2e253f7bf5f3cda91e28f80ccdfb0ae72705f09cb",
+      "image_id": "sha256:a5de557d74f89366916938d2e253f7bf5f3cda91e28f80ccdfb0ae72705f09cb"
     }
   }
 }
