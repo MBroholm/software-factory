@@ -64,6 +64,59 @@ class LivePolicy(unittest.TestCase):
         self.assertEqual([v['name'] for v in self.world.issue['labels']],['Refining'])
         with self.assertRaises(Forbidden):self.broker.execute(self.req(guard='refine:other'),role='orchestrator')
         self.assertEqual(len(self.world.writes),2)
+    def _failed_refinement_recovery(self):
+        import runpy
+        recover = runpy.run_path('factory/scripts/recover-refinement.py')['recover']
+        self.broker.execute(self.req(guard='refine:21'), role='orchestrator')
+        self.broker.execute(self.req('remove_state', guard='refine:21'), role='orchestrator')
+        # Owner has returned the unpublished task to Ideas after inspecting failure.
+        self.world.issue['labels'] = [{'name': 'Ideas'}]
+        meta = {'writers': [], 'workflows': [{'active': False, 'activeVersionId': None}] * 4,
+                'failed': [{'id': 21, 'status': 'error'}, {'id': 24, 'status': 'error'}],
+                'rows': [{'key': 'global', 'busy': 1, 'execution_id': '24', 'issue_number': 1}]}
+        return recover, meta
+
+    def test_explicit_refinement_recovery_preserves_history_and_allows_fresh_entry(self):
+        recover, meta = self._failed_refinement_recovery()
+        report = recover(self.policy, meta, 1, '21', '24', 'Owner reviewed stopped runs')
+        self.assertFalse(report['lease_retired'])
+        self.assertEqual(self.policy._latest('broker_guard_lease', 'test/fixture:1')['state'], 'active')
+        report = recover(self.policy, meta, 1, '21', '24', 'Owner reviewed stopped runs', True)
+        self.assertTrue(report['lease_retired'])
+        self.assertEqual(len(self.world.writes), 2)
+        self.assertEqual(self.policy._latest('broker_guard', 'refine:21')['kind'], 'retired')
+        self.assertEqual(self.ledger.advanced_history('broker_guard', 'refine:21')[0]['body']['kind'], 'refine')
+        with self.assertRaises(Forbidden):
+            self.policy(self.req(guard='refine:21'))
+        self.assertEqual(self.policy._latest('broker_guard_lease', 'test/fixture:1')['state'], 'abandoned')
+        self.assertEqual(self.broker.execute(self.req(guard='refine:25'), role='orchestrator')['state'], 'confirmed')
+
+    def test_refinement_recovery_refuses_writers_changed_source_and_published_output(self):
+        recover, meta = self._failed_refinement_recovery()
+        for change in ('writer', 'active', 'source', 'published', 'guard', 'owner'):
+            with self.subTest(change=change):
+                m = copy.deepcopy(meta); original = copy.deepcopy(self.world.issue)
+                if change == 'writer': m['writers'] = [{'id': 25}]
+                if change == 'active': m['workflows'][0]['active'] = True
+                if change == 'source': self.world.issue['body'] = 'Changed owner scope'
+                if change == 'published': self.world.comments = [{'id': 99, 'body': '<!-- factory:refinement output -->'}]
+                if change == 'guard': m['rows'][0]['busy'] = 0
+                with self.assertRaises(Forbidden):
+                    recover(self.policy, m, 1, '21', '24', '' if change == 'owner' else 'Owner reviewed', True)
+                self.world.issue = original; self.world.comments = []
+                self.assertEqual(self.policy._latest('broker_guard_lease', 'test/fixture:1')['state'], 'active')
+        self.assertEqual(len(self.world.writes), 2)
+
+    def test_refinement_recovery_refuses_uncertain_effect(self):
+        recover, meta = self._failed_refinement_recovery()
+        request = self.req('post_comment', {'issue_number': 1, 'purpose': 'refinement', 'body': 'unknown'}, guard='refine:21')
+        with self.ledger.tx() as c:
+            self.policy._event(c, 'broker_request', request['request_id'],
+                               {'request_id': request['request_id'], 'effect': request['effect'], 'state': 'unknown'})
+        with self.assertRaises(Forbidden):
+            recover(self.policy, meta, 1, '21', '24', 'Owner reviewed', True)
+        self.assertEqual(self.policy._latest('broker_guard_lease', 'test/fixture:1')['state'], 'active')
+
     def test_owner_or_source_change_is_denied_before_mutation(self):
         for kind in ('owner','source'):
             with self.subTest(kind=kind):

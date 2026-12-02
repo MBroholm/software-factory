@@ -178,3 +178,33 @@ to the literal string `setup`, with busy=false and issue_number empty. Blank UI
 cells become null and fail the strict guard. Acquisition replaces both setup
 strings before remote work. Never use this initialization to erase used/held
 execution context. See [the table schema](../factory/setup/README.md).
+
+### Recover a failed first refinement before publication
+
+A failed generation may retain both the n8n control guard and a runner broker
+lease. Clearing only `busy` does not retire that lease. Inspect the failed
+execution and GitHub state first; never replay a failed execution.
+
+For an unpublished first refinement whose only confirmed writes were its entry
+label pair, return the issue to **Ideas** and deactivate/unpublish all workflows.
+Keep the current failed execution's control row held. Run the owner recovery
+helper with the original lease-owning execution and the subsequent failed
+execution (replace the example IDs with inspected values):
+
+```bash
+python3 factory/scripts/recover-refinement.py \
+  --issue 23 --previous-execution 21 --failed-execution 24 \
+  --owner-record 'Reviewed failed refinement and confirmed entry label effects'
+```
+
+The default only checks. Add `--apply` after reviewing the plan to append an owner
+recovery record, retire the old broker guard and abandon its lease. It uses the
+runner's deployment history fence and preserves prior receipts. It refuses
+active workflows/writers, changed source, published factory comments, an occupied
+coding slot, and pending or unknown broker effects. It does not change GitHub,
+reset n8n control, resume admission or approve tasks. Published/ambiguous cases
+require separate reconciliation; this command deliberately refuses them.
+
+After `lease_retired=true`, set only `busy=false` on the held global control row,
+preserving its execution/issue/start context. Reactivate only Refine for a fresh
+scheduled poll. No runner image replacement or resume is needed for this recovery.

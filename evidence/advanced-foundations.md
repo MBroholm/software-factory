@@ -2475,3 +2475,25 @@ writers. Recovery requires owner deactivation of Refine, changing only busy to
 false while retaining context, explicit reviewed owner resume, and reactivation
 of only Refine. Do not retry execution 8. Automated refinement remains unproven;
 no coding approval or product implementation has occurred.
+
+### Gemini unavailability and owner recovery gap
+
+Fresh execution 21 confirmed the entry label pair and passed Gemini countTokens,
+but generateContent returned HTTP 503 UNAVAILABLE on all three bounded attempts.
+It retained the guard, published no comment and admitted no coding job. Owner
+returned issue #23 to Ideas and cleared n8n busy following incomplete guidance.
+Execution 24 was then definitively refused before any new GitHub write because
+the separate broker lease still belonged to refine:21. Issue #23 remains Ideas,
+with zero comments; control is held by execution 24.
+
+Added owner-only recover-refinement.py for this narrow unpublished-first-entry
+case. It independently verifies unchanged Ideas source, exact two confirmed
+entry effects, no uncertain effects, failed executions, inactive workflows and
+no coding reservation. Apply appends recovery/retirement/abandonment events
+through the installed runner's deployment history fence. Old guard history is
+retained and the retired guard cannot authorize further writes. Default is
+read-only; it does not reset n8n, write GitHub, replay workflows or grant approval.
+All 13 broker policy tests pass, including dry-run preservation, fresh entry
+following owner recovery, retired guard refusal and unsafe-recovery refusals.
+Live preflight correctly refuses while Refine remains active. Owner review,
+deactivation and explicit apply remain pending; no lease was retired by the agent.
