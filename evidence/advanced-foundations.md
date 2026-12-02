@@ -2643,3 +2643,33 @@ registration, failure-only archival preserving all source/context/proof, refusal
 of running/changed/successful evidence, slower coding streams, original job
 bounds and shorter owner limits. No operational workflow import, guard reset,
 retry or approval was performed by the agent. Owner archival/recovery is pending.
+
+### Output archival succeeded; pending failure journal needs explicit publication
+
+Owner applied failed-output archival and reactivated Collect. Executor now retains
+the full stopped output; current package readiness succeeds when the occupied
+slot is allowed. Fresh Collect execution 239 stopped at Plan collection with
+Unknown advanced failure write. It performed no new GitHub write. The earlier
+execution 112 had journaled a pending comment before the API returned readiness
+503; no broker failure-comment intent exists for this attempt. Earlier guidance
+missed the planner's deliberate pending-journal refusal. Issue #23 remains Building
+and guard 239 remains held. Only Collect is active at last readback.
+
+Prepared recover-failure-publication.py for precisely this unissued-journal case.
+It checks exact failed guard, inactive workflows on apply, no writers, current
+accepted deployment/package, complete matching executor stopped proofs and saved
+output, unchanged approved source and exact pending trusted failure body. It
+refuses any prior failure broker intent, even without a receipt, rather than
+inferring safe repost from a missing GitHub comment. Apply records explicit owner
+recovery and uses the existing broker/source/effect checks to publish Stuck and
+release only after confirmed comment/state effects. Original result/proofs remain
+unchanged. Shared the existing failure publisher with no-create recovery; no
+operational workflow JSON, runtime image or qualification changed.
+
+Actual-deployment dry run returned verified=true, applied=false and target=Stuck;
+workflows_inactive=false accurately records the remaining owner gate. Owner
+publication and busy-only reset remain pending. Synthetic tests cover complete
+publication/release with unchanged failure result and stopped proofs, dry-run
+preservation, prior-intent refusal, active/writer/guard/output/proof mismatches,
+and lost acknowledgement retaining the slot with no second POST.
+Full runner suite passed: 239 tests, with one existing opt-in skip.

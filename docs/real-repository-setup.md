@@ -287,3 +287,27 @@ Gateway coding streams now have a bounded 120-second request maximum, also cappe
 by the original wall/monotonic job deadline. An owner may retain a shorter limit.
 This addresses slow individual coding responses; stream failure still fails closed
 and never grants an automatic retry.
+
+### Recover a failure comment journal rejected before broker dispatch
+
+A workflow can journal a pending failure comment and then receive an API readiness
+rejection before the broker records any write intent. A later Collect poll still
+refuses automatic publication (`Unknown advanced failure write`): a pending
+journal alone is deliberately insufficient proof for a repost.
+
+Use `factory/scripts/recover-failure-publication.py` with the exact attempt and
+failed guard execution. Default verifies only; apply is an owner action requiring
+all four workflows inactive/unpublished and no writers. It requires the exact held
+failed guard, one pending comment, an owned terminal Stuck result, complete current
+stopped proofs and retained output, unchanged approved source and a body matching
+the fixed trusted failure planner. It refuses **any** prior failure broker intent,
+including one without a receipt; such cases need original-request reconciliation.
+
+Owner apply records the recovery, sends only that exact failure body through the
+existing independently authorizing broker, confirms the Stuck label pair and
+releases the slot only after confirmed effects. It preserves the result, proof and
+execution history. A lost response retains ownership and cannot be reposted by
+rerunning the command. No workflow replay, coding launch, task approval or success
+reconstruction occurs. After `slot_released=true`, the owner clears only `busy`,
+retains diagnostic context, and leaves workflows inactive for the reviewed runtime
+configuration update. The failed issue stays Stuck until that update is qualified.

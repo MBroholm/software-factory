@@ -122,8 +122,16 @@ def recover(ledger, client, policy, broker, metadata, attempt_id, owner_record, 
         c.execute("UPDATE attempts SET result=?,status='terminal',stopped_at=? WHERE id=?",
                   (canonical(recovered), ledger.clock(), attempt_id))
         c.execute('UPDATE reservation SET hold_reason=NULL WHERE attempt_id=?', (attempt_id,))
-    # Owner invocation permits only these exact failure effects while admission
-    # remains paused. Broker source/pending-effect checks still run independently.
+    publication=publish_failure(ledger,policy,broker,a,slot,plan)
+    return {**report,'applied':True,**publication,'runner_paused':True}
+
+
+def publish_failure(ledger, policy, broker, a, slot, plan):
+    import uuid
+    from factory_runner.ledger import Conflict
+    def require(ok,message):
+        if not ok:raise Conflict(message)
+    attempt_id=a['id']
     effect = {'attempt_id': attempt_id, 'generation': slot['generation'], 'source_digest': a['payload']['source']['source_digest']}
     def dispatch(operation, arguments):
         request = {'contract_version':2,'request_id':str(uuid.uuid4()),'repository':policy.repository,
@@ -141,8 +149,9 @@ def recover(ledger, client, policy, broker, metadata, attempt_id, owner_record, 
     labels = dispatch('remove_state', arguments)
     require('Stuck' in [l['name'] for l in labels] and 'Building' not in [l['name'] for l in labels], 'Stuck transition unconfirmed')
     ledger.effect(attempt_id, 'state', {'phase':'confirmed','content':{'state':'Stuck'},'external':{'issue_number':a['issue_number'],'state':'Stuck'}})
-    ledger.release(attempt_id, {'generation':slot['generation'],'stopped_proof':None,'stopped_proofs':[],'publication':{'state':'Stuck'}})
-    return {**report, 'applied':True, 'failure_comment_id':comment['id'], 'slot_released':True, 'runner_paused':True}
+    ledger.release(attempt_id, {'generation':slot['generation'],'stopped_proof':a['result']['stopped_proof'],'stopped_proofs':a['result']['stopped_proofs'],'publication':{'state':'Stuck'}})
+    return {'failure_comment_id':comment['id'],'slot_released':True}
+
 
 
 def main():
@@ -164,7 +173,7 @@ def main():
     if {w['id'] for w in meta['workflows']} != set(v['workflow_ids'].values()):
         raise ValueError('Exact operational workflow identities required')
     payload = json.dumps([meta,args.attempt,args.owner_record,args.apply])
-    code = inspect.getsource(failure_plan)+'\n'+inspect.getsource(recover)+'\n'+'''
+    code = inspect.getsource(failure_plan)+'\n'+inspect.getsource(publish_failure)+'\n'+inspect.getsource(recover)+'\n'+'''
 import json
 from factory_runner.config import AdvancedConfig,advanced_preflight,secret
 from factory_runner.ledger import Ledger
