@@ -2541,3 +2541,33 @@ Owner review and manual import of corrected JSON, control-row busy-only reset,
 explicit resume and deliberate activation remain pending. No failed execution
 was replayed, guard reset, operational workflow imported or task approved by the
 agent. Existing owner approval of issue #23 remains intact.
+
+### Operational Reserve succeeded; first job never created
+
+After owner imported a705e67 and resumed/activated workflows, Reserve execution
+76 completed through reservation, confirmed Building/attempt marker, accepted
+start, and guard release. Issue #23's original approval was preserved. Attempt
+2128fa31-2758-5649-94ca-ebd62a926c1d owns generation 1.
+
+Agent registration 01f23e44-1bf1-4150-bb93-cb2bf80cc554 failed during isolated
+network creation before any container-create request. The executor retained an
+exact container-create-not-issued proof, empty observed container inventory and
+no assigned container ID. A separate labeled synthetic network diagnostic failed
+with Docker's explicit 'all predefined address pools have been fully subnetted'.
+The daemon contained 31 bridge networks including retained synthetic job networks.
+
+Removed only five empty networks belonging to synthetic stopped jobs from the
+old approved-task fixture after checking each persisted exact stopped proof,
+execution/configuration labels, fresh empty endpoints and absence of running job
+containers. Preserved all job histories, outputs, receipts and other networks,
+including empty networks whose job state was unknown. Exact cleanup receipt is
+private factory/local/operational/retired-empty-networks.json. No generic prune or
+job restart occurred. Admission was paused while the operational attempt remains
+held, status awaiting_stop, with its source and original failed result intact.
+
+The current runner distinguishes not_started from an actual stopped execution;
+it refuses to invent stopped evidence or release the reservation. Forward owner
+recovery for this registered-but-never-created case remains necessary before a
+fresh coding attempt. This is not a successful coding/verification/PR run. All
+four n8n workflows remained active at last readback; owner deactivation is needed
+before recovery. Do not clear the attempt's hold, reset approval or replay it.
