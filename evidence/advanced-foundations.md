@@ -2450,3 +2450,28 @@ real execution ID/ISO timestamp before remote work. Updated owner setup/prefligh
 commands to reject null context fields early. No workflow code/JSON was changed,
 no guard was reset and no n8n row was written by the agent. Owner initialization
 of the two unused fields remains the next step; do not retry failed execution 1.
+
+### Operational issue #23: broker evidence budget correction
+
+After owner initialized the pristine control fields, Refine execution 8 acquired
+its guard but stopped before its first label write. Independent broker policy
+counted raw GitHub repository/PR metadata toward its 256 KiB source budget.
+No label write, Gemini call, coding attempt, broker authorization or guard lease
+was created. Issue #23 remained Ideas. Later polls observed the existing hold.
+
+Policy now applies the broker's closed evidence sanitizer before counting source
+bytes; relevant source bodies remain bounded. Added regressions for oversized
+irrelevant metadata and oversized relevant comments. All 226 runner tests passed
+(one opt-in skip). A read-only check of issue #23 accepted 65,860 bytes of evidence
+and allowed refine scope without issuing a write or creating authorization.
+Installed immutable operational runner
+beece823873c80b42d53af4c04c499adbc15e000b1be95016d03fdefdbdb6823,
+verified source hash and healthy status, and kept it paused. Executor and its
+qualification are unchanged. Operational preparation now honors reviewed
+operational runner/executor image overrides.
+
+Readback still shows busy=true, execution_id=8, issue_number=23, with no active
+writers. Recovery requires owner deactivation of Refine, changing only busy to
+false while retaining context, explicit reviewed owner resume, and reactivation
+of only Refine. Do not retry execution 8. Automated refinement remains unproven;
+no coding approval or product implementation has occurred.

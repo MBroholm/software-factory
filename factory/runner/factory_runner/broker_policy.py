@@ -13,7 +13,7 @@ from types import SimpleNamespace
 from urllib.parse import parse_qs,urlsplit
 from .contracts import canonical,digest,MAX_BODY
 from .github import GitHub
-from .github_broker import Forbidden,STATES
+from .github_broker import Forbidden,STATES,sanitize
 from .ledger import Conflict,Missing
 
 
@@ -36,7 +36,10 @@ class BrokerPolicy:
     def _read(self,path):
         status,value=self.transport.request('GET',path)
         if status!=200:raise Forbidden('independent GitHub evidence unavailable')
-        return value
+        # Independent reads use the same closed evidence fields as broker reads.
+        # GitHub's unrelated URLs/repository metadata must not consume the policy
+        # budget, while source bodies and authority/merge fields remain bounded.
+        return sanitize(value)
 
     def _pages(self,path):
         values=[]

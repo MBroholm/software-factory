@@ -76,6 +76,20 @@ class LivePolicy(unittest.TestCase):
         with self.assertRaises(Forbidden):self.broker.execute(self.req(args={'issue_number':1,'from_state':'Ideas','to_state':'Approved'}),role='orchestrator')
         with self.assertRaises(Forbidden):self.broker.execute(self.req('post_comment',{'issue_number':1,'purpose':'refinement','body':'arbitrary'}),role='orchestrator')
         self.assertEqual(self.world.writes,[])
+
+    def test_raw_github_metadata_does_not_exhaust_closed_policy_evidence(self):
+        self.world.pulls=[{'id':i,'number':i,'unrelated_repository_metadata':'x'*70000} for i in range(1,6)]
+        self.world.issue['unrelated_repository_metadata']='x'*300000
+        snapshot=self.policy._snapshot(1)
+        self.assertNotIn('unrelated_repository_metadata',snapshot['issue'])
+        self.assertEqual(snapshot['pulls'],[{'id':i,'number':i} for i in range(1,6)])
+        self.assertEqual(self.broker.execute(self.req(),role='orchestrator')['state'],'confirmed')
+        self.assertEqual(len(self.world.writes),1)
+
+    def test_large_relevant_source_is_still_refused_before_any_write(self):
+        self.world.comments=[{'id':1,'body':'x'*300000,'user':{'id':7}}]
+        with self.assertRaises(Forbidden):self.broker.execute(self.req(),role='orchestrator')
+        self.assertEqual(self.world.writes,[])
     def test_partial_transition_with_changed_source_does_not_continue(self):
         self.broker.execute(self.req(),role='orchestrator');self.world.issue['title']='Changed'
         with self.assertRaises(Forbidden):self.broker.execute(self.req('remove_state'),role='orchestrator')

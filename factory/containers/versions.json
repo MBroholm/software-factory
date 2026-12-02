@@ -90,6 +90,10 @@
       "reference": "factory-verifier@sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
       "image_id": "sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
       "reviewed_revision": "53ba9d0a2512767b0482b3b1aa2e895e8033df53"
+    },
+    "runner": {
+      "reference": "factory-runner@sha256:beece823873c80b42d53af4c04c499adbc15e000b1be95016d03fdefdbdb6823",
+      "image_id": "sha256:beece823873c80b42d53af4c04c499adbc15e000b1be95016d03fdefdbdb6823"
     }
   }
 }
