@@ -9,8 +9,27 @@ import json
 from pathlib import Path
 import subprocess
 import time
+import re
+import tomllib
 
 REPO=Path(__file__).resolve().parents[2]
+
+
+def align_workflow_pins(text, reviewed):
+    """Change only the reviewed workflow table; preserve every other setting."""
+    kinds={'refine','reserve','collect','track'}
+    if set(reviewed)!=kinds or any(not re.fullmatch('[a-f0-9]{64}',v) for v in reviewed.values()):
+        raise ValueError('Four exact reviewed workflow hashes required')
+    before=tomllib.loads(text)
+    if set(before.get('workflow_hashes',{}))!=kinds:
+        raise ValueError('Exact existing workflow hash table required')
+    if before['workflow_hashes']==reviewed:return text
+    table='[workflow_hashes]\n'+''.join(k+' = '+json.dumps(reviewed[k])+'\n' for k in ('refine','reserve','collect','track'))+'\n'
+    result,count=re.subn(r'^\[workflow_hashes\]\s*\n.*?(?=^\[|\Z)',lambda _:table,text,flags=re.M|re.S)
+    expected={**before,'workflow_hashes':reviewed}
+    if count!=1 or tomllib.loads(result)!=expected:
+        raise ValueError('Workflow hash alignment would change other configuration')
+    return result
 
 
 def main():
@@ -49,10 +68,30 @@ print(json.dumps({'quiescent':True,'main_sha':commit['object']['sha']}))
 """
     checked=json.loads(run([*C,'exec','-T','runner','python','-c',check]).stdout)
     if checked['main_sha']!=v['reviewed_revision']:raise ValueError('Repository main changed; regenerate/review the product verifier baseline and policy before resume')
+    # Bind metadata to the owner-imported commit and immutable installed files,
+    # rather than accepting whichever workflow happens to be in the worktree.
+    imported=json.loads((parent/'owner-exact-import.json').read_bytes())
+    if imported.get('applied') is not True:raise ValueError('Exact owner import receipt required')
+    revision=subprocess.check_output(['git','rev-parse',imported['reviewed_commit']+'^{commit}'],cwd=REPO,text=True).strip()
+    mapped=json.loads((REPO/'factory/local/mapped/advanced/operational/manifest.json').read_bytes())
+    reviewed={}
+    for kind in ('refine','reserve','collect','track'):
+        raw=subprocess.check_output(['git','show',revision+':factory/workflows/'+kind+'.json'],cwd=REPO)
+        reviewed[kind]=hashlib.sha256(raw).hexdigest()
+        if mapped['workflows'][kind]['source_sha256']!=reviewed[kind]:raise ValueError('Mapped source differs from owner-reviewed import')
+    hashes="import hashlib,json;from pathlib import Path;print(json.dumps({k:hashlib.sha256((Path('/opt/factory/workflows')/(k+'.json')).read_bytes()).hexdigest() for k in ('refine','reserve','collect','track')}))"
+    installed=json.loads(run([*C,'exec','-T','runner','python','-c',hashes]).stdout)
+    if installed!=reviewed:raise ValueError('Installed workflow files differ from owner-reviewed source; rebuild reviewed runner before resume')
+    pins=root/'runner-private/runner.toml';original=pins.read_text();aligned=align_workflow_pins(original,reviewed)
+    if a.apply and aligned!=original:
+        pins.write_text(aligned);pins.chmod(0o600)
+        # The API process caches config; refresh it paused before accepting proof.
+        run([*C,'restart','--timeout','30','runner'],60)
+        run([*C,'up','-d','--no-deps','--wait','--wait-timeout','90','runner'],120)
     manifest={'repository':v['repository'],'deployment_id':v['deployment_id'],'policy_hash':v['policy_hash'],
         'files':{str(path.relative_to(root)):hashlib.sha256(path.read_bytes()).hexdigest() for path in (root/'runner-private/runner.toml',root/'executor-private/executor.json',root/'runner-private/policy.json')},
         'workflow_manifest':json.loads((REPO/'factory/local/mapped/advanced/operational/manifest.json').read_bytes())}
-    if not a.apply:print(json.dumps({'resume_plan_verified':True,'runner_paused':True,'workflows_active':False,'reviewed_revision':v['reviewed_revision']}));return
+    if not a.apply:print(json.dumps({'resume_plan_verified':True,'runner_paused':True,'workflows_active':False,'reviewed_revision':v['reviewed_revision'],'workflow_pin_alignment_required':aligned!=original}));return
     proof={'source_manifest_sha256':hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest(),
         'workers_stopped':True,'launch_path_disabled':True,'owner_reference':a.owner_record.strip()}
     path=root/'runner-private/deployment-proof.json';path.write_text(json.dumps(proof));path.chmod(0o600)

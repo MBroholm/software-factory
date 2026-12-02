@@ -311,3 +311,12 @@ rerunning the command. No workflow replay, coding launch, task approval or succe
 reconstruction occurs. After `slot_released=true`, the owner clears only `busy`,
 retains diagnostic context, and leaves workflows inactive for the reviewed runtime
 configuration update. The failed issue stays Stuck until that update is qualified.
+
+The resume helper verifies installed immutable workflow files against the exact
+commit recorded by the owner's successful import and the mapped-source manifest.
+If those bytes match but the runner's review-hash table is stale after a runner
+replacement, `--apply` aligns only that table and restarts the runner paused
+before accepting the deployment proof. Other configuration is preserved. Default
+planning reports the required alignment without changing it. An installed/source
+mismatch is refused before task admission is enabled; it requires the reviewed
+runner artifact rather than silently accepting local worktree files.

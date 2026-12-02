@@ -2704,3 +2704,30 @@ restarted healthy and paused; all workflows remain inactive. No ordinary coding
 retry or task approval occurred. Owner review/import of the new mapped policy,
 explicit resume and fresh retry approval remain pending. The first real product
 implementation, independent verification and PR remain unpassed.
+
+### Owner import succeeded; stale workflow review pins corrected before resume
+
+Owner imported 0f37da7 successfully and explicitly attempted resume. Its saved
+preflight diagnostic refused all four reviewed workflow hashes: the replacement
+runner contained the reviewed pagination JSON, but the private runner config still
+pinned the older pre-pagination source. The resume wrapper rolled admission back
+to disabled and kept every workflow inactive. No coding task ran.
+
+Updated resume preparation to bind source pins to the successful owner's exact
+import commit, mapped-source manifest and hashes read from the immutable installed
+runner files. All three sources must agree. Only then may --apply align the
+workflow_hashes table; a parsed-config equality check preserves every other field.
+The runner restarts paused so its cached config matches, before the existing
+owner-proof acceptance/resume path. Default planning is non-mutating and reports
+alignment needed. Unreviewed installed/source mismatches fail before admission.
+Two focused tests passed for exact table-only/idempotent changes and invalid or
+missing hash tables. Actual deployment dry run confirmed exact reviewed source
+and the required stale-pin alignment.
+
+Retried the same already-authorized owner resume record, 'Reviewed corrected
+output runtime 0f37da7', after that verified metadata correction. Resume succeeded.
+Final preflight is ok=true for package
+8562c5e07f65b19fa4313558fa7b3d2f6bc00a28a6eac5de35c8889a5c5180fe;
+all four workflows remain inactive, guard free, and no retry approval was granted.
+No runtime image, native qualification or workflow JSON changed in this correction.
+Owner workflow activation and fresh issue #23 retry approval remain pending.
