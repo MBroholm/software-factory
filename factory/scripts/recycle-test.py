@@ -7,7 +7,10 @@ import json,subprocess,sqlite3
 from pathlib import Path
 import os
 REPO=Path(__file__).resolve().parents[2];os.chdir(REPO)
-v=json.loads(Path('factory/local/advanced-test/mvp-current.json').read_text());root=Path(v['root']);subprocess.run(['python3','factory/scripts/compose-test.py','status'],check=True,stdout=subprocess.DEVNULL)
+operational=globals().get('FACTORY_DEPLOYMENT_MODE')=='operational'
+pointer='factory/local/operational/current.json' if operational else 'factory/local/advanced-test/mvp-current.json'
+helper='compose-operational.py' if operational else 'compose-test.py'
+v=json.loads(Path(pointer).read_text());root=Path(v['root']);subprocess.run(['python3','factory/scripts/'+helper,'status'],check=True,stdout=subprocess.DEVNULL)
 with sqlite3.connect((root/'executor-state/registry.sqlite3').as_uri()+'?mode=ro',uri=True) as db:
  jobs=[json.loads(r[0]) for r in db.execute('SELECT body FROM jobs')]
 assert all(j['state'] in ('stopped','not_started') and not j.get('output_hold') for j in jobs),'Reconcile live/unknown/held jobs before reuse'
@@ -19,7 +22,7 @@ for j in jobs:
 plan={'items':items};
 p=root/'runner-private/workspace-reuse-plan.json';p.write_text(json.dumps({'items':[{k:x[k] for k in ('execution','output_artifact_id','bundle_sha256')} for x in plan['items']]}));p.chmod(0o600)
 C=['docker','--context','factory-isolated','compose','--env-file',v['compose_env'],'-p',v['project']]
-for f in ('compose.yaml','compose.advanced.yaml','compose.advanced-test.yaml'):C+=['-f',str(Path('factory',f).resolve())]
+for f in ('compose.yaml','compose.advanced.yaml','compose.operational.yaml' if operational else 'compose.advanced-test.yaml'):C+=['-f',str(Path('factory',f).resolve())]
 state=json.loads(subprocess.check_output([*C,'exec','-T','runner','python','-m','factory_runner','--advanced','inspect','--config','/run/factory/runner.toml'],timeout=20));assert state['paused'] and state['slot']['attempt_id'] is None and not state['slot']['hold_reason']
 code="""import json,time
 from factory_runner.config import AdvancedConfig,secret

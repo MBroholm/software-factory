@@ -10,21 +10,34 @@ os.chdir(REPO)
 sys.path[:0]=[str(Path('.').resolve()),str(Path('factory/runner').resolve())]
 from factory.executor.native_agent_controls import server
 from factory.gateway.config import Credentials
-v=json.loads(Path('factory/local/advanced-test/mvp-current.json').read_bytes());root=Path(v['root']);deployment=v['deployment_id'];D=['docker','--context','factory-isolated']
+operational=globals().get('FACTORY_DEPLOYMENT_MODE')=='operational'
+pointer='factory/local/operational/current.json' if operational else 'factory/local/advanced-test/mvp-current.json'
+helper='compose-operational.py' if operational else 'compose-test.py'
+recycler='recycle-operational.py' if operational else 'recycle-test.py'
+v=json.loads(Path(pointer).read_bytes());root=Path(v['root']);deployment=v['deployment_id'];D=['docker','--context','factory-isolated']
+executor_image=v.get('executor_image') or json.loads(Path('factory/containers/versions.json').read_bytes())['built_images']['executor']['reference']
 def call(args,timeout=30):return subprocess.check_output([*D,*args],stderr=subprocess.PIPE,timeout=timeout)
 def write(p,value):p.write_text(value if isinstance(value,str) else json.dumps(value,indent=2));p.chmod(0o600)
 C=['compose','--env-file',v['compose_env'],'-p',v['project']]
-for f in ('compose.yaml','compose.advanced.yaml','compose.advanced-test.yaml'):C+=['-f',str(Path('factory',f).resolve())]
-subprocess.run([sys.executable,'factory/scripts/compose-test.py','status'],check=True,stdout=subprocess.DEVNULL)
-key=Path('factory/local/advanced-test/n8n-api-key').read_text().strip()
-def api(path):
- request=urllib.request.Request('http://127.0.0.1:5680/api/v1/'+path,headers={'X-N8N-API-KEY':key})
- with urllib.request.urlopen(request,timeout=15) as result:return json.load(result)
-for workflow in v['workflow_ids'].values():assert api('workflows/'+workflow)['active'] is False,'Deactivate test workflows before qualification'
-for status in ('running','waiting'):
- executions=api('executions?status='+status+'&limit=100')
- assert not executions.get('nextCursor') and not any(e['workflowId'] in v['workflow_ids'].values() for e in executions['data']),'Wait for active workflow writers to finish'
-rows=api('data-tables/'+v['control_table_id']+'/rows?limit=10')['data'];assert len(rows)==1 and rows[0]['busy'] is False,'Owner guard recovery required'
+for f in ('compose.yaml','compose.advanced.yaml','compose.operational.yaml' if operational else 'compose.advanced-test.yaml'):C+=['-f',str(Path('factory',f).resolve())]
+subprocess.run([sys.executable,'factory/scripts/'+helper,'status'],check=True,stdout=subprocess.DEVNULL)
+if operational:
+ assert v['repository']=='MBroholm/software-factory' and v['operational_imported'] is True,'Owner-reviewed manual import required'
+ table=v['control_table_id'];assert table.isalnum()
+ code="const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:db.prepare('SELECT id,active,activeVersionId FROM workflow_entity').all(),rows:db.prepare('SELECT key,busy FROM data_table_user_"+table+"').all(),writers:db.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));db.close();"
+ meta=json.loads(call([*C,'exec','-T','n8n','node','-e',code]))
+ assert {w['id'] for w in meta['workflows']}==set(v['workflow_ids'].values()) and all(not w['active'] and not w['activeVersionId'] for w in meta['workflows']),'All reviewed operational workflows must remain inactive'
+ assert not meta['writers'] and meta['rows']==[{'key':'global','busy':0}],'No active writers and a free guard required'
+else:
+ key=Path('factory/local/advanced-test/n8n-api-key').read_text().strip()
+ def api(path):
+  request=urllib.request.Request('http://127.0.0.1:5680/api/v1/'+path,headers={'X-N8N-API-KEY':key})
+  with urllib.request.urlopen(request,timeout=15) as result:return json.load(result)
+ for workflow in v['workflow_ids'].values():assert api('workflows/'+workflow)['active'] is False,'Deactivate test workflows before qualification'
+ for status in ('running','waiting'):
+  executions=api('executions?status='+status+'&limit=100')
+  assert not executions.get('nextCursor') and not any(e['workflowId'] in v['workflow_ids'].values() for e in executions['data']),'Wait for active workflow writers to finish'
+ rows=api('data-tables/'+v['control_table_id']+'/rows?limit=10')['data'];assert len(rows)==1 and rows[0]['busy'] is False,'Owner guard recovery required'
 state=json.loads(call([*C,'exec','-T','runner','python','-m','factory_runner','--advanced','inspect','--config','/run/factory/runner.toml']))
 assert state['paused'] and state['slot']['attempt_id'] is None and not state['slot']['hold_reason'],'Paused empty unheld runner required'
 p=root/'executor-private/executor.json';config=json.loads(p.read_bytes());config['admission_enabled']=False;p.write_text(json.dumps(config,sort_keys=True));p.chmod(0o600)
@@ -39,7 +52,7 @@ for name in ('evidence',):(probe/name).mkdir(mode=0o700)
 source=Path('factory/tests/advanced/fixtures/isolation/executor_driver.py').read_text()
 source=source.replace("    runtime=Runtime(config,admission=lambda:not recover)","    import fcntl\n    lock_fd=os.open(Path(config['state_root'])/'.service.lock',os.O_RDWR|os.O_NOFOLLOW)\n    fcntl.flock(lock_fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\n    config['admission_enabled']=True\n    runtime=Runtime(config,admission=lambda:not recover)\n    runtime.jobs.reconcile_all()")
 # Select the current protected profile/context rather than historical fixture IDs.
-source=source.replace("        context={'version':1", "        policy_id,launch=next((k,p) for k,p in config['launch_policies'].items() if p['stage']==stage)\n        profile=config['profiles'][launch['image_id']+'.'+policy_id]\n        context={'version':1",1)
+source=source.replace("        context={'version':1", "        policy_id,launch=next((k,p) for k,p in config['launch_policies'].items() if p['stage']==stage and (not selection.get('native_policy_id') or k==selection['native_policy_id']))\n        profile=config['profiles'][launch['image_id']+'.'+policy_id]\n        context={'version':1",1)
 source=source.replace("        if stage=='agent':\n            context.pop('suite')", "        context.update(launch['context_match'])\n        if stage=='agent':\n            context.pop('suite')",1)
 source=source.replace("config['profiles']['agent.agent' if selection.get('campaign') else 'verifier.boundary']['image']","profile['image']")
 a="        cfg={'image_id':'agent' if selection.get('campaign') and stage=='agent' else 'verifier','policy_id':'agent' if selection.get('campaign') and stage=='agent' else 'boundary',"
@@ -56,20 +69,22 @@ extra="""        if selected=='boundary':
 assert needle in source;source=source.replace(needle,extra+needle)
 source=source.replace("['Networks']['bridge']['IPAddress']","['Networks'][raw['HostConfig']['NetworkMode']]['IPAddress']")
 write(probe/'executor_driver.py',source)
-(probe/'verifier_boundary.py').write_bytes(call(['run','--rm','--network','none','--read-only','--cap-drop','ALL','--entrypoint','cat',json.loads(Path('factory/containers/versions.json').read_bytes())['built_images']['executor']['reference'],'/opt/factory/app/factory/executor/native_verifier_probe.py']))
+(probe/'verifier_boundary.py').write_bytes(call(['run','--rm','--network','none','--read-only','--cap-drop','ALL','--entrypoint','cat',executor_image,'/opt/factory/app/factory/executor/native_verifier_probe.py']))
 (probe/'agent-result.schema.json').write_bytes(Path('factory/runner/schemas/agent-result.json').read_bytes())
 suite=next(p['context_match']['suite'] for p in config['launch_policies'].values() if p['stage']=='verification');write(probe/'suite.json',suite)
-image=json.loads(Path('factory/containers/versions.json').read_bytes())['built_images']['executor']['reference']
+image=executor_image
 agent=next(p['image'] for p in config['profiles'].values() if p['stage']=='agent');gateway=config['gateway_container_id']
-labels=['--label','factory.control-deployment='+deployment,'--label','factory.target=isolated-test','--label','factory.role=mvp-native-bootstrap']
+labels=['--label','factory.control-deployment='+deployment,'--label','factory.target='+('operational' if operational else 'isolated-test'),'--label','factory.role=mvp-native-bootstrap']
 base=['run','--rm','--network','none','--read-only','--cap-drop','ALL','--cap-add','CHOWN','--security-opt','no-new-privileges','--security-opt','label=disable','--cgroupns','host','--memory','512m','--pids-limit','128','--tmpfs','/tmp:rw,nosuid,nodev,size=32m',*labels]
 for src,dst,mode in [(root/'executor-private','/run/factory','ro'),(root/'executor-state',config['state_root'],'rw'),(root/'capabilities',config['capability_root'],'rw'),(root/'gateway-audit',config['gateway_audit_root'],'ro'),(probe,'/probe','ro'),(probe/'evidence','/evidence','rw'),(v['storage_root'],config['storage_root'],'rw'),(f'/run/user/{os.getuid()}/docker.sock',config['engine_socket'],'rw'),('/proc','/host/proc','ro'),('/sys/fs/cgroup','/host/cgroup','ro')]:base+=['-v',str(src)+':'+str(dst)+':'+mode]
 def control(args,timeout=190):return call([*base,'--entrypoint','python',image,*args],timeout)
 canaries=[]
 peer_network=next(n for n in json.loads(call(['inspect',gateway]))[0]['NetworkSettings']['Networks'] if n.endswith('_model-egress'))
 try:
- for index,case in enumerate(('boundary','agent','agent-boundary')):
+ stages=[('boundary',k) for k,p in config['launch_policies'].items() if p['stage']=='verification']+[('agent',None),('agent-boundary',None)]
+ for index,(case,native_policy_id) in enumerate(stages):
   selection={'case':case,'campaign':True,'issue_native_receipts':True,'resume_native_collection':index>0}
+  if native_policy_id:selection['native_policy_id']=native_policy_id
   if case=='agent-boundary':
    port=49000+int(uuid.uuid4().hex[:4],16)%1000;controls={};call(['exec','-d',gateway,'python','-I','-c',server('gateway-port')])
    for role in ('control-peer','other-job','host'):
@@ -79,7 +94,7 @@ try:
   try:result=control(['/probe/executor_driver.py'])
   except subprocess.CalledProcessError as e:
    (probe/(case+'-failure.log')).write_bytes((e.output or b'')+(e.stderr or b''));raise
-  receipt=json.loads((probe/'evidence/result.json').read_bytes());assert receipt['passed'];write(probe/('result-'+case+'.json'),receipt)
+  receipt=json.loads((probe/'evidence/result.json').read_bytes());assert receipt['passed'];write(probe/('result-'+case+('-'+native_policy_id if native_policy_id else '')+'.json'),receipt)
   print(json.dumps({'native_stage':case,'passed':True}),flush=True)
  sealed=json.loads(control(['-m','factory.executor','--seal-native-probes'],30));assert sealed['readiness_evidence_produced']
  qualified=json.loads(control(['-m','factory.executor','--qualify-readiness'],30));assert qualified['qualified']
@@ -95,5 +110,5 @@ finally:
 # Return only validated stopped workspaces through the normal acknowledged-output
 # API. Failed collections remain retained for investigation; no guard is reset.
 call([*C,'up','-d','--no-deps','--wait','--wait-timeout','60','executor','runner'],90)
-subprocess.run([sys.executable,'factory/scripts/recycle-test.py'],check=True)
+subprocess.run([sys.executable,'factory/scripts/'+recycler],check=True)
 print(json.dumps({'qualified_for_current_package_and_boot':True,'runner_paused':True,'workflows_active':False}))

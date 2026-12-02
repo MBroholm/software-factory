@@ -586,10 +586,10 @@ class NativeReceiptIssuer:
         raise Held("positive control deadline")
 
     def _peer_address(self, canary):
-        """Canaries may use the gateway's existing isolated model-egress network.
+        """Canaries may use the accepted gateway's existing model-egress network.
 
         Never attach the credential-bearing gateway to another network. A custom
-        peer network must already belong to this isolated Compose project and
+        peer network must already belong to the verified Compose deployment and
         be explicitly the model-egress bridge, never a control/job network.
         """
         import re, ipaddress
@@ -606,9 +606,15 @@ class NativeReceiptIssuer:
                 .get("Labels", {})
                 .get("com.docker.compose.project", "")
             )
+            gateway_labels=gateway.get('Config',{}).get('Labels',{})
+            operational=(project=='software-factory-operational' and
+                gateway_labels.get('factory.target')=='operational' and
+                gateway_labels.get('factory.role')=='model-gateway' and
+                gateway_labels.get('factory.repository')=='MBroholm/software-factory' and
+                gateway_labels.get('factory.control-deployment')==self.config.get('deployment_id'))
             if (
                 status != 200
-                or not project.startswith("factory-advanced-test")
+                or not (project.startswith("factory-advanced-test") or operational)
                 or mode not in gateway.get("NetworkSettings", {}).get("Networks", {})
             ):
                 raise Held("peer network must already be attached to isolated gateway")

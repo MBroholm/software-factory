@@ -53,6 +53,7 @@ def main():
     if call(['ps','-aq','--filter','label=com.docker.compose.project='+project]).strip():raise ValueError('Existing project retained; inspect before preparation')
     versions=json.loads((REPO/'factory/containers/versions.json').read_bytes())
     images={r:versions['built_images'][r]['reference'] for r in ('runner','executor','gateway','agent')}
+    images['executor']=versions.get('operational_images',{}).get('executor',versions['built_images']['executor'])['reference']
     verifier=json.loads((parent/'product-verifier.json').read_bytes());images['verifier']=verifier['reference']
     if not verifier['positive_passed'] or not verifier['outside_product_change_rejected']:raise ValueError('Product verifier validation required')
     images['n8n']=versions['base_images']['n8n_native_expression_test']

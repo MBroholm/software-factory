@@ -80,5 +80,16 @@
       "image_id": "sha256:904ecf72b0203c1641b538ca1440bfce19abd5c9a16ac9869c4fe658b240bec7"
     }
   },
-  "build_context_manifest_sha256": "82f2b5fc9af48683681f9056808bd22a8746739f34e21b3b74e9a54a227f2b32"
+  "build_context_manifest_sha256": "82f2b5fc9af48683681f9056808bd22a8746739f34e21b3b74e9a54a227f2b32",
+  "operational_images": {
+    "executor": {
+      "reference": "factory-executor@sha256:01145b0a217d4c4ae9bf72ca50c0365d871dbd8e5118f820e40f2eb12c837240",
+      "image_id": "sha256:01145b0a217d4c4ae9bf72ca50c0365d871dbd8e5118f820e40f2eb12c837240"
+    },
+    "product_verifier": {
+      "reference": "factory-verifier@sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
+      "image_id": "sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
+      "reviewed_revision": "53ba9d0a2512767b0482b3b1aa2e895e8033df53"
+    }
+  }
 }

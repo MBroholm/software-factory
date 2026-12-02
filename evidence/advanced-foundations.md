@@ -2390,3 +2390,47 @@ correct project, rootless identity, paused empty slot, no active executions and
 inactive workflow state. Its read-only dry run passed; --apply remains the owner
 manual import step required by policy. No n8n DB write, import or activation was
 performed by the agent while preparing this repair.
+
+### Owner quota provisioning connected and operational qualification completed
+
+Owner provisioned the new deployment's separate 2 GiB/eight-slot btrfs pool.
+Read-only checks confirmed private owner/deployment provisioning metadata and
+all original empty slot inode/device identities. The maintained connection command
+verified a fresh empty executor, paused unheld runner, inactive workflows and free
+guard, then connected that pool with admission disabled. The original staging
+root and isolated MVP deployment/history were retained.
+
+Native positive controls previously allowed only test-project gateways. Added a
+strict operational case for software-factory-operational: exact target, role,
+repository and deployment labels, same existing model-egress network membership
+and matching network ownership. No gateway was attached to another network.
+All 160 executor tests passed, including wrong deployment/repository rejection.
+Installed operational executor
+01145b0a217d4c4ae9bf72ca50c0365d871dbd8e5118f820e40f2eb12c837240.
+
+The first operational verifier/model/network stages passed, but sealing detected
+that the task's second verifier profile was not yet attested. Completed the
+missing fixed native verifier probe within the original collection/freshness
+window; sealed all nine facts and qualified the exact package at collection age
+about 211 seconds. No timestamps were changed, old observations restamped, model
+probe repeated or ordinary task admitted. The original seal failure is retained.
+Updated the shared controller to test every configured verifier profile before
+sealing, and added operational qualification/recycling entry points with read-only
+n8n metadata gates rather than requiring another API credential.
+
+Operational services restarted paused; stopped probe outputs/receipts are retained
+and acknowledged before returning the four used workspaces. Prepared the owner-run
+resume command and checked plan; no agent-performed operational resume, workflow
+activation, issue creation or coding occurred. Gemini refinement still awaits its
+first actual workflow execution. The prepared product issue remains a private
+Ideas-stage draft and is not task approval.
+
+Final pre-resume readback: the running operational executor's read-only package
+plan matches the qualified package/boot exactly; all nine checks are positive,
+all eight quota slots are reusable and original proof age was 625 seconds.
+Qualification retained the unchanged original observations; no expiry rewrite was
+performed. Owner-resume dry run passed exact imported artifact checks, free guard,
+quiescent proven-stopped executor and unchanged reviewed main. The runner remains
+paused and all four workflows inactive. The owner-run --apply step is intentionally
+not performed by the agent. Gemini refinement, first Ideas-stage issue, explicit
+initial coding approval and the actual product task remain pending.

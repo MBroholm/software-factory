@@ -137,3 +137,38 @@ its saved metadata. It requires a paused empty unheld runner, a free singleton
 guard, no active executions and exactly four inactive unpublished workflows.
 It does not reset a guard, replace credentials, publish workflows or approve work.
 Verify saved nodes/connections/settings again after this command before proceeding.
+
+### Connect owner-provisioned storage and qualify the real deployment
+
+After the owner provisions the separate bounded quota filesystem, inspect its
+binding plan with `python3 factory/scripts/connect-operational-quota.py`. Apply
+only the reviewed operational executor image with `--apply --executor-image
+factory-executor@sha256:...`. This verifies the fresh pool's owner/deployment and
+original empty kernel slot identities, checks inactive workflows/free guard and a
+fresh empty executor, then connects the pool while task admission stays disabled.
+It does not create host filesystems or alter the old isolated deployment.
+
+Use `python3 factory/scripts/qualify-operational.py` to validate this operational
+package. The shared fixed native controller now tests every configured verifier
+profile, followed by model and network-boundary probes; it seals all nine facts
+and owner-qualifies them only while fresh. It uses only the configured gateway's
+existing model-egress network. The operational path additionally requires the
+exact operational project/repository/deployment gateway labels. No new gateway
+network attachment is allowed. Protected receipts and immutable outputs are
+retained before probe slots return through `recycle-operational.py`.
+
+Once exact owner import and native qualification are verified, inspect the
+read-only resume plan with `python3 factory/scripts/resume-operational.py`.
+The owner explicitly records review and resumes with:
+
+```sh
+python3 factory/scripts/resume-operational.py --apply \
+  --owner-record 'Reviewed PR #22 and the prepared product-task deployment'
+```
+
+This records current deployment/package acceptance and uses the existing checked
+resume gate. It leaves all workflows inactive and grants no task approval.
+A changed repository main requires regenerating/reviewing the product verifier
+baseline/policy before resume. After successful owner resume, activate only Refine
+for the first Ideas-stage specification test. Owner review/initial approval must
+still happen before Reserve may start coding.

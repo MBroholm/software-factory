@@ -20,3 +20,15 @@ class PeerNetwork(unittest.TestCase):
         with self.assertRaises(Held):issuer._peer_address(self.peer)
         self.network['Labels']['com.docker.compose.network']='model-egress';self.gateway['NetworkSettings']['Networks']={}
         with self.assertRaises(Held):issuer._peer_address(self.peer)
+
+    def test_exact_operational_gateway_network_is_accepted_but_foreign_deployment_is_not(self):
+        issuer=self.fixture();project='software-factory-operational'
+        self.gateway['Config']['Labels']={'com.docker.compose.project':project,'factory.target':'operational',
+            'factory.role':'model-gateway','factory.repository':'MBroholm/software-factory','factory.control-deployment':'owner-deployment'}
+        self.network['Labels']['com.docker.compose.project']=project
+        issuer.config['deployment_id']='owner-deployment'
+        self.assertEqual(issuer._peer_address(self.peer),'172.22.0.4')
+        issuer.config['deployment_id']='foreign'
+        with self.assertRaises(Held):issuer._peer_address(self.peer)
+        issuer.config['deployment_id']='owner-deployment';self.gateway['Config']['Labels']['factory.repository']='another/repository'
+        with self.assertRaises(Held):issuer._peer_address(self.peer)
