@@ -1,5 +1,43 @@
 # Software Factory operations
 
+## Current Fedora Compose MVP
+
+The current working deployment is on the Fedora laptop, using the dedicated
+rootless `factory-isolated` Docker context. The retired Ubuntu server installation
+and its discarded backup are not deployment inputs. The validated repository is
+`MBroholm/software-factory`: issue #23 / PR #24 passed automated refinement
+through owner merge and Done. The separate isolated deployment remains
+`MBroholm/software-factory-test`.
+The coding path is GPT-6.1-Sol low through ChatGPT sign-in → independent offline
+verification → exact-SHA PR → owner merge → Done. Current and completed history
+persists, with acknowledged stopped quota workspace reuse. Factory backup/restore
+has been removed.
+
+Use [the current command reference](../factory/README.md) and
+[the daily checklist](daily-check.md). Operational n8n is at
+<http://localhost:5678>; isolated n8n remains at <http://localhost:5680>.
+Use `compose-operational.py` for the operational pointer and `compose-test.py`
+for the separate isolated pointer. The test-specific commands below apply only
+to the isolated instance.
+`compose-test.py up` starts paused; `resume --owner-record 'Reviewed deployment'`
+checks the accepted qualified package but does not approve tasks or activate
+workflows. `pause` leaves active work owned; `stop` stops services without deleting
+containers/networks/volumes. Native qualification and slot maintenance use the
+maintained `qualify-test.py` and `recycle-test.py` owner commands.
+
+For a real repository, follow [repository setup](real-repository-setup.md).
+Prepare and review its permissions, policy and workflow package before any task
+launch. Operational adoption requires owner manual import of matching reviewed
+JSON; successful isolated testing does not grant that adoption.
+
+The Basic B server setup, systemd, rollback and backup sections below are retained
+historical runbooks. They are not the current installation procedure. Current
+advanced implementation notes appear later under
+[Fresh advanced Compose scope](#fresh-advanced-compose-scope).
+
+## Historical server operations
+
+
 <a id="basic-b-preparation-cutover-and-rollback"></a>
 
 ## Setup, cutover and rollback
@@ -1073,3 +1111,253 @@ T029 acceptance consolidation is recorded in the acceptance ledger. T030 owner-r
 
 
 </details>
+
+## Advanced Compose development status
+
+The advanced control plane is packaged in `factory/compose.advanced.yaml` and the
+isolated override `factory/compose.advanced-test.yaml`. These are development
+artifacts with admission closed; they are not an operational cutover instruction.
+Startup does not import JSON, grant approval or resume the ledger. Runner health
+reports recovery availability separately from admission, allowing n8n to start
+while the runner remains paused.
+
+Preparation requires the dedicated reviewed rootless Docker context, explicit
+image digests, private owner-only directories/configuration/role files, an
+initialized private bare candidate Git store, and a private capability registry.
+The executor task-root mount must have the same absolute path inside its container
+and on the Engine host. Executor alone receives the Engine socket, CHOWN capability,
+read-only `/proc`/cgroup mounts and the trusted control-plane SELinux exception.
+Task mount labeling and kernel quota enforcement still require independent host
+provisioning/probes; do not enable shared `/home` quotas as an incidental setup step.
+
+Gateway startup precedes executor: after starting the gateway, inspect its exact
+container ID and write that ID into the private executor configuration. A gateway
+recreation requires updating that reference before admitting work; an unknown or
+stale gateway identity fails closed. The synthetic `probe-compose.py` demonstrates
+this two-step bootstrap without real credentials. It must not be repurposed as an
+operational credential migration script.
+
+Operational n8n storage must use the explicitly reviewed existing external volume
+and original encryption key. A cross-daemon migration still requires stopped-copy,
+UID/GID and encryption verification; an equal volume name proves none of those.
+The isolated overlay creates its separately named test volume and publishes only
+`127.0.0.1:5680`. Runner, executor and gateway publish no host API ports.
+
+Ordinary Compose down follows dependency order: n8n, runner, executor, gateway.
+Runner pauses and records bounded cancellation/reconciliation; executor separately
+attempts to stop exact durable job registrations and records shutdown observations.
+Unknown termination retains ownership for recovery. Do not use `down -v`, prune,
+or deletion of retained ledgers as ordinary shutdown. Empty paused restart checks
+are implemented; real dynamic-job teardown and current-state recovery acceptance
+remain pending. Fresh deployment authentication, native execution and owner
+adoption must pass before treating this package as ready for real factory work.
+
+
+### Advanced readiness receipt maintenance (implementation, not activation)
+
+The executor can now assemble current trusted native observations into its
+admission receipt. It cannot manufacture a missing probe, renew an expired
+observation or make a partial batch count as full isolation. T039 implementation is complete: the combined dual-profile native test collection
+sealed all nine checks and passed default validation. T040 full isolation
+acceptance and operational policy approval/adoption remain separate gates.
+Do not enable admission or manually fill observation booleans to bypass that gap.
+
+Inside the configured trusted executor image, the read-only planning command is:
+
+```sh
+python -m factory.executor --config /run/factory/executor.json --readiness-plan
+```
+
+This returns the image-owned package fingerprint, boot ID and nine required
+checks, explicitly `target_verified=false` and `admission_opened=false`. It does
+not construct an executor runtime, create a registry, inspect/pull images or
+launch jobs. A plan is not evidence that the target is ready.
+
+Exclusive owner-side maintenance uses:
+
+```sh
+python -m factory.executor --config /run/factory/executor.json --refresh-readiness
+```
+
+It requires the private executor service lock, so it cannot compete with the
+running executor controller. `preflight_receipt_root` selects a separate owner-only
+native-input directory outside task storage. The only output is the configured
+`preflight_file`, which must be `<state_root>/readiness.json`. The command does not
+stop or execute registered jobs. Recovery reads remain independent of admission.
+
+Each of the nine fixed `<check>.json` files must have exactly: version, collection_id, check,
+package_hash, boot_id, checked_at, expires_at, observations and artifacts. The
+observations are closed, check-specific typed native facts; a generic passed flag
+is insufficient. Artifacts map private relative raw-evidence names to SHA-256
+hashes. Native issuers must create these from actual reviewed probes; ordinary
+workspaces, model output and n8n cannot write this directory. Missing checks,
+wrong packages/boots, altered profiles, shared/symlink evidence, mismatched raw
+hashes, clock uncertainty, unresolved ownership and expiry all prevent publication.
+
+The consolidated receipt preserves the oldest observation and earliest expiry,
+never a new lifetime based on refresh time. Failed refresh removes earlier green
+evidence. Intent/success/failure are append-only executor events; output is an
+atomic owner-only file and includes hashes rather than private paths/raw output.
+The package fingerprint binds executor implementation/contract bytes plus exact
+execution settings and evidence authority paths, so code or source-directory
+changes invalidate earlier proof sets. The refresh path is not a public HTTP API.
+
+
+### Native receipt collection and verifier issuer
+
+Native receipts now require a current collection recorded in the append-only
+executor journal. An owner maintenance controller begins collection before
+running reviewed probes, collects the exact stopped executions and seals the
+complete receipt-hash manifest. Starting a new collection immediately fences
+older readiness, even if its file remains cached. Pending, failed, unsealed,
+changed-package or mismatched collections cannot open admission. An older probe
+cannot be restamped into a new collection or given a renewed expiry.
+
+The owner-only CLI interfaces, inside the trusted executor image, are:
+
+```sh
+python -m factory.executor --config /run/factory/executor.json --begin-native-probes
+python -m factory.executor --config /run/factory/executor.json --collect-native-verifier JOB_UUID
+python -m factory.executor --config /run/factory/executor.json --seal-native-probes
+python -m factory.executor --config /run/factory/executor.json --qualify-readiness
+```
+
+These use the existing private service lock and require ordinary admission to be
+disabled. They do not execute or stop jobs. The collector resumes only the current
+unexpired collection and validates a previously executed probe; it does not
+redispatch it. The prepared isolated MVP uses the maintained
+`python3 factory/scripts/qualify-test.py` controller to execute the fixed native
+probes, seal and qualify their fresh evidence, then return their stopped quota
+slots through the authenticated output acknowledgement API. This is not an
+operational adoption procedure or permission to fill facts by hand.
+
+Qualification accepts the original proof hash for the unchanged package and host
+boot; it does not rewrite timestamps or open task admission. Package, boot,
+daemon/session, authority-directory or collection changes invalidate it. Live
+daemon/gateway identity and per-job isolation/quota enforcement remain checked.
+Expired unqualified receipts cannot be qualified. This avoids repeated model
+probes during ordinary operation of the same accepted package.
+
+`NativeReceiptIssuer.verifier` accepts only the exact reviewed native verifier
+source, fixed command and actual passing seven-test report. It checks immutable
+input/context/output, protected supervisor receipt, selected and inspected
+profile, actual EDQUOT output, verified quota lease and an observed cgroup
+populated-zero record for that exact execution. Ordinary task code, familiar
+passed-test names, copied reports, skipped/incomplete tests and merely exited
+parents cannot issue these facts. Raw provenance stays private; receipts contain
+its hashes. Native facts preserve the actual supervisor observation time.
+
+The verifier can issue six checks for the profile package actually proved.
+Inspected-profile evidence appears only when every configured profile has been
+proved in that same collection; it includes all supporting raw artifact references
+and the oldest observation time. Agent gateway/network/model issuers are also
+implemented; complete production-package acceptance remains a separate gate.
+Sealing a verifier-only collection correctly fails instead of producing readiness.
+
+Package identity also binds actual device/inode identities of task storage,
+state, capability and native-receipt directories. Replacing a directory with a
+copy under the same container path invalidates the old readiness. This does not
+replace the remaining lifecycle ownership and stale-history rollback guards.
+
+
+### Gateway-owned native evidence and combined campaign
+
+Configure a separate owner-only gateway audit directory. Compose mounts
+`FACTORY_GATEWAY_AUDIT_ROOT` read/write only in the gateway and read-only in the
+executor; neither runner, n8n nor tasks receive it. Gateway configuration uses
+`audit_root = "/var/lib/factory-gateway-audit"`. Executor configuration uses
+`gateway_audit_root` at its read-only mount and `gateway_image` with the exact
+Engine image content ID (`sha256:...`), alongside the exact gateway container ID.
+Those settings and the audit directory's device/inode join package identity.
+
+The gateway keeps at most two immutable records per execution: an authenticated
+unapproved request rejection and a parsed upstream `response.completed` for the
+fixed model with completed status. Partial, failed, wrong-model, malformed or
+unknown-capability requests cannot establish model compatibility. Audit files
+contain identities, timestamps, byte counts and hashes; no prompt, response text,
+provider token or task capability is stored. First-write wins without renewing
+timestamps. Failure to record a completion aborts the stream before its completed
+chunk is forwarded.
+
+The owner-only collector also supports `--collect-native-model JOB_UUID` and
+`--collect-native-agent-network JOB_UUID`. The model issuer requires exact inert
+native input, protected launcher/prompt, exact file edit, typed successful result,
+normal stopped proof and the separate gateway completion. The network issuer
+requires exact image-owned hostile probe code, inspected fixed canaries,
+independently executed positive controls and gateway rejection evidence. A failed
+connection to a missing listener cannot count as a denial. No collector launches
+a coding job. Live gateway loss/replacement closes otherwise fresh readiness.
+
+`factory/tests/advanced/probe-native-campaign.py --live --storage-root PATH`
+runs only the fixed verifier, model and hostile-agent probes under one unchanged
+dual-profile test package, collection, daemon session, gateway and directory set.
+It retains immutable output and raw evidence before returning each exact stopped
+synthetic slot. A complete collection must seal and pass the default validator
+while ordinary admission remains disabled. Its synthetic profiles are not an
+operational policy approval or the complete T040 isolation suite.
+
+If quota preparation times out, the allocation remains held and that campaign
+cannot be retried/reset. The quota checker batches data barriers every MiB while
+still requiring actual EDQUOT and rejecting short writes, ENOSPC and EFBIG. An
+owner can append a fresh 64 MiB slot inside the original test filesystem using:
+
+```sh
+sudo python3 factory/scripts/provision-test-quota.py \
+  --owner broholm --deployment 2b21b576-0dde-45ce-8c37-544a327432c3 \
+  --add-slot --apply
+```
+
+Without `--apply` this prints a read-only plan. Addition verifies the original
+owner provisioning and exact loop-backed btrfs mount, locks the pool, creates only
+the next fresh subvolume/qgroup, preserves the old manifest hash in an append
+receipt and atomically publishes the extended slot map. It neither expands the
+backing image nor releases or changes existing held slots or jobs. An incomplete
+addition is retained for inspection; it is never overwritten automatically.
+
+
+The combined campaign passed on 2026-12-01 in
+`factory/local/advanced-test/quota-job-3479bf265ce744a5b4cb5fb5ce436ed4`.
+Verifier, model and hostile-agent stages used the same package and collection;
+all nine checks sealed through the production CLI, then default Preflight
+readback returned evidence_valid=true and ordinary_admission_enabled=false.
+Each of the three exact stopped native slots was returned with immutable bundles
+and protected/raw proofs retained. These time-limited test receipts are not an
+operational adoption approval and are never renewed from historical timestamps.
+
+
+## Fresh advanced Compose scope
+
+The owner removed the previous server installation and intentionally discarded its
+backup. Start the advanced deployment with fresh private state and a fresh named
+n8n volume. Old worktrees, systemd task state, legacy export and copied old n8n
+credentials/encryption are not prerequisites. Earlier Basic B and migration notes
+above remain historical guidance, not steps for this deployment.
+
+The active owner commands are documented in `factory/runner/README.md`: inspect,
+pause, drain, preflight and explicit resume. Factory backup/restore commands and
+automatic database snapshots have been removed by owner scope decision. Earlier
+backup runbooks above are historical and do not describe the current factory.
+Normal persistence keeps current and completed task/effect history, verification
+receipts and exclusive ownership across restarts. Preserve the ownership/history
+fence files. Current setup uses `--deployment-proof` solely for package acceptance.
+
+Proceed with fresh Compose startup, ChatGPT sign-in, GPT-6.1-Sol at low effort,
+bounded execution, dynamic-job shutdown/restart and a complete isolated task.
+Owner review/manual matching workflow import and explicit task approval remain
+required before operational adoption. Archived compatibility evidence does not
+certify the updated source/images or replace those current checks.
+
+For routine isolated use, run `python3 factory/scripts/compose-test.py` with
+`status`, `up`, `inspect` or `stop`. It selects the private current-deployment
+pointer, verifies the dedicated rootless context and test service labels, and
+preserves service identities, networks and volumes across stop/start. Startup
+pauses admission; it does not resume work or import/activate workflows. Stop
+halts n8n polling before runner/executor shutdown. A retained guard or unknown
+stop outcome still requires the recovery procedure above.
+
+Paused terminal tracking is deliberately narrower than normal broker writes:
+only `Your QA` to `Done` for a released, verified advanced result and its exact
+merged PR. It requires the accepted current package, valid exclusive ownership,
+an empty unheld slot and reconciled broker effects. Every label mutation repeats
+the independent source/head/merge/verification checks. Refinement, approval,
+coding and publication remain paused. No automatic guard reset is permitted.

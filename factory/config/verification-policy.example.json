@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "policy_id": "review-required-example",
+  "repository": "MBroholm/software-factory",
+  "target_kind": "isolated-test",
+  "reviewed_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qualifying_paths": [
+    "**"
+  ],
+  "existing_test_paths": [
+    "factory/runner/tests/**",
+    "factory/tests/**"
+  ],
+  "excluded_paths": [
+    "build/**"
+  ],
+  "agent_image": "agent@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "limits": {
+    "cpu": 0.5,
+    "memory_mb": 128,
+    "pids": 32,
+    "scratch_bytes": 1048576,
+    "output_bytes": 1048576,
+    "stage_timeout": 60
+  },
+  "suites": [
+    {
+      "id": "unit",
+      "argv": [
+        "/usr/local/bin/python",
+        "/opt/factory/harness.py",
+        "--start-directory",
+        "factory/runner/tests",
+        "--report",
+        "/output/results.json"
+      ],
+      "cwd": ".",
+      "image": "verifier@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "adapter": "unittest-json",
+      "minimum_tests": 1,
+      "allowed_skipped_tests": [],
+      "timeout": 30,
+      "environment": {},
+      "offline_prerequisites": []
+    }
+  ]
+}

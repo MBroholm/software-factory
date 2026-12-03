@@ -1,0 +1,14 @@
+# Explicit fresh real-repository setup. Creates no workflows or task approval.
+# Normal stop retains this deployment's containers, networks and volumes.
+name: software-factory-operational
+services:
+  n8n:
+    labels: &operational-labels
+      factory.target: operational
+      factory.repository: MBroholm/software-factory
+  runner:
+    labels: *operational-labels
+  executor:
+    labels: *operational-labels
+  model-gateway:
+    labels: *operational-labels

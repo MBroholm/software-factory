@@ -40,16 +40,16 @@ function run({issues=[clone(issue)],discussion=clone(comments),history=clone(eve
    }
    result=selected.length?selected.map(r=>({json:clone(r)})):[{json:{}}];
   }else if(n.type.endsWith('.httpRequest')){
-   const url=evaluate(p.url),body=p.sendBody?evaluate(p.jsonBody):null;calls.push({name,url,method:p.method,body});
+   const {url,body,method}=require('./advanced/fake-broker.cjs').decode(evaluate(p.url),p.method,p.sendBody?evaluate(p.jsonBody):null);calls.push({name,url,method,body});
    const number=Number(url.match(/\/issues\/(\d+)/)?.[1]),target=issues.find(i=>i.number===number);let data,statusCode=200;
    if(url.includes('/issues?'))data=issues;
    else if(url.includes('/pulls?'))data=pulls;
    else if(url.match(/\/pulls\/\d+$/))data=pulls.find(p=>p.number===Number(url.split('/').at(-1)));
    else if(url.endsWith('/events'))data=history;
-   else if(url.endsWith('/comments')&&p.method==='GET')data=discussion;
+   else if(url.endsWith('/comments')&&method==='GET')data=discussion;
    else if(url.endsWith('/comments')){data={id:100,user:{id:R.OWNER_ID},body:body.body,created_at:later,updated_at:later};discussion.push(data);statusCode=201;}
    else if(url.endsWith('/labels')){target.labels.push({name:body.labels[0]});data=target.labels;}
-   else if(p.method==='DELETE'){target.labels=target.labels.filter(l=>l.name!==decodeURIComponent(url.split('/').at(-1)));data=target.labels;}
+   else if(method==='DELETE'){target.labels=target.labels.filter(l=>l.name!==decodeURIComponent(url.split('/').at(-1)));data=target.labels;}
    else data=target;
    result=[{json:{statusCode,body:clone(data),headers:{}}}];
    if(fault?.at===name&&fault.after)throw Error('Unknown response after effect');

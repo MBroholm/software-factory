@@ -64,8 +64,8 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
         }
         result=selected.length?selected.map(r=>({json:clone(r)})):[{json:{}}];
       } else if(n.type.endsWith('.httpRequest')) {
-        const url=evaluate(p.url,input[0]?.json), requestBody=p.sendBody?evaluate(p.jsonBody,input[0]?.json):null;
-        calls.push({name,method:p.method,url,body:requestBody});
+        const {url,body:requestBody,method}=require('./advanced/fake-broker.cjs').decode(evaluate(p.url,input[0]?.json),p.method,p.sendBody?evaluate(p.jsonBody,input[0]?.json):null);
+        calls.push({name,method,url,body:requestBody});
         let data, statusCode=200, headers={};
         const number=Number(url.match(/\/issues\/(\d+)/)?.[1]), target=issues.find(i=>i.number===number);
         if(url.endsWith(':countTokens')) data=clone(countResponse);
@@ -77,15 +77,15 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
         }
         else if(name==='Discover issues') data=clone(issues);
         else if(url.endsWith('/events')) data=clone(events[number]??[event(R.state(target))]);
-        else if(url.endsWith('/comments') && p.method==='GET') data=clone(comments[number]??[]);
+        else if(url.endsWith('/comments') && method==='GET') data=clone(comments[number]??[]);
         else if(url.endsWith('/comments')) {
           const id=Math.max(0,...Object.values(comments).flat().map(c=>c.id))+1;
           data=comment(id,requestBody.body); (comments[number]??=[]).push(data);statusCode=201;
-        } else if(url.endsWith('/labels') && p.method==='POST') {
+        } else if(url.endsWith('/labels') && method==='POST') {
           for(const label of requestBody.labels) if(!target.labels.some(l=>l.name===label)) target.labels.push({name:label});
           data=clone(target.labels);
           (events[number]??=[]).push(event(requestBody.labels[0],Math.max(1,...Object.values(events).flat().map(e=>e.id))+1));
-        } else if(p.method==='DELETE') { target.labels=target.labels.filter(l=>l.name!==decodeURIComponent(url.split('/').at(-1)));data=clone(target.labels); }
+        } else if(method==='DELETE') { target.labels=target.labels.filter(l=>l.name!==decodeURIComponent(url.split('/').at(-1)));data=clone(target.labels); }
         else data=clone(target);
         result=[{json:{statusCode,body:data,headers}}];
         if(fault?.at===name && fault.after) throw Error('Acknowledgement lost after side effect');
@@ -119,7 +119,7 @@ test('inactive graph, saved credentials, pagination, no generic retry or initial
       assert.equal(n.executeOnce,true,'HTTP pagination must not fan out downstream requests');
       assert.equal(n.parameters.genericAuthType,'httpHeaderAuth');assert(n.credentials.httpHeaderAuth.id.startsWith('OWNER_SELECT_'));
       assert.equal(n.parameters.options.response.response.fullResponse,true);
-      if(n.parameters.method!=='GET' && n.name!=='Add answered Approved') assert(!n.parameters.jsonBody?.includes('Approved'));
+      if(n.parameters.url.endsWith('/v2/github/dispatch')){assert.equal(n.parameters.method,'POST');assert(n.credentials.httpHeaderAuth.id.includes('RUNNER'));}
       if(n.name==='Add answered Approved')assert.equal(graph.connections['Validate before derived approval'].main[0][0].node,n.name);
       if(n.parameters.options.pagination) assert.equal(n.parameters.options.pagination.pagination.maxRequests,100);
     }
@@ -131,12 +131,12 @@ test('paginated collections complete, cap/partial/error fail closed',()=>{
   for(const pages of [[{statusCode:200,body:hundred}], [{statusCode:403,body:[]}],[{statusCode:200,body:[],headers:{link:'rel="next"'}}],Array.from({length:100},()=>({statusCode:200,body:[]}))]) assert.throws(()=>R.pages(pages));
 });
 test('stage-event URL uses the incoming candidate without cross-node expression lookup',()=>{
-  const expression=nodes.get('Read stage events').parameters.url;
+  const expression=nodes.get('Read stage events').parameters.jsonBody;
   for(const number of [1,2,123]) {
     const url=vm.runInNewContext(`(${expression.slice(3,-2).trim()})`,{
-      $json:{number}, $:()=>{throw Error('Unexpected cross-node URL lookup');},
+      $json:{number},$execution:{id:'parameter-only'}, $:()=>{throw Error('Unexpected cross-node URL lookup');},
     });
-    assert.equal(url,`https://api.github.com/repos/MBroholm/software-factory/issues/${number}/events`);
+    assert.equal(url.operation,'list_events');assert.equal(url.parameters.issue_number,number);
   }
 });
 test('parameter expressions avoid explicit negative run indices',()=>{

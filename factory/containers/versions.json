@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "isolated-coding-mvp-validated-operational-paused-setup-pending",
+  "observed_at": "2026-12-02",
+  "python": "3.12.14",
+  "node": "24.19.0",
+  "codex": "0.172.0",
+  "runner_lock": {
+    "path": "factory/runner/requirements.lock",
+    "sha256": "b640e97f166e4e9a8cd6cb6aa6d6a8603c0c4a31dd77567d031423d6e40e7e37"
+  },
+  "base_images": {
+    "python": "docker.io/library/python@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e",
+    "node": "docker.io/library/node@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df",
+    "n8n_native_expression_test": "docker.n8n.io/n8nio/n8n@sha256:e0df076a41076127d5f765e05acb8ba746bddff86442a92269c0f5a7219a7e4b"
+  },
+  "model_transport": {
+    "protocol": "responses",
+    "account_mode": "chatgpt",
+    "model": "gpt-6.1-sol",
+    "compatibility": "native-quota-agent-edit-chatgpt-gpt-6.1-sol-low-passed",
+    "confirmed_cli_flags": [
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--ephemeral",
+      "--config",
+      "--model",
+      "--sandbox",
+      "--output-schema",
+      "--output-last-message"
+    ],
+    "reasoning_effort": "low"
+  },
+  "pending": [
+    "Fresh isolated MVP provisioning and owner-approved task",
+    "Native current-package readiness before admission",
+    "Operational adoption and genuine advanced task remain separate"
+  ],
+  "development_target": {
+    "os": "Fedora Linux 45",
+    "context": "factory-isolated",
+    "engine": "29.10.0",
+    "engine_api": "1.57",
+    "live_restore": false,
+    "compose": "5.8.0",
+    "rootless": true,
+    "cgroup_version": 2,
+    "cgroup_driver": "systemd",
+    "reported_limits": [
+      "memory",
+      "pids",
+      "cpu-quota"
+    ],
+    "enforcement": "historical-exact-image-native-isolation-passed-current-lifecycle-package-readiness-not-adopted"
+  },
+  "cli_artifacts": {
+    "codex": "ad83b94c093f0cdd8176a6bc8005a461bdf23a759863e157d40f562b8a9d664d",
+    "codex-code-mode-host": "1800682c85429ff546b23a1aa96b5c1405fe74ac6743690d89d6dc5cfaf3b4f1",
+    "codex-exec-server": "383f0c64d40aabc88868e11e67c1d09f65234a47aea019bd3043c1b0bda868a3"
+  },
+  "built_images": {
+    "agent": {
+      "reference": "docker.io/library/factory-agent@sha256:fe0e391f24834887140b016c024fc31a74826b452e95fba95e3e5ab0d609bfd7",
+      "image_id": "sha256:fe0e391f24834887140b016c024fc31a74826b452e95fba95e3e5ab0d609bfd7"
+    },
+    "verifier": {
+      "reference": "factory-verifier@sha256:cc4a1ae5378973603a92bc25b14a109630ba8e8fcc061c7cd3feecb35d7128b2",
+      "image_id": "sha256:cc4a1ae5378973603a92bc25b14a109630ba8e8fcc061c7cd3feecb35d7128b2"
+    },
+    "gateway": {
+      "reference": "factory-gateway@sha256:d389785b858b98c873dd0341d9da4862704cc71e2922bff9ff57b8d156a7cd55",
+      "image_id": "sha256:d389785b858b98c873dd0341d9da4862704cc71e2922bff9ff57b8d156a7cd55"
+    },
+    "executor": {
+      "reference": "factory-executor@sha256:0ece39536efd80f616ca35cba30b59bffe55a8fe35667308999bc12e281dce25",
+      "image_id": "sha256:0ece39536efd80f616ca35cba30b59bffe55a8fe35667308999bc12e281dce25"
+    },
+    "runner": {
+      "reference": "factory-runner@sha256:904ecf72b0203c1641b538ca1440bfce19abd5c9a16ac9869c4fe658b240bec7",
+      "image_id": "sha256:904ecf72b0203c1641b538ca1440bfce19abd5c9a16ac9869c4fe658b240bec7"
+    }
+  },
+  "build_context_manifest_sha256": "82f2b5fc9af48683681f9056808bd22a8746739f34e21b3b74e9a54a227f2b32",
+  "operational_images": {
+    "executor": {
+      "reference": "factory-executor@sha256:01145b0a217d4c4ae9bf72ca50c0365d871dbd8e5118f820e40f2eb12c837240",
+      "image_id": "sha256:01145b0a217d4c4ae9bf72ca50c0365d871dbd8e5118f820e40f2eb12c837240"
+    },
+    "product_verifier": {
+      "reference": "factory-verifier@sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
+      "image_id": "sha256:c7778ed5e3e0a111fd4de116ccd6bd963de7d2c56bcff220574a8547179e9477",
+      "reviewed_revision": "53ba9d0a2512767b0482b3b1aa2e895e8033df53"
+    },
+    "runner": {
+      "reference": "factory-runner@sha256:2e9958c318e5b7372476432b7bc031553e1e805652301339957941879abaab16",
+      "image_id": "sha256:2e9958c318e5b7372476432b7bc031553e1e805652301339957941879abaab16"
+    },
+    "gateway": {
+      "reference": "factory-gateway@sha256:a5de557d74f89366916938d2e253f7bf5f3cda91e28f80ccdfb0ae72705f09cb",
+      "image_id": "sha256:a5de557d74f89366916938d2e253f7bf5f3cda91e28f80ccdfb0ae72705f09cb"
+    }
+  }
+}

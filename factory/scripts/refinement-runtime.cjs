@@ -63,7 +63,7 @@ function discover(issues) {
   return result.sort((a,b) => a.number-b.number);
 }
 function factoryComment(comment) {
-  return /^(?:<!--\s*)?factory:[a-z][a-z0-9_-]*:v[12]\b/.test(lf(comment.body)) || /^answer [a-f0-9-]{36}-q1: [\s\S]*\nscope: unchanged$/.test(lf(comment.body));
+  return /^(?:<!--\s*)?factory:[a-z][a-z0-9_-]*:v[123]\b/.test(lf(comment.body)) || /^answer [a-f0-9-]{36}-q1: [\s\S]*\nscope: unchanged$/.test(lf(comment.body));
 }
 function canonical(issue, comments) {
   return JSON.stringify({title:lf(issue.title), body:lf(issue.body), owner_comments:comments.map(c => ({id:c.id,body:lf(c.body)})).sort((a,b) => a.id-b.id)});
@@ -105,7 +105,7 @@ function history(comments, issue) {
 function changedScopeReply(c,comments) {
  const match=lf(c.body).match(/^answer ([a-f0-9-]{36}-q1): [\s\S]+\nscope: changed$/);
  if(!match)return false;
- return comments.some(q=>q.user?.id===OWNER_ID && q.created_at===q.updated_at && q.body.startsWith('<!-- factory:question:v2 ') && q.body.includes('"question":"'+match[1]+'"') && Date.parse(c.created_at)>Date.parse(q.created_at));
+ return comments.some(q=>q.user?.id===OWNER_ID && q.created_at===q.updated_at && /^<!-- factory:question:v[23] /.test(q.body) && q.body.includes('"question":"'+match[1]+'"') && Date.parse(c.created_at)>Date.parse(q.created_at));
 }
 function analyze(issue, comments, events) {
   demand(eligible(issue), 'Source no longer open/owner-authored');

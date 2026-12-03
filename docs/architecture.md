@@ -1,50 +1,69 @@
 # Software Factory architecture
 
+The current Fedora MVP runs n8n, runner, executor and model gateway through
+Compose on the dedicated rootless `factory-isolated` Docker context. Coding uses
+GPT-6.1-Sol at low effort through ChatGPT sign-in. Gemini refinement, explicit
+owner approval, coding, independent verification, PR handoff, owner merge and
+Done tracking passed together for issue #23 / PR #24. This establishes one
+accepted real-repository task; lifecycle and unattended-reliability gaps remain.
+The isolated deployment's earlier three-workflow MVP used manual specifications.
+
 ```mermaid
 flowchart LR
-    Owner["Owner: explicit approval, answers, review, merge"]
-    GitHub["Public GitHub: issues, labels, comments, branches and PRs"]
-    subgraph n8n["Private n8n, serialized production execution"]
-        Refine["Refine: Ideas → Ready for approval"]
-        Reserve["Reserve: Approved → Building"]
-        Collect["Collect: Building → Your QA, Waiting for you or Stuck"]
-        Track["Track: review, closure and cancellation"]
-        Guard["Shared fail-stop control row"]
-        Refine --- Guard
-        Reserve --- Guard
-        Collect --- Guard
-        Track --- Guard
-    end
-    Gemini["Gemini: bounded task refinement"]
-    Runner["Private runner: SQLite ledger and single attempt slot"]
-    Codex["Supervised Codex process in an issue worktree"]
-    Owner <-->|approval, answers and merge| GitHub
-    Owner -.->|reviewed manual workflow import| n8n
-    Refine <--> Gemini
-    n8n <--> GitHub
-    n8n <--> Runner
-    Runner --> Codex
-    Runner -->|push verified issue branch| GitHub
+    Owner["Owner: specification, approval, review and merge"]
+    GitHub["GitHub: issues, branches and PRs"]
+    n8n["n8n: refine, reserve, collect, track; shared fail-stop guard"]
+    Runner["Trusted runner: persistent ledger; one attempt slot; GitHub credentials"]
+    Executor["Trusted executor: rootless Engine socket; job registry; quota slots"]
+    Agent["Untrusted coding container"]
+    Verifier["Independent offline verifier container"]
+    Gateway["Trusted gateway: ChatGPT auth; fixed model; job-bound capabilities"]
+    Model["ChatGPT model service"]
+    Owner <-->|specification, approval and merge| GitHub
+    n8n <-->|private authenticated typed API| Runner
+    Runner <-->|scoped reads, publication and push| GitHub
+    Runner <-->|private authenticated job and artifact API| Executor
+    Executor -->|fixed reviewed profile| Agent
+    Executor -->|separate fixed reviewed profile| Verifier
+    Agent <-->|only approved model route| Gateway
+    Gateway <--> Model
 ```
 
-Refine evaluates owner-authored issues using the versioned [prompt](../factory/prompts/refinement.md),
-[task template](../factory/templates/task.md) and [schema](../factory/templates/refinement.schema.json).
-The owner explicitly approves the refined scope. Reserve validates the approval
-and journals the handoff before starting a supervised attempt asynchronously.
-Collect publishes the exact review PR, question, or failure and reconciles the
-associated effects. An owner answer can resume previously approved unchanged
-scope. Scope changes return to refinement and require renewed explicit approval.
-Track follows the exact PR and issue and records cancellation on closure.
-See [review](review.md) for the manual QA path.
+n8n holds only its runner bearer for these three workflows. The runner separately
+holds GitHub orchestration and Git transport credentials. Only the gateway holds
+ChatGPT sign-in. Only executor receives the Engine socket and host process/cgroup
+evidence; it has no GitHub or provider credential. Tasks cannot select arbitrary
+mounts, Docker commands or network destinations. Tests execute offline in their
+own container, separately from coding.
 
-The n8n guard serializes orchestration and holds on ambiguous writes. The runner
-ledger independently records attempt and effect ownership, including across
-restarts. An idle guard, a closed issue, or a Done label alone cannot establish
-that a worker stopped. See [operations](operations.md) for pause, drain, and
-reconciliation.
+The owner explicitly approves the exact task scope. Reserve journals the
+Approved → Building handoff before starting an attempt. Runner validates source,
+executes coding, freezes the resulting candidate, independently verifies it and
+pushes the exact verified SHA. Collect publishes the PR or the matching question/
+failure outcome. Track verifies the exact PR/head and owner merge before Done.
+Changes to existing tests or repository automation produce the review warning;
+passing tests alone do not prove the implementation is correct.
 
-The [adoption record](../evidence/basic-b-adoption.md) records the operational
-four-workflow rollout and scheduled execution readback. The tracked JSON is
-portable and inactive. The owner reviews and manually imports matching mapped
-copies. The [permissions guide](permissions.md) describes private access and
-the isolated test boundary.
+The n8n guard serializes workflow writes and remains held on ambiguity. The
+runner ledger separately owns the durable attempt slot and effect receipts.
+Restarting containers, closing an issue or setting Done does not prove a job
+stopped. Unknown effects require readback/reconciliation, not replay or guard
+reset. Only the owner performs a reviewed guard reset.
+
+Current and completed attempt/publication history persists across restarts.
+After a validated immutable output download, runner acknowledges the exact output;
+executor archives protected receipts and returns only the original proven-stopped
+quota workspace. Histories and immutable artifacts remain. Factory backup/restore
+and retired-server migration have been removed.
+
+Fresh native probes may be explicitly owner-qualified for the exact executor
+package/configuration and host boot, without changing their original timestamps.
+Live identity and per-job isolation/quota enforcement remain checked. Changed
+package/boot/session/collection requires fresh qualification. Startup is paused;
+qualification, task approval and workflow activation are separate actions.
+
+See [current operation](operations.md#current-fedora-compose-mvp),
+[permissions](permissions.md), [review](review.md) and
+[recorded MVP evidence](../evidence/advanced-foundations.md).
+The earlier [Basic B adoption record](../evidence/basic-b-adoption.md) is historical
+server evidence, not proof of current operational adoption.

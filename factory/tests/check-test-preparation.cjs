@@ -23,14 +23,15 @@ function hash(text) {
 
 function writeEnv(name, values) {
   const file = path.join(temp, name);
-  fs.writeFileSync(file, Object.entries(values).map(([key, value]) => `${key}=${value}`).join('\n'));
+  fs.writeFileSync(file, Object.entries(values).map(([key, value]) => `${key}=${value}`).join('\n'),{mode:0o600});
   return file;
 }
 
 function verifyOutput(target, directory) {
   const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'));
   assert.equal(manifest.target, target);
-  assert.equal(manifest.active, false);
+  assert.equal(manifest.active, false);assert.equal(manifest.mode,'advanced');
+  assert.equal(fs.statSync(directory).mode&0o777,0o700);
   if (target === 'test') assert.equal(manifest.live_isolation_verified, false);
   assert.deepEqual(Object.keys(manifest.workflows).sort(), workflows.toSorted());
 
@@ -56,27 +57,29 @@ try {
     fs.cpSync(path.join(root, 'factory', directory), path.join(temp, 'factory', directory), { recursive: true });
   }
   const operational = writeEnv('operational.env', {
+    FACTORY_MODE: 'advanced',
     FACTORY_TARGET: 'operational',
     FACTORY_CONTROL_TABLE_ID: 'prod_table',
-    FACTORY_GITHUB_CREDENTIAL_ID: 'prod_github',
     FACTORY_GEMINI_CREDENTIAL_ID: 'prod_model',
     FACTORY_RUNNER_CREDENTIAL_ID: 'prod_runner',
-    FACTORY_RUNNER_URL: 'http://192.168.16.1:8787',
-    FACTORY_RUNNER_MODEL_CONFIG: 'fixture-model',
+    FACTORY_RUNNER_URL: 'http://runner:8787',
+    FACTORY_POLICY_HASH: 'a'.repeat(64),
     N8N_API_KEY: fixtureSecret,
   });
   const isolated = writeEnv('test.env', {
+    FACTORY_MODE: 'advanced',
     FACTORY_TARGET: 'test',
-    FACTORY_TEST_INSTANCE: 'factory-guard-test',
-    N8N_BASE_URL: 'http://localhost:5679',
+    FACTORY_TEST_INSTANCE: 'factory-advanced-test',
+    N8N_BASE_URL: 'http://localhost:5680',
     FACTORY_CONTROL_TABLE_ID: 'test_table',
     FACTORY_OPERATIONAL_CONTROL_TABLE_ID: 'prod_table',
-    FACTORY_OPERATIONAL_CREDENTIAL_IDS: 'prod_github,prod_model,prod_runner',
-    FACTORY_GITHUB_CREDENTIAL_ID: 'test_github',
+    FACTORY_OPERATIONAL_CREDENTIAL_IDS: 'prod_model,prod_runner',
     FACTORY_GEMINI_CREDENTIAL_ID: 'test_model',
     FACTORY_RUNNER_CREDENTIAL_ID: 'test_runner',
     FACTORY_TEST_RUNNER_URL: 'http://127.0.0.1:8788',
-    FACTORY_TEST_GITHUB_URL: 'http://127.0.0.1:8790',
+    FACTORY_TEST_REPOSITORY: 'test/fixture',
+    FACTORY_TEST_OWNER_ID: '7',
+    FACTORY_POLICY_HASH: 'b'.repeat(64),
     FACTORY_TEST_MODEL_URL: 'http://127.0.0.1:8791',
     N8N_API_KEY: fixtureSecret,
   });
@@ -92,15 +95,15 @@ try {
   ];
   for (const { target, file, args } of cases) {
     const other = target === 'operational' ? 'test' : 'operational';
-    assert(!fs.existsSync(path.join(temp, prefix, 'mapped', target)));
+    assert(!fs.existsSync(path.join(temp, prefix, 'mapped', 'advanced', target)));
     run(file, args);
-    const directory = path.join(temp, prefix, 'mapped', target);
+    const directory = path.join(temp, prefix, 'mapped', 'advanced', target);
     verifyOutput(target, directory);
-    if (target === 'operational') assert(!fs.existsSync(path.join(temp, prefix, 'mapped', other)));
+    if (target === 'operational') assert(!fs.existsSync(path.join(temp, prefix, 'mapped', 'advanced', other)));
     else run(map, ['--env', operational, '--check']);
   }
 
-  const directory = path.join(temp, prefix, 'mapped', 'operational');
+  const directory = path.join(temp, prefix, 'mapped', 'advanced', 'operational');
   const fullManifest = fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8');
   const collect = path.join(directory, 'collect.json');
   fs.unlinkSync(collect);
@@ -115,7 +118,7 @@ try {
   for (const { target, file, args, oldPath } of cases) {
     const checkArgs = [...args, '--check'];
     run(file, checkArgs);
-    const current = path.join(temp, prefix, 'mapped', target, 'track.json');
+    const current = path.join(temp, prefix, 'mapped', 'advanced', target, 'track.json');
     const former = path.join(temp, prefix, oldPath, 'track.json');
     fs.mkdirSync(path.dirname(former), { recursive: true });
     fs.renameSync(current, former);

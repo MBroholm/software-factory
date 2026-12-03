@@ -20,6 +20,9 @@ class Reconciler:
         a=self.ledger.get(id)
         if a['status']=='released' or (a['result'] and a['result']['stopped_proof']):return not bool(slot['hold_reason'])
         if slot['attempt_id']!=id:return False
+        if a['payload'].get('contract_version')==2:
+            if a['result'] and a['result'].get('not_dispatched') and not a['executions']:return not bool(slot['hold_reason'])
+            return self._advanced(a)
         try:
             if a['status'] in {'reserved','accepted'}:
                 # No dispatch claim exists: the transaction proves no worker was authorized.
@@ -53,6 +56,43 @@ class Reconciler:
             existing=self.ledger.slot()['hold_reason']
             if not existing or existing.startswith('reconciliation:'):self.ledger.hold(id,'reconciliation: '+type(exc).__name__+': '+str(exc)[:200])
             return False
+    def _advanced(self,a):
+        id=a['id']
+        try:
+            if not hasattr(self.services,'active'):raise RuntimeError('Docker recovery adapter unavailable')
+            active=self.services.active(id)
+            if a['status']=='reserved' and not a['cancellation']:return True
+            if a['status'] in ('reserved','accepted') and not active:
+                from .results import advanced_result
+                result=advanced_result(stuck('Advanced attempt ended before dispatch; explicit retry required'),id,None,None,None,[],True,
+                    bool(a['cancellation']),None,not_dispatched=True,source=a['payload']['source'])
+                self.ledger.finish(id,result,expected_status={'reserved','accepted'})
+                return not bool(self.ledger.slot()['hold_reason'])
+            observed=self.services.observe(id)
+            expired=a['deadline'] is not None and self.ledger.clock()>=a['deadline']-10
+            clock_safe=a['started_at'] is None or self.ledger.clock()>=a['started_at']
+            if not observed['all_stopped'] and (a['cancellation'] or expired or not clock_safe or not active):
+                reason='cancellation' if a['cancellation'] else 'deadline' if expired or not clock_safe else 'owner'
+                self.services.stop(id,reason);observed=self.services.observe(id)
+            if active and not a['cancellation'] and not expired and clock_safe:return True
+            if active:raise RuntimeError('controller cleanup still active')
+            if not observed['all_stopped']:raise RuntimeError('all-job Docker termination proof unavailable')
+            if a['result']:
+                self.ledger.confirm_advanced_stopped(id,observed['proofs'])
+            else:
+                from .results import advanced_result
+                result=advanced_result(stuck('Advanced controller interrupted; explicit retry required'),id,None,None,None,observed['proofs'],True,
+                    bool(a['cancellation']),None,source=a['payload']['source'])
+                self.ledger.finish(id,result,expected_status={'dispatching','running','awaiting_stop'})
+            with self.ledger.tx() as c:
+                c.execute("UPDATE reservation SET hold_reason=NULL WHERE attempt_id=? AND (hold_reason LIKE 'Docker reconciliation:%' OR hold_reason IN ('Docker reconciliation required; legacy fallback forbidden','advanced execution ownership or stopped proof unknown','dispatch acknowledgement unknown'))",(id,))
+            return not bool(self.ledger.slot()['hold_reason'])
+        except Exception:
+            existing=self.ledger.slot()['hold_reason']
+            if not existing or existing.startswith('Docker reconciliation:'):
+                self.ledger.hold(id,'Docker reconciliation: exact ownership/termination unresolved')
+            return False
+
     def _interrupted(self,a,proof,reason,undispatched=False):
         manifest=None
         if self.git:

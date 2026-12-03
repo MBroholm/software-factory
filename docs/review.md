@@ -1,5 +1,27 @@
 # Review and result tracking
 
+## Current Compose MVP review
+
+For current `docker-v1` / result-v3 tasks, compare the exact PR head with the
+runner's independently verified and pushed candidate. Keep agent-reported checks
+separate from runner verification; review the diff, changed tests/automation,
+Flagged warnings and unchecked criteria before merging. The owner retains merge
+authority. After merge, Track must verify the exact associated merged PR before
+Done. This terminal tracking can run while task admission is paused under the
+restricted current-package/ownership/empty-slot gate.
+
+Issue #6 / PR #7 in the test repository demonstrate the coding path. A separate
+live regression verified paused merge tracking. These are isolated MVP evidence,
+not adoption of a real repository. Specification capture remains manual. See
+[current evidence](../evidence/advanced-foundations.md) and
+[repository setup](real-repository-setup.md).
+
+The result-v2/manual-worktree procedures below describe the historical host
+runner. Do not mix their worktree or systemd commands with the current containers.
+
+## Historical host-runner review
+
+
 Start from Collect's issue handoff and verify the exact PR, branch and accepted head.
 Check the approved scope, actual test outcomes and unchecked criteria. Inspect the diff for
 secrets, workflow changes and permission changes. The owner decides whether to merge.

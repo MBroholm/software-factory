@@ -11,16 +11,18 @@ def parse_answer(body,question_id):
 
 def metadata(a):
     p=a['payload']
-    return {'repository':p['repository'],'issue':p['issue_number'],'attempt':a['id'],
+    result={'repository':p['repository'],'issue':p['issue_number'],'attempt':a['id'],
       'initial_approval':p['authorization']['initial_approval_event'],'specification_digest':p['source']['specification_digest']}
+    if p.get('contract_version')==2:result.update(protocol_version=2,execution_backend='docker-v1',source_digest=p['source']['source_digest'])
+    return result
 
 def question_body(a):
     q=a['result']['question'];qid=a['id']+'-q1'
-    return '<!-- factory:question:v2 '+jsjson({**metadata(a),'question':qid,'result':a['result']['id']})+' -->\n## Question for owner\n\n'+q['text']+'\n\nDecision context: '+q['context']+'\n\nReply exactly:\n```text\nanswer '+qid+': <your answer>\nscope: unchanged\n```\n\nIf the answer expands scope, use scope: changed; refinement and renewed explicit owner approval are required.\n'
+    return '<!-- factory:question:v'+('3' if a['payload'].get('contract_version')==2 else '2')+' '+jsjson({**metadata(a),'question':qid,'result':a['result']['id']})+' -->\n## Question for owner\n\n'+q['text']+'\n\nDecision context: '+q['context']+'\n\nReply exactly:\n```text\nanswer '+qid+': <your answer>\nscope: unchanged\n```\n\nIf the answer expands scope, use scope: changed; refinement and renewed explicit owner approval are required.\n'
 
 def answer_claim(a,comments,owner):
     qid=a['id']+'-q1';body=question_body(a)
-    marked=[c for c in comments if c.get('body','').startswith('<!-- factory:question:v2') and qid in c['body']]
+    marked=[c for c in comments if c.get('body','').startswith('<!-- factory:question:v'+('3' if a['payload'].get('contract_version')==2 else '2')) and qid in c['body']]
     if len(marked)!=1: raise ValueError('missing/competing question marker')
     q=marked[0]
     if q['body']!=body or q['user']['id']!=owner or q['created_at']!=q['updated_at']: raise ValueError('question changed or untrusted')

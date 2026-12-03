@@ -43,3 +43,27 @@ retain mode 0600, and record the archive path and hash. Every validation run,
 including local-only mode, overwrites the output receipt. The project audit's
 historical native receipt is archived at the path recorded in
 [the audit record](../../evidence/project-audit.md).
+
+## Paused advanced Compose fixture
+
+Use the locked Python environment for
+`factory/tests/advanced/check-compose.py` (configuration only) and
+`factory/tests/advanced/probe-compose.py` (native isolated smoke/restart).
+The native driver verifies `factory-isolated` resolves to the current user's
+rootless socket and cgroup-v2 daemon, uses a fresh UUID-derived test project and
+volume, and refuses implicit image pulling. Prepare the five reviewed local
+`factory-ROLE:advanced-dev` images and the pinned n8n image first.
+
+All role credentials and ChatGPT auth in this fixture are synthetic. It imports
+no workflows and admits no coding/test jobs. The fixture initializes its private
+bare candidate store, starts gateway before recording its immutable ID, and
+checks all four service identities before cleanup. Test-only health intervals
+are shortened; production resource settings are retained. Receipts and synthetic
+state stay under ignored `factory/local/advanced-test/compose-probe-*`; plain down
+preserves the dedicated n8n volume. This does not substitute for the full isolation,
+dynamic-job lifecycle, current-state recovery or genuine-task acceptance suites.
+
+For the fresh Compose deployment, use new private volumes and current Docker state.
+Do not require old systemd worktrees, legacy export or retired n8n credential-copy
+fixtures. Historical results remain archived. Native dynamic-job shutdown/restart,
+current-state recovery and a complete approved task remain acceptance gates.

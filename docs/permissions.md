@@ -1,24 +1,34 @@
 # Software Factory permissions
 
-| Component | Separate credential and access | Authorized behavior |
+These are the current Fedora Compose MVP boundaries. Earlier Ubuntu/systemd and
+n8n-held GitHub credentials below are historical, not setup instructions.
+
+| Component | Private authority | Authorized behavior |
 |---|---|---|
-| n8n orchestrator | Repository-scoped Issues read/write, Pull requests read/write, Contents read for the base ref, and Metadata read; private runner bearer credential | Reserve approved owner tasks, journal publication, create one review PR, collect and track. Contents writes and merges are outside this role. |
-| Dedicated Ubuntu runner account | Separate repository-scoped Contents read/write and Issues read; private Git credential helper and API token file | Revalidate issue/source, fetch and push issue-N without force, own private SQLite/worktrees and supervised worker units. No issue/PR writes. |
-| Codex | Owner-provisioned dedicated auth store and explicit allowlisted model identifier | Fresh noninteractive workspace-write invocation, approved scope, actual check reports. No runner bearer or GitHub token in prompt/environment; no push, PR, merge or service-manager use. |
+| n8n reserve/collect/track | Runner bearer only; isolated control table | Typed orchestration requests. No GitHub/provider token or Engine socket. |
+| Trusted runner, orchestration role | Repository-scoped Issues read/write, Pull requests read/write, Contents read and Metadata read | Independently validate owner/source/effects and publish issue/PR outcomes. No merge or initial task approval. |
+| Trusted runner, Git role | Separate repository-scoped Contents read/write and Issues read | Fetch and push the verified issue branch without force. No merge. |
+| Trusted executor | Dedicated rootless Engine socket, private registry/storage, read-only host process/cgroup evidence | Launch/stop only registered fixed profiles; enforce quotas/isolation; preserve immutable stopped output; return acknowledged quota slots. No GitHub or ChatGPT credential. |
+| Trusted model gateway | Owner-provisioned ChatGPT sign-in; fixed GPT-6.1-Sol low model | Serve only job-bound approved model requests. No GitHub or Engine authority. |
+| Coding container | Job workspace and bounded job capability to gateway | Work only on approved source. No provider/GitHub credentials, push, PR, merge or service management. |
+| Independent verifier | Frozen candidate and bounded output mount | Run the reviewed verification suite offline. No model, GitHub or Engine access. |
 
+Keep the two GitHub roles separate and restricted to the chosen repository.
+n8n stores neither GitHub credential. Only the gateway receives ChatGPT sign-in;
+task source and model interactions may be sent to that provider, but credentials
+and runner/executor control files must not be included. Gemini refinement is not
+configured or exercised in the current manual-specification MVP.
 
-The owner explicitly approves task scope and decides what merges. The orchestrator uses the
-runner ledger to validate and claim one matching owner answer for previously approved unchanged
-scope. Changed scope returns to refinement and requires renewed owner approval.
-The runner supervises one dedicated per-attempt unit and journals its effects and cancellation.
-Use the [operations guide](operations.md) for stopped-state and uncertain-write recovery.
+The owner grants initial approval, approves expanded scope and decides merges.
+The runner retains current and completed history to prevent duplicate work.
+Ordinary restart/reconciliation is supported; factory backup/restore is removed.
+A lost or rewound history is not permission to rerun published work.
 
-Use separate repository-scoped credentials, a dedicated runner user and Codex auth store,
-a private bearer-authenticated runner origin, and an SSH tunnel to the loopback n8n editor.
-Configuration and saved credentials stay private. GitHub labels are a reviewed policy boundary
-because Issues write can change any label. Gemini receives bounded public task data and the
-reviewed refinement contract through saved Header Auth. Keep raw outputs, credentials, ledger,
-worktrees and instance exports private. Review any permission or autonomy changes with the owner.
+Paused task admission permits only independently verified merged Your QA → Done
+tracking for a released advanced result, with current package acceptance, valid
+exclusive ownership, an empty unheld slot and reconciled effects. Other writes
+remain blocked. Guard recovery still requires owner review; no automatic reset
+or failed-write replay is permitted.
 
 ## Isolated testing and operational adoption
 
@@ -181,7 +191,7 @@ No new credential scope, account, model, service, network exposure or operationa
 introduced by US2. Prior owner review/manual import and provisioning gates still apply.
 
 US3 adds local named-unit reconciliation, durable cancellation, stopped failure publication,
-explicit owner retry lineage and private pause/drain/inspect/backup/restore commands (T027–T034).
+explicit owner retry lineage and private pause/drain/inspect/resume commands (T027–T034).
 The runner may stop its own recorded per-attempt unit; it never starts a replacement after a
 crash or changes the original runtime budget. Unknown invocation, clock or external-write state
 retains ownership for owner recovery. A new owner Approved event after recorded Stuck authorizes

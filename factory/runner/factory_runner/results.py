@@ -34,3 +34,19 @@ def public_outcome(value,secrets=()):
     cleaned = clean(value)
     require_question_content(cleaned['question'])
     return cleaned
+
+
+def advanced_result(agent,id,candidate,record,pushed,proofs,complete,cancelled,manifest,*,not_dispatched=False,agent_claim=None,source):
+    from .verification import public_verification
+    reference=None
+    if record:
+        reference={key:record[key] for key in ('verification_id','policy_hash','candidate_sha','content_hash')}
+    return {**agent,'id':id+'-result','attempt':id,'protocol_version':2,'execution_backend':'docker-v1','source':source,
+            'candidate':{k:candidate[k] for k in ('candidate_sha','tree_id','content_hash')} if candidate else None,
+            'verification':reference,'runner_checks':public_verification(record) if record else None,
+            'agent_reported_checks':record['agent_reported_checks'] if record else (agent_claim or agent)['checks'],
+            'agent_reported_summary':(agent_claim or agent)['summary'],
+            'flagged':bool(record and record['flagged_paths']),'pushed_sha':pushed,
+            'stopped_proof':proofs[0] if complete and proofs else None,'stopped_proofs':proofs,
+            'not_dispatched':not_dispatched,'cancelled':cancelled,'manifest':manifest,
+            'check_provenance':'runner verification; agent-reported checks are separate'}

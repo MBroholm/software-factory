@@ -3,6 +3,7 @@ function publicText(value) {
  return String(value??'').replace(/(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]+/g,'[redacted]').replace(/Bearer\s+\S+/gi,'[redacted]').replace(/[\x00-\x08\x0b-\x1f\x7f]/g,'').slice(0,4096);
 }
 function collectionPlan(issue,comments,pulls,a) {
+ if(a.payload.contract_version===2)return advancedCollectionPlan(issue,comments,pulls,a);
  demand(a.payload.issue_number===issue.number && a.payload.repository===REPOSITORY && issue.user?.id===OWNER_ID,'Wrong collection target');
  if(issue.state==='closed')return {action:'cancel',issue_number:issue.number};
  demand(!a.cancellation,'Cancelled result cannot publish');
@@ -36,6 +37,7 @@ function collectionPlan(issue,comments,pulls,a) {
  result_body:`<!-- factory:result:v2 ${JSON.stringify({...attemptMetadata(a),result:r.id,sha:r.pushed_sha,pr_number:pr?.number??null})} -->\nResult ready for owner review. Checks are agent-reported.\n`,target:'Your QA'};
 }
 function failurePlan(issue,comments,a) {
+ if(a.payload.contract_version===2)return advancedFailurePlan(issue,comments,a);
  demand(!a.cancellation && a.payload.issue_number===issue.number && a.payload.repository===REPOSITORY && issue.user?.id===OWNER_ID,'Wrong failure target');
  demand(['Building','Stuck'].includes(state(issue)),'Stale failure cannot overwrite current state');
  if(!a.result?.stopped_proof?.cgroup_empty)return {action:'wait',issue_number:issue.number};

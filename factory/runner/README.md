@@ -1,6 +1,18 @@
 # Private factory runner
 
-The runner supervises Codex and owns the durable task slot. The [adoption record](../../evidence/basic-b-adoption.md) records the last observed rollout.
+For the current Fedora Compose MVP, use the
+[container entry point](#advanced-container-entry-point-paused-development),
+[current lifecycle commands](../README.md) and
+[real-repository setup guide](../../docs/real-repository-setup.md).
+The systemd/unit/worktree setup below describes the retired host runner;
+its adoption record is historical. Current completed-task history remains
+persistent, but factory backup/restore has been removed.
+
+## Historical host runner
+
+The material below documents the retired systemd runner, not current setup.
+Its [adoption record](../../evidence/basic-b-adoption.md) remains historical;
+current Compose evidence is in [advanced foundations](../../evidence/advanced-foundations.md).
 
 The orchestrator publishes stopped questions, claims exact unchanged-scope owner answers and starts fresh
 continuations with retained work/history. Stopped question publication releases the slot at
@@ -64,25 +76,20 @@ HTTP calls. These checks are not full native workflow or real-task evidence.
 
 
 Local recovery fixtures: `node factory/tests/check-runner-workflows.cjs --recovery`. Python discovery includes
-fault, cancellation and backup checks. The actual 30-minute process-tree test is skipped unless
+fault, cancellation and restart checks. The actual 30-minute process-tree test is skipped unless
 `FACTORY_ISOLATED_DEADLINE_TEST=yes` is explicitly set on the provisioned isolated Ubuntu account.
 It launches only a uniquely named deadline-test unit with a sleep descendant. Do not use this
 opt-in on an unknown account/manager. Record elapsed results against the exact tested revision.
 
 ## Private recovery
 
-Private recovery CLI (with the same absolute `--config`): `pause`, `drain`, `inspect`,
-`backup --bundle /absolute/new/bundle` and `restore --bundle /absolute/bundle --owner-record
-"recorded owner decision"`. Pause blocks new reservations; drain reconciles once without waiting
-or abandoning work. Finish collection/reconcile effects until the slot is empty before backup.
-The CLI never clears workflow guards. Backup takes a SQLite snapshot plus the complete work root
-and dedicated checkout, including worktree Git metadata, under a reservation lock. Keep bundles
-private and outside those source directories. Restore checks every recorded file fingerprint,
-original paths and exact retained task/attempt/effect/question/authorization history. Retain the
-current directories privately first; restore refuses overwrites or a ledger that would forget
-history. Lost/older ledger history requires explicit owner investigation outside this conservative
-command. Configuration and credential files remain separately owner-managed; they are not placed
-in bundles. Restore leaves the runner paused; explicit `resume` requires a fully drained/reconciled runner. No automatic recovery reset or replay is provided.
+Private recovery CLI (with the same absolute `--config`): `pause`, `drain`,
+`inspect` and `resume`. Pause blocks new reservations; drain reconciles once
+without waiting or abandoning work. Resume requires fully reconciled stopped
+ownership. These commands never clear workflow guards or replay unknown effects.
+Factory backup/restore commands and automatic schema snapshots are removed.
+Normal database/state persistence remains required, including completed task and
+publication history used to prevent duplicate work after restarts.
 
 A definitive GitHub credential denial can be reconciled with
 `reconcile-rejected-pr --attempt UUID --receipt /private/verified-receipt.json
@@ -93,3 +100,50 @@ status and GitHub credential-denial message. The runner verifies the stopped
 result, unchanged repository branch and SHA, and absence of a PR. It keeps an
 audit copy of the denied intent and permits one new collector submission for
 that attempt. Use the normal collector and verify release after recovery.
+
+## Advanced container entry point (paused development)
+
+The advanced image uses `python -m factory_runner --advanced` with private
+`AdvancedConfig` TOML. It runs the Docker adapter graph and typed GitHub broker;
+it does not call host systemd or host Codex. The runner image contains pinned
+Node, Git and hash-locked Python dependencies, but no provider authentication.
+GitHub orchestrator and Git transport credentials remain separate read-only files.
+
+Implemented commands inside the runner container:
+
+```sh
+python -m factory_runner --advanced inspect --config /run/factory/runner.toml
+python -m factory_runner --advanced preflight --config /run/factory/runner.toml
+python -m factory_runner --advanced pause --config /run/factory/runner.toml
+python -m factory_runner --advanced drain --config /run/factory/runner.toml
+```
+
+`serve` acquires exclusive controller ownership and starts paused. `health`
+checks authenticated process/recovery availability even when admission is closed;
+`preflight` independently checks whether the deployment boundary is ready.
+`drain` pauses and reconciles; inspect its live/unknown ownership rather than
+assuming that a successful command proves all work stopped. Container shutdown
+pauses immediately, records cancellation, and bounds controller cleanup. Unknown
+jobs/effects remain retained. Legacy CLI behavior remains separate.
+
+The current advanced owner commands are `pause`, `drain`, `inspect`, `preflight`
+and explicit `resume`. This deployment starts with fresh state; it has no factory
+backup, restore or automatic database snapshot functionality.
+
+Provision one private `ownership_file` outside runner state, shared by every
+runner for the deployment. Its exact JSON is `{"version":1,"deployment_id":"UUID",
+"nonce":"UUID"}`; both UUIDs must be canonical, and mode must be 0600. The sibling
+`.history.json` and `.history.lock` records retain deployment lineage. Preserve
+these files with ordinary persistent state: missing or rewound history cannot
+silently erase completed attempts/effects. Startup never creates a missing
+ownership nonce, and concurrent runners cannot acquire the same lease.
+
+The initial `--deployment-proof` remains an owner record of reviewed package
+identity, stopped workers and disabled launch path. It is not a restore command.
+
+`resume --owner-record 'Reviewed deployment'` requires accepted current ownership,
+matching runner/policy/workflow identities and the exact executor package with
+fresh evidence or its valid owner-qualified current-boot evidence.
+Initial acceptance additionally uses `--deployment-proof /private/proof.json`.
+It never grants task approval. Rebuilt-image/native checks and owner-reviewed
+adoption remain separate gates; archived migration results do not satisfy them.

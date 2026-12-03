@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factory-model-gateway"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi==0.165.0", "uvicorn==0.54.0", "jsonschema==4.26.0"]
+
+[tool.setuptools]
+packages = ["factory_model_gateway"]
+package-dir = {factory_model_gateway = "."}

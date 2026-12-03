@@ -13,13 +13,16 @@ from .worker import Worker
 
 def main():
     os.umask(0o077)
-    p=argparse.ArgumentParser(); p.add_argument('command',choices=['preflight','serve','worker','pause','drain','inspect','backup','restore','resume','reconcile-unissued-push','reconcile-landed-push','reconcile-rejected-pr'])
-    p.add_argument('--receipt');p.add_argument('--bundle');p.add_argument('--owner-record');p.add_argument('--config',required=True); p.add_argument('--attempt'); args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--advanced',action='store_true'); p.add_argument('command',choices=['health','preflight','serve','worker','pause','drain','inspect','resume','reconcile-unissued-push','reconcile-landed-push','reconcile-rejected-pr'])
+    p.add_argument('--deployment-proof');p.add_argument('--receipt');p.add_argument('--owner-record');p.add_argument('--config',required=True); p.add_argument('--attempt'); args=p.parse_args()
+    if args.advanced:
+        from .advanced_main import main as advanced_main
+        return advanced_main(args)
     c=Config.load(args.config); ledger=Ledger(c.database); services=Services()
     if args.command=='preflight':
         report=preflight(c,ledger); print(json.dumps(report)); return 0 if report['ok'] else 1
     worker=Worker(ledger,GitHub(c),Git(c),Codex(c),services,(secret(c.bearer_file),secret(c.github_token_file)))
-    if args.command in {'pause','drain','inspect','backup','restore','resume','reconcile-unissued-push','reconcile-landed-push','reconcile-rejected-pr'}:
+    if args.command in {'pause','drain','inspect','resume','reconcile-unissued-push','reconcile-landed-push','reconcile-rejected-pr'}:
         from .reconciler import Reconciler
         from .recovery import Recovery
         recovery=Recovery(ledger,c,Reconciler(ledger,services,worker.git))
@@ -37,9 +40,6 @@ def main():
             report=recovery.reconcile_rejected_pr(args.attempt,json.loads(Path(args.receipt).read_text()),args.owner_record)
         elif args.command=='drain':
             recovery.pause();recovery.reconciler.reconcile();report=recovery.inspect()
-        else:
-            if not args.bundle:p.error('--bundle required')
-            report=recovery.backup(args.bundle) if args.command=='backup' else recovery.restore(args.bundle,args.owner_record)
         print(json.dumps(report));return 0
     if args.command=='worker':
         if not args.attempt: p.error('--attempt required')
