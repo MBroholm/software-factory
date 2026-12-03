@@ -87,7 +87,8 @@ class UnixHTTP:
 
     def request(self, method, path, body=None, *, timeout=5):
         if (
-            method not in ("GET", "POST")
+            (method not in ("GET", "POST") and not (method == "DELETE" and isinstance(path,str)
+                 and re.fullmatch(r"/networks/[a-f0-9]{64}",path) and body is None))
             or not isinstance(path, str)
             or not path.startswith("/")
             or path.startswith("//")
