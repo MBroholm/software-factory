@@ -1,9 +1,10 @@
 # Configure a real repository
 
-This is the next setup step after the isolated Fedora coding MVP. No real
-repository is configured yet. Keep the existing test deployment and history
-intact while preparing the reviewed destination. Nothing here authorizes initial
-task approval, merges or automatic operational workflow adoption.
+The Fedora operational deployment targets `MBroholm/software-factory` at
+<http://localhost:5678>. Issue #23 / PR #24 completed the four-workflow cycle
+through owner merge and Done. Keep the separate isolated deployment and all
+history intact. Initial task approval, merge and operational adoption remain
+owner actions. The steps below describe reproducible setup and maintenance.
 
 ## 1. Select and inspect
 
@@ -12,10 +13,10 @@ branch and reviewed base revision. Inspect its actual language, tests, dependenc
 and build commands before choosing verification rules. Start with one small task
 whose outcome is independently testable. Do not reuse the demo `bounds.py` policy.
 
-Specification capture is manual in this MVP. The exact specification must be
-recorded through the trusted renderer/source protocol before the owner explicitly
-approves it. An arbitrary Approved label alone is not a valid complete handoff.
-Automated refinement is separate work, not an already demonstrated feature.
+Refine uses the existing Gemini credential and trusted renderer/source protocol.
+The owner reviews the resulting specification before changing Ready for approval
+to Approved. An arbitrary Approved label without that complete source handoff is
+refused. Manual specification capture remains available in the isolated MVP.
 
 ## 2. Prepare scoped access privately
 
@@ -320,3 +321,49 @@ before accepting the deployment proof. Other configuration is preserved. Default
 planning reports the required alignment without changing it. An installed/source
 mismatch is refused before task admission is enabled; it requires the reviewed
 runner artifact rather than silently accepting local worktree files.
+
+
+### Refresh the reviewed baseline after a merge
+
+Prepare an exact committed revision without changing the live deployment:
+
+```bash
+python3 factory/scripts/prepare-product-baseline.py --revision EXACT_COMMIT --build
+```
+
+This produces a private review directory containing the protected blob/mode
+manifest, immutable verifier reference, proposed policy and positive/negative
+receipts. It checks full-source output headroom and uses offline disposable
+containers. Only the product utility contract is supported; this is not a general
+verification policy or a permanent ban on future factory tasks. No credentials,
+operational configuration, workflow activation or task approval are changed.
+
+Merge the implementation PR before preparing its final production baseline;
+factory changes outside product invalidate earlier baseline manifests. Review
+and adopt the resulting policy/image/mapping as one package, qualify changed
+execution profiles, manually import the matching mapped workflows and resume.
+Do not overwrite a held attempt's policy or recycle its source into a new baseline.
+
+### Recovery by observed state
+
+| Observed state | Maintained command or action |
+|---|---|
+| Pristine control row contains null context | Use literal setup strings only before its first acquisition |
+| Failed Refine holds an unpublished entry lease | `recover-refinement.py` with exact inspected executions |
+| Agent registration has immutable create-not-issued proof | `recover-not-started.py` |
+| Nonzero agent exit, empty result and oversized stopped snapshot | `archive-failed-output.py` retention-only exception |
+| Pending failure journal, no broker failure intent exists | `recover-failure-publication.py` |
+| Broker write has an intent or uncertain acknowledgement | Reconcile the original receipt; do not use the unissued-publication recovery |
+| Installed workflow bytes differ from reviewed import | Rebuild/review the runner; do not replace pins with arbitrary worktree hashes |
+
+Every apply command retains its own exact-state/owner-record gates. The guard
+stays held until inspection establishes no writers or unknown effects. Only the
+owner changes busy; preserved execution/issue/start context remains diagnostic.
+
+With network hardening installed, after output acknowledgement and quota return
+the executor retires the
+exact job bridge. Only a trusted gateway endpoint may be disconnected; foreign
+or remaining job endpoints prevent deletion. Unknown disconnect/delete outcomes
+are read back and never blindly repeated. Outputs, stopped proofs and histories
+remain retained. This cleanup is separate from factory backup/restore, which
+remains removed.

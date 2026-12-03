@@ -5,14 +5,20 @@
 The current working deployment is on the Fedora laptop, using the dedicated
 rootless `factory-isolated` Docker context. The retired Ubuntu server installation
 and its discarded backup are not deployment inputs. The validated repository is
-`MBroholm/software-factory-test`; automated specification refinement is deferred.
+`MBroholm/software-factory`: issue #23 / PR #24 passed automated refinement
+through owner merge and Done. The separate isolated deployment remains
+`MBroholm/software-factory-test`.
 The coding path is GPT-6.1-Sol low through ChatGPT sign-in → independent offline
 verification → exact-SHA PR → owner merge → Done. Current and completed history
 persists, with acknowledged stopped quota workspace reuse. Factory backup/restore
 has been removed.
 
 Use [the current command reference](../factory/README.md) and
-[the daily checklist](daily-check.md). n8n is at <http://localhost:5680>.
+[the daily checklist](daily-check.md). Operational n8n is at
+<http://localhost:5678>; isolated n8n remains at <http://localhost:5680>.
+Use `compose-operational.py` for the operational pointer and `compose-test.py`
+for the separate isolated pointer. The test-specific commands below apply only
+to the isolated instance.
 `compose-test.py up` starts paused; `resume --owner-record 'Reviewed deployment'`
 checks the accepted qualified package but does not approve tasks or activate
 workflows. `pause` leaves active work owned; `stop` stops services without deleting

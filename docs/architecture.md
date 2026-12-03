@@ -2,15 +2,17 @@
 
 The current Fedora MVP runs n8n, runner, executor and model gateway through
 Compose on the dedicated rootless `factory-isolated` Docker context. Coding uses
-GPT-6.1-Sol at low effort through ChatGPT sign-in. Specification capture is manual
-for this MVP; the generated automated refinement workflow remains outside the
-validated three-workflow deployment.
+GPT-6.1-Sol at low effort through ChatGPT sign-in. Gemini refinement, explicit
+owner approval, coding, independent verification, PR handoff, owner merge and
+Done tracking passed together for issue #23 / PR #24. This establishes one
+accepted real-repository task; lifecycle and unattended-reliability gaps remain.
+The isolated deployment's earlier three-workflow MVP used manual specifications.
 
 ```mermaid
 flowchart LR
     Owner["Owner: specification, approval, review and merge"]
     GitHub["GitHub: issues, branches and PRs"]
-    n8n["n8n: reserve, collect, track; shared fail-stop guard"]
+    n8n["n8n: refine, reserve, collect, track; shared fail-stop guard"]
     Runner["Trusted runner: persistent ledger; one attempt slot; GitHub credentials"]
     Executor["Trusted executor: rootless Engine socket; job registry; quota slots"]
     Agent["Untrusted coding container"]

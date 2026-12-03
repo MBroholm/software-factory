@@ -8,7 +8,11 @@ The systemd/unit/worktree setup below describes the retired host runner;
 its adoption record is historical. Current completed-task history remains
 persistent, but factory backup/restore has been removed.
 
-The runner supervises Codex and owns the durable task slot. The [adoption record](../../evidence/basic-b-adoption.md) records the last observed rollout.
+## Historical host runner
+
+The material below documents the retired systemd runner, not current setup.
+Its [adoption record](../../evidence/basic-b-adoption.md) remains historical;
+current Compose evidence is in [advanced foundations](../../evidence/advanced-foundations.md).
 
 The orchestrator publishes stopped questions, claims exact unchanged-scope owner answers and starts fresh
 continuations with retained work/history. Stopped question publication releases the slot at

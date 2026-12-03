@@ -577,6 +577,14 @@ class Engine:
                 raise Held("capability retirement adapter unavailable")
             self.capabilities.revoke_stopped(job)
 
+    def retire_network(self, job):
+        if job['execution']['stage'] != 'agent':
+            return True
+        if self.network is None:
+            raise Held('network retirement adapter unavailable')
+        self.identity()
+        return self.network.retire_stopped(job)
+
     def finalize_output(self, job):
         if self.storage is None or not hasattr(self.storage, "snapshot"):
             raise Held("protected stopped snapshot adapter unavailable")

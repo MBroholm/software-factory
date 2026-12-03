@@ -5,8 +5,10 @@
 The current Fedora Compose coding MVP is documented in `README.md` (this
 directory), `../docs/architecture.md` and `../docs/real-repository-setup.md`.
 It uses runner-only GitHub custody, executor-only Engine authority and gateway-only
-ChatGPT sign-in. Its validated three-workflow deployment uses manual specification
-capture; do not describe automated refinement or real-repository adoption as passed.
+ChatGPT sign-in. The four-workflow operational cycle passed on repository
+`MBroholm/software-factory`, issue #23 / PR #24 (merged and tracked Done).
+This is one accepted product task, not evidence of unsupervised reliability.
+The separate isolated deployment's earlier MVP used manual specification capture.
 Host/systemd and backup runbooks are historical. Factory backup/restore and
 retired-state migration are removed; normal persistence and completed history remain.
 Keep current instructions separate from historical evidence and preserve the

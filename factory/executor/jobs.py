@@ -115,6 +115,13 @@ class Jobs:
         if (job.get("result") or {}).get("output_artifact_id") and not job.get(
             "output_hold"
         ):
+            if hasattr(self.engine, 'retire_network'):
+                with self.registry.transaction() as db:
+                    returned = db.execute("SELECT 1 FROM events WHERE kind='workspace_returned' AND identity=?",
+                                          (job['execution']['job_id'],)).fetchone()
+                if returned:
+                    try:self.engine.retire_network(job)
+                    except Exception:pass # durable intent permits readback, never write replay
             return job
         try:
             self.engine.finalize_output(job)
@@ -213,7 +220,16 @@ class Jobs:
                     raise Held('current exact container must remain stopped')
                 self.engine.finalize_security(job)
             return_workspace(self.registry,self.engine.storage,job)
-            return {'execution':ref,'output_artifact_id':artifact_id,'workspace_returned':True}
+            retired = True
+            if hasattr(self.engine, 'retire_network'):
+                try:
+                    retired = self.engine.retire_network(job) is True
+                except Exception:
+                    # Workspace/output acknowledgement remains valid. Retain the
+                    # network intent and reconcile by readback on the next ack.
+                    retired = False
+            return {'execution':ref,'output_artifact_id':artifact_id,'workspace_returned':True,
+                    'network_retired':retired}
 
     def _stop(self, id, ref, reason):
         job = self.registry.get(id)

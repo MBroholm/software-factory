@@ -78,3 +78,78 @@ class BridgeContracts(unittest.TestCase):
         self.adapter.verify_gateway=lambda id:False
         with self.assertRaises(Held):self.adapter.prepare(self.job)
         self.assertEqual(self.calls,[])
+
+
+class RetirementContracts(unittest.TestCase):
+    def setUp(self):
+        BridgeContracts.setUp(self)
+        self.adapter.prepare(self.job)
+        from test_jobs import JobContracts
+        fixture=JobContracts();fixture.ref=self.job['execution']
+        self.registry.transition(self.job['execution']['job_id'],'created',container_id='f'*64)
+        self.job=self.registry.transition(self.job['execution']['job_id'],'stopped',proof={**fixture.proof('f'*64),'daemon_id':'daemon','daemon_session':'session'})
+        if not getattr(self,'no_returned',False):
+            with self.registry.transaction() as c:
+                c.execute('INSERT INTO events(kind,identity,body) VALUES(?,?,?)',('workspace_returned',self.job['execution']['job_id'],'{}'))
+        self.lose_disconnect=False;self.lose_delete=False;self.disconnect_applied=True
+
+    def request(self,method,path,body=None,**kw):
+        if method=='GET' and self.raw is None:
+            self.calls.append((method,path,body));return 404,{}
+        if path.endswith('/disconnect'):
+            self.calls.append((method,path,body))
+            if self.disconnect_applied:self.raw['Containers'].pop('a'*64,None)
+            if self.lose_disconnect:raise TimeoutError('lost disconnect acknowledgement')
+            return 200,None
+        if method=='DELETE':
+            self.calls.append((method,path,body));self.raw=None
+            if self.lose_delete:raise TimeoutError('lost delete acknowledgement')
+            return 204,None
+        return BridgeContracts.request(self,method,path,body,**kw)
+
+    def test_exact_stopped_returned_network_is_removed_once(self):
+        self.assertTrue(self.adapter.retire_stopped(self.job))
+        self.assertTrue(self.adapter.retire_stopped(self.job))
+        self.assertEqual(len([c for c in self.calls if c[1].endswith('/disconnect')]),1)
+        self.assertEqual(len([c for c in self.calls if c[0]=='DELETE']),1)
+        self.assertEqual(self.registry.get(self.job['execution']['job_id'])['stopped_proof'],self.job['stopped_proof'])
+
+    def test_lost_success_is_reconciled_by_readback_without_repeating_writes(self):
+        for phase in ('disconnect','delete'):
+            with self.subTest(phase=phase):
+                self.setUp()
+                if phase=='disconnect':self.lose_disconnect=True
+                else:self.lose_delete=True
+                with self.assertRaises(TimeoutError):self.adapter.retire_stopped(self.job)
+                self.assertTrue(self.adapter.retire_stopped(self.job))
+                self.assertEqual(len([c for c in self.calls if c[1].endswith('/disconnect')]),1)
+                self.assertEqual(len([c for c in self.calls if c[0]=='DELETE']),1)
+
+    def test_uncertain_disconnect_with_endpoint_still_present_is_never_replayed(self):
+        self.lose_disconnect=True;self.disconnect_applied=False
+        with self.assertRaises(TimeoutError):self.adapter.retire_stopped(self.job)
+        with self.assertRaises(Held):self.adapter.retire_stopped(self.job)
+        self.assertEqual(len([c for c in self.calls if c[1].endswith('/disconnect')]),1)
+
+    def test_foreign_endpoint_or_unreturned_workspace_refuses_mutation(self):
+        before=len(self.calls)
+        self.raw['Containers']['b'*64]={}
+        with self.assertRaises(Held):self.adapter.retire_stopped(self.job)
+        self.assertFalse(any(c[0] in ('DELETE','POST') for c in self.calls[before:]))
+        self.raw['Containers'].pop('b'*64)
+        self.no_returned=True;self.setUp()
+        before=len(self.calls)
+        with self.assertRaises(Held):self.adapter.retire_stopped(self.job)
+        self.assertEqual(len(self.calls),before)
+
+    def test_live_registration_is_refused_before_any_network_call(self):
+        BridgeContracts.setUp(self)
+        before=len(self.calls)
+        with self.assertRaises((Held,ValueError)):self.adapter.retire_stopped(self.job)
+        self.assertEqual(len(self.calls),before)
+
+    def test_changed_network_ownership_labels_prevent_retirement(self):
+        self.raw['Labels']['factory.configuration_hash']='0'*64
+        before=len(self.calls)
+        with self.assertRaises(Held):self.adapter.retire_stopped(self.job)
+        self.assertFalse(any(c[0] in ('DELETE','POST') for c in self.calls[before:]))

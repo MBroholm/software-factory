@@ -1,8 +1,8 @@
 # Software Factory source and setup
 
 - [Compose](compose.yaml) defines private n8n. The optional Ollama profile preserves
-  historical model trials. The current Compose MVP uses manual specification capture;
-  the broader automated refinement workflow uses Gemini and is not part of that validated deployment.
+  historical model trials. The operational four-workflow deployment includes Gemini
+  refinement and passed issue #23 / PR #24 through owner merge and Done.
 - [Runner setup and local tests](runner/README.md) covers the private runner and service boundaries.
 - [Runtime task template](templates/task.md), [prompt](prompts/refinement.md), and
   [schema](templates/refinement.schema.json) are embedded into Refine by its builder.
@@ -14,8 +14,10 @@
   `factory/local/`.
 
 For configuring a real project, start with [repository setup](../docs/real-repository-setup.md).
-The current demo verification policy is task-specific to `bounds.py` in
-`MBroholm/software-factory-test`; it is not a general policy for arbitrary tasks.
+The operational text-statistics policy is task-specific, as is the isolated
+`bounds.py` demo policy. Neither is a general policy for arbitrary future tasks.
+Use the [baseline refresh and recovery guide](../docs/real-repository-setup.md)
+after merges and before adopting a changed verification package.
 
 From the repository root:
 
@@ -33,9 +35,9 @@ Follow the [test preparation guide](tests/test-preparation.md). Fixture generati
 Verify the designated instance and its storage, controls, credentials and destinations before
 native tests. The owner manually imports the reviewed matching operational revision.
 
-## SSH access
+## Future server SSH access
 
-To open the operational n8n editor on the Ubuntu host, keep its server binding
+The current Fedora editor is local. For a future server deployment, keep its binding
 at `127.0.0.1:5678` and start a tunnel from your local computer using placeholder
 SSH connection details (`user@server`):
 
@@ -48,7 +50,7 @@ tunnel with Ctrl+C when finished. This uses the existing loopback-only server
 binding to keep the editor private; do not expose port 5678 publicly or change
 services, credentials, configuration, or workflows.
 
-## Advanced Compose packaging (paused development)
+## Advanced Compose packaging and retained operation
 
 `compose.advanced.yaml` overlays `compose.yaml`; `compose.advanced-test.yaml`
 adds separate isolated n8n storage and loopback port 5680. The base file and its
@@ -103,7 +105,8 @@ outcomes remain held for reconciliation.
 `resume` checks the current reviewed package and executor readiness; it never
 grants task approval or activates workflows. Activate the mapped reserve,
 collect and track workflows in isolated n8n when ready to process approved tasks.
-Specification refinement remains manual for this MVP.
+Specification refinement remains manual in this isolated deployment. The operational
+four-workflow deployment is documented separately in the real-repository guide.
 
 After a host reboot or executor package/configuration change, with the stack up,
 runner paused, workflows inactive and guard free, run:

@@ -1,12 +1,14 @@
 # Software Factory evidence index
 
-**Current Fedora Compose MVP:** see [advanced foundations](advanced-foundations.md)
-for the isolated issue #6 / PR #7 coding, independent verification, owner merge,
-paused tracking, quota reuse and qualified-readiness checks. Specification capture
-is manual; real-repository operational adoption remains pending. These isolated
-checks do not add to the historical genuine-run tally below.
+**Current Fedora Compose cycle:** [advanced foundations](advanced-foundations.md)
+records real repository issue #23 / [PR #24](https://github.com/MBroholm/software-factory/pull/24):
+Gemini refinement, explicit approval, GPT-6.1-Sol low coding, 12 trusted acceptance
+checks plus 10 product tests, exact-SHA PR, owner merge and Done. Failures,
+recoveries and deployment identities remain recorded. This one completed product
+task does not establish unsupervised reliability. Separate isolated issue #6 / PR #7
+checks remain fixture evidence, not additional genuine tasks.
 
-**Current tally: five of five genuine runs.** Two Basic A runs and three operational Basic B runs are linked below.
+**Historical Basic A/B tally: five of five genuine runs.** Two Basic A runs and three operational Basic B runs are linked below.
 
 **Historical 2026-11-26 snapshot: two genuine issue/PR-linked tasks demonstrated.** US1–US4 implementation and
 story/guard/recovery validation are recorded below. The final-project minimum is **five** real

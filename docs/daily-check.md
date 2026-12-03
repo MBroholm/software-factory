@@ -1,38 +1,41 @@
 # Daily health checklist
 
-Use this checklist for the prepared Fedora Compose MVP. The current target is
-`MBroholm/software-factory-test`, not an operational project repository.
+The operational Fedora deployment targets `MBroholm/software-factory`, with n8n
+at <http://localhost:5678>. The separate isolated deployment targets
+`MBroholm/software-factory-test` at <http://localhost:5680>. Keep their pointers,
+credentials, tables, workflows and evidence separate.
 
-1. From the repository root, run `python3 factory/scripts/compose-test.py status`.
-   Services should be healthy. Open n8n at <http://localhost:5680>.
-2. Run `python3 factory/scripts/compose-test.py inspect`. Correlate any occupied
-   slot with its issue, immutable attempt and executor jobs. Startup is paused;
-   a healthy process does not mean task admission is enabled.
-3. Before deliberate resume, check the shared `global` control row and recent
-   reserve/collect/track executions. A held guard needs the
-   [reviewed recovery procedure](operations.md#5-reset-and-resume-deliberately).
-   Never clear it automatically or retry a failed write.
-4. Review the current repository, approved task scope and verification policy.
-   The demo policy is specific to `bounds.py` in the test repository; review new
-   policy/credentials/workflow mappings before using another repository or scope.
-5. For a reviewed, qualified deployment, resume with
-   `python3 factory/scripts/compose-test.py resume --owner-record 'Reviewed deployment'`.
-   Then deliberately activate the three mapped workflows in n8n. Resume does not
-   grant task approval or activate workflows. Specification capture remains manual.
-6. Review Waiting for you, Stuck, Building and Your QA issues. Compare the exact
-   PR/head, approved scope, independent verification and agent-reported checks.
-   The owner decides merges. Tracking should move the verified merged PR to Done.
-7. Routine outputs return quota slots after immutable download/acknowledgement.
-   For retained stopped workspaces, pause and use
-   `python3 factory/scripts/recycle-test.py`; live/unknown/held jobs are refused.
-   For a changed package/configuration or host boot, deactivate workflows, confirm
-   a free guard and paused empty unheld slot, then run
-   `python3 factory/scripts/qualify-test.py`. This makes a real model probe.
-8. Pause task admission with `python3 factory/scripts/compose-test.py pause`.
-   For shutdown use `python3 factory/scripts/compose-test.py stop`; restart with
-   `python3 factory/scripts/compose-test.py up`. State and service identities are
-   retained, and startup remains paused. Do not use volume deletion or pruning
-   as shutdown. Keep failures and interventions private and record their outcome.
+1. Run `python3 factory/scripts/compose-operational.py status` and `inspect`.
+   Correlate any occupied slot with its exact issue, attempt and executor jobs.
+   A healthy service does not mean admission is enabled; startup is paused.
+2. Inspect the singleton global control row and recent Refine/Reserve/Collect/Track
+   executions. A held guard needs [state-specific recovery](real-repository-setup.md#recovery-by-observed-state).
+   Preserve diagnostic context; never replay a failed write or reset busy automatically.
+3. Review the current repository main revision, approved scope, immutable verifier
+   and policy. The utility policy is task-specific. After a merge, prepare/review
+   the new baseline before resuming further coding; do not broaden policy silently.
+4. After owner review, run `python3 factory/scripts/resume-operational.py` to
+   inspect the plan; `--apply --owner-record 'Reviewed deployment'` is explicit
+   owner resume. Changed mappings require matching reviewed owner import first.
+   Deliberately activate the four operational workflows in n8n. Resume itself
+   does not activate workflows or grant task approval.
+5. Review Ready for approval, Waiting for you, Stuck, Building and Your QA issues.
+   Check exact PR/head, approved scope, independent verification and agent checks.
+   The owner grants initial approval/retries and decides merges. Track should
+   move a verified merged result to Done.
+6. Outputs return quota slots only after immutable download/acknowledgement.
+   Use `recycle-operational.py` for retained validated stopped workspaces. With
+   network hardening installed, job bridges retire after acknowledgement; foreign
+   endpoints or uncertain writes remain for reconciliation. Never use global prune.
+7. A changed execution package or host boot requires qualification with the runner
+   paused, workflows inactive, guard free and slot empty/unheld. Use
+   `qualify-operational.py`; this includes a real model probe. Preserve original
+   proof timestamps. Do not rerun an unchanged qualified package just due to age.
+8. Pause with `compose-operational.py pause`; stop with `stop`; restart with `up`.
+   State, outputs and histories remain retained. Do not delete volumes as shutdown.
+   Restart remains paused. Workflow activation and approval remain owner actions.
 
-Full instructions: [current operation](operations.md#current-fedora-compose-mvp)
-and [source/setup commands](../factory/README.md).
+For the isolated deployment, use `compose-test.py`, `qualify-test.py` and
+`recycle-test.py` with its separate mapped resources. Its earlier MVP used manual
+specification capture. Full instructions: [operations](operations.md) and
+[real-repository setup/recovery](real-repository-setup.md).

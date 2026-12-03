@@ -2774,3 +2774,55 @@ verification -> PR -> owner merge -> Done cycle is now complete. This demonstrat
 one accepted product task, not unattended reliability. The execution policy's
 reviewed baseline still predates the merge and must be refreshed/reviewed before
 further coding tasks; broader cleanup/hardening remains separate work.
+
+### Owner-requested post-product cleanup and hardening review
+
+Owner requested cleanup and reviewed-baseline refresh after PR #24 merged. The
+requirements checklist remains 16/16 checked; no checklist markers were changed.
+Incorporated the owner's existing origin/main merge into the implementation branch
+locally, preserving the accepted product. Paused operational coding admission with
+an empty unheld slot. No workflow was deactivated/activated or operational policy
+changed by this cleanup pass.
+
+Implemented exact stopped-job network retirement after validated output
+acknowledgement and quota return. It requires the retained network ID, deployment/
+job/configuration labels, private bridge properties, stopped proof and only the
+trusted gateway endpoint. Live registrations, changed labels and foreign/job
+endpoints are refused. Disconnect/delete intents precede writes; lost-success
+readback completes without repeating either write, while an endpoint/network still
+present after an uncertain write stays held for owner reconciliation. Cleanup gets
+a separate bounded maintenance RPC budget and cannot extend job execution.
+Workspace acknowledgement remains valid if network cleanup is pending; later
+stopped-output observation retries only the guarded readback. Outputs, proofs,
+registrations and histories remain retained. Source is implemented/tested, not
+installed in the operational executor yet.
+
+Added prepare-product-baseline.py. It derives exact protected Git blob/mode entries
+from an explicit reviewed commit, checks full-source/archive headroom, builds from
+a verified local immutable verifier and produces a private review-only policy/
+receipt bundle. It never writes live configuration, maps workflows or approves
+work. Against merged main 068dcd6ec2f22b6125ae5a5b6cfd087896db9021:
+12,249,605 source bytes; 254 protected outside-product files; estimated output
+13,562,373 bytes within 32 MiB. The built review verifier
+fefffb908c1fbfe7f4dac9df588d9fcf5957a01954b19996e3e79260500a4f40
+passed all 12 trusted checks; an outside-product README edit failed exactly the
+baseline check. Review policy hash
+f4198889f849ed9847342a192fa866b3704dd95b067512eff990ad9010d5cab5
+is prepared only, not adopted. Initial local digest-FROM resolution attempted a
+registry lookup and failed; preparation now verifies/tags the existing local image
+before the network-disabled build. No credentials were supplied to the fixture.
+
+Updated current README, authoring, architecture, daily operation, setup/recovery
+and evidence entry points to distinguish the accepted four-workflow operational
+cycle from historical isolated/manual and systemd stages. Grouped state-specific
+recovery commands. Marked T056–T058 from their actual owner review/import/genuine
+run evidence; T065–T067 source preparation is complete. Broader lifecycle/matrix
+items remain unchecked, and unsupervised reliability is not claimed.
+
+Final checks: 243 runner tests passed (one existing opt-in skip), 171 executor
+tests passed, all four workflow generator checks passed, and whitespace/ignored
+private-bundle checks passed. No workflow execution parameters/JSON changed in
+this batch. The implementation PR is the concrete review bundle. Its merge will
+change outside-product source, so the final production baseline must be prepared
+from that post-merge commit before policy adoption, package qualification, owner
+matching import/resume and another task. The operational runner remains paused.
