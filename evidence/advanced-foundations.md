@@ -2759,3 +2759,18 @@ tests. Real-repository automated refinement, explicit owner approval, coding,
 independent verification and PR/QA handoff have now passed together. Owner review,
 merge and tracking to Done remain pending. Earlier failures and recovery evidence
 remain retained; this does not establish unsupervised reliability across other tasks.
+
+### Owner merged first product PR; tracking completed
+
+Read-only GitHub verification confirms PR #24 merged at 2026-12-03T08:07:26Z,
+merge commit 068dcd6ec2f22b6125ae5a5b6cfd087896db9021. The reviewed tracker moved
+issue #23 to the Done label; the issue remains open. Workflow readback shows
+busy=false with no held issue and subsequent successful scheduled polls. All four
+workflows remain active. The owner performed the merge; no agent merge or issue
+closure was performed.
+
+The first real-repository refinement -> explicit approval -> coding -> independent
+verification -> PR -> owner merge -> Done cycle is now complete. This demonstrates
+one accepted product task, not unattended reliability. The execution policy's
+reviewed baseline still predates the merge and must be refreshed/reviewed before
+further coding tasks; broader cleanup/hardening remains separate work.
