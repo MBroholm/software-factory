@@ -347,3 +347,27 @@ retention tests; six runner notification/readback tests and five Unix HTTP tests
 also passed. Synthetic tests cover lost acknowledgement, restart, expiry age,
 interrupted unlink, reused quota slots, authentication, uncertainty and shutdown.
 No destructive apply was tested against operational resources.
+
+### Discover the execution policy at reservation time (2026-12-04)
+
+Reserve previously embedded the verifier-policy hash during mapping, so runtime
+rebuilds could invalidate otherwise unchanged imported workflows. Reserve now
+reads authenticated `GET /v2/policy`, validates repository/owner/protocol/hash,
+and freezes the current policy into new initial/retry payloads. Missing,
+malformed, foreign or unavailable responses fail before reservation without a
+cached fallback. The runner still rejects an outdated policy and conflicting
+payloads for an already reserved attempt. Continuations preserve their pinned
+policy. No task authorization, owner approval or immutable attempt rule changed.
+
+Removed policy substitution/requirements from operational and isolated mappers
+and the generated mapping environment. Mapping now needs saved n8n references
+and the runner origin, with output independent of verifier-policy changes.
+Reserve generator notes, JSON and setup/operations documentation were updated.
+Adoption needs one final manual Reserve import for the new discovery nodes;
+subsequent runtime-only rebuilds do not require reimporting unchanged workflows.
+
+Validation: four authenticated API/immutability tests; generated Code-node checks
+for changing/malformed/unavailable policies; mapping independence from policy
+values; generator consistency; and all sixteen offline regression groups passed.
+No operational workflows, published states, services or task approvals were
+changed while implementing this fix.

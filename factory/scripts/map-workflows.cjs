@@ -53,11 +53,6 @@ function mapWorkflow(source,config,changes=[]){
     changes.push({node:n.name,field:'parameters.url',from:beforeUrl,to:n.parameters.url});
    }
   }
-  if(n.type.endsWith('.code') && n.parameters.jsCode.includes('OWNER_CONFIGURE_POLICY_HASH')){
-   const policy=config.FACTORY_POLICY_HASH?.trim();demand(/^[a-f0-9]{64}$/.test(policy??''),'Configure exact FACTORY_POLICY_HASH');
-   n.parameters.jsCode=n.parameters.jsCode.replaceAll('OWNER_CONFIGURE_POLICY_HASH',policy);
-   changes.push({node:n.name,field:'parameters.jsCode',replace:'OWNER_CONFIGURE_POLICY_HASH',with:policy});
-  }
   if(n.type.endsWith('.code') && n.parameters.jsCode.includes('OWNER_CONFIGURE_MODEL_ID')){
    const model=required('FACTORY_RUNNER_MODEL_CONFIG');
    demand(!model.startsWith('OWNER_'),'Configure an explicit runner model identifier');
@@ -92,7 +87,6 @@ function main(args){
    if(source.includes(placeholder))required.add(`FACTORY_${role}_CREDENTIAL_ID`);
   }
   if(source.includes('RUNNER_PRIVATE_HOST'))required.add('FACTORY_RUNNER_URL');
-  if(source.includes('OWNER_CONFIGURE_POLICY_HASH'))required.add('FACTORY_POLICY_HASH');
   if(source.includes('OWNER_CONFIGURE_MODEL_ID'))required.add('FACTORY_RUNNER_MODEL_CONFIG');
  }
  const missing=[...required].filter(key=>!config[key]?.trim()||/^(OWNER_|FILL_)/.test(config[key].trim()));

@@ -168,7 +168,7 @@ def initialize(root=ROOT,code=CODE):
             'gateway_port':8080,'admission_enabled':False,'preflight_file':'/var/lib/factory-executor/readiness.json',
             'preflight_receipt_root':'/var/lib/factory-executor/native-receipts',**execution_package(policy,model)}
         write(root/'executor-private/executor.json',executor)
-        write(root/'mapping/runtime.env',env_text({'FACTORY_POLICY_HASH':policy.policy_hash,'FACTORY_RUNNER_URL':'http://runner:8787'}))
+        write(root/'mapping/runtime.env',env_text({'FACTORY_RUNNER_URL':'http://runner:8787'}))
         envpath=os.environ['FACTORY_OWNER_ENV'];hostrepo=os.environ['FACTORY_CHECKOUT_ROOT']
         record={**previous,'deployment_id':deployment,'project':project,'root':hostroot,'compose_env':envpath,'mapping_env':envpath,
             'checkout_root':hostrepo,'storage_root':pool,'repository':repository,'owner_id':202449424,'policy_hash':policy.policy_hash,

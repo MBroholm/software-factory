@@ -46,9 +46,9 @@ function mapIsolatedWorkflow(source,config){
    if(type!=='httpHeaderAuth'||!role||role==='GITHUB')throw Error('Unknown credential reference');c.id=roles[role];c.name='Isolated '+role;
   }
   {
-   const repo=need('FACTORY_TEST_REPOSITORY'),owner=Number(need('FACTORY_TEST_OWNER_ID')),policy=need('FACTORY_POLICY_HASH');
-   if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)||repo==='MBroholm/software-factory'||!Number.isSafeInteger(owner)||owner<=0||! /^[a-f0-9]{64}$/.test(policy))throw Error('Explicit isolated repository/owner/policy required');
-   const mapped=value=>typeof value==='string'?value.replaceAll('MBroholm/software-factory',repo).replaceAll('const OWNER_ID = 202449424;',`const OWNER_ID = ${owner};`).replaceAll('OWNER_CONFIGURE_POLICY_HASH',policy):Array.isArray(value)?value.map(mapped):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,mapped(v)])):value;
+   const repo=need('FACTORY_TEST_REPOSITORY'),owner=Number(need('FACTORY_TEST_OWNER_ID'));
+   if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)||repo==='MBroholm/software-factory'||!Number.isSafeInteger(owner)||owner<=0)throw Error('Explicit isolated repository/owner required');
+   const mapped=value=>typeof value==='string'?value.replaceAll('MBroholm/software-factory',repo).replaceAll('const OWNER_ID = 202449424;',`const OWNER_ID = ${owner};`):Array.isArray(value)?value.map(mapped):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[k,mapped(v)])):value;
    n.parameters=mapped(n.parameters);
   }
   if(n.type.endsWith('.httpRequest')){
