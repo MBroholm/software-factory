@@ -175,14 +175,15 @@ acceptance suite remains. See [the test guide](../factory/tests/README.md).
 
 ## Updating code later
 
-First pause the factory and let any owned task finish; do not rebuild during an
-active task. Unpublish workflows for maintenance so scheduled runs do not acquire
-a guard while services are restarting.
+Let any owned task finish normally; do not rebuild during an active task.
+Unpublish all four workflows, wait for running executions to finish and verify
+the global guard is free. Then confirm an empty unheld runner slot and pause it
+for maintenance, so schedules cannot acquire a guard during the rebuild.
 
 ```sh
-python3 factory/scripts/manage.py pause
 python3 factory/scripts/manage.py inspect
-docker compose up -d --build
+python3 factory/scripts/manage.py pause
+docker --context factory-isolated compose up -d --build
 ```
 
 The initializer preserves identity, credentials and history. Changed image/policy
@@ -190,9 +191,12 @@ configuration is regenerated, task admission is closed and existing histories
 remain. If a task is still reserved/held, initialization refuses the update rather
 than discard it. An unchanged repeat startup preserves existing configuration.
 
-After a package or gateway replacement, run native qualification and owner resume
-again. If workflows changed, remap and manually import them before that step.
-Publish again only after success. `--force-recreate` is not normally needed.
+After a package or gateway replacement, run `manage.py qualify`,
+`manage.py resume` and then `manage.py resume --apply`. Runtime-only updates
+need no remapping/reimport: Reserve discovers the current policy automatically.
+If workflow behavior or saved-reference mappings changed, remap and manually
+replace the existing workflows, keeping them unpublished until resume succeeds.
+Publish all four again only after success. `--force-recreate` is not normally needed.
 
 The target repository must contain the test suite/source changes before an
 ordinary task can run them. A local image rebuild does not merge code into GitHub.
@@ -203,6 +207,10 @@ ordinary task can run them. A local image rebuild does not merge code into GitHu
 python3 factory/scripts/manage.py stop
 docker compose up -d
 ```
+
+A restarted runner starts paused. With workflows unpublished and the guard free,
+run `manage.py resume` then `manage.py resume --apply` before publishing again.
+Requalify only if the package, gateway identity or host boot changed.
 
 Stopping retains both named volumes and host workspaces. Do not repeat host setup
 or provisioning. Never remove volumes as part of an ordinary update.

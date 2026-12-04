@@ -9,13 +9,13 @@ The clean-install design uses `docker compose up -d --build` with persistent
 settings volumes. Follow [the setup guide](docs/compose-setup.md) for one-time host
 prerequisites and owner n8n setup; existing deployments are not migrated.
 
-The Fedora Compose deployment completed a real product task in this repository:
-Gemini refinement → owner approval → GPT-6.1-Sol low via ChatGPT sign-in →
-independent verification → PR #24 → owner merge → Done. All 12 trusted acceptance
-checks and 10 product tests passed. The separate isolated MVP remains available
-for development. Start with [current commands and limits](factory/README.md).
-One accepted task does not establish unsupervised reliability; remaining lifecycle
-and hardening gaps are recorded in [the evidence](evidence/advanced-foundations.md).
+The current volume-based Fedora deployment completed issue #29 through verified
+PR #30, owner merge and Done tracking. Coding uses GPT-6.1-Sol low via ChatGPT
+sign-in; refinement uses Gemini. Automatic retention and runtime policy discovery
+are adopted. All tasks run factory regression and available product tests;
+missing product tests are explicit. This demonstrates the coding cycle, not
+unsupervised reliability. See [current commands and limits](factory/README.md),
+[the session handoff](evidence/session-handoff.md) and [historical evidence](evidence/index.md).
 
 - [Fresh setup — start here](docs/compose-setup.md)
 - [Repository policy and adoption reference](docs/real-repository-setup.md)
