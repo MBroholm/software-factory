@@ -298,3 +298,22 @@ socket and bounded /tmp. Its report passed the actual runner adapter/evaluator;
 private artifact `factory/local/regression-review/compose-volume-verifier-report.json`.
 Dependency versions in the shipped layer matched the source hash lock. The old
 current deployment remains unchanged; no ordinary task or model request ran.
+
+### Owner retention maintenance (2026-12-04)
+
+Added `manage.py cleanup` (read-only preview, seven-day default) and explicit
+`--apply` maintenance. Eligible payloads belong to released done/Stuck attempts
+with exact stopped proofs and acknowledged returned workspaces. Apply requires
+stopped control services, owner/controller locks, paused empty ownership and
+resolved writes. It removes only registered bundles, retired payload logs and
+exact stopped containers; append-only expiry/completion events preserve replay
+and interrupted-cleanup meaning. Questions, native jobs and unknown ownership
+are excluded. Compact histories, Git candidates, qualification and credentials
+remain; this does not impose a total disk cap or schedule background deletion.
+
+Read-only current-deployment previews found zero seven-day candidates; an
+all-age preview recognized six stopped jobs and 166,479,860 payload bytes. No
+live deletion, service interruption, workflow import or task retry was performed.
+Fifteen synthetic retention/CLI tests and nineteen executor storage tests passed;
+the unified offline regression command passed all sixteen groups. Apply behavior
+was exercised only against temporary SQLite stores and a mocked Engine.

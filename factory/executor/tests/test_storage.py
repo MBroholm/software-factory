@@ -52,6 +52,16 @@ class StorageContracts(unittest.TestCase):
 
     def prepare(self):self.upload();return self.storage.prepare(self.job,self.profile)
 
+    def test_owner_expired_payload_is_explicitly_missing_even_before_unlink(self):
+        from factory.executor.registry import Missing
+        self.upload()
+        id = self.config['input_artifact_id']
+        with self.registry.transaction() as db:
+            db.execute('INSERT INTO events(kind,identity,body) VALUES(?,?,?)',
+                       ('artifact_expired', id, json.dumps({'job_id': self.ref['job_id']})))
+        with self.assertRaisesRegex(Missing, 'expired'):
+            self.registry.content(id, self.ref)
+
     def test_input_context_and_task_are_separated_from_protected_configuration(self):
         quota=self.prepare();root=self.storage.workspace(self.job)
         self.assertEqual((root/'task/code.py').read_text(),'safe source')

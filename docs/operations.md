@@ -51,3 +51,48 @@ keep the slot owned until exact stopped evidence is established. Source rebuilds
 and service health are not proof that an external write or task completed.
 
 Owner task approval, scope changes, PR review and merge remain manual decisions.
+
+## Retained job storage
+
+Completed and Stuck attempts normally return their quota workspace after output
+acknowledgement. Input/output bundles, payload logs and stopped containers otherwise
+remain until owner maintenance. Preview retention at any time:
+
+```sh
+python3 factory/scripts/manage.py cleanup
+```
+
+The default is seven days from the attempt's stop time. The preview lists exact
+job/container IDs, payload paths and bytes; it changes nothing. Use
+`--older-than-days N` on both preview and apply to choose another period. Zero
+includes recent eligible attempts: inspect their reports before discarding them.
+
+To apply, wait for the current task to finish, unpublish all four workflows, and
+confirm no n8n executions are still running and the global guard is free. Then:
+
+```sh
+python3 factory/scripts/manage.py pause
+python3 factory/scripts/manage.py stop
+python3 factory/scripts/manage.py cleanup
+python3 factory/scripts/manage.py cleanup --apply
+```
+
+Apply refuses a running Compose service, an active/held runner slot, unreleased
+attempts or unresolved external writes. It rechecks each job's exact stopped
+proof, returned workspace receipt, deployment, container labels and file identity.
+It removes only eligible bundles, archived payload logs and stopped task
+containers, without forcing removal or deleting volumes. Questions, unknown jobs,
+unreturned workspaces and native qualification jobs are excluded. Partial cleanup
+can be repeated; immutable expiry records precede payload deletion.
+
+Afterwards, restart with `docker compose up -d`, run `manage.py resume` and
+`manage.py resume --apply`, then manually publish workflows. If the restart also
+adopts rebuilt images, follow the normal native qualification step before resume.
+Do not reset an uncertain guard to make maintenance proceed.
+
+Attempt histories, artifact hashes/manifests, verification summaries, stop proofs,
+Git candidates, credentials, n8n data, images and quota storage remain. Retained
+Git candidates allow retries to use their original baseline after payload expiry.
+Expired raw bundles/logs cannot be downloaded again. This is manual bulk-storage
+cleanup, not a total disk-usage cap; metadata/Git/n8n history can still grow. No
+background deletion is enabled.
