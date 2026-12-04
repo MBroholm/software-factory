@@ -64,7 +64,7 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
         }
         result=selected.length?selected.map(r=>({json:clone(r)})):[{json:{}}];
       } else if(n.type.endsWith('.httpRequest')) {
-        const {url,body:requestBody,method}=require('./advanced/fake-broker.cjs').decode(evaluate(p.url,input[0]?.json),p.method,p.sendBody?evaluate(p.jsonBody,input[0]?.json):null);
+        const {url,body:requestBody,method}=require('./integration/fake-broker.cjs').decode(evaluate(p.url,input[0]?.json),p.method,p.sendBody?evaluate(p.jsonBody,input[0]?.json):null);
         calls.push({name,method,url,body:requestBody});
         let data, statusCode=200, headers={};
         const number=Number(url.match(/\/issues\/(\d+)/)?.[1]), target=issues.find(i=>i.number===number);

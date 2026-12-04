@@ -25,10 +25,10 @@ def main():
         parser.error('resume requires --owner-record describing the reviewed deployment')
     if bool(args.env_file)!=bool(args.project):parser.error('provide both --env-file and --project')
     if args.env_file is None:
-        pointer=json.loads((REPO/'factory/local/advanced-test/mvp-current.json').read_bytes())
+        pointer=json.loads((REPO/'factory/local/factory-test/mvp-current.json').read_bytes())
         args.env_file=Path(pointer['compose_env']);args.project=pointer['project']
-    if not re.fullmatch(r'factory-advanced-test(?:-[a-z0-9]+)?',args.project):
-        parser.error('designated factory-advanced-test project required')
+    if not re.fullmatch(r'factory-test(?:-[a-z0-9]+)?',args.project):
+        parser.error('designated factory-test project required')
     env=args.env_file.absolute()
     if not env.is_file() or any(p.is_symlink() for p in (env,*env.parents)):
         parser.error('existing real private Compose env file required')
@@ -39,14 +39,14 @@ def main():
     info=json.loads(run([*docker,'info','--format','{{json .}}'],capture=True).stdout)
     if 'name=rootless' not in info['SecurityOptions']:parser.error('rootless Engine required')
     compose=[*docker,'compose','--env-file',str(env),'-p',args.project]
-    for name in ('compose.yaml','compose.advanced.yaml','compose.advanced-test.yaml'):
+    for name in ('../compose.yml','../compose.test.yml'):
         compose+=['-f',str(REPO/'factory'/name)]
     model=json.loads(run([*compose,'config','--format','json'],capture=True).stdout)
     for name in ('runner','executor','model-gateway','n8n'):
         labels=model['services'][name]['labels']
         if labels.get('factory.target')!='isolated-test' or labels.get('factory.project')!=args.project:
             parser.error('Compose service test identity mismatch')
-    cli=[*compose,'exec','-T','runner','python','-m','factory_runner','--advanced']
+    cli=[*compose,'exec','-T','runner','python','-m','factory_runner']
     def pause():
         value=json.loads(run([*cli,'pause','--config','/run/factory/runner.toml'],capture=True).stdout)
         if value.get('paused') is not True:raise RuntimeError('runner pause not confirmed')

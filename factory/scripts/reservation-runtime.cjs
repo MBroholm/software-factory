@@ -1,11 +1,11 @@
-// Versioned reservation policy; Basic B uses durable runner ownership and approval-time ordering.
-function reservationCandidates(issues,queueEvents=null) {
+// Reservation policy: durable ownership and approval-time ordering.
+function reservationCandidates(issues,queueEvents) {
+  demand(Array.isArray(queueEvents),'Complete queue approval events required');
   demand(new Set(issues.map(i=>i.number)).size===issues.length,'Duplicate issue pages');
   // Closed, non-owner and conflicting Building tasks also reserve the slot.
   if (issues.some(i=>!i.pull_request && i.labels?.some(l=>(typeof l==='string'?l:l.name)==='Building'))) return [];
   return issues.filter(i=>eligible(i) && i.labels?.some(l=>(typeof l==='string'?l:l.name)==='Approved'))
     .map(i=>{demand(state(i)==='Approved','Conflicting approval state');return i;}).sort((a,b)=>{
-      if(!queueEvents)return a.number-b.number; // Historical v1 fixture policy.
       const entered=issue=>{
         const relevant=queueEvents.filter(e=>e.issue?.number===issue.number && e.label?.name==='Approved' && ['labeled','unlabeled'].includes(e.event)).sort((a,b)=>a.id-b.id);
         const event=relevant.at(-1);demand(event?.event==='labeled' && event.actor?.id===OWNER_ID && Number.isFinite(Date.parse(event.created_at)),'Missing queue approval history');
@@ -45,27 +45,4 @@ function approval(issue,comments,events,expectedState='Approved') {
 function sameApproval(original,current) {
   demand(JSON.stringify(original)===JSON.stringify(current),'Approval/refinement/source changed; inspect manually');
 }
-function baseline(pulls,number) {
-  demand(new Set(pulls.map(p=>p.number)).size===pulls.length,'Duplicate PR pages');
-  return pulls.filter(p=>p.head?.repo?.full_name===REPOSITORY && p.head.ref===`issue-${number}` && p.base?.ref==='main').map(p=>{
-    demand(Number.isSafeInteger(p.number) && /^[0-9a-f]{40}$/.test(p.head.sha) && ['open','closed'].includes(p.state),'Invalid PR baseline');
-    return {number:p.number,head_sha:p.head.sha,state:p.state};
-  }).sort((a,b)=>a.number-b.number);
-}
-function checkHandoffs(comments,plan) {
-  for(const c of comments) {
-    if(!/^<!-- factory:handoff:v1\b/.test(lf(c.body))) continue;
-    const m=lf(c.body).match(/^<!-- factory:handoff:v1 (\{[^\n]+\}) -->\n/);
-    demand(m && c.user?.id===OWNER_ID && c.created_at===c.updated_at,'Invalid/edited handoff; manual recovery');
-    let meta;try{meta=JSON.parse(m[1]);}catch{throw Error('Malformed handoff');}
-    demand(meta.issue_number===plan.issue_number && Number.isSafeInteger(meta.approval_event_id),'Invalid handoff metadata');
-    demand(meta.approval_event_id!==plan.approval_event_id,'Approval already handed off; manual recovery');
-  }
-}
-function handoff(plan,prs,timestamp) {
-  demand(Number.isFinite(Date.parse(timestamp)),'Invalid handoff timestamp');
-  const metadata={...plan,baseline_prs:baseline(prs,plan.issue_number),timestamp};
-  const body=`<!-- factory:handoff:v1 ${JSON.stringify(metadata)} -->\n## Manual build reservation\n\nIssue: https://github.com/${REPOSITORY}/issues/${plan.issue_number}\nApproved refinement: ${plan.refinement_url}\nApproval event: ${plan.approval_event_id} (${plan.approval_timestamp}); owner actor ${plan.approval_actor_id}.\nRefinement content SHA-256: ${plan.refinement_content_sha256}\nSource SHA-256: ${plan.source_digest}\nBranch: \`${plan.branch}\`; base: \`main\`.\n\nBuilding reserves the single slot; it does not confirm Codex has started. The owner must verify this approved input and launch Codex manually on Fedora using docs/manual-coding.md. Ask result-changing questions in the session and summarize answers/decisions on this issue. Expanded scope requires fresh explicit approval. Return changes in a linked pull request with actual checks and unchecked criteria. No agent was launched by this workflow.\n`;
-  return {metadata,body};
-}
-module.exports = {reservationCandidates,approval,sameApproval,baseline,checkHandoffs,handoff};
+module.exports = {reservationCandidates,approval,sameApproval};

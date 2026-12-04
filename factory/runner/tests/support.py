@@ -1,12 +1,12 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from fakes import Clock, Services, GitHub, Codex, Git
+from fakes import Clock, GitHub
 
 def payload(number=1):
     from factory_runner.contracts import digest
     spec='Goal: change the fixture. Constraints: preserve scope. Acceptance: actual check.'
-    return {'contract_version':1,'repository':'test/fixture','issue_number':number,'owner_author_id':7,
+    return {'contract_version':2,'repository':'test/fixture','issue_number':number,'owner_author_id':7,
       'authorization':{'id':f'initial:{number}:42','kind':'initial','initial_approval_event':42,
         'approved_entered_at':'2026-11-27T10:00:00Z','references':[42]},
       'source':{'refinement_comment_id':12,'refinement_body_sha256':'a'*64,'source_digest':'c'*64,

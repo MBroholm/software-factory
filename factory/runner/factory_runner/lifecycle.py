@@ -1,4 +1,4 @@
-"""Bounded advanced service shutdown; durable uncertainty never means stopped."""
+"""Bounded factory service shutdown; durable uncertainty never means stopped."""
 import time
 
 
@@ -21,7 +21,7 @@ def shutdown(runner,*,budget=15):
         attempt=runner.ledger.get(id)
         if not attempt['cancellation']:
             runner.ledger.cancel(id,{'reason':'Container service stopping',
-                'closure_reference':'advanced-service-shutdown'})
+                'closure_reference':'factory-service-shutdown'})
         try:
             runner.services.deadline=end
             runner.services.stop(id,'cancellation')

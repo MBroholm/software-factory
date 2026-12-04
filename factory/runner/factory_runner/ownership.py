@@ -93,7 +93,7 @@ def accept_deployment(ledger,config,proof,owner_record):
 
 def accepted_deployment(ledger,config):
     try:
-        history=ledger.advanced_history('lifecycle',config.deployment_id)
+        history=ledger.evidence_history('lifecycle',config.deployment_id)
         accepted=[r['body'] for r in history if r['body'].get('operation')=='accept-deployment']
         if not accepted:return False
         value=accepted[-1]
@@ -106,7 +106,7 @@ def accepted_deployment(ledger,config):
 def accepted_executor(ledger,config,package_hash):
     if not isinstance(package_hash,str) or not re.fullmatch('[a-f0-9]{64}',package_hash):return False
     try:
-        history=ledger.advanced_history('lifecycle',config.deployment_id)
+        history=ledger.evidence_history('lifecycle',config.deployment_id)
         owners=[r['body'] for r in history if r['body'].get('operation')=='accept-deployment']
         resumes=[r['body'] for r in history if r['body'].get('operation')=='resume']
         return bool(owners and resumes and accepted_deployment(ledger,config) and
@@ -120,7 +120,7 @@ def resume_deployment(ledger,config,package_hash,owner_record):
     with ledger.tx() as c:
         assert_quiescent(c)
         if not accepted_deployment(ledger,config):raise Conflict('current owner-accepted deployment/package required')
-        owners=[r['body'] for r in ledger.advanced_history('lifecycle',config.deployment_id) if r['body'].get('operation')=='accept-deployment']
+        owners=[r['body'] for r in ledger.evidence_history('lifecycle',config.deployment_id) if r['body'].get('operation')=='accept-deployment']
         body={'version':1,'operation':'resume','executor_package_hash':package_hash,'ownership_acceptance_hash':digest(owners[-1]),'owner_record':owner_record.strip()}
         c.execute("INSERT INTO advanced_events(kind,identity,body,recorded_at) VALUES('lifecycle',?,?,?)",(config.deployment_id,canonical(body),ledger.clock()))
         c.execute('UPDATE control SET paused=0 WHERE id=1')

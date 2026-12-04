@@ -12,7 +12,7 @@ if(!isolated||!envFile)throw Error(usage);
 const fs=require('node:fs'),{parseEnv}=require('node:util'),{createHash}=require('node:crypto');
 const config=parseEnv(fs.readFileSync(envFile,'utf8')),files={};
 const hash=s=>createHash('sha256').update(s).digest('hex');
-const manifest={target:'test',mode:config.FACTORY_MODE??'legacy',active:false,live_isolation_verified:false,workflows:{}};
+const manifest={target:'test',active:false,live_isolation_verified:false,workflows:{}};
 for(const name of ['refine','reserve','track','collect']){
  const source=fs.readFileSync(`factory/workflows/${name}.json`,'utf8'),graph=JSON.parse(source);
  const mapped=require('./test-artifacts.cjs').mapIsolatedWorkflow(graph,config),content=JSON.stringify(mapped,null,2)+'\n';
@@ -20,7 +20,7 @@ for(const name of ['refine','reserve','track','collect']){
  manifest.workflows[name]={source_sha256:hash(source),mapped_sha256:hash(content),deltas:graph.nodes.flatMap((n,i)=>JSON.stringify(n)===JSON.stringify(mapped.nodes[i])?[]:[{node:n.name,before:n,after:mapped.nodes[i]}])};
 }
 files['manifest.json']=JSON.stringify(manifest,null,2)+'\n';
-const out=config.FACTORY_MODE==='advanced'?'factory/local/mapped/advanced/test':'factory/local/mapped/test';
+const out='factory/local/mapped/test';
 if(!check)fs.mkdirSync(out,{recursive:true,mode:0o700});
 for(const [name,content]of Object.entries(files)){
  if(check){

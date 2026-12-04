@@ -1,0 +1,94 @@
+# Factory regression tests
+
+Run all repeatable offline checks, regardless of which files changed:
+
+```sh
+python3 factory/tests/run.py
+```
+
+Use a Python environment containing the locked dependencies in
+`factory/runner/requirements.lock`, plus Git, Node and Docker CLI with Compose.
+Docker CLI is used only for offline `compose config` rendering: no Engine or
+socket is required. No credentials, model requests or GitHub calls are needed.
+The task verifier image provides these tools; do not install them in the runner
+container to execute task tests there.
+
+Optional machine-readable reports (new paths only):
+
+```sh
+python3 factory/tests/run.py --report /tmp/regression.json --summary /tmp/regression-summary.json
+```
+
+The command exits nonzero if any required group fails, times out, is missing or
+discovers no tests. It continues through remaining groups so the summary records
+all failures. Python suites run in separate processes to avoid module-name
+collisions. Its implementation is `factory/verification/regression.py`, also
+installed in the verifier image; the public entry point is this folder's `run.py`.
+
+## What runs every time
+
+| Group | Location | Execution |
+|---|---|---|
+| Runner | `factory/runner/tests/test*.py` | Structured unittest discovery |
+| Executor | `factory/executor/tests/test*.py` | Structured unittest discovery |
+| Gateway | `factory/gateway/tests/test*.py` | Structured unittest discovery |
+| Product | `product/tests/test*.py`, when present | Structured unittest discovery |
+| Compose configuration | `integration/check-compose.py` | Offline CLI render/boundary checks |
+| Four workflow generators | `factory/scripts/build-*.cjs --check` | Source/export consistency |
+| Refinement scenarios | `check-refinement.cjs` | Synthetic Node scenarios |
+| Mapper CLI and mappings | `check-setup-mapping.cjs`, `integration/check-mapping.cjs` | Synthetic Node checks |
+| Workflow requests/isolation | `integration/check-workflows.cjs`, `integration/check-isolated-boundary.cjs` | Synthetic Node checks |
+| Publication/collector | `integration/check-publication.cjs`, `integration/check-collector-journey.cjs` | Fake transports and temporary SQLite/Git |
+
+An absent or empty product test folder is explicitly reported as
+`product.no-tests-available`, the only allowed skip in the repository policy.
+It does not bypass the required factory suites. Zero discovered tests in a
+required factory directory fails the run. A present failing or broken
+product test suite fails verification. Changing/deleting existing tests or
+`.github/` files remains flagged for human review, including intentional removal
+of the product tests. Passing regression checks is not proof that every task
+acceptance criterion is satisfied; owner QA remains required.
+
+## Files that are not independent test commands
+
+Fixtures (`task-fixture.cjs`, `broker-fixtures.cjs`, `fixtures/`), API bridges,
+fake services, report parsers and artifact builders support the above checks.
+Do not execute every file in this directory. New Python tests are discovered in
+the listed suite directories. Add independent Node checks to `NODE_CHECKS` in
+`factory/verification/regression.py`; do not add another wrapper that reruns a
+whole Python suite.
+
+Existing `check-contracts`, `check-broker`, `check-executor`, `check-gateway` and
+`check-verification` wrappers are targeted development entry points. Their covered
+suites already run above, so the aggregate command does not run them twice.
+`check-workflow-mapping.cjs` is likewise a compatibility wrapper for mapping.
+
+## Separate native/deployment checks
+
+`probe-*.py`, `batch-isolation.py`, `check-images.py`,
+`check-live-credentials.py` and operational qualification/maintenance scripts need
+explicitly identified isolated Docker resources and sometimes provider credentials.
+They are not ordinary regression tests and must never run automatically against
+the operational instance. The installed-n8n expression/wait checks
+(`check-*-native*.cjs`) also require the pinned n8n runtime and synthetic fixture
+inputs; run them separately when that integration changes. Before
+`probe-workflow-vm.py`, explicitly generate its saved synthetic fixtures with
+`node factory/tests/integration/check-workflows.cjs --native-fixtures`. The default
+workflow check uses temporary files and leaves the source checkout unchanged.
+
+The closed verifier has no Engine socket, host credentials or provider/network
+access. Existing job limits and stopped-output verification continue to apply.
+
+## Compose builds and task verification
+
+Compose builds the generic verifier alongside the runtime services. It inherits
+the locked Python dependencies, Node, Git and offline Docker/Compose CLI tooling;
+it never receives an Engine socket or credentials in a task job. There is no
+separate source-image release build script anymore. See [the setup guide](../../docs/compose-setup.md).
+
+The volume-based design is a clean-install change. It does not migrate the old
+host-configured deployment. Current n8n settings, keys and ledger history are
+preserved on future `docker compose up -d --build` operations. Exact-package
+native qualification and manual workflow import/publishing remain separate gates.
+The target repository must contain the test suite/source changes before an
+ordinary task can run them; local image builds do not merge source into GitHub.

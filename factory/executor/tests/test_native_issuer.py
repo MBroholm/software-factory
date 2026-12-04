@@ -103,4 +103,4 @@ class NativeIssuance(unittest.TestCase):
         self.now=1001.;issuer=NativeReceiptIssuer(self.runtime)
         with self.assertRaises(Held):issuer.verifier(self.ref['job_id'])
     def test_probe_source_reference_matches_native_fixture(self):
-        self.assertEqual(self.source,(Path(__file__).parents[2]/'tests/advanced/fixtures/isolation/verifier_boundary.py').read_bytes())
+        self.assertEqual(self.source,(Path(__file__).parents[2]/'tests/integration/fixtures/isolation/verifier_boundary.py').read_bytes())

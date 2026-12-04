@@ -111,7 +111,7 @@ def added_slot_plan(record):
 
 
 def verify_original_mount(record,run):
-    """List mode is required: --associated alone uses legacy text output."""
+    """List mode is required: --associated alone uses text output."""
     root=Path(record['storage_root'])
     mounts=json.loads(run('findmnt','--json','--target',root,'--output','TARGET,FSTYPE,SOURCE'))['filesystems']
     loops=json.loads(run('losetup','--list','--json','--output','NAME','--associated',record['image']))['loopdevices']

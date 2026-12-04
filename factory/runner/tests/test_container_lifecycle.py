@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 from support import Clock,payload
 from factory_runner.ledger import Ledger,Conflict
-from factory_runner.services import AdvancedDispatch
+from factory_runner.services import Dispatch
 from factory_runner.lifecycle import pause,inspect,shutdown
 
 
@@ -41,7 +41,7 @@ class ContainerLifecycle(unittest.TestCase):
     def test_dispatch_shutdown_is_bounded_and_fences_new_work(self):
         entered=threading.Event();release=threading.Event()
         worker=SimpleNamespace(dispatch=lambda id:None,run=lambda id:(entered.set(),release.wait(2)))
-        dispatch=AdvancedDispatch(worker);self.addCleanup(release.set)
+        dispatch=Dispatch(worker);self.addCleanup(release.set)
         dispatch.dispatch('one');self.assertTrue(entered.wait(1))
         self.assertFalse(dispatch.close(timeout=.01))
         with self.assertRaises(Conflict):dispatch.dispatch('two')
@@ -52,7 +52,7 @@ class ContainerLifecycle(unittest.TestCase):
         from factory_runner.api import create_app
         from factory_runner.contracts import attempt_uuid
         ready={'value':True};submitted=[]
-        app=create_app(self.ledger,'x'*32,'test/fixture',7,{'test'},submitted.append,lambda:ready['value'],advanced=True)
+        app=create_app(self.ledger,'x'*32,'test/fixture',7,{'test'},submitted.append,lambda:ready['value'])
         client=ASGIClient(app);headers={'Authorization':'Bearer '+'x'*32}
         p=payload();p['contract_version']=2;id=attempt_uuid(p)
         self.assertEqual(client.request('PUT','/v2/attempts/'+id+'/reservation',json=p,headers=headers).status_code,201)

@@ -11,6 +11,9 @@ from pathlib import Path
 import subprocess
 
 REPO=Path(__file__).resolve().parents[2]
+import sys
+sys.path.insert(0,str(REPO))
+from factory.setup.deployment import metadata_path
 
 
 def archive(runtime, job_id, attempt_id, owner_record, apply=False):
@@ -85,10 +88,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--job',required=True);p.add_argument('--attempt',required=True)
     p.add_argument('--owner-record',required=True);p.add_argument('--apply',action='store_true');a=p.parse_args()
-    v=json.loads((REPO/'factory/local/operational/current.json').read_bytes())
+    v=json.loads(metadata_path().read_bytes())
     subprocess.run(['python3',str(REPO/'factory/scripts/compose-operational.py'),'status'],check=True,stdout=subprocess.DEVNULL)
     c=['docker','--context','factory-isolated','compose','--env-file',v['compose_env'],'-p',v['project']]
-    for name in ('compose.yaml','compose.advanced.yaml','compose.operational.yaml'):c+=['-f',str(REPO/'factory'/name)]
+    c+=['-f',str(REPO/'compose.yml')]
     js="const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:d.prepare('SELECT id,active,activeVersionId FROM workflow_entity').all(),writers:d.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));d.close()"
     m=json.loads(subprocess.run(c+['exec','-T','n8n','node','-e',js],check=True,capture_output=True,text=True,timeout=20).stdout)
     if a.apply and (m['writers'] or {w['id'] for w in m['workflows']}!=set(v['workflow_ids'].values()) or

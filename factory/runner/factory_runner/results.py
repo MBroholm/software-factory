@@ -36,7 +36,7 @@ def public_outcome(value,secrets=()):
     return cleaned
 
 
-def advanced_result(agent,id,candidate,record,pushed,proofs,complete,cancelled,manifest,*,not_dispatched=False,agent_claim=None,source):
+def build_result(agent,id,candidate,record,pushed,proofs,complete,cancelled,manifest,*,not_dispatched=False,agent_claim=None,source):
     from .verification import public_verification
     reference=None
     if record:

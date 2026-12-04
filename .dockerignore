@@ -1,28 +1,17 @@
-# Compose uses upstream images; exclude these if a build context is added later.
 .git
 .agents
 .codex
 .aws
-**/node_modules
-**/__pycache__
-.venv
-**/.env
-**/.env.*
+.env
+.env.*
 !**/.env.example
 factory/local
-**/*.log
-**/*.log.*
-coverage
-Dockerfile*
-.dockerignore
-.DS_Store
-Thumbs.db
-.vscode
-.idea
+**/__pycache__
+**/*.pyc
+**/node_modules
+**/.venv
+**/venv
 **/dist
 **/build
 **/*.egg-info
-
-# Additional Python environments used by advanced package builds.
-**/.venv
-**/venv
+**/*.log

@@ -34,7 +34,7 @@
   "pending": [
     "Fresh isolated MVP provisioning and owner-approved task",
     "Native current-package readiness before admission",
-    "Operational adoption and genuine advanced task remain separate"
+    "Operational adoption and genuine factory task remain separate"
   ],
   "development_target": {
     "os": "Fedora Linux 45",
@@ -98,6 +98,17 @@
     "gateway": {
       "reference": "factory-gateway@sha256:a5de557d74f89366916938d2e253f7bf5f3cda91e28f80ccdfb0ae72705f09cb",
       "image_id": "sha256:a5de557d74f89366916938d2e253f7bf5f3cda91e28f80ccdfb0ae72705f09cb"
+    }
+  },
+  "test_tools_image": "docker.io/library/docker@sha256:858bb1e05af16840f5a55143c3e5e14073891fbc92f2c1f6f38dd9c5f2cca03c",
+  "dependency_images": {
+    "runner": {
+      "reference": "factory-runner@sha256:2e9958c318e5b7372476432b7bc031553e1e805652301339957941879abaab16",
+      "image_id": "sha256:2e9958c318e5b7372476432b7bc031553e1e805652301339957941879abaab16"
+    },
+    "agent": {
+      "reference": "docker.io/library/factory-agent@sha256:fe0e391f24834887140b016c024fc31a74826b452e95fba95e3e5ab0d609bfd7",
+      "image_id": "sha256:fe0e391f24834887140b016c024fc31a74826b452e95fba95e3e5ab0d609bfd7"
     }
   }
 }

@@ -24,8 +24,7 @@ class Conflict(Exception):
     pass
 
 
-class Held(Exception):
-    pass
+from .errors import Held
 
 
 class Missing(Exception):

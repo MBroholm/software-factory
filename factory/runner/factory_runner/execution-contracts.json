@@ -1,0 +1,492 @@
+{
+  "execution_reference": {
+    "type": "object",
+    "properties": {
+      "job_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f-]{36}$"
+      },
+      "deployment_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f-]{36}$"
+      },
+      "attempt_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f-]{36}$"
+      },
+      "generation": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "stage": {
+        "enum": [
+          "agent",
+          "verification"
+        ]
+      },
+      "configuration_hash": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "required": [
+      "job_id",
+      "deployment_id",
+      "attempt_id",
+      "generation",
+      "stage",
+      "configuration_hash"
+    ],
+    "additionalProperties": false
+  },
+  "verification_reference": {
+    "type": "object",
+    "properties": {
+      "verification_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f-]{36}$"
+      },
+      "policy_hash": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "candidate_sha": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{40}$"
+      },
+      "content_hash": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "required": [
+      "verification_id",
+      "policy_hash",
+      "candidate_sha",
+      "content_hash"
+    ],
+    "additionalProperties": false
+  },
+  "stopped_proof": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "backend": {
+            "const": "docker-v1"
+          },
+          "execution": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "deployment_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "attempt_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "generation": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "stage": {
+                "enum": [
+                  "agent",
+                  "verification"
+                ]
+              },
+              "configuration_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "job_id",
+              "deployment_id",
+              "attempt_id",
+              "generation",
+              "stage",
+              "configuration_hash"
+            ],
+            "additionalProperties": false
+          },
+          "daemon_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "daemon_session": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "container_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "inspection": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "running": {
+                "const": false
+              },
+              "finished_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "exit_code": {
+                "type": "integer"
+              },
+              "oom_killed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "sha256",
+              "running",
+              "finished_at",
+              "exit_code",
+              "oom_killed"
+            ],
+            "additionalProperties": false
+          },
+          "descendants_terminated": {
+            "const": true
+          },
+          "evidence_path": {
+            "const": "normal"
+          },
+          "supervisor_receipt": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "configuration_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "descendants_terminated": {
+                "const": true
+              }
+            },
+            "required": [
+              "job_id",
+              "configuration_hash",
+              "sha256",
+              "descendants_terminated"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "backend",
+          "execution",
+          "daemon_id",
+          "daemon_session",
+          "container_id",
+          "inspection",
+          "descendants_terminated",
+          "evidence_path",
+          "supervisor_receipt"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "backend": {
+            "const": "docker-v1"
+          },
+          "execution": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "deployment_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "attempt_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "generation": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "stage": {
+                "enum": [
+                  "agent",
+                  "verification"
+                ]
+              },
+              "configuration_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "job_id",
+              "deployment_id",
+              "attempt_id",
+              "generation",
+              "stage",
+              "configuration_hash"
+            ],
+            "additionalProperties": false
+          },
+          "daemon_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "daemon_session": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "container_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "inspection": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "running": {
+                "const": false
+              },
+              "finished_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "exit_code": {
+                "type": "integer"
+              },
+              "oom_killed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "sha256",
+              "running",
+              "finished_at",
+              "exit_code",
+              "oom_killed"
+            ],
+            "additionalProperties": false
+          },
+          "descendants_terminated": {
+            "const": true
+          },
+          "evidence_path": {
+            "const": "abnormal"
+          },
+          "executor_recovery_receipt": {
+            "type": "object",
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "configuration_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "container_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "inspection_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "namespace_terminated": {
+                "const": true
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "job_id",
+              "configuration_hash",
+              "container_id",
+              "inspection_hash",
+              "namespace_terminated",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "backend",
+          "execution",
+          "daemon_id",
+          "daemon_session",
+          "container_id",
+          "inspection",
+          "descendants_terminated",
+          "evidence_path",
+          "executor_recovery_receipt"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "attempt_phase": {
+    "type": "object",
+    "properties": {
+      "protocol_version": {
+        "const": 2
+      },
+      "execution_backend": {
+        "const": "docker-v1"
+      },
+      "phase": {
+        "enum": [
+          "reserved",
+          "accepted",
+          "preparing",
+          "agent_running",
+          "agent_stopped",
+          "question",
+          "stuck",
+          "awaiting_stop",
+          "terminal",
+          "released",
+          "done_claim",
+          "candidate_ready",
+          "verifying",
+          "verified",
+          "pushing"
+        ]
+      },
+      "executions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f-]{36}$"
+            },
+            "deployment_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f-]{36}$"
+            },
+            "attempt_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f-]{36}$"
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "stage": {
+              "enum": [
+                "agent",
+                "verification"
+              ]
+            },
+            "configuration_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "job_id",
+            "deployment_id",
+            "attempt_id",
+            "generation",
+            "stage",
+            "configuration_hash"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 100,
+        "uniqueItems": true
+      },
+      "verification": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "verification_id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f-]{36}$"
+              },
+              "policy_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "candidate_sha": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "content_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "verification_id",
+              "policy_hash",
+              "candidate_sha",
+              "content_hash"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "protocol_version",
+      "execution_backend",
+      "phase",
+      "executions",
+      "verification"
+    ],
+    "additionalProperties": false
+  }
+}

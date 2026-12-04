@@ -24,6 +24,12 @@ class Quotas:
 
 class StorageContracts(unittest.TestCase):
     def setUp(self):
+        # Capacity is a synthetic dependency here, just like the quota adapter.
+        # Do not require the verifier's bounded /tmp to expose host free space.
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        capacity=patch('os.statvfs',return_value=SimpleNamespace(f_bavail=4*1024**3,f_frsize=1))
+        capacity.start();self.addCleanup(capacity.stop)
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
         self.deployment=str(uuid.uuid4());self.registry=Registry(self.root/'state',self.deployment,'fixture-daemon','fixture-session',clock=lambda:1000)
         self.ref=reference(self.deployment);self.profile={'image':'example.invalid/agent@sha256:'+'a'*64,'stage':'agent','policy_id':'reviewed',
@@ -82,6 +88,14 @@ class StorageContracts(unittest.TestCase):
         self.registry.transition(self.ref['job_id'],'created',container_id='f'*64)
         fixture=proof_fixture.JobContracts();fixture.ref=self.ref;proof=fixture.proof('f'*64)
         return self.registry.transition(self.ref['job_id'],'stopped',proof=proof)
+
+    def test_snapshot_rejects_insufficient_capacity_even_with_fake_quota_adapter(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        self.prepare();job=self.stopped()
+        with patch('os.statvfs',return_value=SimpleNamespace(f_bavail=1,f_frsize=1)):
+            with self.assertRaisesRegex(Held,'snapshot host storage reserve unavailable'):
+                self.storage.snapshot(job)
 
     def test_snapshot_is_stopped_only_and_preserves_original_source_identity(self):
         self.prepare();root=self.storage.workspace(self.job)

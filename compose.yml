@@ -1,0 +1,292 @@
+# Run from the checkout: docker --context factory-isolated compose up -d --build
+name: ${COMPOSE_PROJECT_NAME:-software-factory}
+x-build: &build
+  context: .
+  dockerfile: factory/containers/compose.Dockerfile
+x-private: &private
+  user: '0:0'
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: 'no'
+  pids_limit: 128
+  tmpfs: ['/tmp:rw,nosuid,nodev,size=32m,mode=1777']
+x-labels: &labels
+  factory.instance: ${COMPOSE_PROJECT_NAME:-software-factory}
+  factory.control-deployment: compose:${COMPOSE_PROJECT_NAME:-software-factory}
+  factory.target: operational
+  factory.repository: MBroholm/software-factory
+services:
+  initialize:
+    <<: *private
+    image: ${COMPOSE_PROJECT_NAME:-software-factory}-initialize:local
+    build:
+      <<: *build
+      target: initialize
+    pid: host
+    security_opt: [no-new-privileges:true, label:disable]
+    network_mode: none
+    mem_limit: 256m
+    depends_on:
+      agent-image: {condition: service_completed_successfully}
+      verifier-image: {condition: service_completed_successfully}
+    environment:
+      FACTORY_PROJECT: ${COMPOSE_PROJECT_NAME:-software-factory}
+      FACTORY_SETTINGS_VOLUME: ${COMPOSE_PROJECT_NAME:-software-factory}-settings
+      FACTORY_TASK_ROOT: ${FACTORY_TASK_ROOT:-/var/lib/software-factory/workspaces}
+      FACTORY_OWNER_ENV: ${FACTORY_OWNER_ENV:-${PWD}/.env}
+      FACTORY_CHECKOUT_ROOT: ${PWD}
+    volumes:
+      - settings:/factory-settings
+      - type: bind
+        source: ${FACTORY_TASK_ROOT:-/var/lib/software-factory/workspaces}
+        target: ${FACTORY_TASK_ROOT:-/var/lib/software-factory/workspaces}
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${XDG_RUNTIME_DIR:-/run/user/1000}/docker.sock
+        target: /run/factory-engine.sock
+        bind: {create_host_path: false}
+      - type: bind
+        source: /proc
+        target: /host/proc
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${FACTORY_GITHUB_ORCHESTRATOR_FILE:-./factory/local/credentials/github-orchestrator}
+        target: /inputs/github-orchestrator
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${FACTORY_GITHUB_GIT_FILE:-./factory/local/credentials/github-git}
+        target: /inputs/github-git
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${FACTORY_CHATGPT_AUTH_FILE:-${HOME}/.codex/auth.json}
+        target: /inputs/chatgpt-auth.json
+        read_only: true
+        bind: {create_host_path: false}
+    labels:
+      <<: *labels
+      factory.role: initialize
+  agent-image:
+    <<: *private
+    image: ${COMPOSE_PROJECT_NAME:-software-factory}-agent:local
+    build:
+      <<: *build
+      target: agent
+    network_mode: none
+    entrypoint: [python, -c, 'pass']
+    command: []
+    labels:
+      <<: *labels
+      factory.role: image-asset
+  verifier-image:
+    <<: *private
+    image: ${COMPOSE_PROJECT_NAME:-software-factory}-verifier:local
+    build:
+      <<: *build
+      target: verifier
+    network_mode: none
+    entrypoint: [python, -c, 'pass']
+    command: []
+    labels:
+      <<: *labels
+      factory.role: image-asset
+  n8n:
+    image: docker.n8n.io/n8nio/n8n@sha256:e0df076a41076127d5f765e05acb8ba746bddff86442a92269c0f5a7219a7e4b
+    restart: unless-stopped
+    ports: ['127.0.0.1:${FACTORY_EDITOR_PORT:-5678}:5678']
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: '5678'
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: http://localhost:${FACTORY_EDITOR_PORT:-5678}
+      N8N_SECURE_COOKIE: 'false'
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: 'true'
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: 'true'
+      N8N_DIAGNOSTICS_ENABLED: 'false'
+      DB_TYPE: sqlite
+      EXECUTIONS_MODE: regular
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: '1'
+      EXECUTIONS_DATA_SAVE_ON_ERROR: all
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_ON_PROGRESS: 'false'
+      EXECUTIONS_DATA_PRUNE: 'true'
+      EXECUTIONS_DATA_MAX_AGE: '336'
+      EXECUTIONS_DATA_PRUNE_MAX_COUNT: '10000'
+      GENERIC_TIMEZONE: Europe/Copenhagen
+      TZ: Europe/Copenhagen
+    volumes: [n8n_data:/home/node/.n8n]
+    networks: [factory, control]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:5678/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    labels:
+      <<: *labels
+      factory.role: orchestrator
+  runner:
+    <<: *private
+    image: ${COMPOSE_PROJECT_NAME:-software-factory}-runner:local
+    build:
+      <<: *build
+      target: runner
+    mem_limit: 512m
+    cpus: 1.0
+    environment: {HOME: /tmp}
+    depends_on:
+      initialize: {condition: service_completed_successfully, restart: true}
+      executor: {condition: service_healthy, restart: true}
+    volumes:
+      - type: volume
+        source: settings
+        target: /run/factory
+        read_only: true
+        volume: {subpath: runner-private}
+      - type: volume
+        source: settings
+        target: /var/lib/factory-runner
+        volume: {subpath: runner-state}
+      - type: volume
+        source: settings
+        target: /var/lib/factory-ownership
+        volume: {subpath: ownership}
+    networks: [control, executor-control, runner-egress]
+    stop_grace_period: 25s
+    labels:
+      <<: *labels
+      factory.role: runner
+  executor:
+    <<: *private
+    image: ${COMPOSE_PROJECT_NAME:-software-factory}-executor:local
+    build:
+      <<: *build
+      target: executor
+    mem_limit: 256m
+    cpus: 1.0
+    cap_add: [CHOWN]
+    cgroup: host
+    security_opt: [no-new-privileges:true, label:disable]
+    depends_on:
+      initialize: {condition: service_completed_successfully, restart: true}
+      model-gateway: {condition: service_healthy, restart: true}
+    volumes:
+      - type: volume
+        source: settings
+        target: /run/factory
+        read_only: true
+        volume: {subpath: executor-private}
+      - type: volume
+        source: settings
+        target: /var/lib/factory-executor
+        volume: {subpath: executor-state}
+      - type: volume
+        source: settings
+        target: /var/lib/factory-capabilities
+        volume: {subpath: capabilities}
+      - type: volume
+        source: settings
+        target: /var/lib/factory-gateway-audit
+        read_only: true
+        volume: {subpath: gateway-audit}
+      - type: bind
+        source: ${FACTORY_TASK_ROOT:-/var/lib/software-factory/workspaces}
+        target: ${FACTORY_TASK_ROOT:-/var/lib/software-factory/workspaces}
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${XDG_RUNTIME_DIR:-/run/user/1000}/docker.sock
+        target: /run/factory-engine.sock
+        bind: {create_host_path: false}
+      - type: bind
+        source: /proc
+        target: /host/proc
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /sys/fs/cgroup
+        target: /host/cgroup
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [executor-control]
+    stop_grace_period: 20s
+    labels:
+      <<: *labels
+      factory.role: executor
+  model-gateway:
+    <<: *private
+    image: ${COMPOSE_PROJECT_NAME:-software-factory}-gateway:local
+    build:
+      <<: *build
+      target: gateway
+    mem_limit: 128m
+    cpus: 0.5
+    depends_on:
+      initialize: {condition: service_completed_successfully, restart: true}
+    volumes:
+      - type: volume
+        source: settings
+        target: /run/factory
+        read_only: true
+        volume: {subpath: gateway-private}
+      - type: volume
+        source: settings
+        target: /var/lib/factory-capabilities
+        read_only: true
+        volume: {subpath: capabilities}
+      - type: volume
+        source: settings
+        target: /var/lib/factory-gateway-audit
+        volume: {subpath: gateway-audit}
+    networks: [model-egress]
+    labels:
+      <<: *labels
+      factory.role: model-gateway
+  map-workflows:
+    <<: *private
+    profiles: [setup]
+    image: ${COMPOSE_PROJECT_NAME:-software-factory}-initialize:local
+    network_mode: none
+    entrypoint: [python, -m, factory.setup.bootstrap, map]
+    command: []
+    working_dir: /workspace
+    volumes:
+      - type: volume
+        source: settings
+        target: /run/mapping
+        read_only: true
+        volume: {subpath: mapping}
+      - type: bind
+        source: ${FACTORY_OWNER_ENV:-./.env}
+        target: /inputs/owner.env
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./factory/scripts
+        target: /workspace/factory/scripts
+        read_only: true
+        bind: {create_host_path: false, selinux: z}
+      - type: bind
+        source: ./factory/workflows
+        target: /workspace/factory/workflows
+        read_only: true
+        bind: {create_host_path: false, selinux: z}
+      - type: bind
+        source: ${FACTORY_MAPPED_ROOT:-./factory/local/mapped}
+        target: /workspace/factory/local/mapped
+        bind: {create_host_path: true, selinux: Z}
+networks:
+  factory: {}
+  control: {internal: true}
+  executor-control: {internal: true}
+  runner-egress: {}
+  model-egress: {}
+volumes:
+  settings:
+    name: ${COMPOSE_PROJECT_NAME:-software-factory}-settings
+  n8n_data:
+    name: ${COMPOSE_PROJECT_NAME:-software-factory}-n8n

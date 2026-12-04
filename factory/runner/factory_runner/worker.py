@@ -2,108 +2,27 @@
 import json
 from contextlib import contextmanager
 from .effects import push_dispatch
-from .contracts import canonical, digest, validate_advanced
+from .contracts import canonical, digest, validate_execution
 from .results import public_outcome, stuck
 from .ledger import Conflict
 from .task_files import validate_bundle
 import uuid
 import time
 
+
+
 class Worker:
-    def __init__(self,ledger,github,git,codex,services,secrets=()):
-        self.ledger=ledger; self.github=github; self.git=git; self.codex=codex; self.services=services; self.secrets=secrets
-    def dispatch(self,id):
-        if self.ledger.get(id)['payload'].get('contract_version')==2:
-            raise RuntimeError('advanced worker required; systemd fallback forbidden')
-        self.ledger.claim_dispatch(id)
-        content={'marker':f'factory-attempt@{id}.service'}
-        self.ledger.effect(id,'dispatch',{'phase':'intent','content':content,'external':None})
-        try:
-            identity=self.services.start(id); self.ledger.unit(id,identity)
-            self.ledger.effect(id,'dispatch',{'phase':'confirmed','content':content,'external':identity})
-        except Exception:
-            self.ledger.hold(id,'unit start outcome unknown'); raise
-    def verify(self,p,**kwargs):
-        self.github.verify(p,**kwargs)
-        if p['authorization']['kind']=='retry' and hasattr(self.github,'verify_retry'):self.github.verify_retry(self.ledger.get(p['predecessor']),p)
-    def prompt(self,p,id):
-        return ('Implement only the approved specification below. Ask a structured question instead of guessing. '
-          'Discussion cannot expand scope. For continuations, retain the approved specification, exact captured question/answer and earlier history; return question or stuck if an answer conflicts with approved constraints. Do not push, create PRs, merge, daemonize or use service management. '
-          'Leave verified changes in the worktree when returning done. Do not stage or commit them; the runner commits completed work. '
-          'Summarize what changed in the result summary. Put pre-commit worktree state in check provenance. '
-          'Report checks actually run, tested revision, environment and unchecked criteria. Checks are agent-reported. '
-          'If permission blocks work, return stuck; never broaden access.\nTrusted attempt: '+id+'\n'+canonical(p))
-    @contextmanager
-    def launch_codex(self, attempt_id):
-        # Order process creation and cancellation with the same SQLite writer lock.
-        # Release the lock before writing to stdin or waiting for the child.
-        with self.ledger.tx() as connection:
-            self.ledger._owned(connection, attempt_id)
-            attempt = self.ledger._get(connection, attempt_id)
-            if attempt['cancellation']:
-                raise RuntimeError('cancelled before launch')
-            yield
-
-    def run(self,id):
-        if self.ledger.get(id)['payload'].get('contract_version')==2:
-            raise RuntimeError('advanced worker required; systemd fallback forbidden')
-        identity=self.services.identity(id) if hasattr(self.services,'identity') else self.services.stopped(id)
-        a=self.ledger.claim_worker(id,identity); p=a['payload']; manifest=None; pushed=None
-        try:
-            if self.ledger.get(id)['cancellation']:raise RuntimeError('cancelled before preparation')
-            self.verify(p,building=True,marker_id=a['start_body']['building']['marker_comment_id'])
-            path=self.git.prepare(p,id)
-            # Revalidate after potentially slow preparation and immediately before model spawn.
-            self.verify(p,building=True,marker_id=a['start_body']['building']['marker_comment_id'])
-            if self.ledger.get(id)['cancellation']: raise RuntimeError('cancelled before launch')
-            result=public_outcome(self.codex.run(
-                self.prompt(p,id), path, id, lambda: self.launch_codex(id),
-            ),self.secrets)
-            manifest=self.git.snapshot(p,id)
-            if result['outcome']=='done':
-                self.verify(p,building=True,marker_id=a['start_body']['building']['marker_comment_id'])
-                if self.ledger.get(id)['cancellation']: raise RuntimeError('cancelled before push')
-                self.git.commit_result(p,manifest)
-                manifest=self.git.snapshot(p,id)
-                self.git.validate_push_candidate(p,manifest)
-                content={'sha':manifest['head_sha'],'head':p['branch'],'base':'main'}
-                self.ledger.effect(id,'push',{'phase':'intent','content':content,'external':None})
-                try:
-                    pushed=self.git.push(p,id,manifest,lambda: push_dispatch(self.ledger,id,content))
-                    if pushed is not None:
-                        self.ledger.effect(id,'push',{'phase':'confirmed','content':content,'external':{'sha':pushed}})
-                except Exception:
-                    self.ledger.effect(id,'push',{'phase':'unknown','content':content,'external':None})
-                    raise
-                if pushed is None:
-                    raise RuntimeError('cancelled before push dispatch')
-        except Exception as exc:
-            result=public_outcome(stuck(type(exc).__name__+': '+str(exc)),self.secrets)
-            try: manifest=self.git.snapshot(p,id)
-            except Exception: pass
-        try:proof=self.services.stopped(id)
-        except Exception:
-            self.ledger.hold(id,'stopped process evidence unknown')
-            proof={}
-        result={**result,'id':id+'-result','attempt':id,'pushed_sha':pushed,
-                'stopped_proof':proof if proof.get('cgroup_empty') else None,
-                'cancelled':bool(self.ledger.get(id)['cancellation']),'diagnostics':[],
-                'manifest':manifest,'check_provenance':'agent-reported; not independently verified'}
-        self.ledger.finish(id,result,manifest)
-
-
-class AdvancedWorker:
-    """Advanced orchestration over explicit executor/candidate/transport adapters.
+    """Factory orchestration over explicit executor/candidate/transport adapters.
 
     The API/controller must schedule run separately after the quick dispatch
-    claim. There is no systemd fallback and no task-code subprocess on the runner.
+    claim. Task code runs only through executor stages.
     """
     def __init__(self,ledger,github,candidates,execution,verification,policy,transport,secrets=()):
         self.ledger=ledger;self.github=github;self.candidates=candidates;self.execution=execution
         self.verification=verification;self.policy=policy;self.transport=transport;self.secrets=secrets
 
     def dispatch(self,id):
-        if self.ledger.get(id)['payload'].get('contract_version')!=2:raise Conflict('advanced protocol required')
+        if self.ledger.get(id)['payload'].get('contract_version')!=2:raise Conflict('factory protocol required')
         self.ledger.claim_dispatch(id)
 
     def _fresh(self,a):
@@ -127,9 +46,9 @@ class AdvancedWorker:
         with push_dispatch(self.ledger,a['id'],content) as allowed:yield allowed
 
     def run(self,id):
-        a=self.ledger.claim_advanced_worker(id);p=a['payload'];candidate=None;record=None
+        a=self.ledger.claim_worker(id);p=a['payload'];candidate=None;record=None
         self.candidates.deadline=time.monotonic()+max(0,a['deadline']-10-self.ledger.clock())
-        result=stuck('Advanced work did not complete.');agent_claim=None;pushed=None;proofs=[];attempted_execution=False
+        result=stuck('Factory work did not complete.');agent_claim=None;pushed=None;proofs=[];attempted_execution=False
         cancelled=lambda:bool(self.ledger.get(id)['cancellation'])
         def register(ref):
             phase='agent_running' if ref['stage']=='agent' else 'verifying'
@@ -141,13 +60,13 @@ class AdvancedWorker:
                 self.transport.fetch_base(p,self.candidates)
                 self._fresh(a) # Source/approval can change during network reads.
             baseline_id=f"{p['repository']}:{p['issue_number']}:{p['authorization']['initial_approval_event']}"
-            baseline=self.ledger.advanced_history('baseline',baseline_id)
+            baseline=self.ledger.evidence_history('baseline',baseline_id)
             if baseline:
                 original=baseline[0]['body']
                 if original['base_sha']!=p['base_sha']:raise Conflict('original approved baseline changed')
             else:
                 original={'base_sha':p['base_sha'],'manifest':self.candidates.manifest(p['base_sha'])}
-                self.ledger.append_advanced('baseline',baseline_id,original)
+                self.ledger.append_evidence('baseline',baseline_id,original)
             input_sha=p['manifest']['head_sha'] if p.get('manifest') else p['base_sha']
             expected_partial=p['manifest']['status_hash'] if p.get('manifest') else None
             input_bundle,input_receipt=self.candidates.export(input_sha)
@@ -158,8 +77,8 @@ class AdvancedWorker:
                 cancelled=cancelled,input_bundle=input_bundle,input_receipt=input_receipt)
             expected={'result','execution','stopped_proof','artifact_id','snapshot_hash','receipt','bundle'}
             if not isinstance(packet,dict) or set(packet)!=expected:raise ValueError('incomplete stopped agent output')
-            ref=validate_advanced('execution_reference',packet['execution'])
-            proof=validate_advanced('stopped_proof',packet['stopped_proof'])
+            ref=validate_execution('execution_reference',packet['execution'])
+            proof=validate_execution('stopped_proof',packet['stopped_proof'])
             if (ref['stage']!='agent' or ref['attempt_id']!=id or proof.get('execution')!=ref or
                 ref not in self.ledger.get(id)['executions']):raise ValueError('stopped agent identity mismatch')
             proofs.append(proof)
@@ -174,7 +93,7 @@ class AdvancedWorker:
             candidate.update(baseline_manifest=original['manifest'],
                 imported_partial_work_fingerprint=digest(input_receipt['manifest']) if p['predecessor'] else None,
                 source_artifact_id=packet['artifact_id'],snapshot_hash=packet['snapshot_hash'],stopped_agent_proof=proof)
-            self.ledger.append_advanced('candidate',id,candidate)
+            self.ledger.append_evidence('candidate',id,candidate)
             if (proof.get('evidence_path')!='normal' or proof['inspection']['exit_code']!=0 or proof['inspection']['oom_killed']):
                 raise RuntimeError('abnormal or unsuccessful agent termination cannot certify done')
             if result['outcome']=='done':
@@ -212,7 +131,7 @@ class AdvancedWorker:
         stopped={proof['execution']['job_id']:proof for proof in proofs if proof.get('backend')=='docker-v1'}
         complete=all(ref['job_id'] in stopped and stopped[ref['job_id']]['execution']==ref for ref in refs)
         if (attempted_execution and not refs) or not complete:
-            self.ledger.hold(id,'advanced execution ownership or stopped proof unknown')
+            self.ledger.hold(id,'factory execution ownership or stopped proof unknown')
             complete=False
         if not complete and result['outcome']=='done':result=stuck('All registered execution stopped proofs are required; ownership retained.')
         if result['outcome'] in ('stuck','question'):self.ledger.phase(id,result['outcome'])
@@ -221,18 +140,18 @@ class AdvancedWorker:
             manifest={'task':{'repository':p['repository'],'issue_number':p['issue_number']},'predecessor':p['predecessor'],
                 'branch':p['branch'],'base_sha':p['base_sha'],'head_sha':candidate['candidate_sha'],
                 'status_hash':candidate['content_hash'],'patch_hash':digest(candidate['manifest']),'artifacts':[]}
-        from .results import advanced_result
-        result=advanced_result(result,id,candidate,record,pushed,proofs,complete,cancelled(),manifest,
+        from .results import build_result
+        result=build_result(result,id,candidate,record,pushed,proofs,complete,cancelled(),manifest,
                                not_dispatched=not attempted_execution,agent_claim=agent_claim,source=p['source'])
         self.ledger.phase(id,'terminal' if complete else 'awaiting_stop')
         self.ledger.finish(id,result,manifest)
 
 
-class AdvancedRunner:
+class Runner:
     """Production adapter graph; trusted GitHub/transport custody is injected.
 
     Construction never launches work. Deployment preflight must explicitly
-    supply readiness; systemd/Codex host execution are not in this graph.
+    supply readiness; task code never runs in this process.
     """
     def __init__(self,config,*,github=None,transport=None,ready=None,client=None,candidates=None,submit=None,broker=None,policy_script=None):
         from .ledger import Ledger
@@ -259,7 +178,7 @@ class AdvancedRunner:
         from .executor_client import ExecutorClient,StageExecution
         from .codex import DockerCodex
         from .git import CandidateRepository
-        from .services import DockerServices,AdvancedDispatch
+        from .services import DockerServices,Dispatch
         from .reconciler import Reconciler
         from .api import create_app
         policy=Policy.load(config.paths['policy'],expected_hash=config.policy_hash,repository=config.repository,
@@ -282,13 +201,13 @@ class AdvancedRunner:
         if transport is None:
             from .git import ScopedGitTransport
             transport=ScopedGitTransport(config)
-        self.worker=AdvancedWorker(self.ledger,github,self.candidates,self.execution,self.verification,policy,transport,secrets)
-        self.dispatch=AdvancedDispatch(self.worker,submit=submit)
+        self.worker=Worker(self.ledger,github,self.candidates,self.execution,self.verification,policy,transport,secrets)
+        self.dispatch=Dispatch(self.worker,submit=submit)
         self.services=DockerServices(self.ledger,self.client,active=self.dispatch.active)
         self.reconciler=Reconciler(self.ledger,self.services)
         if ready is None:
-            from .config import advanced_preflight
-            ready=lambda:advanced_preflight(config,self.ledger,self.client,allow_occupied=True)['ok']
+            from .config import preflight
+            ready=lambda:preflight(config,self.ledger,self.client,allow_occupied=True)['ok']
         def available():
             if self.deployment_ownership is not None and not self.deployment_ownership.valid():return False
             with self.ledger.connect() as connection:paused=bool(connection.execute('SELECT paused FROM control WHERE id=1').fetchone()[0])
@@ -322,10 +241,10 @@ class AdvancedRunner:
             mode=os.fstat(fd)
             if not stat.S_ISREG(mode.st_mode) or mode.st_uid!=os.getuid() or mode.st_mode&0o077:raise Conflict('private controller lock required')
             try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-            except BlockingIOError:raise Conflict('advanced controller already owns this ledger') from None
+            except BlockingIOError:raise Conflict('factory controller already owns this ledger') from None
             with self.ledger.tx() as connection:connection.execute('UPDATE control SET paused=1 WHERE id=1')
             self.app=create_app(self.ledger,credential_values['orchestrator_bearer'],config.repository,config.owner_id,
-                {policy.policy_hash},self.dispatch.dispatch,available,self.reconciler.reconcile,github=github,advanced=True,broker=self.broker)
+                {policy.policy_hash},self.dispatch.dispatch,available,self.reconciler.reconcile,github=github,broker=self.broker)
         except Exception:
             os.close(fd);self.dispatch.close();raise
         self.controller_fd=fd

@@ -1,0 +1,7 @@
+# Optional editor-port override only. Tests choose a unique COMPOSE_PROJECT_NAME,
+# therefore images, settings and n8n volumes are independent automatically.
+services:
+  n8n:
+    ports: !override ['127.0.0.1:${FACTORY_TEST_PORT:-5680}:5678']
+    environment:
+      N8N_EDITOR_BASE_URL: http://localhost:${FACTORY_TEST_PORT:-5680}

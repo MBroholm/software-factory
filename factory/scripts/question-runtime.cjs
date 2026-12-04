@@ -1,22 +1,9 @@
 // Pure US2 question/answer contracts. No model-based scope classifier or implicit approval.
 function questionBody(a) {
  const q=a.result.question,id=a.id+'-q1';
- return `<!-- factory:question:v${a.payload.contract_version===2?3:2} ${JSON.stringify({...attemptMetadata(a),question:id,result:a.result.id})} -->\n## Question for owner\n\n${q.text}\n\nDecision context: ${q.context}\n\nReply exactly:\n\`\`\`text\nanswer ${id}: <your answer>\nscope: unchanged\n\`\`\`\n\nIf the answer expands scope, use scope: changed; refinement and renewed explicit owner approval are required.\n`;
+ return `<!-- factory:question:v3 ${JSON.stringify({...attemptMetadata(a),question:id,result:a.result.id})} -->\n## Question for owner\n\n${q.text}\n\nDecision context: ${q.context}\n\nReply exactly:\n\`\`\`text\nanswer ${id}: <your answer>\nscope: unchanged\n\`\`\`\n\nIf the answer expands scope, use scope: changed; refinement and renewed explicit owner approval are required.\n`;
 }
-function questionPlan(issue,comments,a) {
- if(a.payload.contract_version===2)return advancedQuestionPlan(issue,comments,a);
- demand(eligible(issue) && a.payload.issue_number===issue.number && a.payload.repository===REPOSITORY && !a.cancellation,'Invalid question target');
- const labels=issue.labels.map(l=>typeof l==='string'?l:l.name).filter(l=>STATES.includes(l));
- demand(labels.length===1 && ['Building','Waiting for you'].includes(labels[0]),'Stale question cannot overwrite new state');
- demand(a.result?.outcome==='question' && a.result.stopped_proof?.cgroup_empty && a.result.question?.text && a.result.question?.context,'Question lacks trusted stopped outcome');
- const attempt=v2marked(comments,'attempt',issue.number).filter(x=>x.meta.attempt===a.id);
- demand(attempt.length===1 && sortedJSON(attempt[0].meta)===sortedJSON(attemptMetadata(a)),'Question attempt identity changed');
- const body=questionBody(a),marked=v2marked(comments,'question',issue.number).filter(x=>x.meta.attempt===a.id);
- demand(marked.length<=1 && (!marked.length || marked[0].comment.body===body),'Question marker changed/duplicate');
- const prior=a.effects.find(e=>e.kind==='comment');
- demand(marked.length || !prior,'Prior question write unresolved; no blind POST retry');
- return {action:marked.length?'confirm_question':'post_question',body,existing:marked[0]?.comment.id??null,target:'Waiting for you',issue_number:issue.number};
-}
+function questionPlan(...args) {return factoryQuestionPlan(...args);}
 function parseOwnerAnswer(body,id) {
  const escaped=id.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const match=String(body).match(new RegExp('^answer '+escaped+': ([^\\n]+(?:\\n(?!scope:)[^\\n]+)*)\\nscope: (unchanged|changed)$'));

@@ -111,7 +111,7 @@ class Jobs:
             except Exception:
                 return self.registry.hold_output(job["execution"]["job_id"])
         if not hasattr(self.engine, "finalize_output"):
-            return job  # injected legacy test adapter
+            return job  # minimal injected test adapter
         if (job.get("result") or {}).get("output_artifact_id") and not job.get(
             "output_hold"
         ):

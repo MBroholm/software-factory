@@ -84,6 +84,7 @@ def main():
         "verification",
         "runner/factory_runner",
         "scripts",
+        "setup",
         "workflows",
     ):
         for source in (ROOT / "factory" / package).rglob("*"):

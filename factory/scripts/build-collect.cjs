@@ -5,7 +5,7 @@ http('Read runner slot',runner+'/slot',{runner:true},'Read durable singleton and
 cond('Have reservation','={{ $json.attempt_id !== null }}','No reservation releases only this workflow guard. Otherwise poll same immutable attempt.');
 const id=`${v('Read runner slot')}.attempt_id`,readAttempt=`'${runner}/attempts/' + ${id}`;
 http('Read attempt',`={{ ${readAttempt} }}`,{runner:true},'Authenticated stable result read; result consumption never happens implicitly. API observes all registered execution proofs separately.');receipt('Validate attempt','Read attempt',[200]);
-const a=`${v('Read attempt')}`,attempt=`'${runner}/attempts/'.replace('/v1/attempts/', ${a}.payload.contract_version === 2 ? '/v2/attempts/' : '/v1/attempts/') + ${id}`,issueUrl=`'${base}/issues/' + ${a}.payload.issue_number`;
+const a=`${v('Read attempt')}`,attempt=`'${runner}/attempts/' + ${id}`,issueUrl=`'${base}/issues/' + ${a}.payload.issue_number`;
 context(`${a}.payload.issue_number`);
 http('Read result issue',`={{ ${issueUrl} }}`,{},'Observe closure before any publication. Stale Approved/newer state cannot be overwritten by old results.');
 http('Read result comments',`={{ ${issueUrl} + '/comments' }}`,{paginated:true},'Read complete versioned attempt/result markers. Edited, missing or competing marker identity holds.');
@@ -77,9 +77,9 @@ effect('Confirm Waiting','state','confirmed',"{state:'Waiting for you'}",`{state
 http('Release Waiting reservation',`={{ ${attempt} + '/release' }}`,{runner:true,method:'POST',body:releaseBody(a,`${v('Read runner slot')}.generation`,'Waiting for you')},'Compare generation and trusted stopped invocation, confirmed question/state and all effects. Partial work remains available while another task builds.');receipt('Validate Waiting release','Release Waiting reservation',[200]);
 code('Complete question collection',`demand(${v('Release Waiting reservation')}.status==='released','Waiting release unconfirmed');return [{json:{acknowledged:true,outcome:'success',issue_number:${a}.payload.issue_number}}];`,'A safely released question permits other tasks; an owner answer creates a distinct authorization later.');
 // Additive Flagged is journaled/read back before any successful QA handoff.
-cond('Flag warning required',`={{ ${plan}.flagged === true }}`,'Advanced verified changes to existing tests or repository automation require additive Flagged. Historical results bypass this branch.');
+cond('Flag warning required',`={{ ${plan}.flagged === true }}`,'Factory verified changes to existing tests or repository automation require additive Flagged. Historical results bypass this branch.');
 http('Read before Flagged',`={{ ${issueUrl} }}`,{},'Re-read owner, closure and labels before the additive warning effect; preserve ordinary task state.');
-code('Plan Flagged write',`const x=${r('Read before Flagged')};demand(x.statusCode===200,'Flag target read failed');return [{json:advancedCollectionPlan(x.body,${vals('Read result comments')},${vals('Read result pulls')},${a})}];`,'An existing label is reconciled. An absent label with an earlier intent holds rather than blindly repeating a write.');
+code('Plan Flagged write',`const x=${r('Read before Flagged')};demand(x.statusCode===200,'Flag target read failed');return [{json:factoryCollectionPlan(x.body,${vals('Read result comments')},${vals('Read result pulls')},${a})}];`,'An existing label is reconciled. An absent label with an earlier intent holds rather than blindly repeating a write.');
 effect('Journal Flagged','flagged','intent',`${plan}.flag_content`,'null');
 cond('Need Flagged label',`={{ $('Plan Flagged write').first().json.flag_action === 'add' }}`,'Only a new, unissued warning may add the label. Readback confirms existing or uncertain acknowledgements.');
 http('Add Flagged',`={{ ${issueUrl} + '/labels' }}`,{method:'POST',body:'={{ {labels:["Flagged"]} }}'},'Add only Flagged. Preserve Building, unrelated labels and all owner approval rules; never retry an uncertain POST.');receipt('Check Flagged addition','Add Flagged',[200]);

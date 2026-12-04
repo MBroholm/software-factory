@@ -24,7 +24,7 @@ const context = fixture => ({workflow,node:workflow.getNode(fixture.node),nodeTy
   connectionInputData:fixture.input,additionalKeys:{$execution:{id:'test'}},executeData:{source:{main:fixture.source?[fixture.source]:[]}},
 });
 async function main() {
-  // Importing n8n-workflow alone silently uses legacy evaluation. The service defaults to VM.
+  // Importing n8n-workflow alone selects a different evaluator. The service defaults to VM.
   await Expression.initExpressionEngine({engine:'vm',poolSize:1,maxCodeCacheSize:256,bridgeTimeout:5000,bridgeMemoryLimit:128,sharedCaller:true});
   let checks=0;
   try {

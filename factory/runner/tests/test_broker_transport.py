@@ -27,7 +27,7 @@ class BrokerTransport(unittest.TestCase):
         self.transport=GitHubTransport('test/fixture',token,connection=connect)
         self.ledger=Ledger(self.root/'db',Clock());self.ready=False
         self.broker=Broker(self.ledger,'test/fixture',7,self.transport)
-        self.client=ASGIClient(create_app(self.ledger,'b'*40,'test/fixture',7,{'fixture'},advanced=True,
+        self.client=ASGIClient(create_app(self.ledger,'b'*40,'test/fixture',7,{'fixture'},
             ready=lambda:self.ready,broker=self.broker))
         self.headers={'Authorization':'Bearer '+'b'*40}
     def request(self):return {'contract_version':2,'request_id':str(uuid.uuid4()),'operation':'list_comments','repository':'test/fixture',

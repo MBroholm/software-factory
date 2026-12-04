@@ -25,7 +25,7 @@ def main():
     mode.add_argument("--seal-native-probes", action="store_true")
     mode.add_argument("--qualify-readiness", action="store_true")
     args = parser.parse_args()
-    config = load_config(args.config)
+    config = load_config(args.config, resolve_gateway_identity=not args.health_check)
     if args.readiness_plan:
         from .preflight import CHECKS, package_identity
 

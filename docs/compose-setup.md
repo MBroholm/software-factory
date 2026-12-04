@@ -1,0 +1,238 @@
+# Compose setup
+
+The factory now builds and starts with:
+
+```sh
+docker compose up -d --build
+```
+
+Run commands from this checkout. This is the new **clean-install** design; do not
+run it on the current deployment until that deployment has been retired. No state
+migration is provided. Keep your GitHub token files and ChatGPT sign-in.
+
+UI and workflow mapping can be tried from the local checkout. Before an ordinary
+task trial, put this implementation on the target repository's default branch so
+the agent's checkout contains the regression suite. Building local images does
+not put source files into GitHub; no commit hash is required by workflow binding.
+
+## 1. Prepare the host once
+
+Use Fedora with Docker, Compose, rootless cgroup v2, and the dedicated context:
+
+```sh
+docker context use factory-isolated
+```
+
+The packaged runner/agent dependency layers must be available. On this laptop
+they already exist. Register their verified build aliases once:
+
+```sh
+python3 factory/containers/package-dependencies.py ensure
+```
+
+For a different host, import the supplied image-only dependency release first;
+see **Dependency distribution** below. This step does not build application code,
+install Python packages on the host or update runtime services.
+
+Provision the bounded host workspace filesystem once:
+
+```sh
+sudo python3 factory/scripts/provision-storage.py --owner broholm --apply
+```
+
+Wait for `"provisioned": true`. It creates `/var/lib/software-factory/workspaces`
+with its own deployment identity and quota slots. It does not enable quotas on
+`/home`. Do not repeat this command for restarts or updates.
+
+## 2. Fill the owner environment
+
+Create a new `.env` from the example once; do not overwrite it later:
+
+```sh
+cp .env.example .env
+chmod 600 .env
+```
+
+Set the two private GitHub token-file paths. For your preserved laptop inputs:
+
+```dotenv
+FACTORY_GITHUB_ORCHESTRATOR_FILE=./factory/local/operational/github-roles/orchestrator.token
+FACTORY_GITHUB_GIT_FILE=./factory/local/operational/github-roles/git.token
+```
+
+Leave `FACTORY_CHATGPT_AUTH_FILE` empty to use your existing `~/.codex/auth.json`,
+or set its file path. Leave the other three IDs blank until step 4. Tokens remain
+in private files; never put their values in `.env`, Git or chat.
+
+There is no generated block to maintain in `.env`. Image references, private
+configuration and service keys are managed inside the settings volume.
+
+## 3. Build and start
+
+```sh
+docker compose up -d --build
+docker compose ps -a
+```
+
+Expect `agent-image`, `verifier-image` and `initialize` to exit successfully.
+They are image/preparation jobs, not failed runtime services. n8n, gateway,
+executor and runner should become healthy. Initialization is automatic and starts
+ordinary task admission disabled; it does not import or publish workflows.
+
+Open <http://localhost:5678>. n8n uses its named volume for its encryption settings,
+users, credentials, workflows, control tables and execution history. Factory
+identity, service bearers, configurations and ledgers use a separate named volume.
+Rebuilds reuse those volumes; they do not generate replacement keys or erase history.
+
+If startup fails, retain the volumes and inspect:
+
+```sh
+docker compose logs --tail 60 initialize runner executor model-gateway
+```
+
+Do not use `docker compose down -v`, delete storage or rerun provisioning as a fix.
+
+## 4. Create n8n credentials and control table
+
+Create the new n8n owner account. Create two **Header Auth** credentials:
+
+| Suggested name | Header | Value |
+|---|---|---|
+| `Factory Runner Bearer` | `Authorization` | `Bearer ` followed by the runner bearer below. |
+| `Factory Gemini x-goog-api-key` | `x-goog-api-key` | Your refinement Gemini API key. |
+
+Read the generated runner bearer locally with:
+
+```sh
+docker compose exec runner cat /run/factory/orchestrator_bearer
+```
+
+Copy it directly into n8n; do not send it in chat. Follow [the control-table
+instructions](../factory/setup/README.md) to create the five typed columns and one
+initial row. The initial String context cells must contain `setup`, not null.
+
+Put the three saved **IDs**, not credentials, into the same `.env`:
+
+```dotenv
+FACTORY_CONTROL_TABLE_ID=your_saved_table_id
+FACTORY_RUNNER_CREDENTIAL_ID=your_saved_runner_credential_id
+FACTORY_GEMINI_CREDENTIAL_ID=your_saved_gemini_credential_id
+```
+
+## 5. Map and import
+
+```sh
+docker compose run --rm map-workflows
+docker compose run --rm map-workflows --check
+```
+
+The mapper reads the saved IDs and the generated runtime policy hash. It has no
+network or Engine socket. Manually import these four files into n8n, leaving all
+workflows inactive and unpublished:
+
+- `factory/local/mapped/operational/refine.json`
+- `factory/local/mapped/operational/reserve.json`
+- `factory/local/mapped/operational/collect.json`
+- `factory/local/mapped/operational/track.json`
+
+Record the resulting workflow/table IDs after runtime checks:
+
+```sh
+python3 factory/scripts/manage.py bind
+python3 factory/scripts/manage.py bind --apply
+```
+
+Run the second command only after the first succeeds. No commit hash or workflow
+content comparison is required; uncommitted workflow trials remain supported.
+The checks require an empty paused runner, no active n8n executions, one free
+typed guard and four inactive unpublished workflows with the expected names.
+
+## 6. Qualify, resume and publish
+
+```sh
+python3 factory/scripts/manage.py qualify
+```
+
+This checks native quota/isolation and provider compatibility, including a model
+request using your ChatGPT sign-in. It preserves output/history and leaves the
+runner paused. There is no separate quota-connection command.
+
+After qualification succeeds:
+
+```sh
+python3 factory/scripts/manage.py resume
+python3 factory/scripts/manage.py resume --apply
+```
+
+Run apply only after the plan succeeds. Then manually publish the four workflows
+in n8n. Initial task approval and PR merge remain your actions.
+
+Verification runs all repeatable factory checks and any product tests for every
+task. A missing product test folder is explicit; modified/deleted existing tests
+or `.github/` files are flagged for your review. No hardcoded text-statistics
+acceptance suite remains. See [the test guide](../factory/tests/README.md).
+
+## Updating code later
+
+First pause the factory and let any owned task finish; do not rebuild during an
+active task. Unpublish workflows for maintenance so scheduled runs do not acquire
+a guard while services are restarting.
+
+```sh
+python3 factory/scripts/manage.py pause
+python3 factory/scripts/manage.py inspect
+docker compose up -d --build
+```
+
+The initializer preserves identity, credentials and history. Changed image/policy
+configuration is regenerated, task admission is closed and existing histories
+remain. If a task is still reserved/held, initialization refuses the update rather
+than discard it. An unchanged repeat startup preserves existing configuration.
+
+After a package or gateway replacement, run native qualification and owner resume
+again. If workflows changed, remap and manually import them before that step.
+Publish again only after success. `--force-recreate` is not normally needed.
+
+The target repository must contain the test suite/source changes before an
+ordinary task can run them. A local image rebuild does not merge code into GitHub.
+
+## Stopping and restarting
+
+```sh
+python3 factory/scripts/manage.py stop
+docker compose up -d
+```
+
+Stopping retains both named volumes and host workspaces. Do not repeat host setup
+or provisioning. Never remove volumes as part of an ordinary update.
+
+## Dependency distribution
+
+Only when preparing another host: export the pinned dependency layers from a
+host that has them, to a fresh directory of your choice:
+
+```sh
+python3 factory/containers/package-dependencies.py export --directory /path/to/factory-images
+```
+
+Transfer `images.tar` and `manifest.json` together from the trusted source, then:
+
+```sh
+python3 factory/containers/package-dependencies.py import --directory /path/to/factory-images
+```
+
+Import verifies the versioned references and archive size/checksum and registers
+the fixed runner/agent dependency aliases. No application services, credentials,
+volumes or task history are exported. Source application images are built by
+Compose. Changed locked dependencies require a refreshed dependency release; the
+build checks installed package versions and refuses a stale layer. Public registry
+distribution/source-only dependency bootstrap is not
+provided by this project.
+
+## Validation limits
+
+The clean Compose path is tested with isolated synthetic inputs, disabled task
+admission and no provider/GitHub calls. Cold start and rebuild preserve service
+keys, n8n settings/data and runner history. Host quota provisioning and the full
+owner n8n/import/qualification/task cycle remain to be exercised on the clean
+installation. The current deployment is not migrated or replaced by source edits.

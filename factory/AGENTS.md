@@ -4,13 +4,13 @@
 
 The current Fedora Compose coding MVP is documented in `README.md` (this
 directory), `../docs/architecture.md` and `../docs/real-repository-setup.md`.
-It uses runner-only GitHub custody, executor-only Engine authority and gateway-only
-ChatGPT sign-in. The four-workflow operational cycle passed on repository
+It uses runner-only GitHub custody, executor-only task Engine authority and gateway-only provider requests. The
+owner initializer additionally reads the Engine and copies private inputs during
+startup; no task container receives that authority. The four-workflow operational cycle passed on repository
 `MBroholm/software-factory`, issue #23 / PR #24 (merged and tracked Done).
 This is one accepted product task, not evidence of unsupervised reliability.
 The separate isolated deployment's earlier MVP used manual specification capture.
-Host/systemd and backup runbooks are historical. Factory backup/restore and
-retired-state migration are removed; normal persistence and completed history remain.
+Factory backup/restore and retired-state migration are removed; normal persistence and completed history remain.
 Keep current instructions separate from historical evidence and preserve the
 owner approval/manual operational import/activation/merge gates below.
 
@@ -35,7 +35,7 @@ When implementing or changing n8n workflows in this directory:
 - When guiding an owner workflow import, give the artifact as a project-relative plain path
   in code formatting, not a clickable file link (links open an inconvenient side panel).
 - For parameter-expression changes, check compatibility with the deployed expression engine.
-  Importing `n8n-workflow` alone uses legacy evaluation; this deployment uses the VM engine.
+  Importing `n8n-workflow` alone selects a different expression evaluator; this deployment uses the VM engine.
   `tests/check-refinement.cjs --native-fixtures` generates synthetic contexts for
   `tests/check-refinement-native-expressions.cjs`, which explicitly initializes VM evaluation.
   In n8n 2.48.8, omit the redundant negative run index in `.first(1)`; explicit `.first(1, -1)`
@@ -49,7 +49,7 @@ Documentation/layout changes alone do not require new behavior tests. When inten
 documentation-only, verify that execution parameters and connections remain unchanged.
 ## Isolated testing and operational adoption
 
-Constitution v2.0.0 and `project-brief.md` version 2 (2026-11-25) govern this feature.
+Constitution v3.0.0 and `project-brief.md` version 2 (2026-11-25) govern this feature.
 The coding agent may automatically import, update, and execute workflow JSON only in a
 designated isolated development/test n8n instance, using test data and scoped test credentials.
 External writes must target designated test resources. Testing must not replace or activate
@@ -58,8 +58,10 @@ storage/control tables, destinations and credential mappings before testing; an 
 boundary stops the test. Existing `factory-guard-test` fixtures may be reused after verification.
 
 Operational adoption requires owner review of versioned JSON in its pull request and owner
-manual import of that reviewed revision into operational n8n. Verify that the imported artifact
-matches the reviewed artifact; record necessary instance-specific credential/table mappings.
+manual import of that reviewed revision into operational n8n. Record necessary instance-specific credential/table/workflow mappings. Per the
+owner-authorized simplification, setup/binding/resume do not enforce commit, hash
+or graph comparisons for manually imported workflows; uncommitted workflow trials
+are supported. Retain the runtime readiness checks and manual import/publish gates.
 Subsequent changes require renewed review and manual operational import. This may occur before
 merge for final acceptance testing or after merge. Manual import does not require manual
 execution of every test. Record tested source revision/hash, imported revision, environment,
@@ -70,7 +72,7 @@ answer; expanded scope requires renewed explicit owner approval. This is accepte
 policy and requires no instructor confirmation. Preserve the earlier manual stage’s answer and
 recovery evidence. The owner retains review and merge authority. Preserve completed tasks and
 valid evidence and run missing or change-affected checks. The initial implementation authorizations and remaining owner gates
-are recorded in `specs/002-basic-b-agent/tasks.md` and `evidence/basic-b-adoption.md`.
-The historical authorizations cover the local implementation and validation tooling but do
-not authorize installing services, changing credentials or networking, operational adoption,
-or expanding to advanced functionality.
+are superseded by the current owner-authorized single-factory cleanup and setup
+work. Operational workflow import/publishing, credentials and initial task
+approval remain owner actions. Keep isolated test resources separate from the
+operational instance; this is an environment boundary, not a software mode.

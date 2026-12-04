@@ -9,6 +9,9 @@ from pathlib import Path
 import subprocess
 
 REPO = Path(__file__).resolve().parents[2]
+import sys
+sys.path.insert(0,str(REPO))
+from factory.setup.deployment import metadata_path
 
 
 def recover(policy, metadata, issue, previous, current, owner_record, apply=False):
@@ -99,11 +102,10 @@ def main():
     p.add_argument('--owner-record', required=True)
     p.add_argument('--apply', action='store_true')
     a = p.parse_args()
-    v = json.loads((REPO/'factory/local/operational/current.json').read_bytes())
+    v = json.loads(metadata_path().read_bytes())
     subprocess.run(['python3', str(REPO/'factory/scripts/compose-operational.py'), 'status'], check=True, stdout=subprocess.DEVNULL)
     c = ['docker', '--context', 'factory-isolated', 'compose', '--env-file', v['compose_env'], '-p', v['project']]
-    for name in ('compose.yaml', 'compose.advanced.yaml', 'compose.operational.yaml'):
-        c += ['-f', str(REPO/'factory'/name)]
+    c += ['-f',str(REPO/'compose.yml')]
     table = v['control_table_id']
     if not table.isalnum() or not all(x.isdigit() for x in (a.previous_execution, a.failed_execution)):
         p.error('Exact table and numeric execution identities required')
@@ -113,13 +115,13 @@ def main():
         raise ValueError('Exact operational workflow set required')
     payload = json.dumps([meta, a.issue, a.previous_execution, a.failed_execution, a.owner_record, a.apply])
     code = inspect.getsource(recover) + "\n" + '''
-from factory_runner.config import AdvancedConfig
+from factory_runner.config import Config
 from factory_runner.ledger import Ledger
 from factory_runner.state_fence import attach
 from factory_runner.github_broker import GitHubTransport
 from factory_runner.broker_policy import BrokerPolicy
 import json
-c=AdvancedConfig.load('/run/factory/runner.toml')
+c=Config.load('/run/factory/runner.toml')
 l=Ledger(c.paths['ledger']);attach(l,c)
 p=BrokerPolicy(l,c.repository,c.owner_id,GitHubTransport(c.repository,c.credentials['github_orchestrator']))
 print(json.dumps(recover(p,*json.loads(''' + repr(payload) + '''))))
