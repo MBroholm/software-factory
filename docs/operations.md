@@ -36,7 +36,16 @@ Changed packages/gateway identities need native qualification and owner resume.
 Workflow changes still require mapping and owner manual import/publishing; setup
 does not enforce commit/hash/graph comparisons of imported workflows. Follow the
 ordered mapping, binding and qualification steps in [setup](compose-setup.md).
-The generic regression policy needs no per-task acceptance baseline regeneration.
+The generic regression policy needs no per-task acceptance baseline regeneration. Reserve
+reads the current policy from the runner when freezing a new attempt; runtime-only
+rebuilds need no remapping/reimport of unchanged workflows. Workflow behavior or
+credential/table/origin mapping changes still need owner review and manual import.
+
+To adopt policy discovery itself, rebuild/qualify normally, map workflows and
+manually replace the existing unpublished Reserve workflow once with
+`factory/local/mapped/operational/reserve.json`. Then resume and publish. This
+one-time import introduces the discovery nodes; later runtime-only rebuilds use
+the updated runner policy automatically.
 
 ## Held workflows or uncertain submissions
 

@@ -6,8 +6,12 @@ All use runner bearer references; Refine also uses Gemini. GitHub tokens belong
 only to runner, ChatGPT sign-in only to gateway.
 
 Use the [Compose mapper](compose-setup.md#5-map-and-import) with the saved n8n
-IDs in the private `.env`. Initialization stores the runner origin and policy hash
-in its mapping subvolume; no generated `.env` block is needed.
+IDs in the private `.env`. Initialization stores the runner origin in its mapping
+subvolume; no generated `.env` block is needed. Reserve discovers the current
+policy from `GET /v2/policy` on the authenticated runner and freezes that value
+into each new attempt. Runtime-only rebuilds do not change mapped workflow JSON.
+Existing attempts and continuations retain their pinned policy; stale reservations
+are rejected rather than silently moved to another policy.
 
 ```sh
 docker compose run --rm map-workflows

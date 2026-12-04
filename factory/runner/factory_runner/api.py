@@ -88,6 +88,15 @@ def create_app(ledger, bearer, repository, owner_id, models, dispatch=None, read
         if broker is None:return response(503,{'error':'typed GitHub broker unavailable'})
         return broker.receipt(request_id,role='orchestrator')
 
+    @app.get('/v2/policy')
+    async def current_policy():
+        import re
+        policy=next(iter(models)) if len(models)==1 else None
+        if not isinstance(policy,str) or not re.fullmatch('[a-f0-9]{64}',policy):
+            return response(503,{'error':'current execution policy unavailable'})
+        return {'protocol_version':2,'repository':repository,'owner_id':owner_id,
+                'policy_hash':policy}
+
     @app.get('/v2/health')
     async def factory_health():
         s=ledger.slot();ok=ready is not None and ready() and not s['hold_reason']

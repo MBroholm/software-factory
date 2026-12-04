@@ -27,7 +27,22 @@ for(const kind of ['refine','reserve','collect','track']){
    }
   }
  }
- const frozen=graph.nodes.find(n=>n.name==='Freeze approved input');if(frozen){assert(frozen.parameters.jsCode.includes('contract_version===2'));assert(frozen.parameters.jsCode.includes('OWNER_CONFIGURE_POLICY_HASH'));assert(graph.nodes.find(n=>n.name==='Reserve runner').parameters.url.includes('/v2/attempts/'));}
+ const frozen=graph.nodes.find(n=>n.name==='Freeze approved input');if(frozen){assert(frozen.parameters.jsCode.includes('contract_version===2'));assert(!frozen.parameters.jsCode.includes('OWNER_CONFIGURE_POLICY_HASH'));assert(frozen.parameters.jsCode.includes("$('Read runner policy').first().json.body.policy_hash"));assert(graph.nodes.find(n=>n.name==='Read runner policy').parameters.url.endsWith('/v2/policy'));assert(graph.nodes.find(n=>n.name==='Reserve runner').parameters.url.includes('/v2/attempts/'));}
+ if(kind==='reserve'){
+  const task=require('../task-fixture.cjs');
+  const rows={'Read main base':{statusCode:200,body:{object:{sha:'a'.repeat(40)}}},
+   'Read retry queue':{body:[]},'Read continuation queue':{body:[]},'Select candidate':{issue:task.issue},
+   'Read approved comments':{statusCode:200,body:[task.comment]},'Read approval events':{statusCode:200,body:task.events}};
+  const run=name=>new Function('$',graph.nodes.find(n=>n.name===name).parameters.jsCode)(name=>({first:()=>({json:rows[name]}),all:()=>[{json:rows[name]}]}));
+  const policy={protocol_version:2,repository:'MBroholm/software-factory',owner_id:202449424,policy_hash:'a'.repeat(64)};
+  const read=body=>{rows['Read runner policy']={statusCode:200,body};return run('Validate runner policy');};
+  read(policy);const first=run('Freeze approved input')[0].json;
+  read({...policy,policy_hash:'b'.repeat(64)});const second=run('Freeze approved input')[0].json;
+  assert.equal(first.payload.model_config,'a'.repeat(64));assert.equal(second.payload.model_config,'b'.repeat(64));assert.equal(first.id,second.id,'Approval identity stays stable');assert.notEqual(JSON.stringify(first.payload),JSON.stringify(second.payload));
+  for(const body of [null,{}, {...policy,repository:'foreign/repo'}, {...policy,owner_id:7}, {...policy,policy_hash:['a'.repeat(64)]}, {...policy,policy_hash:'invalid'}])assert.throws(()=>read(body));
+  rows['Read runner policy']={statusCode:503,body:policy};assert.throws(()=>run('Validate runner policy'));
+  assert.equal(first.payload.model_config,'a'.repeat(64),'Previously frozen attempt must not change after a policy update');
+ }
  const original={fixtures:require('./broker-fixtures.cjs').fixtures(graph)};
  const fixtures=[];const covered=new Set();
  for(const f of original.fixtures){

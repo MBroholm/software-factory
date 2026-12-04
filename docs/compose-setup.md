@@ -126,8 +126,9 @@ docker compose run --rm map-workflows
 docker compose run --rm map-workflows --check
 ```
 
-The mapper reads the saved IDs and the generated runtime policy hash. It has no
-network or Engine socket. Manually import these four files into n8n, leaving all
+The mapper reads the saved IDs and runner origin. It has no network or Engine
+socket. Reserve reads the current policy from the authenticated runner when
+preparing an attempt; no policy hash is embedded in mapped workflows. Manually import these four files into n8n, leaving all
 workflows inactive and unpublished:
 
 - `factory/local/mapped/operational/refine.json`

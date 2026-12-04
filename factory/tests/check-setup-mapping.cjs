@@ -11,12 +11,12 @@ try{
  const env=path.join(root,'.env'),output=path.join(root,'factory/local/mapped/operational');
  const config={
   FACTORY_CONTROL_TABLE_ID:'setup_table',FACTORY_RUNNER_CREDENTIAL_ID:'setup_runner',FACTORY_GEMINI_CREDENTIAL_ID:'setup_gemini',
-  FACTORY_POLICY_HASH:'a'.repeat(64),N8N_ENCRYPTION_KEY:'DO_NOT_EMBED_PRIVATE_COMPOSE_SETTINGS'};
+  N8N_ENCRYPTION_KEY:'DO_NOT_EMBED_PRIVATE_COMPOSE_SETTINGS'};
  const save=values=>fs.writeFileSync(env,Object.entries(values).map(([k,v])=>`${k}=${v}`).join('\n'),{mode:0o600});
  const run=(...args)=>spawnSync(process.execPath,[path.join(scripts,'map-workflows.cjs'),'--env',env,...args],{cwd:root,encoding:'utf8'});
  save({});
  let result=run();assert.notEqual(result.status,0);
- for(const key of ['FACTORY_CONTROL_TABLE_ID','FACTORY_RUNNER_CREDENTIAL_ID','FACTORY_GEMINI_CREDENTIAL_ID','FACTORY_POLICY_HASH'])assert(result.stderr.includes(key),`${key}: ${result.stderr}`);
+ for(const key of ['FACTORY_CONTROL_TABLE_ID','FACTORY_RUNNER_CREDENTIAL_ID','FACTORY_GEMINI_CREDENTIAL_ID'])assert(result.stderr.includes(key),`${key}: ${result.stderr}`);
  assert(!fs.existsSync(output),'Missing mappings must not create output');
  save(config);result=run();assert.equal(result.status,0,result.stderr);
  assert.equal(fs.readdirSync(output).length,5);
