@@ -317,3 +317,33 @@ live deletion, service interruption, workflow import or task retry was performed
 Fifteen synthetic retention/CLI tests and nineteen executor storage tests passed;
 the unified offline regression command passed all sixteen groups. Apply behavior
 was exercised only against temporary SQLite stores and a mocked Engine.
+
+### Automatic released-job retention (2026-12-04)
+
+Routine cleanup now belongs to the running services. The runner wakes a bounded
+notification worker after committed release and catches up on startup/sixty-second
+polls. It sends authenticated exact-job release receipts only for released done
+or Stuck attempts with confirmed effects; questions and native probes are excluded.
+The executor verifies stopped proof and workspace acknowledgement independently,
+removes exact stopped task containers promptly, and expires payload bundles/logs
+seven days after stopping. A separate housekeeping worker avoids blocking task
+deadline reconciliation. Per-job locks and append-only receipts preserve scope
+and interrupted-cleanup meaning; uncertain Docker deletes are observed rather
+than replayed, and changed stop timestamps/foreign/live containers are refused.
+Completed capability/network receipts survive service replacement. No new mounts,
+credentials, environment variables, workflow changes or schema reset are needed.
+
+Default manual previews now show attempts, stopped containers and MiB; `--verbose`
+retains full review detail. A current all-age read-only preview showed three
+attempts, six stopped containers and 158.8 MiB. No automatic cleanup was deployed,
+no live data was deleted, and workflows/tasks/services were not changed during
+implementation. One normal runtime rebuild/qualification/resume is needed to
+adopt this change; subsequent routine cleanup needs no maintenance shutdown.
+
+Validation: unified offline regression passed all sixteen groups (411 passed,
+one permitted no-product-tests skip). Subsequent final stop-proof/per-job-query
+refinements passed sixteen automatic-retention/API/Engine tests and fifteen manual
+retention tests; six runner notification/readback tests and five Unix HTTP tests
+also passed. Synthetic tests cover lost acknowledgement, restart, expiry age,
+interrupted unlink, reused quota slots, authentication, uncertainty and shutdown.
+No destructive apply was tested against operational resources.

@@ -83,7 +83,7 @@ class Ledger:
             return c.execute('PRAGMA user_version').fetchone()[0]
 
     def append_evidence(self, kind, identity, body):
-        if kind not in ('baseline', 'candidate', 'verification', 'execution', 'artifact', 'broker', 'lifecycle'):
+        if kind not in ('baseline', 'candidate', 'verification', 'execution', 'artifact', 'broker', 'lifecycle', 'retention_notified'):
             raise ValueError('unsupported factory evidence kind')
         if not isinstance(identity, str) or not 0 < len(identity) <= 160:
             raise ValueError('bounded factory evidence identity required')

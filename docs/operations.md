@@ -52,47 +52,67 @@ and service health are not proof that an external write or task completed.
 
 Owner task approval, scope changes, PR review and merge remain manual decisions.
 
-## Retained job storage
+## Automatic job cleanup
 
-Completed and Stuck attempts normally return their quota workspace after output
-acknowledgement. Input/output bundles, payload logs and stopped containers otherwise
-remain until owner maintenance. Preview retention at any time:
+Normal cleanup runs in the services without an owner command or shutdown:
+
+- After an attempt is released, the runner notifies the executor. The executor
+  removes its exact stopped task containers, normally within a few seconds.
+- Bundles and payload logs remain downloadable for seven days from the attempt's
+  stop time, then expire automatically. The sweep also runs while admission is
+  paused and catches up after restart. Notifications have a sixty-second retry
+  poll; failures are deferred and logged without launching replacement work.
+- Every job needs matching released/stopped proof and an acknowledged returned
+  workspace. Active, held, unknown, unreturned and question work stays protected.
+  Native qualification jobs are not ordinary released tasks and are excluded.
+- Compact history, artifact manifests/hashes, verification summaries, stop
+  proofs and Git candidates remain for history and retries. Settings, credentials,
+  images and quota slots are preserved. Metadata/Git/n8n history can still grow;
+  automatic retention is not a total disk-usage cap.
+
+The executor owns deletion; the runner sends only typed release receipts over
+its authenticated control connection. No storage mounts or credentials are shared
+with task containers. Per-job locks isolate cleanup from live work. Network and
+capability retirement precede container removal. Deletion never uses force; a
+lost Engine acknowledgement is read back rather than automatically replayed.
+Unknown cleanup remains deferred with its proof/history intact.
+
+Adopt this runtime update once using the normal rebuild procedure above: finish
+owned work, pause, unpublish workflows, run `docker compose up -d --build`, qualify,
+resume and manually publish. No workflow JSON or credential changes are needed.
+The newly started services also discover previously released jobs. Subsequent
+routine cleanup needs no intervention.
+
+### Inspect retained storage
 
 ```sh
 python3 factory/scripts/manage.py cleanup
+python3 factory/scripts/manage.py cleanup --older-than-days 0
 ```
 
-The default is seven days from the attempt's stop time. The preview lists exact
-job/container IDs, payload paths and bytes; it changes nothing. Use
-`--older-than-days N` on both preview and apply to choose another period. Zero
-includes recent eligible attempts: inspect their reports before discarding them.
+The default preview is a short count/size summary for data older than seven days.
+Zero shows all eligible released attempts, including recent ones. Nothing is
+removed. Add `--verbose` for full job IDs, paths and file identities.
 
-To apply, wait for the current task to finish, unpublish all four workflows, and
-confirm no n8n executions are still running and the global guard is free. Then:
+### Optional early manual cleanup
+
+Use this only to discard retained diagnostics before their automatic expiry.
+Wait for the current task to finish, unpublish all four workflows, let running
+executions finish and confirm the global guard is free. Then:
 
 ```sh
 python3 factory/scripts/manage.py pause
 python3 factory/scripts/manage.py stop
-python3 factory/scripts/manage.py cleanup
-python3 factory/scripts/manage.py cleanup --apply
+python3 factory/scripts/manage.py cleanup --older-than-days 0
+python3 factory/scripts/manage.py cleanup --older-than-days 0 --apply
 ```
 
-Apply refuses a running Compose service, an active/held runner slot, unreleased
-attempts or unresolved external writes. It rechecks each job's exact stopped
-proof, returned workspace receipt, deployment, container labels and file identity.
-It removes only eligible bundles, archived payload logs and stopped task
-containers, without forcing removal or deleting volumes. Questions, unknown jobs,
-unreturned workspaces and native qualification jobs are excluded. Partial cleanup
-can be repeated; immutable expiry records precede payload deletion.
+Use the same age on preview/apply. Apply rechecks stopped control services, owner
+locks, empty paused ownership and resolved writes, as well as exact job/container
+and file identities. Interrupted cleanup can be repeated. Expired raw bundles/logs
+cannot be downloaded again. Do not reset an uncertain guard to permit maintenance.
 
-Afterwards, restart with `docker compose up -d`, run `manage.py resume` and
-`manage.py resume --apply`, then manually publish workflows. If the restart also
-adopts rebuilt images, follow the normal native qualification step before resume.
-Do not reset an uncertain guard to make maintenance proceed.
-
-Attempt histories, artifact hashes/manifests, verification summaries, stop proofs,
-Git candidates, credentials, n8n data, images and quota storage remain. Retained
-Git candidates allow retries to use their original baseline after payload expiry.
-Expired raw bundles/logs cannot be downloaded again. This is manual bulk-storage
-cleanup, not a total disk-usage cap; metadata/Git/n8n history can still grow. No
-background deletion is enabled.
+Restart with `docker compose up -d`, run `manage.py resume` then
+`manage.py resume --apply`, and manually publish workflows. If the restart adopts
+rebuilt images, qualify before resume. Normal automatic cleanup requires none of
+these manual maintenance steps.

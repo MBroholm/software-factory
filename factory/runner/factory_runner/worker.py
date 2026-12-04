@@ -234,6 +234,8 @@ class Runner:
                 def verify_answer(self,a,claim):return ScopedGitHub(github.config,rest).verify_answer(a,claim)
             broker=Broker(self.ledger,config.repository,config.owner_id,rest,authorize=authorizer,write_ready=available,github=Answers(),terminal_ready=terminal_available)
         self.broker=broker
+        from .retention import RetentionNotifier
+        self.retention=RetentionNotifier(self.ledger,self.client,config.deployment_id)
         import fcntl,os,stat
         lock_path=str(config.paths['ledger'])+'.controller.lock'
         fd=os.open(lock_path,os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
@@ -244,14 +246,15 @@ class Runner:
             except BlockingIOError:raise Conflict('factory controller already owns this ledger') from None
             with self.ledger.tx() as connection:connection.execute('UPDATE control SET paused=1 WHERE id=1')
             self.app=create_app(self.ledger,credential_values['orchestrator_bearer'],config.repository,config.owner_id,
-                {policy.policy_hash},self.dispatch.dispatch,available,self.reconciler.reconcile,github=github,broker=self.broker)
+                {policy.policy_hash},self.dispatch.dispatch,available,self.reconciler.reconcile,github=github,broker=self.broker,released=self.retention.wake.set)
         except Exception:
             os.close(fd);self.dispatch.close();raise
         self.controller_fd=fd
 
     def close(self,timeout=10):
         import os
-        drained=self.dispatch.close(timeout=timeout)
+        retention_drained=self.retention.close()
+        drained=self.dispatch.close(timeout=timeout) and retention_drained
         # A live controller retains its exclusive lock until process exit.
         if drained and self.controller_fd is not None:os.close(self.controller_fd);self.controller_fd=None
         if drained and self.deployment_ownership:self.deployment_ownership.close()

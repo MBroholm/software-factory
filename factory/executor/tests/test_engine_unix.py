@@ -36,6 +36,9 @@ class UnixTransportContracts(unittest.TestCase):
                 body=json.loads(self.rfile.read(int(self.headers.get('Content-Length','0'))))
                 self.server.calls.append((self.command,self.path,body))
                 self.send_response(204);self.send_header('Content-Length','0');self.end_headers()
+            def do_DELETE(self):
+                self.server.calls.append((self.command,self.path,None))
+                self.send_response(204);self.send_header('Content-Length','0');self.end_headers()
         class Server(socketserver.UnixStreamServer):
             def handle_error(self,*args):pass
         self.server=Server(str(self.path),Handler);self.server.calls=[];self.path.chmod(0o600)
@@ -50,6 +53,14 @@ class UnixTransportContracts(unittest.TestCase):
         self.assertEqual(self.client.request('GET','/info'),(200,{'ok':True}))
         self.assertEqual(self.client.request('POST','/containers/fixture/start',{}),(204,None))
         self.assertEqual([c[1] for c in self.server.calls],['/version','/v1.57/info','/v1.57/containers/fixture/start'])
+
+    def test_exact_container_delete_is_bodyless_and_cannot_request_force(self):
+        path = '/containers/' + 'a'*64
+        self.assertEqual(self.client.request('DELETE',path),(204,None))
+        self.assertEqual(self.server.calls,[('DELETE','/v1.57'+path,None)])
+        for route,body in ((path+'?force=true',None),(path,{'force':True}),('/containers/name',None)):
+            with self.assertRaises(ValueError):self.client.request('DELETE',route,body)
+        self.assertEqual(len(self.server.calls),1)
 
     def test_response_size_duplicate_keys_and_total_deadline_fail_closed(self):
         small=UnixHTTP(self.path,max_response=64)

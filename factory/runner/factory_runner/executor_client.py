@@ -195,6 +195,21 @@ class ExecutorClient:
             or result.get('bundle_sha256')!=receipt['bundle_sha256']):raise ValueError('artifact not atomically accepted')
         return result
 
+    def release_for_retention(self, id, value):
+        # Read back before every idempotent notification, including after a lost
+        # acknowledgement. This route cannot launch or replace an execution.
+        if str(uuid.UUID(id)) != id or value['execution']['job_id'] != id:
+            raise ValueError('Exact retention job required')
+        path = '/v1/jobs/' + id + '/retention'
+        status = self._call('GET', path, None, self.clock()+2, maximum_timeout=2)
+        if status.get('execution') != value['execution']: raise ValueError('Retention execution changed')
+        if status.get('release') is None:
+            status = self._call('PUT', path, value, self.clock()+2, maximum_timeout=2)
+        if status != {'execution': value['execution'], 'release': value}:
+            raise ValueError('Retention release receipt changed')
+        self.unknown.discard(path)
+        return status
+
     def download_output(self,ref,artifact_id,receipt,*,deadline):
         self._reference(ref,deadline)
         if str(uuid.UUID(artifact_id))!=artifact_id or ref['job_id'] not in self.stopped:

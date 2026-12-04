@@ -208,6 +208,17 @@ def create_app(registry, jobs, bearer, *, ready=None, package=None):
         value=await body(request,("execution","output_artifact_id","bundle_sha256"))
         return await run_in_threadpool(jobs.acknowledge_output,id,value['execution'],value['output_artifact_id'],value['bundle_sha256'])
 
+    @app.get("/v1/jobs/{id}/retention")
+    def retention_status(id):
+        identifier(id)
+        return jobs.retention.status(id)
+
+    @app.put("/v1/jobs/{id}/retention")
+    async def release_for_retention(id, request: Request):
+        identifier(id)
+        value = await body(request, ("execution", "stopped_proof", "stopped_at"))
+        return await run_in_threadpool(jobs.retention.release, id, value['execution'], value['stopped_proof'], value['stopped_at'])
+
     @app.put("/v1/artifacts/{id}")
     async def register_artifact(id, request: Request):
         identifier(id)
