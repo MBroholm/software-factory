@@ -102,3 +102,11 @@ python3 factory/tests/host/test_quota_tools.py
 This checks the host's installed `losetup` without mounting or modifying storage.
 The offline verifier does not provision host storage; quota planning and ownership
 unit tests remain in its mandatory executor suite.
+
+Retention checks live in `factory/runner/tests/test_retention.py`; they use
+synthetic SQLite records and temporary payloads. They verify age filtering,
+released/stopped/returned ownership, question and native-job exclusion, refusal
+of active work or unresolved writes, exact stopped container identity, symlink
+and hardlink rejection, and interrupted/repeated cleanup. Executor storage tests
+also check that expired artifact downloads are explicitly reported as missing.
+No test deletes real deployment storage.
