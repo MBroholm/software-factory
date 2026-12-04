@@ -88,7 +88,7 @@ class UnixHTTP:
     def request(self, method, path, body=None, *, timeout=5):
         if (
             (method not in ("GET", "POST") and not (method == "DELETE" and isinstance(path,str)
-                 and re.fullmatch(r"/networks/[a-f0-9]{64}",path) and body is None))
+                 and re.fullmatch(r"/(?:networks|containers)/[a-f0-9]{64}",path) and body is None))
             or not isinstance(path, str)
             or not path.startswith("/")
             or path.startswith("//")
@@ -591,6 +591,40 @@ class Engine:
             raise Held("protected stopped snapshot adapter unavailable")
         self.storage.snapshot(job)
         return self.registry.get(job["execution"]["job_id"])
+
+    def retire_container(self, job):
+        """Delete an exact stopped container; uncertain deletion is read back only."""
+        id = job['execution']['job_id']; container = job['container_id']
+        self.identity()
+        with self.registry.transaction() as db:
+            row = db.execute("SELECT body FROM events WHERE kind='container_retirement' AND identity=? ORDER BY seq DESC LIMIT 1", (id,)).fetchone()
+        prior = json.loads(row[0]) if row else None
+        if prior and prior['container_id'] != container: raise Held('Retirement container changed')
+        if prior and prior['state'] == 'complete': return True
+        inspection = self.inspect(container)
+        def record(state):
+            with self.registry.transaction() as db:
+                db.execute('INSERT INTO events(kind,identity,body) VALUES(?,?,?)',
+                           ('container_retirement', id, canonical({'container_id': container, 'state': state})))
+        if inspection is None:
+            if not prior: raise Held('Unexpected missing container')
+            record('complete'); return True
+        if (inspection['id'] != container or inspection['execution'] != job['execution']
+                or inspection['running'] or job['state'] != 'stopped'
+                or not job['stopped_proof']['descendants_terminated']):
+            raise Held('Exact stopped container required')
+        state = inspection['raw']['State']; stopped = job['stopped_proof']['inspection']
+        if (state.get('Pid') != 0 or state.get('Status') not in ('exited', 'dead')
+                or state.get('FinishedAt') != stopped['finished_at']
+                or state.get('ExitCode') != stopped['exit_code']
+                or state.get('OOMKilled') != stopped['oom_killed']):
+            raise Held('Container stop differs from retained proof')
+        if prior: raise Held('Uncertain container deletion; no automatic replay')
+        record('delete-intent')
+        status, _ = self._request('DELETE', '/containers/' + container)
+        if status not in (204, 404) or self.inspect(container) is not None:
+            raise Held('Container deletion unconfirmed')
+        record('complete'); return True
 
     def stopped_proof(self, job, inspection):
         if (

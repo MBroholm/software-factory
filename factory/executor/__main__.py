@@ -91,6 +91,7 @@ def main():
     runtime = None
     stop = threading.Event()
     thread = None
+    retention_thread = None
     try:
         runtime = Runtime(config)
         if args.qualify_readiness:
@@ -179,6 +180,15 @@ def main():
 
         thread = threading.Thread(target=reconcile, daemon=True)
         thread.start()
+        def retain():
+            import logging
+            while not stop.is_set():
+                try: runtime.jobs.retention.sweep(limit=4, stop=stop)
+                except Exception as error:
+                    logging.getLogger(__name__).warning('Retention sweep deferred (%s)', type(error).__name__)
+                stop.wait(2)
+        retention_thread = threading.Thread(target=retain, name="factory-retention", daemon=True)
+        retention_thread.start()
         import uvicorn
 
         class Server(uvicorn.Server):
@@ -205,6 +215,8 @@ def main():
         stop.set()
         if thread:
             thread.join(timeout=2)
+        if retention_thread:
+            retention_thread.join(timeout=2)
         if runtime:
             try:
                 if not maintenance:

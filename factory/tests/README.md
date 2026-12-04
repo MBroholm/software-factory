@@ -110,3 +110,9 @@ of active work or unresolved writes, exact stopped container identity, symlink
 and hardlink rejection, and interrupted/repeated cleanup. Executor storage tests
 also check that expired artifact downloads are explicitly reported as missing.
 No test deletes real deployment storage.
+
+Automatic-retention coverage is in runner `test_automatic_retention.py` and executor
+`test_job_retention.py`. Synthetic stores exercise release notification, authenticated
+API receipts, lost acknowledgement readback, prompt container removal, seven-day
+expiry, restart recovery, and refusal of held/live/foreign/uncertain jobs. Engine
+deletes are fake; no test prunes live Docker storage or changes real workflows.

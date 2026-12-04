@@ -51,8 +51,9 @@ That remains evidence of one accepted task, not new-package native qualification
 or unsupervised reliability. The clean-install volume design is validated separately
 in [cleanup evidence](../evidence/factory-cleanup.md).
 
-Owner storage maintenance: `python3 factory/scripts/manage.py cleanup` previews
-old released-job bundles, logs and stopped containers (seven-day default). Apply
-requires stopped control services and an empty paused runner. See
-[retention instructions](../docs/operations.md#retained-job-storage); no automatic
-history deletion is enabled.
+Released jobs clean up automatically: stopped containers promptly, bundles/logs
+after seven days. Active/unresolved work, questions, compact history and Git
+candidates stay protected. `python3 factory/scripts/manage.py cleanup` shows a
+short read-only storage preview; add `--verbose` for details. See
+[retention instructions](../docs/operations.md#automatic-job-cleanup) for adoption
+and optional early manual expiry.

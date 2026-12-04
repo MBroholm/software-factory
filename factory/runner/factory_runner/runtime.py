@@ -62,6 +62,7 @@ def main(args):
             return super().handle_exit(sig,frame)
     try:
         runner.reconciler.reconcile()
+        runner.retention.start()
         Server(uvicorn.Config(runner.app,host='0.0.0.0',port=8787,workers=1,
             access_log=False,log_level='warning',proxy_headers=False,server_header=False,
             timeout_keep_alive=2,timeout_graceful_shutdown=2,limit_concurrency=16)).run()

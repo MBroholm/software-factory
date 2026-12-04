@@ -199,6 +199,13 @@ class Jobs:
         with self.registry.job_lock(id):
             return self._stop(id, ref, reason)
 
+    @property
+    def retention(self):
+        if not hasattr(self, '_retention'):
+            from .job_retention import JobRetention
+            self._retention = JobRetention(self)
+        return self._retention
+
     def acknowledge_output(self,id,ref,artifact_id,bundle_sha256):
         """The trusted runner acknowledges its validated immutable output copy."""
         with self.registry.job_lock(id):

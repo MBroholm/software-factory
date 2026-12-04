@@ -180,11 +180,12 @@ if __name__=='__main__':unittest.main()
 
 
 class RetirementTransport(unittest.TestCase):
-    def test_only_exact_bodyless_network_delete_reaches_socket_identity_check(self):
+    def test_only_exact_bodyless_network_or_container_delete_reaches_socket_identity_check(self):
         import socket
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
         path=Path(tmp.name)/'engine.sock';sock=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
         self.addCleanup(sock.close);sock.bind(str(path));client=UnixHTTP(path);path.unlink()
         with self.assertRaises(EngineFailure):client.request('DELETE','/networks/'+'a'*64)
-        for path,body in [('/containers/'+'a'*64,None),('/networks/name',None),('/networks/'+'a'*64+'?force=true',None),('/networks/'+'a'*64,{'force':True})]:
+        with self.assertRaises(EngineFailure):client.request('DELETE','/containers/'+'a'*64)
+        for path,body in [('/containers/'+'a'*64+'?force=true',None),('/networks/name',None),('/networks/'+'a'*64+'?force=true',None),('/networks/'+'a'*64,{'force':True})]:
             with self.assertRaises(ValueError):client.request('DELETE',path,body)

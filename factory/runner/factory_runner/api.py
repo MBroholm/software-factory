@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from .contracts import MAX_BODY, validate
 from .ledger import Conflict, Missing
 
-def create_app(ledger, bearer, repository, owner_id, models, dispatch=None, ready=None, observe=None, github=None, *, broker=None):
+def create_app(ledger, bearer, repository, owner_id, models, dispatch=None, ready=None, observe=None, github=None, *, broker=None, released=None):
     if len(bearer)<32: raise ValueError('bearer too short')
     app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
     class Boundary:
@@ -169,7 +169,9 @@ def create_app(ledger, bearer, repository, owner_id, models, dispatch=None, read
     @app.post('/v2/attempts/{id}/release')
     async def factory_release(id,request:Request):
         await factory_read(id)
-        return ledger.release(id,await body(request,'release'))
+        result=ledger.release(id,await body(request,'release'))
+        if released:released()
+        return result
     @app.put('/v2/attempts/{id}/answer')
     async def factory_answer(id,request:Request):
         await factory_read(id)

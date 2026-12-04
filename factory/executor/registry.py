@@ -1,6 +1,6 @@
 """Private durable executor ownership. Intent always precedes Engine effects.
 
-Owner maintenance may expire acknowledged payloads, retaining metadata. Unknown ownership
+Released-job retention may expire acknowledged payloads, retaining metadata. Unknown ownership
 survives process restart and blocks a fresh launch of the same job.
 """
 
@@ -593,7 +593,7 @@ class Registry:
         artifact = self.artifact(id, ref)
         with self.transaction() as db:
             if db.execute("SELECT 1 FROM events WHERE kind='artifact_expired' AND identity=?", (id,)).fetchone():
-                raise Missing('artifact payload expired by owner retention')
+                raise Missing('artifact payload expired by retention')
         if artifact["state"] != "accepted":
             raise Held("artifact unavailable")
         if artifact["metadata"]["direction"] == "output":

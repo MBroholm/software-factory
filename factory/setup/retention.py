@@ -30,7 +30,8 @@ def candidate_file(path):
         return None
     if any(p.is_symlink() for p in (path, *path.parents)):
         raise ValueError('Payload symlink refused')
-    s = path.lstat()
+    try: s = path.lstat()
+    except FileNotFoundError: return None
     if not stat.S_ISREG(s.st_mode) or s.st_uid != os.getuid() or s.st_nlink != 1:
         raise ValueError('Owned regular payload required')
     return {'path': str(path), 'bytes': s.st_size, 'device': s.st_dev,
@@ -82,7 +83,7 @@ def plan(root, deployment, days, *, now=None):
             artifacts = []
             registered = []
             files = []
-            for aid, raw in db.execute('SELECT id,body FROM artifacts'):
+            for aid, raw in db.execute("SELECT id,body FROM artifacts WHERE json_extract(body,'$.metadata.execution.job_id')=?", (id,)):
                 a = json.loads(raw)
                 if a['metadata'].get('execution') != ref:
                     continue

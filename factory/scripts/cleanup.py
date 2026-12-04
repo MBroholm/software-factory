@@ -17,6 +17,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--older-than-days', type=int, default=7)
     p.add_argument('--apply', action='store_true')
+    p.add_argument('--verbose', action='store_true', help='Show full job IDs, paths and file identities')
     a = p.parse_args()
     v = json.loads(metadata_path().read_bytes())
     root = private(v['root'])
@@ -33,15 +34,24 @@ def main():
             return False
         if ids != [id]:
             raise ValueError('Ambiguous container identity')
-        c = json.loads(run(['inspect', id]))[0]
+        try:
+            c = json.loads(run(['inspect', id]))[0]
+        except subprocess.CalledProcessError:
+            if not run(['ps', '-aq', '--no-trunc', '--filter', 'id=' + id]).split(): return False
+            raise
         validate_container(job, c)
         return True
     if not a.apply:
         report = plan(root, v['deployment_id'], a.older_than_days)
         for job in report['jobs']:
             job['container_present'] = inspect_container(job)
-        print(json.dumps({'applied': False, **report,
-                          'next': 'For apply: unpublish workflows, finish owned work, pause and stop control services. No data removed.'}))
+        if a.verbose:
+            print(json.dumps({'applied': False, **report}))
+        else:
+            attempts = len({j['attempt_id'] for j in report['jobs']})
+            containers = sum(j['container_present'] for j in report['jobs'])
+            print(f"Preview: {attempts} attempts, {containers} stopped containers, {report['payload_bytes']/1048576:.1f} MiB in bundles/logs (age >= {a.older_than_days} days).")
+            print('Nothing removed. Use --verbose for details.')
         return
     # Coordinate with initialization and the runner controller. Never stop an active
     # deployment as a side effect of asking for cleanup.
