@@ -2,14 +2,15 @@
 
 ## Current deployment documentation
 
-The current Fedora Compose coding MVP is documented in `README.md` (this
-directory), `../docs/architecture.md` and `../docs/real-repository-setup.md`.
-It uses runner-only GitHub custody, executor-only task Engine authority and gateway-only provider requests. The
-owner initializer additionally reads the Engine and copies private inputs during
-startup; no task container receives that authority. The four-workflow operational cycle passed on repository
-`MBroholm/software-factory`, issue #23 / PR #24 (merged and tracked Done).
-This is one accepted product task, not evidence of unsupervised reliability.
-The separate isolated deployment's earlier MVP used manual specification capture.
+The current Fedora Compose coding MVP is documented in `README.md`,
+`../docs/compose-setup.md`, `../docs/operations.md` and `../docs/architecture.md`.
+The current volume-based deployment completed issue #29 / PR #30 through merge
+and Done. Issue #23 / PR #24 is evidence from the retired earlier deployment.
+Runner owns GitHub custody, executor owns task Engine authority, gateway owns
+provider sign-in, and the trusted initializer handles private startup inputs.
+Automatic released-job retention and runtime policy discovery are adopted;
+`../evidence/session-handoff.md` records the latest observed state and limits.
+These accepted tasks are not evidence of unsupervised reliability.
 Factory backup/restore and retired-state migration are removed; normal persistence and completed history remain.
 Keep current instructions separate from historical evidence and preserve the
 owner approval/manual operational import/activation/merge gates below.

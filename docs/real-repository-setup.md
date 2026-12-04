@@ -1,98 +1,61 @@
-# Configure a real repository
+# Repository policy and adoption reference
 
-For fresh installation, follow [the Compose setup guide](compose-setup.md).
-This document is a repository policy/adoption and maintenance reference, not the
-fresh-install command sequence. The previous Fedora deployment described in its
-examples was retired for a clean setup trial on 2026-12-04. Issue #23 / PR #24
-remains historical evidence of a completed task; its instance IDs and review
-records must not be reused for a new deployment.
+For installation, use [Compose setup](compose-setup.md); for daily use and
+updates, use [operations](operations.md). This page describes repository scope
+and review decisions, not a second setup procedure.
 
-## 1. Select and inspect
+## Repository and credentials
 
-Record the GitHub repository URL, local checkout, owner numeric identity, default
-branch and reviewed base revision. Inspect its actual language, tests, dependencies
-and build commands before choosing verification rules. Start with one small task
-whose outcome is independently testable. Do not reuse the demo `bounds.py` policy.
+The versioned workflow source currently targets `MBroholm/software-factory`,
+owner 202449424. Another repository requires reviewed source/configuration changes
+and regenerated workflows; replacing a token or dotenv value alone does not
+retarget the factory. Isolated tests need separate repositories, storage, tables
+and credentials, verified before use.
 
-Refine uses the existing Gemini credential and trusted renderer/source protocol.
-The owner reviews the resulting specification before changing Ready for approval
-to Approved. An arbitrary Approved label without that complete source handoff is
-refused. Manual specification capture remains available in the isolated MVP.
+The runner holds two separate repository-scoped GitHub roles: orchestration
+(Issues/Pull requests read/write, Contents read, Metadata read) and Git transport
+(Contents read/write, Issues read, Metadata read). n8n uses a runner bearer and
+its Gemini refinement credential; ChatGPT sign-in stays in the gateway.
+See [permissions](permissions.md). Never put token values into issues, Git or chat.
 
-## 2. Prepare scoped access privately
+## Verification and policy discovery
 
-Prepare two distinct repository-scoped GitHub roles in the trusted runner:
+Every task runs the repository regression verifier: all offline factory suites
+and any product tests, regardless of changed paths. No task-specific acceptance
+image or protected-file baseline is prepared for each issue. Missing product
+checks are reported explicitly; modified/deleted existing tests or `.github/`
+files are flagged for owner QA. No changes, missing mandatory suites, failures,
+errors or timeouts prevent successful handoff. Passing regression does not prove
+every acceptance criterion. See [the test guide](../factory/tests/README.md).
 
-- Orchestration: Issues read/write, Pull requests read/write, Contents read and
-  required Metadata read.
-- Git transport: Contents read/write and Issues read, with required Metadata read.
+Images, offline prerequisites, limits and allowed skips belong to reviewed runtime
+configuration. Reserve reads the authenticated runner's current policy when it
+freezes a new initial/retry attempt; the hash is not embedded during mapping.
+Existing attempts and continuations keep their pinned policy and baseline.
+Runtime-only updates require qualification/resume, not reimport of unchanged
+workflows. Scope, workflow behavior or saved-reference changes still require
+owner review and the appropriate manual import.
 
-Keep token values out of chat, Git, environment examples and n8n. n8n receives
-only a runner bearer for reserve/collect/track. Existing ChatGPT sign-in belongs
-only to the model gateway. See [permissions](permissions.md) for all components.
-The owner creates or approves scoped access after the repository is selected;
-inspect available access before asking for new credentials.
+## Owner adoption and task lifecycle
 
-## 3. Review the verification policy
+Create n8n credentials/control row, map and manually import the four workflows,
+bind their saved IDs, qualify the exact runtime/boot, then resume and publish in
+the order specified by [setup](compose-setup.md). New settings use persistent
+named volumes and host quota-backed workspaces; old deployments are not migrated.
+Startup never approves a task, imports/publishes workflows or clears a guard.
 
-Choose qualifying source paths, existing-test/automation paths, exact immutable
-agent/verifier images and offline prerequisites. Define independent test argv,
-working directory, output adapter, minimum test count, allowed skips, deadlines
-and resource/output limits. The verifier runs offline; required dependencies must
-be in its reviewed image. Record the reviewed base revision and resulting policy
-hash. Source/test changes that invalidate that policy require renewed review.
+Review the refinement before moving Ready for approval to Approved. An arbitrary
+Approved label without the recorded source handoff is refused. Observe coding,
+independent verification and the exact-SHA PR. The owner reviews/merges; Track
+verifies the associated merge before applying Done. Unrelated labels persist.
 
-## 4. Prepare matching deployment and workflow identities
+Stuck is a terminal reported attempt, not an instruction to keep running. A retry
+needs fresh owner approval and retains its original base commit. If a repair on
+current main must be included, a new refined/approved issue starts from current
+main; do not rewrite old receipts to force a new baseline. For uncertain writes,
+held slots or guards, use [observed-state recovery](operations.md#held-workflows-or-uncertain-submissions).
 
-Create a separate deployment identity and private state/control-table/credential
-mappings for the real destination; do not retarget the old test ledger. Match
-repository, owner, policy, image/workflow hashes, fixed executor launch profiles
-and ownership records. Preserve the dedicated rootless Engine boundary.
-
-Review managed labels: Ideas, Refining, Ready for approval, Approved, Building,
-Waiting for you, Stuck, Your QA and Done. Preserve unrelated labels.
-The workflow operational source currently defaults to MBroholm/software-factory;
-a different repository/owner needs reviewed changes and regeneration, not merely
-a token or dotenv edit. See [mapping](workflow-mapping.md).
-
-Prepare matching inactive workflow artifacts and a source/mapped manifest. The
-owner reviews and manually imports the matching operational revision, verifies
-saved/published identity and mappings, then controls activation. Automated test
-imports do not waive this owner step. Keep automation paused during preparation.
-
-## 5. Qualify, approve and observe one task
-
-Run fresh native qualification for the exact prepared executor package/boot,
-verify an empty unheld slot and no uncertain effects, and record deliberate
-owner resume. Do not copy test qualification to a new deployment.
-The convenience `compose-test.py`, `qualify-test.py` and `recycle-test.py` commands
-are intentionally restricted to the prepared isolated test deployment; they are
-not operational adoption commands for the real repository.
-
-The owner explicitly approves the first task's recorded exact specification.
-Observe reservation, coding, independent verification, exact-SHA PR and review.
-The owner decides whether to merge; tracking verifies merge before Done. Record
-actual outcomes and interventions. Keep broader untested acceptance cases explicit.
-
-Factory backup/restore and retired-server migration are out of scope. Current and
-completed task history, immutable outputs, ownership and restart safety remain.
-
-## Current setup and verification
-
-Use [the numbered Compose setup guide](compose-setup.md) for installation,
-credential/table mapping, binding and owner resume. The previous text-statistics
-acceptance policy and baseline-builder command were removed. New setups use the
-repository regression verifier, running all offline factory tests and any product
-tests for every task. See [the test guide](../factory/tests/README.md).
-
-An absent product test directory is reported explicitly; existing tests or
-`.github/` changes are flagged for owner QA. No changes, failed/erroring required
-checks, missing factory suites or timeouts prevent a successful handoff. Passing
-regression tests does not establish every acceptance criterion.
-
-The volume-based Compose design is a clean-install change; no previous deployment
-is migrated. Once installed, code rebuilds preserve volume settings/history and
-regenerate configuration for built images. Native qualification and explicit owner
-resume remain required for changed packages; workflow import/publishing, initial
-task approval and PR review/merge remain owner actions. The generic regression
-policy does not bake a task-specific protected-file baseline into an image.
+Released stopped jobs clean up automatically under the [retention policy](operations.md#automatic-job-cleanup).
+Compact histories, Git candidates and qualification evidence remain. Backup/restore
+and retired-server migration are removed. A missing or rewound history never
+authorizes repeating previously published work.

@@ -22,7 +22,14 @@ accepted exact package and readiness. Initial acceptance additionally requires a
 protected `--deployment-proof` file. No command grants task approval, imports
 workflows, resets the n8n guard or merges a PR.
 
-Persist runner state, immutable outputs and private shared deployment ownership.
+Persist runner state, private deployment ownership and retained output metadata.
+Released raw bundles/logs have a seven-day retention period; history and Git
+candidates persist. Runner release notifications allow executor-owned cleanup
+without exposing Engine or executor storage to the runner.
+
+`GET /v2/policy` returns authenticated repository/owner/protocol/policy metadata.
+Reserve reads it before freezing a new attempt; the reservation API still rejects
+stale or conflicting policies. Runtime-only updates need no workflow reimport.
 The `ownership_file` holds canonical deployment/nonce UUIDs; sibling history and
 lock files prevent concurrent ownership and stale-history reuse. Completed jobs
 remain recorded after stopped workspace reuse. Only current ledger format is

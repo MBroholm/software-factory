@@ -1,6 +1,13 @@
 # Software Factory evidence index
 
-**Current Fedora Compose cycle:** [advanced foundations](advanced-foundations.md)
+**Current volume-based deployment:** [session handoff](session-handoff.md) records
+issue #29 / [PR #30](https://github.com/MBroholm/software-factory/pull/30), owner
+merge and Done, plus adopted automatic retention and runtime policy discovery.
+The current generic verifier runs all factory regression and available product
+tests; there is no per-task trusted acceptance image. Native qualification is
+separate evidence, not an additional genuine task.
+
+**Earlier, now-retired Fedora Compose cycle:** [advanced foundations](advanced-foundations.md)
 records real repository issue #23 / [PR #24](https://github.com/MBroholm/software-factory/pull/24):
 Gemini refinement, explicit approval, GPT-6.1-Sol low coding, 12 trusted acceptance
 checks plus 10 product tests, exact-SHA PR, owner merge and Done. Failures,
@@ -82,10 +89,10 @@ operator records; their availability is not assumed for review of this index.
 ## Reproduction and boundaries
 
 [Architecture](../docs/architecture.md), [operations](../docs/operations.md),
-[permissions](../docs/permissions.md), [manual coding](../docs/manual-coding.md),
-[review](../docs/review.md), [test guide](../factory/tests/us4-validation.md) and
-[quickstart](../specs/001-basic-a-factory/quickstart.md) identify expected steps, checked revisions,
-permissions and required human actions. Use actual source/imported hashes and environment in each
+[permissions](../docs/permissions.md), [review](../docs/review.md) and the
+[current test guide](../factory/tests/README.md) identify supported operation.
+The [earlier quickstart](../specs/001-basic-a-factory/quickstart.md) is historical;
+the former manual-coding and US4 test-guide files were retired. Use actual source/imported hashes and environment in each
 record. Reuse valid unchanged-source evidence; rerun only missing/change-affected checks.
 
 Raw traces, fixture state, environment files, API keys and backups stay private/ignored. Public

@@ -264,4 +264,9 @@ No backup or retired-state migration work is added.
 
 - [X] T082 Implement the owner-authorized clean Compose design: build all factory images via root Compose; initialize private identity/configuration once in named volumes; preserve n8n settings/keys/data and runner history on rebuild; retain host quota workspaces; remove the superseded host-generated runtime/release/connection setup. No retired-state migration.
 - [X] T083 Validate isolated real cold startup, repeated builds, force recreation, settings/history retention, volume-backed offline mapping, project-bound gateway checks and the unified offline suite. Keep ordinary admission disabled and do not claim new native provider/job qualification.
-- [ ] T084 Owner-reviewed retirement of the current deployment and final clean trial: owner sudo quota prerequisite, n8n credentials/control row/manual import, current-package native qualification/resume and one explicitly approved task. Preserve token/sign-in inputs; no migration/backup function.
+- [X] T084 Owner-reviewed retirement of the current deployment and final clean trial: owner sudo quota prerequisite, n8n credentials/control row/manual import, current-package native qualification/resume and one explicitly approved task. Preserve token/sign-in inputs; no migration/backup function.
+
+T084 completed on 2026-12-04: current volume-based issue #29 / PR #30 reached
+owner merge and Done; rebuilt runtime qualified/resumed with owner-imported Reserve.
+See [session handoff](../../evidence/session-handoff.md). This closes the clean
+trial, not the other unchecked lifecycle/isolation acceptance tasks above.

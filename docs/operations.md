@@ -20,12 +20,24 @@ approves tasks, clears a guard or merges a PR.
 
 ## Rebuild or update
 
-Pause, confirm no attempt/hold is owned, and unpublish workflows for maintenance.
-Then run from the checkout:
+Let owned tasks finish normally. Unpublish all four workflows, wait for running
+n8n executions to finish and confirm the global guard is free. Check that the
+runner slot is empty/unheld before updating; never clear a guard just to proceed.
+Then run from the checkout on the dedicated context:
 
 ```sh
-docker compose up -d --build
+python3 factory/scripts/manage.py inspect
+python3 factory/scripts/manage.py pause
+docker --context factory-isolated compose up -d --build
+python3 factory/scripts/manage.py qualify
+python3 factory/scripts/manage.py resume
+python3 factory/scripts/manage.py resume --apply
 ```
+
+Run apply only after the plan succeeds, then manually publish all four workflows.
+Unpublish even when idle: a schedule can otherwise acquire the guard during the
+rebuild. No `bind`, host provisioning or workflow import is needed for an ordinary
+runtime-only update with unchanged saved n8n references.
 
 Runtime settings are regenerated for the built images while stable identity,
 service keys and histories are retained. The initializer refuses package changes
@@ -41,7 +53,8 @@ reads the current policy from the runner when freezing a new attempt; runtime-on
 rebuilds need no remapping/reimport of unchanged workflows. Workflow behavior or
 credential/table/origin mapping changes still need owner review and manual import.
 
-To adopt policy discovery itself, rebuild/qualify normally, map workflows and
+Only installations predating policy discovery need a one-time adoption import:
+rebuild/qualify normally, map workflows and
 manually replace the existing unpublished Reserve workflow once with
 `factory/local/mapped/operational/reserve.json`. Then resume and publish. This
 one-time import introduces the discovery nodes; later runtime-only rebuilds use
@@ -60,6 +73,14 @@ keep the slot owned until exact stopped evidence is established. Source rebuilds
 and service health are not proof that an external write or task completed.
 
 Owner task approval, scope changes, PR review and merge remain manual decisions.
+
+| Observation | Next step |
+|---|---|
+| Reserve reports admission not ready; runner paused | Unpublish schedules, inspect any retained guard, verify qualification and run the resume plan/apply before publishing. |
+| Stuck with released slot and stopped jobs | Read the issue's latest failure; repair the cause before fresh owner approval. Retries preserve the original baseline; use a new issue when a fix on current main must be included. |
+| Held slot, unknown write or busy guard after an error | Preserve execution/job IDs and reconcile exact effects/stopped proof. Do not retry the execution or clear the guard blindly. |
+| Done label but GitHub issue still open or Flagged | Done tracks the verified merge; it does not automatically close the issue or erase review warnings. |
+
 
 ## Automatic job cleanup
 
@@ -86,11 +107,8 @@ capability retirement precede container removal. Deletion never uses force; a
 lost Engine acknowledgement is read back rather than automatically replayed.
 Unknown cleanup remains deferred with its proof/history intact.
 
-Adopt this runtime update once using the normal rebuild procedure above: finish
-owned work, pause, unpublish workflows, run `docker compose up -d --build`, qualify,
-resume and manually publish. No workflow JSON or credential changes are needed.
-The newly started services also discover previously released jobs. Subsequent
-routine cleanup needs no intervention.
+Retention starts with the updated services and discovers previously released
+jobs. It needs no workflow import, credential change or routine shutdown.
 
 ### Inspect retained storage
 

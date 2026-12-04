@@ -46,10 +46,11 @@ commands are included in the unified test suite. Private inputs, mapped outputs 
 local probe receipts stay under ignored `factory/local/`; they are not Docker build
 inputs. Runtime identity/settings now live in volumes, not a local pointer file.
 
-A previous deployment completed issue #23 / PR #24 through owner merge and Done.
-That remains evidence of one accepted task, not new-package native qualification
-or unsupervised reliability. The clean-install volume design is validated separately
-in [cleanup evidence](../evidence/factory-cleanup.md).
+The current volume-based deployment completed issue #29 / PR #30 through owner
+merge and Done. Automatic retention and runtime policy discovery are adopted and
+qualified; see [the session handoff](../evidence/session-handoff.md). Issue #23 /
+PR #24 belongs to the retired earlier deployment. Successful tasks do not establish
+unsupervised reliability; implementation checks remain in [cleanup evidence](../evidence/factory-cleanup.md).
 
 Released jobs clean up automatically: stopped containers promptly, bundles/logs
 after seven days. Active/unresolved work, questions, compact history and Git

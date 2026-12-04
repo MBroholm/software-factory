@@ -1,8 +1,9 @@
-# Clean Compose trial: proposed retirement scope
+# Completed retirement record — pre-volume Fedora deployment
 
-Review only. No current deployment resources have been stopped or removed.
-No backup or migration is proposed. Approval deletes the existing n8n setup and
-local task history so the final clean installation can use named settings volumes.
+Historical scope approved and executed on 2026-12-04 before the named-volume
+installation. These resources were retired; this is not an outstanding approval
+or a removal plan for the current deployment. Private inventory files referenced
+below were subsequently removed with owner approval. Do not rerun this plan.
 
 ## Exact boundary
 
