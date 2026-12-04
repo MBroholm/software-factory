@@ -5,7 +5,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 MAX_BODY = 256 * 1024
-SCHEMAS = json.loads(Path(__file__).with_name("advanced-contracts.json").read_text())
+SCHEMAS = json.loads(Path(__file__).with_name("execution-contracts.json").read_text())
 
 
 def strict_json(raw):
@@ -61,5 +61,5 @@ def validate(kind, value):
             ):
                 raise ValueError("recovery receipt inspection mismatch")
     except Exception as exc:
-        raise ValueError("invalid advanced " + kind + " contract") from exc
+        raise ValueError("invalid factory " + kind + " contract") from exc
     return value

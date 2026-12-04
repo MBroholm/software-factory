@@ -18,7 +18,7 @@ from .jobs import Jobs
 from .api import create_app
 
 
-def load_config(path):
+def load_config(path, *, resolve_gateway_identity=True):
     value = private_json(path)
     keys = {
         "version",
@@ -42,6 +42,7 @@ def load_config(path):
         "preflight_receipt_root",
         "gateway_audit_root",
         "gateway_image",
+        "gateway_project",
     }
     if (
         not isinstance(value, dict)
@@ -82,6 +83,10 @@ def load_config(path):
             raise ValueError("fixed real preflight evidence path required")
     if ("gateway_audit_root" in value) != ("gateway_image" in value):
         raise ValueError("gateway audit requires its immutable image identity")
+    if 'gateway_project' in value:
+        import re
+        if not isinstance(value['gateway_project'],str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,62}',value['gateway_project']):
+            raise ValueError('Exact Compose gateway project required')
     if "gateway_image" in value:
         import re
 
@@ -120,7 +125,8 @@ def load_config(path):
             raise ValueError("protected source policy identity required")
         if policy["stage"] == "agent" and (policy["command"] or policy["environment"]):
             raise ValueError("agent launch command is fixed")
-    return value
+    from .gateway_identity import resolve_gateway
+    return resolve_gateway(value, observe=resolve_gateway_identity)
 
 
 class Runtime:
@@ -148,6 +154,8 @@ class Runtime:
             marker = private_json(config["session_file"])
             return verify(marker, config["daemon_id"], self.registry.boot_id)
 
+        from .gateway_identity import gateway_labels_match
+
         def gateway(id):
             self.engine.identity()
             status, raw = self.transport.request("GET", "/containers/" + id + "/json")
@@ -159,12 +167,7 @@ class Runtime:
                     "gateway_image" not in config
                     or raw.get("Image") == config["gateway_image"]
                 )
-                and raw.get("Config", {})
-                .get("Labels", {})
-                .get("factory.control-deployment")
-                == config["deployment_id"]
-                and raw.get("Config", {}).get("Labels", {}).get("factory.role")
-                == "model-gateway"
+                and gateway_labels_match(config,raw.get('Config',{}).get('Labels',{}))
             )
 
         self.network = Networks(

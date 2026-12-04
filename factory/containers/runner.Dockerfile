@@ -11,6 +11,6 @@ RUN git --version && node --version && chmod -R a-w /opt/factory
 ENV PYTHONPATH=/opt/factory/app PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /opt/factory/app
 USER 0:0
-HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD ["/usr/local/bin/python", "-m", "factory_runner", "--advanced", "health", "--config", "/run/factory/runner.toml"]
-ENTRYPOINT ["/usr/local/bin/python", "-m", "factory_runner", "--advanced"]
+HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD ["/usr/local/bin/python", "-m", "factory_runner", "health", "--config", "/run/factory/runner.toml"]
+ENTRYPOINT ["/usr/local/bin/python", "-m", "factory_runner"]
 CMD ["serve", "--config", "/run/factory/runner.toml"]

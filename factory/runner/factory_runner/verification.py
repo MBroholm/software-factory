@@ -8,7 +8,7 @@ import re
 import time
 import uuid
 from .config import private
-from .contracts import canonical, digest, strict_json, validate_advanced
+from .contracts import canonical, digest, strict_json, validate_execution
 from .verification_adapters import parse_report
 
 
@@ -140,10 +140,10 @@ class VerificationService:
         self.ledger=ledger;self.executor=executor;self.clock=clock
 
     def _record(self,record):
-        previous=self.ledger.advanced_history('verification',record['verification_id'])
+        previous=self.ledger.evidence_history('verification',record['verification_id'])
         if previous and previous[-1]['body']['verdict'] in ('passed','failed','incomplete','cancelled'):
             raise ValueError('terminal verification is immutable; allocate a new verification ID')
-        self.ledger.append_advanced('verification',record['verification_id'],record)
+        self.ledger.append_evidence('verification',record['verification_id'],record)
 
     def verify(self,candidate,policy,*,deadline,cancelled=lambda:False,agent_checks=(),on_registered=None):
         config=policy.data
@@ -171,10 +171,10 @@ class VerificationService:
                 required={'execution','stopped_proof','argv','cwd','started_at','ended_at','exit_code','signal','timeout',
                           'report','output_hash','log_id','source_before','source_after','image','environment'}
                 _keys(receipt,required)
-                ref=validate_advanced('execution_reference',receipt['execution'])
+                ref=validate_execution('execution_reference',receipt['execution'])
                 if ref['job_id'] in record['execution_job_ids']:raise ValueError('verification job reused')
                 record['execution_job_ids'].append(ref['job_id'])
-                proof=validate_advanced('stopped_proof',receipt['stopped_proof'])
+                proof=validate_execution('stopped_proof',receipt['stopped_proof'])
                 if (ref['stage']!='verification' or ref['attempt_id']!=candidate['attempt_id'] or
                     proof.get('backend')!='docker-v1' or proof.get('execution')!=ref or
                     receipt['argv']!=suite['argv'] or receipt['cwd']!=suite['cwd'] or receipt['image']!=suite['image']):
@@ -216,7 +216,7 @@ class VerificationService:
         return record
 
     def require_publishable(self,record,candidate,policy):
-        history=self.ledger.advanced_history('verification',record['verification_id'])
+        history=self.ledger.evidence_history('verification',record['verification_id'])
         if not history or history[-1]['body']!=record or record['verdict']!='passed':raise ValueError('immutable passing verification required')
         for field in ('attempt_id','candidate_sha','tree_id','content_hash'):
             if record[field]!=candidate[field]:raise ValueError('verified candidate changed')

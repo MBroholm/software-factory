@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[3]
-spec=importlib.util.spec_from_file_location('isolation_batch',ROOT/'factory/tests/advanced/batch-isolation.py')
+spec=importlib.util.spec_from_file_location('isolation_batch',ROOT/'factory/tests/integration/batch-isolation.py')
 batch=importlib.util.module_from_spec(spec);spec.loader.exec_module(batch)
 
 class IsolationBatch(unittest.TestCase):

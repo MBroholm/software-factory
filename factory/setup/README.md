@@ -43,8 +43,8 @@ its JSON output. The five user fields must be:
 
 If blank String cells become null, explicitly save empty strings in those two cells and
 recheck. Keep workflows inactive until the read output has the required types and values.
-See [operations](../../docs/operations.md) for the full provisioning and recovery instructions.
+Return to [fresh setup, step 5](../../docs/compose-setup.md#4-create-n8n-credentials-and-control-table) after creating the table.
+Use [operations](../../docs/operations.md) for later maintenance and recovery.
 
-Copy the resulting table ID to `FACTORY_CONTROL_TABLE_ID` in `factory/local/isolated-fixtures.env` or
-`factory/local/operational.env`, then regenerate the matching local workflow JSON using
+Copy the resulting table ID to `FACTORY_CONTROL_TABLE_ID` in `.env`, then regenerate the local workflow JSON using
 [the mapping guide](../../docs/workflow-mapping.md). Table creation does not activate workflows.

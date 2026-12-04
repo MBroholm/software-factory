@@ -2,7 +2,7 @@
 // Trusted fixed policy evaluator. Input is data, never code or an upstream URL.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 function evaluate(input){
- const files=['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime','tracking-runtime','advanced-publication-runtime'];
+ const files=['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime','tracking-runtime','publication-runtime'];
  let source=files.map(n=>fs.readFileSync(path.join(__dirname,n+'.cjs'),'utf8').split('module.exports =')[0]).join('\n');
  source=source.replace('const OWNER_ID = 202449424;',`const OWNER_ID = ${JSON.stringify(input.owner_id)};`).replace("const REPOSITORY = 'MBroholm/software-factory';",`const REPOSITORY = ${JSON.stringify(input.repository)};`);
  const program=`
@@ -31,12 +31,12 @@ if(a){
  }else if(['add_state','remove_state'].includes(op) && x.to_state==='Building'){
   demand(a.status==='reserved' && eligible(live),'Reserved approved input required');pair('Approved','Building');
  }else if(['add_state','remove_state'].includes(op) && x.to_state==='Done'){
-  demand(live.state==='closed' && a.cancellation && advancedStopped(a),'Cancelled stopped closure required');pair(x.from_state,'Done');
+  demand(live.state==='closed' && a.cancellation && factoryStopped(a),'Cancelled stopped closure required');pair(x.from_state,'Done');
  }else{
-  demand(eligible(live) && advancedStopped(a),'Stopped current advanced publication required');
+  demand(eligible(live) && factoryStopped(a),'Stopped current factory publication required');
   if(['add_state','remove_state'].includes(op))pair(x.from_state,x.to_state);
   const issue=normalized('Building');
-  const plan=advancedCollectionPlan(issue,s.comments,s.pulls,clean);
+  const plan=factoryCollectionPlan(issue,s.comments,s.pulls,clean);
   if(op==='create_pr')demand(plan.action==='create_pr' && sortedJSON(plan.pr_content)===sortedJSON({title:x.title,body:x.body,head:x.head,base:x.base}) && x.sha===a.result.pushed_sha,'Exact verified PR required');
   else if(op==='post_comment'){
    const body=a.result.outcome==='done'?plan.result_body:plan.body;

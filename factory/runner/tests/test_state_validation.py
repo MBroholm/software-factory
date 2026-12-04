@@ -16,15 +16,16 @@ class RetainedState(unittest.TestCase):
     def test_read_only_validation_preserves_current_history(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'ledger.db';ledger=Ledger(path)
-            ledger.append_advanced('lifecycle','fixture',{'retained':True})
+            ledger.append_evidence('lifecycle','fixture',{'retained':True})
             before=path.read_bytes();validate_database(path)
             self.assertEqual(path.read_bytes(),before)
-            self.assertEqual(ledger.advanced_history('lifecycle','fixture')[0]['body'],{'retained':True})
+            self.assertEqual(ledger.evidence_history('lifecycle','fixture')[0]['body'],{'retained':True})
 
     def test_incompatible_state_is_refused_without_rewriting(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'ledger.db';ledger=Ledger(path);p=payload()
             ledger.reserve(attempt_uuid(p),p)
+            with ledger.connect() as c:c.execute("UPDATE attempts SET payload=json_set(payload,'$.contract_version',99)")
             before=path.read_bytes()
             with self.assertRaisesRegex(Conflict,'current-format Docker attempts'):validate_database(path)
             self.assertEqual(path.read_bytes(),before)
@@ -35,7 +36,7 @@ class RetainedState(unittest.TestCase):
 
     def test_removed_commands_are_rejected_before_config_or_state_access(self):
         from factory_runner.__main__ import main
-        for mode in ([],['--advanced']):
+        for mode in ([],['--factory']):
             for command in ('backup','restore'):
                 with self.subTest(mode=mode,command=command),patch('sys.argv',['factory-runner',*mode,command,'--config','/nonexistent']),contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit) as result:
                     main()

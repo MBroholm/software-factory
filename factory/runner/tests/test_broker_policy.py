@@ -85,7 +85,7 @@ class LivePolicy(unittest.TestCase):
         self.assertTrue(report['lease_retired'])
         self.assertEqual(len(self.world.writes), 2)
         self.assertEqual(self.policy._latest('broker_guard', 'refine:21')['kind'], 'retired')
-        self.assertEqual(self.ledger.advanced_history('broker_guard', 'refine:21')[0]['body']['kind'], 'refine')
+        self.assertEqual(self.ledger.evidence_history('broker_guard', 'refine:21')[0]['body']['kind'], 'refine')
         with self.assertRaises(Forbidden):
             self.policy(self.req(guard='refine:21'))
         self.assertEqual(self.policy._latest('broker_guard_lease', 'test/fixture:1')['state'], 'abandoned')
@@ -166,7 +166,7 @@ class LivePolicy(unittest.TestCase):
     def test_reserved_building_write_uses_independent_approval_and_pending_intent(self):
         import subprocess
         from factory_runner.contracts import attempt_uuid
-        data=subprocess.check_output([shutil.which('node'),'-e',"const f=require('./factory/tests/check-attempt-protocol.cjs');console.log('DATA:'+JSON.stringify({issue:f.issue,comment:f.comment,events:f.events,payload:f.input.payload}));"],timeout=10).decode()
+        data=subprocess.check_output([shutil.which('node'),'-e',"const f=require('./factory/tests/task-fixture.cjs');console.log('DATA:'+JSON.stringify({issue:f.issue,comment:f.comment,events:f.events,payload:f.input.payload}));"],timeout=10).decode()
         fixture=json.loads(data.rsplit('DATA:',1)[1]);p=fixture['payload'];p['contract_version']=2
         self.world.issue=fixture['issue'];self.world.comments=[fixture['comment']];self.world.events=fixture['events']
         self.policy=BrokerPolicy(self.ledger,p['repository'],p['owner_author_id'],self.world,script=str(Path('factory/scripts/broker-policy.cjs').resolve()),node=shutil.which('node'))
@@ -182,13 +182,13 @@ class LivePolicy(unittest.TestCase):
 
     def _approved_fixture(self,question=False):
         import subprocess
-        import test_advanced_worker as journeys
+        import test_worker as journeys
         from support import GitHub
         from factory_runner.contracts import attempt_uuid
         from factory_runner.questions import metadata
         from factory_runner.verification import Policy
-        raw=subprocess.check_output([shutil.which('node'),'-e',"const f=require('./factory/tests/check-attempt-protocol.cjs');console.log('DATA:'+JSON.stringify({issue:f.issue,comment:f.comment,events:f.events,payload:f.input.payload}));"],timeout=10).decode()
-        fixture=json.loads(raw.rsplit('DATA:',1)[1]);f=journeys.AdvancedJourney();f.setUp();self.addCleanup(f.doCleanups)
+        raw=subprocess.check_output([shutil.which('node'),'-e',"const f=require('./factory/tests/task-fixture.cjs');console.log('DATA:'+JSON.stringify({issue:f.issue,comment:f.comment,events:f.events,payload:f.input.payload}));"],timeout=10).decode()
+        fixture=json.loads(raw.rsplit('DATA:',1)[1]);f=journeys.FactoryJourney();f.setUp();self.addCleanup(f.doCleanups)
         f.p=fixture['payload'];f.p.update(contract_version=2,base_sha=f.candidates.empty_base());f.id=attempt_uuid(f.p)
         config=f.policy.data;config['repository']=f.p['repository'];f.policy=Policy.from_mapping(config)
         f.github=GitHub(f.p);f.worker.github=f.github;f.worker.policy=f.policy
@@ -211,7 +211,7 @@ class LivePolicy(unittest.TestCase):
         f=self._approved_fixture();a=f.ledger.get(f.id)
 
         def plan():
-            script="const fs=require('fs'),vm=require('vm');const names=['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime','tracking-runtime','advanced-publication-runtime'];const source=names.map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\\n');const input=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(vm.runInNewContext(source+'\\nJSON.stringify(advancedCollectionPlan(s.issue,s.comments,s.pulls,a))',input,{timeout:1000}));"
+            script="const fs=require('fs'),vm=require('vm');const names=['refinement-runtime','reservation-runtime','attempt-protocol','collection-runtime','question-runtime','tracking-runtime','publication-runtime'];const source=names.map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\\n');const input=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(vm.runInNewContext(source+'\\nJSON.stringify(factoryCollectionPlan(s.issue,s.comments,s.pulls,a))',input,{timeout:1000}));"
             value={'s':{'issue':self.world.issue,'comments':self.world.comments,'pulls':self.world.pulls},'a':f.ledger.get(f.id)}
             return json.loads(subprocess.check_output([shutil.which('node'),'-e',script],input=json.dumps(value).encode(),timeout=3))
         def request(op,args,effect=None):
@@ -240,7 +240,7 @@ class LivePolicy(unittest.TestCase):
         from support import ASGIClient
         self.broker.write_ready=lambda:False
         self.broker.terminal_ready=lambda:True
-        client=ASGIClient(create_app(f.ledger,'b'*40,f.p['repository'],7,{'fixture'},advanced=True,ready=lambda:False,broker=self.broker))
+        client=ASGIClient(create_app(f.ledger,'b'*40,f.p['repository'],7,{'fixture'},ready=lambda:False,broker=self.broker))
         headers={'Authorization':'Bearer '+'b'*40}
         self.broker.terminal_ready=lambda:False
         self.assertEqual(client.request('POST','/v2/github/dispatch',json=transition('add_state'),headers=headers).status_code,503)

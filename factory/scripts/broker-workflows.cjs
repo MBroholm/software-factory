@@ -49,9 +49,9 @@ function brokerize(workflow,kind){
   }
   n.parameters=p;n.credentials={httpHeaderAuth:{id:'OWNER_SELECT_RUNNER_BEARER_CREDENTIAL',name:'Factory runner bearer'}};
   n.retryOnFail=false;n.notes=(n.notes??'')+' Typed runner broker request; n8n holds no GitHub token. The runner independently checks source/effect identity; an unknown receipt retains the guard.';
-  if(kind==='track' && ['Add result state','Remove previous state'].includes(n.name))n.notes+=' While task admission is paused, only merged Your QA to Done tracking is permitted, with an empty unheld runner slot, valid deployment ownership, reconciled broker effects and an independently verified released advanced result. Other writes remain paused.';
+  if(kind==='track' && ['Add result state','Remove previous state'].includes(n.name))n.notes+=' While task admission is paused, only merged Your QA to Done tracking is permitted, with an empty unheld runner slot, valid deployment ownership, reconciled broker effects and an independently verified released factory result. Other writes remain paused.';
  }
- workflow.meta??={};workflow.meta.advanced={protocol_version:2,result_version:3,github_access:'runner-broker'};
+ workflow.meta??={};workflow.meta.factory={protocol_version:2,result_version:3,github_access:'runner-broker'};
  workflow.settings??={};workflow.settings.executionOrder='v1';workflow.active=false;
  return workflow;
 }

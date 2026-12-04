@@ -11,6 +11,9 @@ from pathlib import Path
 import subprocess
 
 REPO = Path(__file__).resolve().parents[2]
+import sys
+sys.path.insert(0,str(REPO))
+from factory.setup.deployment import metadata_path
 
 
 def failure_plan(policy, snapshot, attempt):
@@ -18,11 +21,11 @@ def failure_plan(policy, snapshot, attempt):
     import subprocess
     from factory_runner.contracts import canonical, MAX_BODY
     names = ('refinement-runtime', 'reservation-runtime', 'attempt-protocol',
-             'collection-runtime', 'question-runtime', 'tracking-runtime', 'advanced-publication-runtime')
+             'collection-runtime', 'question-runtime', 'tracking-runtime', 'publication-runtime')
     source = '\n'.join((policy.script.parent/(name+'.cjs')).read_text().split('module.exports =')[0] for name in names)
     source = source.replace('const OWNER_ID = 202449424;', 'const OWNER_ID = '+json.dumps(policy.owner_id)+';')
     source = source.replace("const REPOSITORY = 'MBroholm/software-factory';", 'const REPOSITORY = '+json.dumps(policy.repository)+';')
-    program = "const fs=require('fs'),vm=require('vm');const d=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(vm.runInNewContext(d.source+'\\nJSON.stringify(advancedCollectionPlan(s.issue,s.comments,s.pulls,a))',{s:d.snapshot,a:d.attempt},{timeout:1000}));"
+    program = "const fs=require('fs'),vm=require('vm');const d=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(vm.runInNewContext(d.source+'\\nJSON.stringify(factoryCollectionPlan(s.issue,s.comments,s.pulls,a))',{s:d.snapshot,a:d.attempt},{timeout:1000}));"
     raw = canonical({'source': source, 'snapshot': snapshot, 'attempt': attempt}).encode()
     if len(raw) > MAX_BODY:
         raise ValueError('Bounded recovery plan required')
@@ -42,7 +45,7 @@ def recover(ledger, client, policy, broker, metadata, attempt_id, owner_record, 
     import math
     import time
     import uuid
-    from factory_runner.contracts import canonical, digest, validate, validate_advanced
+    from factory_runner.contracts import canonical, digest, validate, validate_execution
     from factory_runner.ledger import Conflict
     from factory_runner.ownership import unresolved_broker
 
@@ -62,16 +65,16 @@ def recover(ledger, client, policy, broker, metadata, attempt_id, owner_record, 
     a = ledger.get(attempt_id)
     slot = ledger.slot()
     require(slot['attempt_id'] == attempt_id and slot['generation'] >= 1 and
-            slot['hold_reason'] == 'advanced execution ownership or stopped proof unknown', 'Exact prelaunch recovery hold required')
+            slot['hold_reason'] == 'factory execution ownership or stopped proof unknown', 'Exact prelaunch recovery hold required')
     require(a['payload'].get('contract_version') == 2 and a['status'] == 'awaiting_stop' and
-            a['phase'] == 'awaiting_stop' and not a['cancellation'] and not a['verification'], 'Failed advanced prelaunch attempt required')
+            a['phase'] == 'awaiting_stop' and not a['cancellation'] and not a['verification'], 'Failed factory prelaunch attempt required')
     r = a['result']
     require(r and r['outcome'] == 'stuck' and not any(r[k] for k in
             ('candidate', 'verification', 'pushed_sha', 'manifest', 'stopped_proof', 'stopped_proofs')) and
             not r['not_dispatched'] and not a['payload'].get('manifest'), 'No candidate, dispatch result, partial work or push permitted')
     require(len(a['executions']) == 1, 'Exactly one unused agent registration required')
     ref = a['executions'][0]
-    validate_advanced('execution_reference', ref)
+    validate_execution('execution_reference', ref)
     require(ref['stage'] == 'agent' and ref['attempt_id'] == attempt_id and ref['generation'] == slot['generation'], 'Exact agent registration required')
     require({e['kind'] for e in a['effects']} == {'building', 'attempt'} and
             all(e['status'] == 'confirmed' for e in a['effects']), 'Only confirmed Building and attempt-marker effects permitted')
@@ -160,11 +163,10 @@ def main():
     p.add_argument('--owner-record', required=True)
     p.add_argument('--apply', action='store_true')
     args = p.parse_args()
-    v = json.loads((REPO/'factory/local/operational/current.json').read_bytes())
+    v = json.loads(metadata_path().read_bytes())
     subprocess.run(['python3',str(REPO/'factory/scripts/compose-operational.py'),'status'], check=True, stdout=subprocess.DEVNULL)
     c = ['docker','--context','factory-isolated','compose','--env-file',v['compose_env'],'-p',v['project']]
-    for name in ('compose.yaml','compose.advanced.yaml','compose.operational.yaml'):
-        c += ['-f',str(REPO/'factory'/name)]
+    c += ['-f',str(REPO/'compose.yml')]
     table = v['control_table_id']
     if not table.isalnum():
         raise ValueError('Exact control table identity required')
@@ -175,17 +177,17 @@ def main():
     payload = json.dumps([meta,args.attempt,args.owner_record,args.apply])
     code = inspect.getsource(failure_plan)+'\n'+inspect.getsource(publish_failure)+'\n'+inspect.getsource(recover)+'\n'+'''
 import json
-from factory_runner.config import AdvancedConfig,advanced_preflight,secret
+from factory_runner.config import Config,preflight,secret
 from factory_runner.ledger import Ledger
 from factory_runner.state_fence import attach
 from factory_runner.executor_client import ExecutorClient
 from factory_runner.github_broker import Broker,GitHubTransport
 from factory_runner.broker_policy import BrokerPolicy
-c=AdvancedConfig.load('/run/factory/runner.toml');l=Ledger(c.paths['ledger']);attach(l,c)
+c=Config.load('/run/factory/runner.toml');l=Ledger(c.paths['ledger']);attach(l,c)
 x=ExecutorClient(c.executor_url,secret(c.credentials['executor_bearer']))
 p=BrokerPolicy(l,c.repository,c.owner_id,GitHubTransport(c.repository,c.credentials['github_orchestrator']))
 def reviewed_package():
-    return advanced_preflight(c,l,x,allow_occupied=True)['ok']
+    return preflight(c,l,x,allow_occupied=True)['ok']
 if not reviewed_package():raise ValueError('Current accepted deployment/package readiness required')
 b=Broker(l,c.repository,c.owner_id,p.transport,authorize=p,write_ready=reviewed_package)
 print(json.dumps(recover(l,x,p,b,*json.loads('''+repr(payload)+'''))))

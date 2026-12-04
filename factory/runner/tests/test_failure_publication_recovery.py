@@ -4,7 +4,7 @@ import runpy
 import unittest
 import uuid
 import test_not_started_recovery as fixture
-import test_advanced_worker as execution_fixture
+import test_worker as execution_fixture
 from factory_runner.ledger import Conflict
 
 MODULE=runpy.run_path('factory/scripts/recover-failure-publication.py')
@@ -19,7 +19,7 @@ class PendingFailure(unittest.TestCase):
         f=fixture.Recovery('test_readonly_and_explicit_recovery_publish_failure_preserving_original_registration')
         f.setUp();self.addCleanup(f.doCleanups);self.f=f
         proof=execution_fixture.Execution.proof(None,f.ref);proof['inspection']['exit_code']=1
-        f.ledger.confirm_advanced_stopped(f.id,[proof])
+        f.ledger.confirm_stopped(f.id,[proof])
         # Fixture now has exact all-job stopped evidence, so no uncertain stop remains.
         with f.ledger.tx() as c:c.execute('UPDATE reservation SET hold_reason=NULL WHERE attempt_id=?',(f.id,))
         self.job={'execution':f.ref,'state':'stopped','stopped_proof':proof,'result':{'output_artifact_id':str(uuid.uuid4())}}

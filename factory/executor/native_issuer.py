@@ -465,6 +465,7 @@ class NativeReceiptIssuer:
         """Only a separate gateway-owned, current-image record can prove exchange."""
         import re
 
+        from .gateway_identity import gateway_labels_match
         root = private_directory(self.config["gateway_audit_root"])
         self.runtime.engine.identity()
         status, container = self.runtime.transport.request(
@@ -475,12 +476,7 @@ class NativeReceiptIssuer:
             or container.get("Id") != self.config["gateway_container_id"]
             or container.get("Image") != self.config["gateway_image"]
             or not container.get("State", {}).get("Running")
-            or container.get("Config", {})
-            .get("Labels", {})
-            .get("factory.control-deployment")
-            != self.registry.deployment_id
-            or container.get("Config", {}).get("Labels", {}).get("factory.role")
-            != "model-gateway"
+            or not gateway_labels_match(self.config,container.get('Config',{}).get('Labels',{}))
         ):
             raise Held("current exact gateway image/identity required")
         path = root / (job["execution"]["job_id"] + "." + kind + ".json")
@@ -607,14 +603,15 @@ class NativeReceiptIssuer:
                 .get("com.docker.compose.project", "")
             )
             gateway_labels=gateway.get('Config',{}).get('Labels',{})
-            operational=(project=='software-factory-operational' and
+            from .gateway_identity import gateway_labels_match
+            operational=(project==self.config.get('gateway_project','software-factory-operational') and
                 gateway_labels.get('factory.target')=='operational' and
                 gateway_labels.get('factory.role')=='model-gateway' and
                 gateway_labels.get('factory.repository')=='MBroholm/software-factory' and
-                gateway_labels.get('factory.control-deployment')==self.config.get('deployment_id'))
+                gateway_labels_match(self.config,gateway_labels))
             if (
                 status != 200
-                or not (project.startswith("factory-advanced-test") or operational)
+                or not (project.startswith("factory-test") or operational)
                 or mode not in gateway.get("NetworkSettings", {}).get("Networks", {})
             ):
                 raise Held("peer network must already be attached to isolated gateway")

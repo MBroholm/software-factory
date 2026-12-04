@@ -11,7 +11,7 @@ import socket
 import stat
 import struct
 from .identity import digest
-from .registry import Held
+from .errors import Held
 
 
 def process_identity(pid, proc_root):

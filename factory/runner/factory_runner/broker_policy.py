@@ -26,7 +26,7 @@ class BrokerPolicy:
         if not binary.is_absolute() or binary.name!='node' or binary.is_symlink():raise ValueError('reviewed absolute Node executable required')
 
     def _latest(self,kind,id):
-        history=self.ledger.advanced_history(kind,id);return history[-1]['body'] if history else None
+        history=self.ledger.evidence_history(kind,id);return history[-1]['body'] if history else None
 
     def _event(self,c,kind,id,body):
         encoded=canonical(body)
@@ -84,7 +84,7 @@ class BrokerPolicy:
     def _attempt(self,request):
         effect=request['effect'];a=self.ledger.get(effect['attempt_id'])
         if (a['payload'].get('contract_version')!=2 or a['payload']['repository']!=self.repository or a['issue_number']!=request['arguments']['issue_number'] or
-            a['payload']['source']['source_digest']!=effect['source_digest']):raise Forbidden('exact advanced attempt/source required')
+            a['payload']['source']['source_digest']!=effect['source_digest']):raise Forbidden('exact factory attempt/source required')
         if a['status']=='released':
             if (a['release_evidence'] or {}).get('generation')!=effect['generation']:raise Forbidden('released generation mismatch')
         else:
@@ -151,7 +151,7 @@ class BrokerPolicy:
                 not effect.get('guard_execution_id','').startswith('track:') or not tracked or
                 tracked['payload'].get('contract_version')!=2 or tracked['status']!='released' or
                 (tracked.get('release_evidence') or {}).get('publication',{}).get('state')!='Your QA'):
-                raise Forbidden('released advanced QA tracking required')
+                raise Forbidden('released factory QA tracking required')
             from .effects import require_verification
             with self.ledger.tx() as c:require_verification(c,tracked,(tracked.get('result') or {}).get('pushed_sha'))
         data={'owner_id':self.owner_id,'repository':self.repository,'request':request,'snapshot':snapshot,'attempt':a,

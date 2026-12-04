@@ -2,7 +2,6 @@
 import hashlib
 import json
 import uuid
-from copy import deepcopy
 from pathlib import Path
 from jsonschema import Draft202012Validator
 
@@ -30,7 +29,7 @@ MANIFEST=obj({'task':obj({'repository':string(200),'issue_number':INT}),'predece
 CONTINUATION=obj({'question':obj({'id':string(40),'text':string(4096),'context':string(4096),'comment_id':INT,'body_sha256':HASH,'created_at':{'type':'string','format':'date-time'}}),
  'answer':obj({'id':INT,'body':string(32768),'text':string(8192),'body_sha256':HASH,'created_at':{'type':'string','format':'date-time'},'updated_at':{'type':'string','format':'date-time'}})})
 CLAIM=obj({'authorization_id':string(160),'predecessor':string(36),'initial_approval_event':INT,'source':SOURCE,'continuation':CONTINUATION})
-RESERVATION=obj({'contract_version':{'const':1},'repository':string(200),'issue_number':INT,
+RESERVATION=obj({'contract_version':{'const':2},'repository':string(200),'issue_number':INT,
  'owner_author_id':INT,'authorization':AUTH,'source':SOURCE,'specification':string(131072),
  'discussion':array(DISCUSSION),'predecessor':NULLABLE(string(36)),'manifest':NULLABLE(MANIFEST),
  'branch':string(100),'base_sha':SHA,'model_config':string(100),'continuation':CONTINUATION,'history':array(CONTINUATION,100)},['contract_version','repository','issue_number','owner_author_id','authorization','source','specification','discussion','predecessor','manifest','branch','base_sha','model_config'])
@@ -38,22 +37,18 @@ START=obj({'generation':INT,'building':obj({'issue_number':INT,'state':{'const':
 CANCELLATION=obj({'reason':string(512),'closure_reference':string(512)})
 # External references are typed/allowlisted per effect rather than arbitrary unbounded objects.
 EXTERNAL=obj({'number':INT,'sha':SHA,'state':{'enum':['Your QA','Waiting for you','Stuck','Done','Building','Ideas']},
- 'issue_number':INT,'comment_id':INT,'unit_name':string(100),'invocation_id':string(100),'boot_id':string(100)},[])
+ 'issue_number':INT,'comment_id':INT},[])
 CONTENT=obj({'body':string(131072),'sha':SHA,'state':{'enum':['Your QA','Waiting for you','Stuck','Done','Building','Ideas']},
  'head':string(100),'base':{'const':'main'},'title':string(200),'marker':string(8192)},[])
 EFFECT=obj({'phase':{'enum':['intent','confirmed','unknown']},'content':CONTENT,'external':NULLABLE(EXTERNAL)})
-STOP=obj({'cgroup_empty':{'const':True},'unit_name':string(100),'boot_id':string(100),'invocation_id':string(100)},['cgroup_empty'])
-RELEASE=obj({'generation':INT,'stopped_proof':STOP,'publication':obj({'state':{'enum':['Your QA','Waiting for you','Stuck','Done','Building','Ideas']},'pr_number':INT},['state'])})
-SCHEMAS={'answer':CLAIM,'reservation':RESERVATION,'start':START,'cancellation':CANCELLATION,'effect':EFFECT,'release':RELEASE}
-RESERVATION_V2=deepcopy(RESERVATION)
-RESERVATION_V2['properties']['contract_version']={'const':2}
-SCHEMAS['reservation_v2']=RESERVATION_V2
+PUBLICATION=obj({'state':{'enum':['Your QA','Waiting for you','Stuck','Done','Building','Ideas']},'pr_number':INT},['state'])
+SCHEMAS={'answer':CLAIM,'reservation':RESERVATION,'start':START,'cancellation':CANCELLATION,'effect':EFFECT}
 
 def validate(kind, value):
     try:
         Draft202012Validator(SCHEMAS[kind],format_checker=Draft202012Validator.FORMAT_CHECKER).validate(value)
         if len(canonical(value).encode()) > MAX_BODY: raise ValueError('context too large')
-        if kind in ('reservation','reservation_v2'):
+        if kind=='reservation':
             a=value['authorization']
             if a['kind']=='initial':
                 if a['id']!=f"initial:{value['issue_number']}:{a['initial_approval_event']}" or a['references']!=[a['initial_approval_event']] or 'approval_event' in a or 'continuation' in value or 'history' in value or value['predecessor'] is not None or value['manifest'] is not None:
@@ -78,13 +73,13 @@ def validate(kind, value):
         raise ValueError('invalid '+kind+' contract') from exc
     return value
 
-# Advanced protocol is deliberately separate from historical v1 validation.
-from .advanced_contracts import validate as validate_advanced, strict_json
-from .advanced_contracts import SCHEMAS as ADVANCED_SCHEMAS
-SCHEMAS['release_v2']=obj({'generation':INT,
-    'stopped_proof':NULLABLE(ADVANCED_SCHEMAS['stopped_proof']),
-    'stopped_proofs':array(ADVANCED_SCHEMAS['stopped_proof'],100),
-    'publication':RELEASE['properties']['publication']})
+# Strict execution evidence is shared with the executor.
+from .execution_contracts import validate as validate_execution, strict_json
+from .execution_contracts import SCHEMAS as EXECUTION_SCHEMAS
+SCHEMAS['release']=obj({'generation':INT,
+    'stopped_proof':NULLABLE(EXECUTION_SCHEMAS['stopped_proof']),
+    'stopped_proofs':array(EXECUTION_SCHEMAS['stopped_proof'],100),
+    'publication':PUBLICATION})
 CONTENT['properties']['label']={'const':'Flagged'}
 EXTERNAL['properties']['label']={'const':'Flagged'}
 _agent=json.loads(Path(__file__).with_name('agent-result.json').read_text())
@@ -102,8 +97,8 @@ _public_verification=obj({'verification_id':{'type':'string','format':'uuid'},'c
 SCHEMAS['result_v2']=obj({**_agent['properties'],
     'id':string(100),'attempt':{'type':'string','format':'uuid'},'protocol_version':{'const':2},'execution_backend':{'const':'docker-v1'},
     'source':SOURCE,'candidate':NULLABLE(obj({'candidate_sha':SHA,'tree_id':SHA,'content_hash':HASH})),
-    'verification':NULLABLE(ADVANCED_SCHEMAS['verification_reference']),'runner_checks':NULLABLE(_public_verification),
+    'verification':NULLABLE(EXECUTION_SCHEMAS['verification_reference']),'runner_checks':NULLABLE(_public_verification),
     'agent_reported_checks':_agent['properties']['checks'],'agent_reported_summary':string(4096),
-    'flagged':{'type':'boolean'},'pushed_sha':NULLABLE(SHA),'stopped_proof':NULLABLE(ADVANCED_SCHEMAS['stopped_proof']),
-    'stopped_proofs':array(ADVANCED_SCHEMAS['stopped_proof'],100),'not_dispatched':{'type':'boolean'},
+    'flagged':{'type':'boolean'},'pushed_sha':NULLABLE(SHA),'stopped_proof':NULLABLE(EXECUTION_SCHEMAS['stopped_proof']),
+    'stopped_proofs':array(EXECUTION_SCHEMAS['stopped_proof'],100),'not_dispatched':{'type':'boolean'},
     'cancelled':{'type':'boolean'},'manifest':NULLABLE(MANIFEST),'check_provenance':string(256)})

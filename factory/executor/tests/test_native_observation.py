@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock,patch,call
 
-spec=importlib.util.spec_from_file_location('native_controller',Path('factory/tests/advanced/fixtures/isolation/executor_driver.py'))
+spec=importlib.util.spec_from_file_location('native_controller',Path('factory/tests/integration/fixtures/isolation/executor_driver.py'))
 controller=importlib.util.module_from_spec(spec);spec.loader.exec_module(controller)
 
 

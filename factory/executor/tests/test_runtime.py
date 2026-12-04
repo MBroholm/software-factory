@@ -132,3 +132,18 @@ class RuntimeContracts(unittest.TestCase):
             self.assertEqual(cli.main(),0)
         issuer.verifier.assert_called_once_with('synthetic-job');runtime.shutdown.assert_not_called();runtime.close.assert_called_once()
         self.assertFalse(json.loads(output.call_args.args[0])['admission_opened'])
+
+    def test_health_does_not_require_gateway_discovery_or_open_admission(self):
+        from factory.executor import __main__ as cli
+        from unittest.mock import Mock
+        audit=self.root/'audit';audit.mkdir(mode=0o700)
+        self.config.update(gateway_container_id='compose:factory-startup-test',
+                           gateway_image='sha256:'+'b'*64,gateway_audit_root=str(audit))
+        self.write(self.path,self.config)
+        response=SimpleNamespace(status=503,read=lambda _:b'{"alive":true,"ready":false}')
+        connection=Mock();connection.getresponse.return_value=response
+        with patch.object(sys,'argv',['executor','--config',str(self.path),'--health-check']), \
+                patch('factory.executor.engine.UnixHTTP',side_effect=AssertionError('liveness must not call Engine')), \
+                patch.object(cli.http.client,'HTTPConnection',return_value=connection):
+            self.assertEqual(cli.main(),0)
+        connection.close.assert_called_once()

@@ -10,7 +10,7 @@ import uuid
 from pathlib import Path
 import tempfile
 from urllib.parse import urlsplit
-from .contracts import canonical, digest, strict_json, validate_advanced, MAX_BODY
+from .contracts import canonical, digest, strict_json, validate_execution, MAX_BODY
 from .task_files import MAX_BYTES, validate_bundle, import_bundle, export_bundle
 
 
@@ -113,7 +113,7 @@ class ExecutorClient:
         return value
 
     def _reference(self,ref,deadline):
-        validate_advanced('execution_reference',ref)
+        validate_execution('execution_reference',ref)
         old=self.registrations.get(ref['job_id'])
         if old and (old['reference']!=ref or old['deadline']!=deadline):raise ValueError('execution identity/deadline changed')
         return '/v1/jobs/'+ref['job_id']
@@ -132,7 +132,7 @@ class ExecutorClient:
             raise ValueError('unknown executor state')
         if value['state']=='stopped':
             proof=value.get('stopped_proof')
-            validate_advanced('stopped_proof',proof)
+            validate_execution('stopped_proof',proof)
             if proof.get('backend')!='docker-v1' or proof.get('execution')!=ref:
                 raise ValueError('executor stopped proof mismatch')
             self.stopped[ref['job_id']]=proof
@@ -292,7 +292,7 @@ class StageExecution:
         data=self.client.download_output(ref,result['output_artifact_id'],result['output_receipt'],deadline=original_deadline)
         validate_bundle(data,result['output_receipt'])
         if ref['job_id'] in getattr(self.client,'retention_pending',{}):
-            self.ledger.append_advanced('execution',ref['job_id'],{'workspace_return_pending':True,'execution':ref})
+            self.ledger.append_evidence('execution',ref['job_id'],{'workspace_return_pending':True,'execution':ref})
         return ref,status,result,data
 
     def run_agent(self,p,attempt,*,deadline,on_registered,cancelled,input_bundle,input_receipt):

@@ -1,37 +1,3 @@
-<!--
-Sync Impact Report (temporary amendment review material; remove before commit)
-Version: 1.1.1 -> 2.0.0
-Bump: MAJOR. Isolated automated workflow imports relax an existing MUST prohibition;
-this is an incompatible governance redefinition, not a patch clarification. Advanced
-foundations also materially expand guidance, but the incompatible change determines the bump.
-Modified principles (titles unchanged):
-- I. Human Approval and Review: isolated testing versus manual operational adoption.
-- III. Incremental Automation: bootstrap distinction and conditional advanced foundations.
-- V. Evidence from Real Runs: tested revision and environment required.
-Unchanged principles: II. Clear Specifications and Traceable Decisions;
-IV. Bounded Permissions and Public Work.
-Modified sections: Assignment Requirements; Planning and Review Gates; Governance.
-Added sections: none (advanced foundations added within Principle III).
-Removed sections: none; instructor-confirmation requirement removed from Governance.
-Preserved: ratification 2026-11-20; owner initial approval and merge authority;
-Basic A -> Basic B -> advanced; real-run evidence; completed tasks and existing evidence.
-Subsequent alignment only (not modified by this command):
-- specs/001-basic-a-factory/spec.md: testing/adoption boundaries and accepted policies.
-- specs/001-basic-a-factory/plan.md: constitution reference, test environment and adoption gates.
-- specs/001-basic-a-factory/tasks.md: pending import/testing gates and obsolete instructor
-  follow-up (including T030); preserve completed task status and historical evidence.
-- specs/001-basic-a-factory/quickstart.md and contracts/: align testing/adoption instructions
-  and approval/resumption language where applicable.
-- docs/permissions.md: scoped isolated-test permissions versus operational owner authority;
-  remove obsolete instructor follow-up.
-- docs/operations.md: automated isolated tests versus manual operational import; remove
-  instructor-confirmation requirement while preserving historical run facts.
-- factory/AGENTS.md: distinguish isolated-test authority from operational adoption.
-Future advanced specifications/plans/tasks must cover both foundations before extensions;
-this amendment authorizes no feature implementation, import, schedule activation, deployment,
-or merge. No dependent artifacts or templates were changed.
-Deferred placeholders: none. No instructor confirmation required.
--->
 # Software Factory Constitution
 
 ## Core Principles
@@ -71,7 +37,7 @@ task executed through the factory MUST be an issue whose labels record its state
 preserve questions and answers, and the linked pull request MUST record the result. Refined
 tasks MUST use a fixed template containing a goal, constraints, and checkable acceptance
 criteria. The coding agent MUST ask before proceeding when an unresolved decision would change
-the result. In Basic A, answers given in the agent session MUST be summarized on the issue when
+the result. Answers given during implementation MUST be summarized on the issue when
 they resolve such a decision, so the repository retains the reasoning.
 
 ### III. Incremental Automation
@@ -81,16 +47,13 @@ coding agent before the factory loop exists. This allowance enables creation of 
 tasks executed through the factory MUST follow its approval and review process. Isolated
 testing and operational adoption MUST follow the distinct boundaries in Principle I.
 
-Basic A MUST be built and validated through real tasks with a manually started coding agent
-before the Basic B runner is added. Basic B MUST accept and build only tasks whose issue author
-is the project owner, one at a time. Approval or assignment to the project owner MUST NOT
-substitute for this authorship check. Questions, failures, and timeouts MUST be visible on the
-issue with enough context for the project owner to answer, retry, or stop the task. Advanced
-MUST follow Basic A and Basic B. This sequence keeps automation grounded in a demonstrated
-review loop.
+The factory MUST accept and build only tasks authored by the project owner, one at
+a time. Approval or assignment MUST NOT substitute for authorship checks.
+Questions, failures and timeouts MUST be visible on the issue with enough context
+for the owner to answer, retry or stop the task. There is one maintained factory
+architecture, not selectable historical generations or host execution modes.
 
-When undertaking advanced, the project MUST establish both foundational parts before optional
-extensions:
+The following foundations MUST be established before optional extensions:
 
 - The runner MUST independently verify that code changed and that tests pass when it runs them.
   Failed verification MUST send the task to `Stuck`. The pull request MUST record actual test
@@ -100,10 +63,9 @@ extensions:
   only the model. The runner MUST be the sole holder of the GitHub token and the sole
   component that pushes branches.
 
-These foundations are conditional on undertaking advanced; they MUST NOT be imposed
-retroactively on Basic A or Basic B. Neo4j memory, MCP tools, AI review, review feedback, and
-metrics are optional extensions. Their implementation details belong in feature specifications
-and plans.
+Neo4j memory, MCP tools, AI review and metrics are optional extensions. Their
+implementation details belong in feature specifications and plans. Retired
+execution paths and compatibility campaigns are not deployment prerequisites.
 
 ### IV. Bounded Permissions and Public Work
 
@@ -138,9 +100,9 @@ Specify or Plan. Deferring these details MUST NOT waive requirements in the brie
 
 ## Planning and Review Gates
 
-Every plan MUST identify the applicable stage, acceptance checks, permission needs, and required
-human actions. Basic B plans MUST link evidence that Basic A was validated. Advanced plans MUST
-identify both foundational parts and establish them before optional extensions. Plans involving
+Every plan MUST identify acceptance checks, permission needs and required human
+actions. Plans MUST establish independent verification and isolated execution
+before optional extensions. Plans involving
 workflow tests MUST identify the isolated test environment, test resources, and credential
 scope; operational adoption MUST retain owner review and manual import of the matching revision.
 Every pull request review MUST check branch isolation, acceptance evidence, secret exclusion,
@@ -156,7 +118,7 @@ pull request checks from explicit task approval and issue linkage required for f
 aligning the gates with the existing interactive bootstrap exception. No other rules change.
 
 Amendment rationale (2026-11-22): The project owner denotes the person retaining approval and
-review authority, while Basic B eligibility depends separately on that person's issue
+review authority, while task eligibility depends separately on that person's issue
 authorship. Interactive setup and bootstrapping are explicitly permitted because the factory
 loop must be built before it can execute tasks. Initial approval and resumption are distinct: a
 question response can continue authorized work, but cannot authorize new or expanded scope.
@@ -165,8 +127,8 @@ Amendment rationale (2026-11-26, v2.0.0): The owner adopts the isolated-testing 
 operational-adoption distinction as accepted project policy based on the owner's interpretation
 of brief version 2. The former blanket manual-import MUST restriction, including bootstrapping,
 is relaxed for isolated testing. This is an incompatible governance redefinition and therefore
-a MAJOR bump, even though manual operational import and human review remain mandatory. Advanced
-foundations add stage-conditional obligations, without changing Basic A or Basic B obligations.
+a MAJOR bump, even though manual operational import and human review remain mandatory. This historical amendment introduced independent verification and isolated
+execution requirements; those now apply to the single maintained factory.
 
 The approval/resumption interpretation in Principle I is accepted project policy: only the
 owner grants initial approval; automation may resume previously approved work after the owner's
@@ -185,4 +147,11 @@ removals, minor for added or materially expanded rules, and patch for clarificat
 amendment MUST update the version and amendment date. Planning and pull request review MUST
 verify compliance with the current constitution.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-20 | **Last Amended**: 2026-11-26
+Amendment rationale (2026-12-03, v3.0.0): The owner explicitly requested one factory
+codebase and removal of retired phases/modes. Remove staged rollout obligations
+and compatibility requirements while preserving approval, isolation, verification,
+current history and manual operational adoption. This removes obsolete governance
+requirements and therefore uses a major version increment. It does not authorize
+operational publishing or deployment of the changed package.
+
+**Version**: 3.0.0 | **Ratified**: 2026-11-20 | **Last Amended**: 2026-12-03

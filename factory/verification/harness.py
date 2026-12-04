@@ -9,7 +9,9 @@ import unittest
 class Result(unittest.TestResult):
     def __init__(self):
         super().__init__();self.events=[]
-    def event(self,test,outcome):self.events.append({'id':test.id(),'outcome':outcome})
+    def event(self,test,outcome):
+        identity=test.id() if callable(getattr(test,'id',None)) else unittest.TestCase.id(test)
+        self.events.append({'id':identity,'outcome':outcome})
     def addSuccess(self,test):super().addSuccess(test);self.event(test,'passed')
     def addFailure(self,test,err):super().addFailure(test,err);self.event(test,'failed')
     def addError(self,test,err):super().addError(test,err);self.event(test,'errored')
@@ -37,6 +39,7 @@ def main():
     sys.path.insert(0,str(Path.cwd()))
     suite=unittest.defaultTestLoader.discover(args.start_directory,pattern=args.pattern)
     result=Result();suite.run(result)
+    for test,trace in result.errors+result.failures:print(trace,file=sys.stderr)
     payload=json.dumps({'version':1,'events':result.events},separators=(',',':')).encode()
     if len(payload)>1024*1024:raise ValueError('report output quota exceeded')
     with report.open('xb') as output:output.write(payload)

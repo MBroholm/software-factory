@@ -62,7 +62,7 @@ class BrokerContracts(unittest.TestCase):
         request=self.write();self.remote.status=201;self.remote.data={'id':10,'body':'fixture refinement','user':{'id':7}}
         original=self.remote.request
         def inspect(method,path,body):
-            history=self.ledger.advanced_history('broker_request',request['request_id'])
+            history=self.ledger.evidence_history('broker_request',request['request_id'])
             self.assertEqual(history[-1]['body']['state'],'intent')
             return original(method,path,body)
         self.remote.request=inspect
@@ -109,10 +109,10 @@ class BrokerContracts(unittest.TestCase):
         with self.assertRaises(ValueError):self.broker.execute(self.request(),role='orchestrator')
 
     def test_only_durable_unchanged_owner_answer_can_resume_and_edits_are_rechecked(self):
-        from test_advanced_worker import AdvancedJourney
+        from test_worker import FactoryJourney
         from factory_runner.questions import question_body,answer_claim
         from support import outcome
-        case=AdvancedJourney();case.setUp();self.addCleanup(case.doCleanups)
+        case=FactoryJourney();case.setUp();self.addCleanup(case.doCleanups)
         case.execution.agent_result={**outcome(),'outcome':'question','question':{'text':'Which format?','context':'Approved format only.'}}
         a=case.run_attempt();body=question_body(a)
         for kind,content,external in [('comment',{'body':body},{'comment_id':80}),('state',{'state':'Waiting for you'},{'state':'Waiting for you','issue_number':1})]:
@@ -145,7 +145,7 @@ class BrokerContracts(unittest.TestCase):
             results=list(pool.map(lambda _:self.broker.execute(request,role='orchestrator'),range(2)))
         self.assertEqual(len(self.remote.calls),1)
         self.assertTrue(all(r['state'] in ('unknown','confirmed') for r in results))
-        intent=self.ledger.advanced_history('broker_intent',request['request_id'])
+        intent=self.ledger.evidence_history('broker_intent',request['request_id'])
         self.assertEqual(len(intent),1);self.assertEqual(intent[0]['body']['request'],request)
 
     def test_malformed_write_receipt_is_explicit_unknown_and_never_replayed(self):

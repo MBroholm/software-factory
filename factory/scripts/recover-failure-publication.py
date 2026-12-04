@@ -11,6 +11,9 @@ import runpy
 import subprocess
 
 REPO=Path(__file__).resolve().parents[2]
+import sys
+sys.path.insert(0,str(REPO))
+from factory.setup.deployment import metadata_path
 _helpers=runpy.run_path(str(Path(__file__).with_name('recover-not-started.py')))
 failure_plan=_helpers['failure_plan']
 publish_failure=_helpers['publish_failure']
@@ -82,10 +85,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--attempt',required=True);p.add_argument('--execution',required=True)
     p.add_argument('--owner-record',required=True);p.add_argument('--apply',action='store_true');a=p.parse_args()
-    v=json.loads((REPO/'factory/local/operational/current.json').read_bytes())
+    v=json.loads(metadata_path().read_bytes())
     subprocess.run(['python3',str(REPO/'factory/scripts/compose-operational.py'),'status'],check=True,stdout=subprocess.DEVNULL)
     c=['docker','--context','factory-isolated','compose','--env-file',v['compose_env'],'-p',v['project']]
-    for name in ('compose.yaml','compose.advanced.yaml','compose.operational.yaml'):c+=['-f',str(REPO/'factory'/name)]
+    c+=['-f',str(REPO/'compose.yml')]
     table=v['control_table_id']
     if not table.isalnum() or not a.execution.isdigit():raise ValueError('Exact table and execution identities required')
     js="const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:d.prepare('SELECT id,active,activeVersionId FROM workflow_entity').all(),rows:d.prepare('SELECT key,busy,execution_id,issue_number FROM data_table_user_"+table+"').all(),writers:d.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all(),failed:d.prepare('SELECT id,status FROM execution_entity WHERE id=?').get("+json.dumps(a.execution)+")}));d.close()"
@@ -94,16 +97,16 @@ def main():
     payload=json.dumps([m,a.attempt,a.execution,a.owner_record,a.apply])
     code=inspect.getsource(failure_plan)+'\n'+inspect.getsource(publish_failure)+'\n'+inspect.getsource(recover)+'\n'+'''
 import json
-from factory_runner.config import AdvancedConfig,advanced_preflight,secret
+from factory_runner.config import Config,preflight,secret
 from factory_runner.ledger import Ledger
 from factory_runner.state_fence import attach
 from factory_runner.executor_client import ExecutorClient
 from factory_runner.github_broker import Broker,GitHubTransport
 from factory_runner.broker_policy import BrokerPolicy
-c=AdvancedConfig.load('/run/factory/runner.toml');l=Ledger(c.paths['ledger']);attach(l,c)
+c=Config.load('/run/factory/runner.toml');l=Ledger(c.paths['ledger']);attach(l,c)
 x=ExecutorClient(c.executor_url,secret(c.credentials['executor_bearer']))
 p=BrokerPolicy(l,c.repository,c.owner_id,GitHubTransport(c.repository,c.credentials['github_orchestrator']))
-def ready():return advanced_preflight(c,l,x,allow_occupied=True)['ok']
+def ready():return preflight(c,l,x,allow_occupied=True)['ok']
 if not ready():raise ValueError('Current accepted deployment and executor package readiness required')
 b=Broker(l,c.repository,c.owner_id,p.transport,authorize=p,write_ready=ready)
 print(json.dumps(recover(l,x,p,b,*json.loads('''+repr(payload)+'''))))

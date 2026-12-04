@@ -6,9 +6,9 @@ from factory.executor.registry import Held
 
 class PeerNetwork(unittest.TestCase):
     def fixture(self):
-        name='factory-advanced-test-mvp_model-egress'
-        self.gateway={'Config':{'Labels':{'com.docker.compose.project':'factory-advanced-test-mvp'}},'NetworkSettings':{'Networks':{name:{}}}}
-        self.network={'Driver':'bridge','Internal':False,'Labels':{'com.docker.compose.project':'factory-advanced-test-mvp','com.docker.compose.network':'model-egress'},'Containers':{'gateway':{},'canary':{}}}
+        name='factory-test-mvp_model-egress'
+        self.gateway={'Config':{'Labels':{'com.docker.compose.project':'factory-test-mvp'}},'NetworkSettings':{'Networks':{name:{}}}}
+        self.network={'Driver':'bridge','Internal':False,'Labels':{'com.docker.compose.project':'factory-test-mvp','com.docker.compose.network':'model-egress'},'Containers':{'gateway':{},'canary':{}}}
         self.peer={'Id':'canary','HostConfig':{'NetworkMode':name},'NetworkSettings':{'Networks':{name:{'IPAddress':'172.22.0.4'}}}}
         issuer=NativeReceiptIssuer.__new__(NativeReceiptIssuer);issuer.config={'gateway_container_id':'gateway'}
         issuer.runtime=SimpleNamespace(transport=SimpleNamespace(request=lambda method,path:(200,self.network if path.startswith('/networks/') else self.gateway)))

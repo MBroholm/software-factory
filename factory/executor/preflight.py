@@ -85,6 +85,7 @@ def package_identity(config):
         "preflight_file",
         "preflight_receipt_root",
         "gateway_audit_root",
+        "gateway_project",
     ):
         if key in config:
             configuration[key] = config[key]

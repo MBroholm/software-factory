@@ -2,7 +2,7 @@
 
 Transport and source/effect authorization are trusted injected components. No
 API is enabled by importing this module; writes default to denied until the
-complete advanced controller supplies its independently checked policy.
+complete factory controller supplies its independently checked policy.
 """
 import json
 from contextlib import contextmanager
@@ -76,7 +76,7 @@ class Broker:
         """Only a merged QA label transition may bypass task admission readiness.
 
         This shape check grants no write authority. The independent policy must
-        still prove a released verified advanced attempt and its merged PR.
+        still prove a released verified factory attempt and its merged PR.
         """
         if not isinstance(request,dict):return False
         args=request.get('arguments');effect=request.get('effect')
@@ -90,7 +90,7 @@ class Broker:
     def plan(self,request,role):
         if role!='orchestrator':raise Forbidden('orchestrator role required')
         exact(request,('contract_version','request_id','operation','repository','arguments','effect'))
-        if type(request['contract_version'])!=int or request['contract_version']!=2:raise ValueError('advanced broker protocol required')
+        if type(request['contract_version'])!=int or request['contract_version']!=2:raise ValueError('factory broker protocol required')
         identity(request['request_id'])
         if len(canonical(request).encode())>MAX_BODY-4096:raise ValueError('broker request ceiling')
         if request['repository']!=self.repository:raise Forbidden('repository not allowed')
@@ -236,7 +236,7 @@ class Broker:
         if not row:raise Missing(id)
         value=json.loads(row[0])
         if value['state']=='confirmed' and value['operation'] in WRITES and hasattr(self.authorize,'confirmed'):
-            intent=self.ledger.advanced_history('broker_intent',id)[0]['body']['request']
+            intent=self.ledger.evidence_history('broker_intent',id)[0]['body']['request']
             self.authorize.confirmed(intent,value)
         return {**value,'state':'unknown'} if value['state']=='intent' else value
 
@@ -252,10 +252,10 @@ class Broker:
             if write:
                 effect_identity={'repository':self.repository,'operation':request['operation'],'effect':request['effect'],
                     'issue_number':request['arguments']['issue_number'],'purpose':request['arguments'].get('purpose')}
-                legacy_key=digest(effect_identity)
+                base_effect_key=digest(effect_identity)
                 transition={k:request['arguments'][k] for k in ('from_state','to_state') if k in request['arguments']}
-                effect_key=digest({**effect_identity,'transition':transition}) if transition else legacy_key
-                if transition and c.execute("SELECT 1 FROM advanced_events WHERE kind='broker_effect' AND identity=? LIMIT 1",(legacy_key,)).fetchone():
+                effect_key=digest({**effect_identity,'transition':transition}) if transition else base_effect_key
+                if transition and c.execute("SELECT 1 FROM advanced_events WHERE kind='broker_effect' AND identity=? LIMIT 1",(base_effect_key,)).fetchone():
                     raise Conflict('historical transition effect requires exact original reconciliation')
                 registered=c.execute("SELECT body FROM advanced_events WHERE kind='broker_effect' AND identity=? LIMIT 1",(effect_key,)).fetchone()
                 if registered:raise Conflict('effect already registered; reconcile original request')
@@ -319,7 +319,7 @@ class GitHubTransport:
         try:
             connection.request(method,'/repos/'+self.repository+'/'+path,body=encoded,headers={
                 'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json',
-                'X-GitHub-Api-Version':'2026-03-10','User-Agent':'factory-runner/advanced'})
+                'X-GitHub-Api-Version':'2026-03-10','User-Agent':'factory-runner/factory'})
             response=connection.getresponse();status=response.status
             if not 200<=status<300:return status,None
             chunks=[];size=0

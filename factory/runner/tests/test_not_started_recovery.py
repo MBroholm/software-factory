@@ -15,7 +15,7 @@ from factory_runner.github_broker import Broker
 from factory_runner.ledger import Ledger, Conflict
 from factory_runner.contracts import attempt_uuid
 from factory_runner.questions import metadata
-from factory_runner.results import advanced_result, stuck
+from factory_runner.results import build_result, stuck
 
 MODULE = runpy.run_path('factory/scripts/recover-not-started.py')
 recover = MODULE['recover']
@@ -43,7 +43,7 @@ class Recovery(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         raw = subprocess.check_output([shutil.which('node'),'-e',
-            "const f=require('./factory/tests/check-attempt-protocol.cjs');console.log('DATA:'+JSON.stringify({issue:f.issue,comment:f.comment,events:f.events,payload:f.input.payload}));"],timeout=10).decode()
+            "const f=require('./factory/tests/task-fixture.cjs');console.log('DATA:'+JSON.stringify({issue:f.issue,comment:f.comment,events:f.events,payload:f.input.payload}));"],timeout=10).decode()
         cls.fixture = json.loads(raw.rsplit('DATA:',1)[1])
 
     def setUp(self):
@@ -54,13 +54,13 @@ class Recovery(unittest.TestCase):
         self.ledger.reserve(self.id,self.p)
         self.ledger.accept(self.id,{'generation':1,'building':{'issue_number':23,'state':'Building',
             'source_digest':self.p['source']['source_digest'],'marker_comment_id':77}})
-        self.ledger.claim_dispatch(self.id);self.ledger.claim_advanced_worker(self.id)
+        self.ledger.claim_dispatch(self.id);self.ledger.claim_worker(self.id)
         self.ref = {'job_id':str(uuid.uuid4()),'deployment_id':str(uuid.uuid4()),'attempt_id':self.id,
                     'generation':1,'stage':'agent','configuration_hash':'b'*64}
         self.ledger.phase(self.id,'agent_running',execution=self.ref)
-        result = advanced_result(stuck('UnknownExecution: create never issued'),self.id,None,None,None,[],False,False,None,source=self.p['source'])
+        result = build_result(stuck('UnknownExecution: create never issued'),self.id,None,None,None,[],False,False,None,source=self.p['source'])
         self.ledger.phase(self.id,'awaiting_stop');self.ledger.finish(self.id,result)
-        self.ledger.hold(self.id,'advanced execution ownership or stopped proof unknown')
+        self.ledger.hold(self.id,'factory execution ownership or stopped proof unknown')
         self.world = World();self.world.issue = {**copy.deepcopy(self.fixture['issue']),'labels':[{'name':'Building'}]}
         a = self.ledger.get(self.id)
         body = '<!-- factory:attempt:v3 '+json.dumps(metadata(a),separators=(',',':'))+' -->\nExisting attempt'
@@ -101,11 +101,11 @@ class Recovery(unittest.TestCase):
         self.assertIsNone(self.ledger.slot()['attempt_id'])
         self.assertEqual([l['name'] for l in self.world.issue['labels']],['Stuck'])
         self.assertEqual(len(self.world.writes),3)
-        history = self.ledger.advanced_history('not_started_recovery',self.id)[0]['body']
+        history = self.ledger.evidence_history('not_started_recovery',self.id)[0]['body']
         self.assertEqual(history['registered_execution'],self.ref)
         self.assertEqual(history['previous_result'],self.before['result'])
         self.assertEqual(history['not_started_proof'],self.client.job['not_started_proof'])
-        self.assertTrue(any(e['body']['executions']==[self.ref] for e in self.ledger.advanced_history('execution',self.id)))
+        self.assertTrue(any(e['body']['executions']==[self.ref] for e in self.ledger.evidence_history('execution',self.id)))
         with self.ledger.connect() as c:
             self.assertEqual(c.execute('SELECT paused FROM control WHERE id=1').fetchone()[0],1)
         with self.assertRaises(Conflict):self.call(True)
@@ -127,7 +127,7 @@ class Recovery(unittest.TestCase):
         self.assertEqual(a['status'],'terminal')
         self.assertEqual(a['result']['outcome'],'stuck')
         self.assertEqual(next(e for e in a['effects'] if e['kind']=='comment')['status'],'pending')
-        self.assertEqual(len(self.ledger.advanced_history('not_started_recovery',self.id)),1)
+        self.assertEqual(len(self.ledger.evidence_history('not_started_recovery',self.id)),1)
         with self.assertRaises(Conflict):self.call(True)
         self.assertEqual(len(self.world.writes),1)
 

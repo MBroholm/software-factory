@@ -14,7 +14,7 @@ class NativeRetirement(unittest.TestCase):
     def setUp(self):
         self.base=fixtures.NativeIssuance('test_exact_native_job_issues_six_facts_but_cannot_complete_missing_agent_probes')
         self.base.setUp();self.addCleanup(self.base.doCleanups)
-        self.main=runpy.run_path(str(Path('factory/tests/advanced/fixtures/isolation/recycle_workspace.py')))['main']
+        self.main=runpy.run_path(str(Path('factory/tests/integration/fixtures/isolation/recycle_workspace.py')))['main']
         self.pool=Mock(side_effect=BeforeQuotaAccess)
         self.globals=patch.dict(self.main.__globals__,{'load_config':lambda path:self.base.config,
             'Registry':lambda *args:self.base.registry,'QuotaPool':self.pool})
