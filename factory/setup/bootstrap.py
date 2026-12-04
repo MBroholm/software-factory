@@ -98,6 +98,9 @@ def pause_for_update(ledger):
 
 def initialize(root=ROOT,code=CODE):
     os.umask(0o077);root.mkdir(mode=0o700,parents=True,exist_ok=True)
+    # Docker creates the named-volume root before initialization; mkdir's mode
+    # only applies to new directories, so enforce privacy on that existing root.
+    root.chmod(0o700)
     lock=os.open(root/'.initialize.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
     try:
         fcntl.flock(lock,fcntl.LOCK_EX)

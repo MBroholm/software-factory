@@ -56,11 +56,3 @@ class QuotaAddition(unittest.TestCase):
                 return json.dumps({'loopdevices':loops})
             with self.assertRaisesRegex(ValueError,'exact original loop-backed'):
                 provision.verify_original_mount({**self.record,'image':'/original/filesystem.img'},run)
-
-    def test_installed_losetup_json_with_unassociated_file(self):
-        import shutil,subprocess
-        binary=shutil.which('losetup')
-        if binary is None:self.skipTest('losetup unavailable')
-        path=self.root/'unassociated.img';path.touch()
-        result=subprocess.check_output([binary,'--list','--json','--output','NAME','--associated',str(path)],stderr=subprocess.PIPE,timeout=5)
-        self.assertEqual(json.loads(result)['loopdevices'],[])

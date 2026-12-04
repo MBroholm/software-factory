@@ -92,3 +92,13 @@ preserved on future `docker compose up -d --build` operations. Exact-package
 native qualification and manual workflow import/publishing remain separate gates.
 The target repository must contain the test suite/source changes before an
 ordinary task can run them; local image builds do not merge source into GitHub.
+
+Host quota-tool compatibility is checked separately from task-container regression:
+
+```bash
+python3 factory/tests/host/test_quota_tools.py
+```
+
+This checks the host's installed `losetup` without mounting or modifying storage.
+The offline verifier does not provision host storage; quota planning and ownership
+unit tests remain in its mandatory executor suite.
