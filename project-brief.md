@@ -48,37 +48,26 @@ Each task is an issue, and its label is its state. This is how a task moves thro
 
 ```mermaid
 flowchart TD
-    I["Ideas<br/>you write a rough task"]
-    R["Refining<br/>the AI rewrites it into a plain task"]
-    RA["Ready for approval<br/>you read the AI's version"]
-    AP["Approved<br/>waits for the factory"]
-    B["Building<br/>the coding agent works on branch issue-N"]
-    W["Waiting for you<br/>you answer in a comment"]
-    S["Stuck<br/>you retry or drop"]
-    D["Done"]
-    QA["Your QA<br/>you check the pull request"]
-    I -->|"n8n picks it up"| R
-    R --> RA
-    RA -->|"you comment"| R
-    RA -->|"you approve"| AP
-    AP -->|"one at a time"| B
-    B -->|"the agent asks"| W
-    W -->|"n8n sees your answer"| AP
-    B -->|"fails or over 30 min"| S
-    S -->|"retry"| AP
-    S -->|"drop"| D
-    B -->|"pull request opened"| QA
-    QA -->|"merge or close"| D
-    QA -->|"send back with a comment"| AP
-    class I human
-    class R ai
-    class RA human
-    class AP n8n
-    class B ai
-    class W human
-    class S human
-    class D n8n
-    class QA human
+  I["Ideas<br/>you write a rough task"] -->|n8n picks it up| R["Refining<br/>the AI rewrites it into a plain task"]
+  R --> RA["Ready for approval<br/>you read the AI's version"]
+  RA -->|you comment| R
+  RA -->|you approve| AP["Approved<br/>waits for the factory"]
+  AP -->|one at a time| B["Building<br/>the coding agent works on branch issue-N"]
+  B -->|the agent asks| W["Waiting for you<br/>you answer in a comment"]
+  W -->|n8n sees your answer| AP
+  B -->|fails or over 30 min| S["Stuck<br/>you retry or drop"]
+  S -->|retry| AP
+  S -->|drop| D["Done"]
+  B -->|pull request opened| QA["Your QA<br/>you check the pull request"]
+  QA -->|merge or close| D
+  QA -->|send back with a comment| AP
+
+  classDef human fill:#FDE7C8,stroke:#D9822B,color:#1a1a1a
+  classDef ai fill:#E9DDFB,stroke:#7E57C2,color:#1a1a1a
+  classDef n8n fill:#FCE1E8,stroke:#EA4B71,color:#1a1a1a
+  class I,RA,W,S,QA human
+  class R,B ai
+  class AP,D n8n
 ```
 
 Orange: you act. Purple: the AI works. Pink: n8n moves the task on.
@@ -135,7 +124,30 @@ The project has two steps: basic and advanced. Basic has two parts, A and B. Bui
 
 What goes where, and when, in basic A:
 
-![Basic A sequence diagram](docs/project-brief/diagrams/basic-a.svg)
+```mermaid
+sequenceDiagram
+  actor You
+  participant GH as GitHub
+  participant N as n8n
+  participant AI as AI step (in n8n)
+  participant AG as Coding agent
+
+  You->>GH: new issue, label Ideas
+  N->>GH: every few minutes: anything in Ideas?
+  N->>GH: label Refining
+  N->>AI: the rough task and your template
+  AI-->>N: a plain task and questions
+  N->>GH: comment, label Ready for approval
+  You->>GH: read it, then comment (back to Refining) or label Approved
+  N->>GH: anything Approved? label Building
+  You->>AG: start the agent by hand with the issue
+  AG-->>You: questions in the session
+  You->>AG: answers
+  AG->>GH: push branch issue-N, open a pull request
+  N->>GH: sees the pull request, label Your QA
+  You->>GH: merge or close
+  N->>GH: sees the merge, label Done
+```
 
 ### Basic B: automated factory
 
@@ -147,7 +159,37 @@ What goes where, and when, in basic A:
 
 What goes where, and when, in basic B. Refining works as in basic A. The new part is the runner:
 
-![Basic B sequence diagram](docs/project-brief/diagrams/basic-b.svg)
+```mermaid
+sequenceDiagram
+  actor You
+  participant GH as GitHub
+  participant N as n8n
+  participant R as Runner
+  participant AG as Coding agent
+
+  You->>GH: new issue, label Ideas
+  N->>GH: the AI step refines it (as in basic A), label Ready for approval
+  You->>GH: label Approved
+  N->>GH: anything Approved? label Building
+  N->>R: HTTP: here is a task
+  R-->>N: OK, started
+  R->>AG: start on branch issue-N with the task
+  AG-->>R: done, question or stuck
+  R->>GH: push branch issue-N
+  N->>R: every minute: any results?
+  R-->>N: the result
+  alt done
+    N->>GH: open a pull request, label Your QA
+    You->>GH: merge or close
+    N->>GH: sees the merge, label Done
+  else question
+    N->>GH: post the question, label Waiting for you
+    You->>GH: answer in a comment
+    N->>GH: sees your answer, label Approved (the agent starts again)
+  else stuck, or over 30 minutes
+    N->>GH: label Stuck
+  end
+```
 
 ### Advanced: safe and extended
 
@@ -169,21 +211,51 @@ Advanced builds on basic B. Do the first two parts, then choose the extensions y
 
 What goes where, and when, in advanced, with all the extensions. The new parts are the memory, the container, the runner’s own checks and the AI review:
 
-![Advanced sequence diagram](docs/project-brief/diagrams/advanced.svg)
+```mermaid
+sequenceDiagram
+  actor You
+  participant GH as GitHub
+  participant N as n8n
+  participant M as Neo4j memory
+  participant R as Runner
+  participant AG as Coding agent (container)
+
+  You->>GH: new issue, label Ideas
+  N->>M: refining: similar earlier tasks?
+  M-->>N: tasks, files and questions
+  N->>GH: the AI step's comment uses the memory, label Ready for approval
+  You->>GH: label Approved
+  N->>GH: label Building
+  N->>R: HTTP: here is the task
+  R->>AG: start in the container, closed network
+  AG->>N: MCP: search_past_tasks
+  N->>M: search
+  M-->>AG: earlier tasks
+  AG-->>R: done
+  R->>R: is there a change? run the tests, check tests/ and .github/
+  R->>GH: push branch issue-N (only the runner has the token)
+  N->>R: any results?
+  R-->>N: result, test result, flags
+  N->>GH: pull request with the real test result (and Flagged), label Your QA
+  N->>GH: AI review of the pull request as a comment
+  You->>GH: merge, or send back with comments (the agent continues on the branch)
+  N->>M: store the finished task
+  N->>N: update the metrics
+```
 
 ## Architecture
 
 The factory has four parts:
 
 ```mermaid
-flowchart TD
-    GH["GitHub<br/>issues, labels,<br/>comments, PRs"]
-    N8N["n8n<br/>orchestrator, AI step"]
-    R["Runner<br/>(you, in basic A)"]
-    AG["Coding agent<br/>Claude Code, Codex, ..."]
-    GH <-->|"reads issues, sets labels, comments"| N8N
-    N8N <-->|"HTTP: task / result"| R
-    R -->|"starts with the specification"| AG
+flowchart LR
+  GH[("GitHub<br/>issues, labels,<br/>comments, PRs")]
+  N8N["n8n<br/>orchestrator, AI step"]
+  R["Runner<br/>(you, in basic A)"]
+  AG["Coding agent<br/>Claude Code, Codex, ..."]
+  GH <-- "reads issues,<br/>sets labels, comments" --> N8N
+  N8N <-- "HTTP: task / result" --> R
+  R -- "starts with<br/>the specification" --> AG
 ```
 
 - **GitHub** (or a similar service) holds everything the factory knows. An issue is a specification, its label is the state, the comments are questions and answers, and the pull request is the result.
