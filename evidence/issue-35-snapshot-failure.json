@@ -42,7 +42,7 @@
       "exact_manifest_preserved": true
     }
   },
-  "deployed": false,
+  "deployed": true,
   "issue_retried_or_reapproved": false,
   "retry_note": "The retained partial candidate is incomplete. Do not blindly retry from it; use an explicitly reviewed recovery from the original base or a fresh issue after deploying the fix.",
   "source_sha256": {
@@ -51,5 +51,34 @@
     "factory/executor/storage.py": "4b4444cacee9f752af39b824346f84385aa9056442ef782cb3a153b8aaa1af31",
     "factory/runner/tests/test_nested_snapshots.py": "d3acc54c2240ac67f0a19437825cb30ea4163b143c577c627b054e8d7cbf9367",
     "factory/tests/integration/fixtures/isolation/nested_snapshot.py": "8a72d5c1f11439d93b051688cdd3aa3b7842b3857d96e5c974ac9a5749700fdf"
+  },
+  "operational_adoption": {
+    "date": "2026-12-07",
+    "source_revision": "b1ea617a178df1605a52523d2e4365cc14a747cf",
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "owner_unpublished_workflows": true,
+    "installed_module_hashes_match": true,
+    "installed_image_nested_snapshot_entries": 5,
+    "installed_image_retained_input_entries": 469,
+    "native_qualification": [
+      "verifier boundaries",
+      "real model edit",
+      "agent network denial"
+    ],
+    "qualification_workspaces_returned": 3,
+    "resume_plan_passed": true,
+    "owner_authorized_resume_passed": true,
+    "final_readback": {
+      "runner_healthy": true,
+      "runner_paused": false,
+      "workflows_unpublished": true,
+      "guard_free": true,
+      "active_executions": 0,
+      "available_empty_quota_slots": 8
+    },
+    "github_main_revision": "b1ea617a178df1605a52523d2e4365cc14a747cf",
+    "workflow_reimport_required": false,
+    "ordinary_issue_retried": false,
+    "history_preserved": true
   }
 }

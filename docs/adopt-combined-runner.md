@@ -6,7 +6,30 @@ Agent/verifier containers, model gateway, run histories and human review remain.
 The combined runner is deployed, qualified and resumed as of 2026-12-07.
 The owner republished all four workflows; subsequent scheduled polls succeeded.
 Records/recovery simplification
-is separate work; no ordinary task has yet run on the combined deployment.
+is separate work. The first ordinary task, issue #35, exposed the nested snapshot
+permission bug described below.
+
+## Snapshot fix after issue #35 — deployed 2026-12-07
+
+Issue #35 reached independent verification, which rejected an incomplete tree;
+no branch or PR was published. The runner's private umask made imported nested
+directories unreadable after ownership handoff, and snapshot traversal silently
+omitted their contents. Commit `b1ea617` normalizes imported directory modes,
+hands off ownership bottom-up and makes snapshot read errors fatal.
+
+The owner unpublished all four workflows before adoption. The installed image
+passed the native reproducer and preserved all 469 task entries from the retained
+issue input exactly. Installed module hashes matched the reviewed source. Native
+qualification passed verifier boundaries, a real model edit and agent network
+denial; all three workspaces were returned. Resume succeeded. Final readback:
+healthy idle runner, free guard, no active n8n executions, eight empty quota slots
+and all four workflows still unpublished. No workflow reimport is required.
+
+Issue #35 remains Stuck with its failed evidence intact. Its partial candidate is
+incomplete; ordinary retry would reuse it and the original baseline. Use a new
+owner-approved issue from current main for the product task. This deployment is
+not evidence of a successful ordinary task. See
+[the incident record](../evidence/issue-35-snapshot-failure.json).
 
 ## Checked
 
