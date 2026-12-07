@@ -1,3 +1,15 @@
+<!-- Sync Impact Report
+Version: 3.0.0 → 3.1.0 (added simplicity and optional planning guidance).
+Modified principles: III. Incremental Automation (interactive simplification permitted).
+Added sections: VI. Explainable Scope and Simple Design.
+Modified sections: Assignment Requirements; Planning and Review Gates; Governance.
+Removed sections: none.
+Deferred work: align factory/AGENTS.md; trace one real task; prepare and implement
+runner/executor consolidation with isolated validation before operational adoption.
+No unresolved placeholders. Historical specs and evidence remain preserved.
+Remove this temporary report before committing the amendment.
+-->
+
 # Software Factory Constitution
 
 ## Core Principles
@@ -42,9 +54,10 @@ they resolve such a decision, so the repository retains the reasoning.
 
 ### III. Incremental Automation
 
-Initial repository setup and factory bootstrapping MAY use interactive development with the
-coding agent before the factory loop exists. This allowance enables creation of the loop itself;
-tasks executed through the factory MUST follow its approval and review process. Isolated
+Repository setup, bootstrapping, explanation and simplification MAY use interactive development
+with the coding agent, including after the factory loop exists. The owner MAY refactor the factory
+directly without routing that maintenance through the factory. Such work MUST NOT be counted as
+a genuine factory run. Tasks executed through the factory MUST follow its approval and review process. Isolated
 testing and operational adoption MUST follow the distinct boundaries in Principle I.
 
 The factory MUST accept and build only tasks authored by the project owner, one at
@@ -84,6 +97,34 @@ secrets. Test evidence MUST identify the tested revision and environment. The fi
 MUST link at least five real task runs to their issues and pull requests and explain where the
 factory worked, stopped, or needed help.
 
+### VI. Explainable Scope and Simple Design
+
+The maintained target MUST be a simplified advanced factory covering Basic B and both advanced
+foundations in Principle III. Optional extensions MUST remain deferred until that target works
+and the owner can explain its task flow, component responsibilities and failure handling.
+
+Each service, persistent store and custom protocol MUST have a documented purpose tied to the
+brief or an observed failure. Trusted runner and executor responsibilities MAY be combined in
+one runner. No separate executor API, distributed ledger, deployment qualification protocol or
+model gateway is required merely because an earlier plan introduced one. A gateway MAY remain
+where it provides the agent's model-only access without exposing provider credentials.
+
+Simplification MUST preserve human approval, one task at a time, issue-specific branches,
+question handling, the 30-minute limit, independent verification, review warnings and isolated
+agent execution. Repository tests MUST run outside credential-bearing trusted processes, in a
+separate container without credentials or external network access. The runner MUST publish the
+candidate it actually verified. The agent MUST NOT receive GitHub credentials or Docker control.
+
+Recovery MAY require owner inspection and an explicit retry instead of automatic reconciliation.
+An uncertain or interrupted run MUST block new admission until its processes are confirmed
+stopped; restarting a service MUST NOT silently replay a push, approval or publication.
+
+SpecKit commands and generated planning artifacts are optional development aids. New work MAY
+use a short checklist of changes, checks and human adoption steps. Historical specifications and
+plans remain design records; their extra mechanisms MUST NOT override this constitution or force
+reimplementation of deliberately removed complexity. Current documentation MUST distinguish the
+implemented architecture from a proposed simplification.
+
 ## Assignment Requirements
 
 `project-brief.md` version 2, dated 2026-11-25, is the source for assignment requirements.
@@ -96,12 +137,14 @@ implementation; evaluation; permissions and safety; and reflection and future wo
 MUST include the report and public repository link through WISEflow.
 
 Exact label transitions, runner API, provider and model choice, and deployment details belong in
-Specify or Plan. Deferring these details MUST NOT waive requirements in the brief.
+current architecture documentation or a short implementation plan; SpecKit is not required. Deferring these details MUST NOT waive requirements in the brief.
 
 ## Planning and Review Gates
 
-Every plan MUST identify acceptance checks, permission needs and required human
-actions. Plans MUST establish independent verification and isolated execution
+Every change plan, including a short checklist, MUST identify acceptance checks, permission
+needs and required human actions. Checks MUST address the changed behavior and material risks;
+unchanged evidence MAY be reused. A simplification MUST identify which responsibilities are
+retained, combined or removed before deleting their implementation. Plans MUST establish independent verification and isolated execution
 before optional extensions. Plans involving
 workflow tests MUST identify the isolated test environment, test resources, and credential
 scope; operational adoption MUST retain owner review and manual import of the matching revision.
@@ -154,4 +197,10 @@ current history and manual operational adoption. This removes obsolete governanc
 requirements and therefore uses a major version increment. It does not authorize
 operational publishing or deployment of the changed package.
 
-**Version**: 3.0.0 | **Ratified**: 2026-11-20 | **Last Amended**: 2026-12-03
+Amendment rationale (2026-12-07, v3.1.0): The owner selected a simplified advanced
+implementation retaining both advanced foundations. Add explainability and proportional design
+rules, make SpecKit optional, and explicitly permit interactive maintenance. Existing human
+review, operational adoption and safety requirements remain. Runner/executor consolidation is
+permitted, not claimed implemented. This adds guidance and uses a minor version increment.
+
+**Version**: 3.1.0 | **Ratified**: 2026-11-20 | **Last Amended**: 2026-12-07
