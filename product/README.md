@@ -1,3 +1,34 @@
-# Product
+# Letter Table
 
-The factory is waiting for product tasks.
+A small Scrabble-style browser prototype for two people sharing one computer.
+No dependencies, word checking, scoring, or placement rules.
+
+## Open and play
+
+Serve this directory with any static HTTP server, for example
+`python3 -m http.server 8000 --directory product` from the repository root,
+then open http://localhost:8000. JavaScript modules require HTTP rather than
+opening the HTML as a local file.
+
+1. Player 1 selects one of seven tiles, then an empty board square.
+2. Place more tiles if desired. **Undo this turn** returns all uncommitted tiles.
+3. **End turn** keeps placed tiles and replenishes the rack. **Pass turn** also
+   switches players without placing tiles.
+4. Pass the computer. Player 2 presses **I'm ready** to reveal their rack.
+
+The 15×15 board starts empty. Both players draw from a shuffled bag of 98 English
+letter tiles (no blanks). Tiles cannot overwrite occupied squares. When the bag
+is empty, play can continue with remaining tiles or players can pass. There is
+no automatic winner or game-over rule. Refresh starts over; nothing is saved.
+
+## Code and checks
+
+`game.mjs` holds the board, racks, bag, and turn actions. `app.mjs` connects these
+to native buttons: selecting a rack tile and a board square calls `placeTile`;
+ending the turn calls `endTurn` and hides the next rack until the handoff is done.
+`style.css` provides the layout; narrow screens can scroll the board horizontally.
+
+Run the logic checks with `node --test product/game.test.mjs`.
+For browser review, check two consecutive turns, hidden racks during handoff,
+keyboard selection, undo, and horizontal board scrolling on a narrow screen.
+Owner review is required before merge; no deployment or service changes are needed.
