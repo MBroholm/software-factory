@@ -39,7 +39,12 @@ class ScopedFixtureGit(ScopedGitTransport):
 def main():
     config=Config.load('/run/factory/runner.toml')
     if config.repository!=REPO or config.owner_id!=OWNER or config.target_kind!='isolated-test':raise ValueError('fixed owner test target required')
-    runner=Runner(config,transport=ScopedFixtureGit(config),ready=lambda:True)
+    from factory_runner.execution import LocalExecution
+    from factory.executor.runtime import Runtime,load_config
+    runtime=Runtime(load_config(config.execution_config),admission=lambda:not Path('/run/factory/recover-existing').exists())
+    client=LocalExecution(runtime)
+    runtime.supervise()
+    runner=Runner(config,transport=ScopedFixtureGit(config),ready=lambda:True,client=client)
     # An injected Git transport normally denotes an entirely fake graph. This
     # fixture supplies a real scoped transport plus independently built broker.
     from factory_runner.github_broker import Broker,GitHubTransport
@@ -128,7 +133,7 @@ def main():
         Path('/evidence/result.json').write_text(json.dumps(evidence,indent=2))
     finally:
         from factory_runner.lifecycle import pause
-        pause(ledger);runner.close(timeout=0)
+        pause(ledger);runtime.shutdown();runner.close(timeout=0)
 
 
 if __name__=='__main__':main()

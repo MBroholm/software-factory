@@ -101,11 +101,11 @@ def main():
     code=inspect.getsource(archive)+'\n'+'''
 import json
 from factory.executor.runtime import Runtime,load_config
-r=Runtime(load_config('/run/factory/executor.json'))
+r=Runtime(load_config('/run/factory-execution/executor.json'))
 try:print(json.dumps(archive(r,*json.loads('''+repr(payload)+'''))))
 finally:r.close()
 '''
-    r=subprocess.run(c+['exec','-T','executor','python','-c',code],capture_output=True,text=True,timeout=45)
+    r=subprocess.run(c+['exec','-T','runner','python','-c',code],capture_output=True,text=True,timeout=45)
     if r.returncode:raise SystemExit((r.stderr.strip().splitlines() or ['Archival refused'])[-1][:512])
     print(r.stdout.strip())
 

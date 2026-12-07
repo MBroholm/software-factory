@@ -57,7 +57,7 @@ def main():
     if context['Endpoints']['docker']['Host']!='unix://'+socket or 'name=rootless' not in info['SecurityOptions']:raise ValueError('designated rootless endpoint required')
     if call(['ps','-aq','--filter','label=factory.deployment='+DEPLOYMENT]).strip():raise ValueError('retained job requires recovery first')
     images={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['RepoDigests'][0]
-        for role in ('runner','executor','gateway','agent','verifier')}
+        for role in ('runner','gateway','agent','verifier')}
     if args.retry:
         root=args.retry.absolute()
         if root.parent!=ROOT/'factory/local/factory-test' or not root.name.startswith('approved-task-') or root.is_symlink():raise ValueError('exact retained fixture required')
@@ -80,7 +80,6 @@ def main():
             text=re.sub(r'^'+name+r' = .*$',name+' = '+json.dumps(value),text,flags=re.MULTILINE)
         write(config_path,text)
         model={'model':'gpt-6.1-sol','reasoning_effort':'low','auth_mode':'chatgpt'}
-        bearer=json.loads((root/'executor-private/bearer.json').read_text())['bearer']
         marker=capture(socket,info['ID'])
         old=json.loads((root/'executor-private/session.json').read_text())
         if marker!=old:raise ValueError('retained daemon session changed; explicit recovery required')
@@ -106,17 +105,15 @@ def main():
                 'cwd':'.','image':images['verifier'],'adapter':'unittest-json','minimum_tests':5,'allowed_skipped_tests':[],
                 'timeout':60,'environment':{},'offline_prerequisites':[]}]})
         write(root/'runner-private/policy.json',policy.data)
-        credentials={name:'/run/factory/'+name for name in ('orchestrator_bearer','executor_bearer','github_orchestrator','github_git')}
-        bearer='fixture-executor-'+uuid.uuid4().hex
-        write(root/'runner-private/executor_bearer',bearer);write(root/'runner-private/orchestrator_bearer','fixture-orchestrator-'+uuid.uuid4().hex)
+        credentials={name:'/run/factory/'+name for name in ('orchestrator_bearer','github_orchestrator','github_git')}
+        write(root/'runner-private/orchestrator_bearer','fixture-orchestrator-'+uuid.uuid4().hex)
         for name in ('github_orchestrator','github_git'):write(root/'runner-private'/name,'') # Read-only secret mounts overlay placeholders.
         import hashlib
         runner={'version':1,'deployment_id':DEPLOYMENT,'repository':REPO,'owner_id':OWNER,'target_kind':'isolated-test','target_identity':REPO,
             'runner_image':images['runner'],'policy_hash':policy.policy_hash,'workflow_hashes':{name:hashlib.sha256((ROOT/'factory/workflows'/(name+'.json')).read_bytes()).hexdigest()
-                for name in ('refine','reserve','collect','track')},'paths':paths,'credentials':credentials,'executor_url':'http://executor:8788','coding_model':model}
+                for name in ('refine','reserve','collect','track')},'paths':paths,'credentials':credentials,'execution_config':'/run/factory-execution/executor.json','coding_model':model}
         write(root/'runner-private/runner.toml',toml(runner))
         marker=capture(socket,info['ID']);write(root/'executor-private/session.json',marker)
-        write(root/'executor-private/bearer.json',{'bearer':bearer})
     from factory.gateway.config import Credentials
     auth=Path.home()/'.codex/auth.json';Credentials.load(auth)
     (root/'gateway-private/auth.json').write_bytes(auth.read_bytes());(root/'gateway-private/auth.json').chmod(0o600)
@@ -129,27 +126,16 @@ def main():
         gateway=call(['run','-d','--pull','never','--network','bridge',*limits,*label,'--label','factory.role=model-gateway',
             '-v',str(root/'gateway-private')+':/run/factory:ro,Z','-v',str(root/'capabilities')+':/var/lib/factory-capabilities:ro,z',images['gateway']]).decode().strip();containers.append(gateway)
         config={'version':1,'deployment_id':DEPLOYMENT,'daemon_id':info['ID'],'daemon_session':marker['daemon_session'],
-            'session_file':'/run/factory/session.json','engine_socket':'/run/engine.sock','state_root':'/state','storage_root':str(storage),
-            'capability_root':'/var/lib/factory-capabilities','bearer_file':'/run/factory/bearer.json','gateway_container_id':gateway,
+            'session_file':'/run/factory-execution/session.json','engine_socket':'/run/engine.sock','state_root':'/state','storage_root':str(storage),
+            'capability_root':'/var/lib/factory-capabilities','gateway_container_id':gateway,
             'gateway_port':8080,'admission_enabled':True,**execution_package(policy,model)}
         write(root/'executor-private/executor.json',config)
-        service=ROOT/'factory/tests/integration/fixtures/lifecycle/executor_service.py'
-        argv=['run','-d','--pull','never','--network',network,'--network-alias','executor',*limits,'--cap-add','CHOWN','--cgroupns','host',
-            '--security-opt','label=disable',*label,'--label','factory.role=approved-fixture-executor','--entrypoint','/usr/local/bin/python']
-        for source,target,mode in ((root/'executor-private','/run/factory','ro'),(root/'executor-state','/state','rw'),(storage,str(storage),'rw'),
-                (root/'capabilities','/var/lib/factory-capabilities','rw'),(socket,'/run/engine.sock','rw'),('/proc','/host/proc','ro'),
-                ('/sys/fs/cgroup','/host/cgroup','ro'),(service,'/probe/service.py','ro')):argv+=['-v',str(source)+':'+target+':'+mode]
-        executor=call([*argv,images['executor'],'/probe/service.py']).decode().strip();containers.append(executor)
-        until=time.monotonic()+15
-        while True:
-            good=all(subprocess.run([*DOCKER,'exec',id,'python','-m','factory.'+role,'--health-check'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=4).returncode==0
-                for id,role in ((gateway,'gateway'),(executor,'executor')))
-            if good:break
-            if time.monotonic()>until:raise ValueError('private fixture services not healthy')
-            time.sleep(.2)
         script=ROOT/'factory/tests/integration/fixtures/lifecycle/approved_task.py'
-        argv=['create','--network',network,*limits,*label,'--label','factory.role=approved-fixture-controller','--entrypoint','/usr/local/bin/python']
+        argv=['create','--network',network,*limits,'--cap-add','CHOWN','--cgroupns','host','--security-opt','label=disable',*label,'--label','factory.role=approved-fixture-controller','--entrypoint','/usr/local/bin/python']
         for source,target,mode in ((root/'runner-private','/run/factory','ro,Z'),(root/'runner-state','/var/lib/factory-runner','rw,Z'),
+                (root/'executor-private','/run/factory-execution','ro'),(root/'executor-state','/state','rw'),
+                (storage,str(storage),'rw'),(root/'capabilities','/var/lib/factory-capabilities','rw'),
+                (socket,'/run/engine.sock','rw'),('/proc','/host/proc','ro'),('/sys/fs/cgroup','/host/cgroup','ro'),
                 (root/'evidence','/evidence','rw,Z'),(script,'/probe/task.py','ro,Z'),(roles/'orchestrator.token','/run/factory/github_orchestrator','ro,z'),
                 (roles/'git.token','/run/factory/github_git','ro,z')):argv+=['-v',str(source)+':'+target+':'+mode]
         controller=call([*argv,images['runner'],'/probe/task.py']).decode().strip();containers.append(controller)
@@ -159,7 +145,7 @@ def main():
             logs=subprocess.run([*DOCKER,'logs',controller],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=10)
             write(root/'controller-failure.txt',logs.stdout.decode(errors='replace'));raise ValueError('approved fixture held; inspect '+str(root.relative_to(ROOT)))
         evidence=json.loads((root/'evidence/result.json').read_text());write(root/'evidence.json',{'images':images,'result':evidence,
-            'fixture_delta':'private one-issue controller/executor admission; no public runner API or n8n; real owner approval required'})
+            'fixture_delta':'private one-issue combined runner admission; no public runner API or n8n; real owner approval required'})
         print(json.dumps({'fixture':'owner-approved-isolated-task','outcome':evidence['outcome'],'pr_url':evidence['pr_url'],
             'private_receipts':str(root.relative_to(ROOT))}))
     finally:

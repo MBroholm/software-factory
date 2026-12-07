@@ -42,7 +42,7 @@ def main():
     for name in ('../compose.yml','../compose.test.yml'):
         compose+=['-f',str(REPO/'factory'/name)]
     model=json.loads(run([*compose,'config','--format','json'],capture=True).stdout)
-    for name in ('runner','executor','model-gateway','n8n'):
+    for name in ('runner','model-gateway','n8n'):
         labels=model['services'][name]['labels']
         if labels.get('factory.target')!='isolated-test' or labels.get('factory.project')!=args.project:
             parser.error('Compose service test identity mismatch')
@@ -62,28 +62,28 @@ def main():
         if ids:pause()
         # Retain service identities and networks: executor/gateway bindings are
         # immutable deployment inputs, so routine stop must not recreate them.
-        run([*compose,'stop','--timeout','30','runner','executor','model-gateway'])
+        run([*compose,'stop','--timeout','30','runner','model-gateway'])
         print('Stack stopped; containers, networks and persistent data retained. Dynamic jobs remain executor-managed.')
     elif args.action=='resume':
         value=json.loads(run([*cli,'inspect','--config','/run/factory/runner.toml'],capture=True).stdout)
         if not value['paused'] or value['slot']['attempt_id'] or value['slot']['hold_reason']:
             parser.error('resume requires a paused empty unheld runner slot')
-        source=next(v['source'] for v in model['services']['executor']['volumes'] if v['target']=='/run/factory')
+        source=next(v['source'] for v in model['services']['runner']['volumes'] if v['target']=='/run/factory-execution')
         path=Path(source)/'executor.json'
         if any(p.is_symlink() for p in (path,*path.parents)) or path.stat().st_mode&0o077:
             parser.error('private real executor configuration required')
         config=json.loads(path.read_bytes());config['admission_enabled']=True
         path.write_text(json.dumps(config,sort_keys=True));path.chmod(0o600)
         try:
-            run([*compose,'restart','--timeout','30','executor'])
-            run([*compose,'up','-d','--no-deps','--wait','--wait-timeout','60','executor'])
+            run([*compose,'restart','--timeout','40','runner'])
+            run([*compose,'up','-d','--no-deps','--wait','--wait-timeout','60','runner'])
             result=json.loads(run([*cli,'resume','--config','/run/factory/runner.toml',
                 '--owner-record',args.owner_record],capture=True).stdout)
             if result.get('paused') is not False:raise RuntimeError('resume was not confirmed')
         except Exception:
             config['admission_enabled']=False;path.write_text(json.dumps(config,sort_keys=True));path.chmod(0o600)
             pause()
-            run([*compose,'restart','--timeout','30','executor'])
+            run([*compose,'restart','--timeout','40','runner'])
             raise
         print('Reviewed deployment resumed. Task approval and deliberate workflow activation remain separate owner actions.')
     elif args.action=='pause':

@@ -19,7 +19,7 @@ class RuntimeContracts(unittest.TestCase):
         self.deployment=str(uuid.uuid4());self.state=self.root/'state';storage=self.root/'storage';storage.mkdir(mode=0o700)
         self.config={'version':1,'deployment_id':self.deployment,'daemon_id':'fixture-daemon','daemon_session':'fixture-session',
             'session_file':str(self.root/'session.json'),'engine_socket':str(self.root/'socket'),'state_root':str(self.state),
-            'storage_root':str(storage),'capability_root':str(self.root/'caps'),'bearer_file':str(self.root/'bearer.json'),
+            'storage_root':str(storage),'capability_root':str(self.root/'caps'),
             'gateway_container_id':'a'*64,'gateway_port':8080,'admission_enabled':True,
             'profiles':{'verify':{'image':'example.invalid/verifier@sha256:'+'b'*64,'stage':'verification','policy_id':'reviewed',
                 'cpu':1,'memory_mb':128,'pids':32,'scratch_bytes':1048576,'output_bytes':1048576,'task_bytes':1048576}},
@@ -37,9 +37,7 @@ class RuntimeContracts(unittest.TestCase):
     def test_configuration_alone_cannot_open_admission_but_recovery_health_exists(self):
         with patch('factory.executor.runtime.UnixHTTP'),patch('factory.executor.runtime.CgroupProbe'):
             runtime=Runtime(load_config(self.path));self.addCleanup(runtime.close)
-        endpoint=next(route.endpoint for route in runtime.app.routes if route.path=='/v1/health')
-        response=endpoint();body=json.loads(response.body)
-        self.assertEqual(response.status_code,503);self.assertTrue(body['alive']);self.assertFalse(body['ready'])
+        self.assertFalse(runtime.ready())
     def test_service_configuration_does_not_include_provider_or_github_credentials(self):
         for secret_key in ('provider_auth','github_token','github_auth_path'):
             self.write(self.path,{**self.config,secret_key:'rejected'})
@@ -50,23 +48,19 @@ class RuntimeContracts(unittest.TestCase):
         self.write(self.path,self.config)
         with patch('factory.executor.runtime.UnixHTTP'),patch('factory.executor.runtime.CgroupProbe'):
             runtime=Runtime(load_config(self.path));self.addCleanup(runtime.close)
-        endpoint=next(route.endpoint for route in runtime.app.routes if route.path=='/v1/health')
-        response=endpoint();body=json.loads(response.body)
-        self.assertEqual(response.status_code,503)
-        self.assertTrue(body['alive']);self.assertFalse(body['ready'])
+        self.assertFalse(runtime.ready())
 
     def test_readiness_package_requires_admission_and_excludes_private_paths(self):
         from factory.executor.registry import Held
         with patch('factory.executor.runtime.UnixHTTP'),patch('factory.executor.runtime.CgroupProbe'):
             runtime=Runtime(load_config(self.path),admission=lambda:True);self.addCleanup(runtime.close)
-        endpoint=next(route.endpoint for route in runtime.app.routes if route.path=='/v1/readiness')
-        response=endpoint()
+        response=runtime.readiness()
         self.assertEqual(response['deployment_id'],self.deployment)
         self.assertEqual(response['package']['profiles'],self.config['profiles'])
         self.assertNotIn(str(self.root),json.dumps(response))
         self.config['admission_enabled']=False
         runtime.config['admission_enabled']=False
-        with self.assertRaises(Held):endpoint()
+        with self.assertRaises(Held):runtime.readiness()
 
     def test_shutdown_records_intent_and_keeps_admission_closed(self):
         from types import SimpleNamespace
@@ -133,17 +127,30 @@ class RuntimeContracts(unittest.TestCase):
         issuer.verifier.assert_called_once_with('synthetic-job');runtime.shutdown.assert_not_called();runtime.close.assert_called_once()
         self.assertFalse(json.loads(output.call_args.args[0])['admission_opened'])
 
-    def test_health_does_not_require_gateway_discovery_or_open_admission(self):
-        from factory.executor import __main__ as cli
-        from unittest.mock import Mock
-        audit=self.root/'audit';audit.mkdir(mode=0o700)
-        self.config.update(gateway_container_id='compose:factory-startup-test',
-                           gateway_image='sha256:'+'b'*64,gateway_audit_root=str(audit))
-        self.write(self.path,self.config)
-        response=SimpleNamespace(status=503,read=lambda _:b'{"alive":true,"ready":false}')
-        connection=Mock();connection.getresponse.return_value=response
-        with patch.object(sys,'argv',['executor','--config',str(self.path),'--health-check']), \
-                patch('factory.executor.engine.UnixHTTP',side_effect=AssertionError('liveness must not call Engine')), \
-                patch.object(cli.http.client,'HTTPConnection',return_value=connection):
-            self.assertEqual(cli.main(),0)
-        connection.close.assert_called_once()
+    def test_only_one_runner_supervises_a_job_store_and_close_releases_lock(self):
+        def construct():
+            with patch('factory.executor.runtime.UnixHTTP'),patch('factory.executor.runtime.CgroupProbe'):
+                value=Runtime(load_config(self.path),admission=lambda:True)
+            self.addCleanup(value.close)
+            value.jobs=SimpleNamespace(
+                reconcile_all=lambda:value.registry.record_inventory([]),
+                retention=SimpleNamespace(sweep=lambda **kwargs:None))
+            return value
+        first=construct();second=construct()
+        first.supervise()
+        with self.assertRaises(BlockingIOError):second.supervise()
+        self.assertTrue(first.close())
+        second.supervise()
+        self.assertTrue(second.close())
+
+    def test_unknown_inventory_blocks_admission_after_restart(self):
+        from factory.executor.registry import Held
+        with patch('factory.executor.runtime.UnixHTTP'),patch('factory.executor.runtime.CgroupProbe'):
+            runtime=Runtime(load_config(self.path),admission=lambda:True)
+        self.addCleanup(runtime.close)
+        runtime.jobs=SimpleNamespace(
+            reconcile_all=lambda:runtime.registry.record_inventory([],uncertain=True),
+            retention=SimpleNamespace(sweep=lambda **kwargs:None))
+        runtime.supervise()
+        with self.assertRaises(Held):runtime.require_admission()
+        self.assertTrue(runtime.close())

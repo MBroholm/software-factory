@@ -13,7 +13,7 @@ def call(args):return subprocess.check_output([*DOCKER,*args],stderr=subprocess.
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--receipt-directory',required=True,type=Path);parser.add_argument('--job-id');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--receipt-directory',required=True,type=Path);parser.add_argument('--job-id');parser.add_argument('--deployment',default='2b21b576-0dde-45ce-8c37-544a327432c3');parser.add_argument('--image-prefix',default='factory');args=parser.parse_args()
     root=args.receipt_directory.absolute()
     if root.parent!=ROOT/'factory/local/factory-test' or not root.name.startswith('quota-job-') or root.is_symlink():raise ValueError('exact retained native fixture directory required')
     target=json.loads(call(['context','inspect','factory-isolated']))[0]
@@ -21,10 +21,19 @@ def main():
     info=json.loads(call(['info','--format','{{json .}}']))
     if 'name=rootless' not in info['SecurityOptions']:raise ValueError('rootless daemon required')
     config=json.loads((root/'config/executor.json').read_text())
-    if config['deployment_id']!='2b21b576-0dde-45ce-8c37-544a327432c3' or config['daemon_id']!=info['ID']:raise ValueError('owner test deployment mismatch')
+    if str(uuid.UUID(args.deployment))!=args.deployment:raise ValueError('canonical deployment UUID required')
+    if config['deployment_id']!=args.deployment or config['daemon_id']!=info['ID']:raise ValueError('owner test deployment mismatch')
+    pool=Path('/var/lib')/('factory-isolated-quota-'+args.deployment)/'workspaces'
+    if Path(config['storage_root'])!=pool or json.loads((pool/'.deployment.json').read_text())['deployment_id']!=args.deployment:
+        raise ValueError('separate matching test quota pool required')
     if call(['ps','-aq','--filter','label=factory.deployment='+config['deployment_id']]).strip():raise ValueError('fixture containers must be retired first')
     script=ROOT/'factory/tests/integration/fixtures/isolation/recycle_workspace.py'
-    image=json.loads((ROOT/'factory/containers/versions.json').read_text())['built_images']['executor']['reference']
+    import re
+    if not re.fullmatch(r'factory(?:-test-[a-z0-9-]+)?',args.image_prefix):raise ValueError('isolated image prefix required')
+    image=json.loads(call(['image','inspect',args.image_prefix+'-runner'+(':factory-dev' if args.image_prefix=='factory' else ':local')]))[0]['RepoDigests'][0]
+    evidence=root/'evidence.json'
+    if evidence.exists() and json.loads(evidence.read_text()).get('images',{}).get('runner')!=image:
+        raise ValueError('fixture runner image changed before quota return')
     argv=['run','--rm','--pull','never','--network','none','--read-only','--cap-drop','ALL','--cap-add','CHOWN',
         '--security-opt','no-new-privileges','--security-opt','label=disable','--memory','128m','--pids-limit','32',
         '--label','factory.control-deployment='+config['deployment_id'],'--label','factory.target=isolated-test',

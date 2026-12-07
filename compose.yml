@@ -136,12 +136,15 @@ services:
     build:
       <<: *build
       target: runner
-    mem_limit: 512m
+    mem_limit: 768m
     cpus: 1.0
+    cap_add: [CHOWN]
+    cgroup: host
+    security_opt: [no-new-privileges:true, label:disable]
     environment: {HOME: /tmp}
     depends_on:
       initialize: {condition: service_completed_successfully, restart: true}
-      executor: {condition: service_healthy, restart: true}
+      model-gateway: {condition: service_healthy, restart: true}
     volumes:
       - type: volume
         source: settings
@@ -156,29 +159,9 @@ services:
         source: settings
         target: /var/lib/factory-ownership
         volume: {subpath: ownership}
-    networks: [control, executor-control, runner-egress]
-    stop_grace_period: 25s
-    labels:
-      <<: *labels
-      factory.role: runner
-  executor:
-    <<: *private
-    image: ${COMPOSE_PROJECT_NAME:-software-factory}-executor:local
-    build:
-      <<: *build
-      target: executor
-    mem_limit: 256m
-    cpus: 1.0
-    cap_add: [CHOWN]
-    cgroup: host
-    security_opt: [no-new-privileges:true, label:disable]
-    depends_on:
-      initialize: {condition: service_completed_successfully, restart: true}
-      model-gateway: {condition: service_healthy, restart: true}
-    volumes:
       - type: volume
         source: settings
-        target: /run/factory
+        target: /run/factory-execution
         read_only: true
         volume: {subpath: executor-private}
       - type: volume
@@ -212,11 +195,11 @@ services:
         target: /host/cgroup
         read_only: true
         bind: {create_host_path: false}
-    networks: [executor-control]
-    stop_grace_period: 20s
+    networks: [control, runner-egress]
+    stop_grace_period: 40s
     labels:
       <<: *labels
-      factory.role: executor
+      factory.role: runner
   model-gateway:
     <<: *private
     image: ${COMPOSE_PROJECT_NAME:-software-factory}-gateway:local
@@ -282,7 +265,6 @@ services:
 networks:
   factory: {}
   control: {internal: true}
-  executor-control: {internal: true}
   runner-egress: {}
   model-egress: {}
 volumes:

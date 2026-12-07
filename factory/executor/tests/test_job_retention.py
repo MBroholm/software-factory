@@ -74,34 +74,14 @@ class AutomaticRetention(unittest.TestCase):
         self.assertEqual(len(self.removed), 1)
         self.assertTrue(self.retention.event('job_payload_retired', self.id))
 
-    def test_retention_api_requires_auth_exact_fields_and_acknowledged_output(self):
-        import asyncio, json
-        from factory.executor.api import create_app
-        app = create_app(self.registry, self.jobs, 'b'*40, ready=lambda: False)
-        async def call(method, value=None, bearer='b'*40):
-            raw = json.dumps(value).encode() if value is not None else b''
-            sent = False; messages = []
-            async def receive():
-                nonlocal sent
-                if sent: return {'type': 'http.disconnect'}
-                sent = True; return {'type': 'http.request', 'body': raw, 'more_body': False}
-            async def send(message): messages.append(message)
-            path = '/v1/jobs/' + self.id + '/retention'
-            await app({'type': 'http', 'asgi': {'version': '3.0'}, 'http_version': '1.1',
-                'method': method, 'path': path, 'raw_path': path.encode(), 'query_string': b'',
-                'scheme': 'http', 'server': ('executor', 8788), 'client': ('127.0.0.1', 1),
-                'headers': [(b'authorization', ('Bearer '+bearer).encode())]}, receive, send)
-            return next(m['status'] for m in messages if m['type']=='http.response.start'), json.loads(
-                b''.join(m.get('body', b'') for m in messages if m['type']=='http.response.body'))
+    def test_retention_direct_calls_require_exact_stopped_output(self):
+        from factory.executor.registry import Held
         value = {'execution': self.ref, 'stopped_proof': self.job['stopped_proof'], 'stopped_at': 1000}
-        self.assertEqual(asyncio.run(call('PUT', value, 'wrong'))[0], 401)
-        self.assertEqual(asyncio.run(call('PUT', {**value, 'force': True}))[0], 422)
-        self.assertIsNone(asyncio.run(call('GET'))[1]['release'])
-        self.assertEqual(asyncio.run(call('PUT', value))[0], 200)
-        self.assertEqual(asyncio.run(call('GET'))[1]['release'], value)
+        self.assertIsNone(self.retention.status(self.id)['release'])
+        self.retention.release(self.id, value['execution'], value['stopped_proof'], value['stopped_at'])
+        self.assertEqual(self.retention.status(self.id)['release'], value)
         self.registry.hold_output(self.id)
-        self.assertEqual(asyncio.run(call('PUT', value))[0], 409)
-
+        with self.assertRaises(Held):self.retention.release(self.id, value['execution'], value['stopped_proof'], value['stopped_at'])
 
     def test_expiry_interruption_retries_payload_deletion_without_container_replay(self):
         from factory.executor.job_retention import JobRetention

@@ -10,7 +10,7 @@ import uuid
 from types import SimpleNamespace
 import support
 from factory_runner.retention import RetentionNotifier
-from factory_runner.executor_client import ExecutorClient, UnknownExecution
+from factory_runner.execution import LocalExecution
 
 
 class Notification(unittest.TestCase):
@@ -75,23 +75,24 @@ class RetentionReadback(unittest.TestCase):
         self.id = str(uuid.uuid4()); self.value = {'execution': {'job_id': self.id}, 'stopped_proof': {}, 'stopped_at': 900}
         self.receipt = {'execution': self.value['execution'], 'release': self.value}
         self.calls = []; self.remote = None; self.lost = False
-        def request(method, path, **kwargs):
-            self.calls.append(method)
-            if method == 'PUT':
-                self.remote = copy.deepcopy(self.value)
-                if self.lost: raise TimeoutError('lost ack')
-            return 200, json.dumps({'execution': self.value['execution'], 'release': self.remote}).encode()
-        self.client = ExecutorClient('http://executor:8788', 'b'*40,
-            transport=SimpleNamespace(request=request), clock=lambda: 1000)
+        def status(id):
+            self.calls.append('read')
+            return {'execution':self.value['execution'],'release':self.remote}
+        def release(id,execution,proof,stopped_at):
+            self.calls.append('release');self.remote=copy.deepcopy(self.value)
+            if self.lost:raise TimeoutError('interrupted local acknowledgement')
+            return self.receipt
+        retention=SimpleNamespace(status=status,release=release)
+        runtime=SimpleNamespace(jobs=SimpleNamespace(retention=retention))
+        self.client=LocalExecution(runtime,clock=lambda:1000)
 
     def test_lost_notification_ack_is_read_back_without_write_replay(self):
         self.lost = True
-        with self.assertRaises(UnknownExecution): self.client.release_for_retention(self.id, self.value)
+        with self.assertRaises(TimeoutError): self.client.release_for_retention(self.id, self.value)
         self.assertEqual(self.client.release_for_retention(self.id, self.value), self.receipt)
-        self.assertEqual(self.calls, ['GET', 'PUT', 'GET'])
-        self.assertEqual(self.client.unknown, set())
+        self.assertEqual(self.calls, ['read', 'release', 'read'])
 
     def test_conflicting_readback_is_refused_without_write(self):
         self.remote = {**self.value, 'stopped_at': 800}
         with self.assertRaises(ValueError): self.client.release_for_retention(self.id, self.value)
-        self.assertEqual(self.calls, ['GET'])
+        self.assertEqual(self.calls, ['read'])

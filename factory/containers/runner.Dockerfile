@@ -4,6 +4,8 @@ COPY vendor/runner-debs/ /tmp/debs/
 RUN test -n "$(ls /tmp/debs/*.deb)" && dpkg -i /tmp/debs/*.deb && rm -rf /tmp/debs
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY vendor/python/ /usr/local/lib/python3.12/site-packages/
+COPY source/factory/executor/ /opt/factory/app/factory/executor/
+COPY source/factory/setup/ /opt/factory/app/factory/setup/
 COPY source/factory/runner/factory_runner/ /opt/factory/app/factory_runner/
 COPY source/factory/scripts/ /opt/factory/scripts/
 COPY source/factory/workflows/ /opt/factory/workflows/

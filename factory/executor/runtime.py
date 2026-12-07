@@ -15,7 +15,6 @@ from .storage import Storage, QuotaPool, private_json, private_directory
 from .capabilities import CapabilityStore, JobCapabilities
 from .termination import CgroupProbe
 from .jobs import Jobs
-from .api import create_app
 
 
 def load_config(path, *, resolve_gateway_identity=True):
@@ -30,7 +29,6 @@ def load_config(path, *, resolve_gateway_identity=True):
         "state_root",
         "storage_root",
         "capability_root",
-        "bearer_file",
         "gateway_container_id",
         "gateway_port",
         "profiles",
@@ -58,7 +56,6 @@ def load_config(path, *, resolve_gateway_identity=True):
         "state_root",
         "storage_root",
         "capability_root",
-        "bearer_file",
     ):
         p = Path(value[key])
         if (
@@ -285,22 +282,75 @@ class Runtime:
                 config, self.engine, lambda: private_json(config["preflight_file"])
             )
         self.jobs = Jobs(self.registry, self.engine)
-        bearer = private_json(config["bearer_file"])
-        if not isinstance(bearer, dict) or set(bearer) != {"bearer"}:
-            raise ValueError("private executor bearer required")
+        self.ready = ready
+        self._stop = None
+        self._threads = []
+        self._service_fd = None
 
-        def package():
-            from .preflight import package_identity
+    def require_admission(self):
+        if not self.ready() or self.registry.unresolved():
+            raise Held("Docker execution admission unavailable")
 
-            return {
-                "hash": package_identity(config),
-                "profiles": config["profiles"],
-                "launch_policies": config["launch_policies"],
-            }
+    def readiness(self):
+        from .preflight import package_identity
+        self.require_admission()
+        return {"deployment_id": self.registry.deployment_id, "ready": True,
+                "package": {"hash": package_identity(self.config),
+                            "profiles": self.config["profiles"],
+                            "launch_policies": self.config["launch_policies"]}}
 
-        self.app = create_app(
-            self.registry, self.jobs, bearer["bearer"], ready=ready, package=package
-        )
+    def recovery(self):
+        observed = self.jobs.reconcile_all()
+        known = self.registry.all()
+        verified = observed.get("ready") is True
+        stopped = all(
+            j["state"] == "not_started" and bool(j.get("not_started_proof"))
+            or j["state"] == "stopped"
+            and (j.get("stopped_proof") or {}).get("descendants_terminated") is True
+            and not j.get("output_hold") for j in known)
+        return {"deployment_id": self.registry.deployment_id,
+                "daemon_id": self.registry.daemon_id,
+                "daemon_session": self.registry.daemon_session,
+                "inventory_verified": verified, "quiescent": bool(verified and stopped),
+                "known_job_count": len(known)}
+
+    def supervise(self):
+        """One serving runner supervises all durable jobs, deadlines and cleanup."""
+        import fcntl
+        import stat
+        import threading
+        if self._service_fd is not None:raise Held("supervision already started")
+        path = Path(self.config["state_root"]) / ".service.lock"
+        fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+        try:
+            mode = os.fstat(fd)
+            if not stat.S_ISREG(mode.st_mode) or mode.st_uid != os.getuid() or mode.st_mode & 0o077:
+                raise Held("private supervision lock required")
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except Exception:
+            os.close(fd)
+            raise
+        self._service_fd = fd
+        self._stop = threading.Event()
+        # Observe old work before any ordinary task can be admitted.
+        try:
+            self.jobs.reconcile_all()
+            def poll():
+                import logging
+                while not self._stop.is_set():
+                    try:
+                        self.jobs.reconcile_all()
+                        self.jobs.retention.sweep(limit=4, stop=self._stop)
+                    except Exception as error:
+                        self.registry.record_inventory([], uncertain=True)
+                        logging.getLogger(__name__).warning("Docker supervision deferred (%s)", type(error).__name__)
+                    self._stop.wait(2)
+            thread = threading.Thread(target=poll, name="factory-docker", daemon=True)
+            self._threads.append(thread)
+            thread.start()
+        except Exception:
+            os.close(self._service_fd);self._service_fd = None
+            raise
 
     def shutdown(self, budget=14):
         """Stop only durable exact registrations; preserve uncertainty on timeout."""
@@ -348,4 +398,11 @@ class Runtime:
         }
 
     def close(self):
+        if self._stop is not None:self._stop.set()
+        for thread in self._threads:thread.join(timeout=2)
+        # Keep locks and kernel descriptors until process exit if supervision is live.
+        if any(thread.is_alive() for thread in self._threads):return False
         self.probe.close()
+        if self._service_fd is not None:
+            os.close(self._service_fd);self._service_fd = None
+        return True

@@ -31,8 +31,11 @@ The current Fedora Compose coding MVP is documented in `README.md`,
 `../docs/compose-setup.md`, `../docs/operations.md` and `../docs/architecture.md`.
 The current volume-based deployment completed issue #29 / PR #30 through merge
 and Done. Issue #23 / PR #24 is evidence from the retired earlier deployment.
-Runner owns GitHub custody, executor owns task Engine authority, gateway owns
-provider sign-in, and the trusted initializer handles private startup inputs.
+The source now combines GitHub custody and Docker job authority in the runner;
+gateway owns provider sign-in and initializer handles private startup inputs.
+The combined runner is deployed, qualified, resumed and owner-published. Readback
+confirmed successful scheduled polls and an idle healthy runner. Earlier genuine task evidence predates consolidation; see
+`../docs/adopt-combined-runner.md` for current checks, remount recovery and limits.
 Automatic released-job retention and runtime policy discovery are adopted;
 `../evidence/session-handoff.md` records the latest observed state and limits.
 These accepted tasks are not evidence of unsupervised reliability.
@@ -99,9 +102,11 @@ Only the owner grants initial task approval. Unchanged-scope work may resume aft
 answer; expanded scope requires renewed explicit owner approval. This is accepted project
 policy and requires no instructor confirmation. Preserve the earlier manual stage’s answer and
 recovery evidence. The owner retains review and merge authority. Preserve completed tasks and
-valid evidence and run missing or change-affected checks. The owner has authorized
-local simplification and isolated validation. This does not authorize operational
-adoption or removal of deployment resources. Operational workflow
-import/publishing, credentials and initial task
+valid evidence and run missing or change-affected checks. On 2026-12-07 the owner
+approved the reviewed combined-runner package for adoption after local and native
+validation. Check the manual recovery and adoption steps in
+`../docs/adopt-combined-runner.md` before changing services. This does not authorize
+volume/history deletion, unrelated resource removal or automatic guard reset.
+Operational workflow import/publishing, credentials and initial task
 approval remain owner actions. Keep isolated test resources separate from the
 operational instance; this is an environment boundary, not a software mode.

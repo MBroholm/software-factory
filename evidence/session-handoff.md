@@ -1,4 +1,35 @@
-# Session handoff — 2026-12-04
+# Session handoff — 2026-12-07
+
+This is a dated observation. The combined runner is now deployed, native-qualified
+and owner-resumed on `factory-isolated`, project `software-factory`, deployment
+`532e4ce3-3e53-4955-a556-166f4e5407f8`.
+
+- n8n, runner and model gateway are healthy. The separate executor service was
+  removed; Docker jobs are managed inside the runner.
+- Runner HTTP health is 200, admission enabled, empty unheld slot. The owner republished all
+  four workflows. Scheduled executions `1885`–`1892` succeeded, two per workflow.
+  Readback found no active n8n executions and a free global guard at `1892`.
+  The earlier `1239` failure record is retained.
+- Eight quota slots are available and empty. Three historical attempts remain
+  released; twenty-one job records are proven stopped. No ordinary task has run
+  on the refactored deployment. The Approved issue queue was empty at readback.
+- The owner remounted the original workspace backing file after reboot. Exact
+  ledger history/inode checks and all eight kernel quota probes preceded the
+  device-number receipt rebind. History was preserved; no filesystem was formatted.
+- Package qualification and resume passed. Installed Python modules match the
+  isolated-tested modules semantically; five files had formatting-only updates.
+- Source changes remain uncommitted. The owner completed workflow publishing; task approval and merge
+  remain owner actions. No workflow reimport is needed for this runtime-only change.
+
+Start with [adoption and recovery details](../docs/adopt-combined-runner.md),
+[architecture](../docs/architecture.md) and [checks/evidence](runner-consolidation.json).
+Do not repeat provisioning or automatically reset a held guard. Device-number
+coupling after remount remains part of the next recovery simplification.
+
+## Previous handoff — historical 2026-12-04 snapshot
+
+The following record describes the earlier separate-executor deployment. Its
+published-workflow status is historical and does not override the current snapshot.
 
 This is a dated observation, not a live health dashboard. Start future work with
 [operations](../docs/operations.md) and `manage.py status` / `manage.py inspect`.

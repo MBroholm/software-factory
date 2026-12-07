@@ -1,8 +1,33 @@
 # Software Factory operations
 
+The source now combines runner and executor. Follow [the adoption checklist](adopt-combined-runner.md)
+for the completed qualification, remount recovery and owner publishing record.
+
 Use the dedicated rootless `factory-isolated` Docker context. See [Compose setup](compose-setup.md)
 for the clean installation. The retired server and earlier host-configured laptop
 deployments are not initialization inputs; there is no state-migration procedure.
+
+## Workspace storage after a reboot
+
+The loop-backed workspace filesystem is not mounted through fstab. Before startup,
+check the operational mount:
+
+```sh
+findmnt --mountpoint /var/lib/software-factory/workspaces
+```
+
+If it is unmounted and the existing backing file is present, restore that mount:
+
+```sh
+sudo mount -o loop,nosuid,nodev,compress=no \
+  /var/lib/software-factory/filesystem.img \
+  /var/lib/software-factory/workspaces
+```
+
+Then recheck the mount and run the usual startup/qualification steps. Keep the
+existing backing file and settings volumes. First-time provisioning is not a
+reboot recovery command. A missing mount can appear as a permission error reading
+`workspaces/.deployment.json` inside initialization.
 
 ## Routine controls
 
@@ -86,7 +111,7 @@ Owner task approval, scope changes, PR review and merge remain manual decisions.
 
 Normal cleanup runs in the services without an owner command or shutdown:
 
-- After an attempt is released, the runner notifies the executor. The executor
+- After an attempt is released, the runner notifies its local job module. That module
   removes its exact stopped task containers, normally within a few seconds.
 - Bundles and payload logs remain downloadable for seven days from the attempt's
   stop time, then expire automatically. The sweep also runs while admission is
@@ -100,8 +125,8 @@ Normal cleanup runs in the services without an owner command or shutdown:
   images and quota slots are preserved. Metadata/Git/n8n history can still grow;
   automatic retention is not a total disk-usage cap.
 
-The executor owns deletion; the runner sends only typed release receipts over
-its authenticated control connection. No storage mounts or credentials are shared
+The runner's job module owns deletion and receives release receipts by direct
+method calls. There is no separate executor control connection. No storage mounts or credentials are shared
 with task containers. Per-job locks isolate cleanup from live work. Network and
 capability retirement precede container removal. Deletion never uses force; a
 lost Engine acknowledgement is read back rather than automatically replayed.

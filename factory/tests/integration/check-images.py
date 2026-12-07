@@ -19,7 +19,7 @@ def main():
     if target['Endpoints']['docker']['Host']!=f'unix:///run/user/{os.getuid()}/docker.sock':raise ValueError('isolated socket mismatch')
     info=json.loads(call(['info','--format','{{json .}}']))
     if 'name=rootless' not in info['SecurityOptions']:raise ValueError('rootless daemon required')
-    ids={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['Id'] for role in ('agent','verifier','gateway','executor')}
+    ids={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['Id'] for role in ('agent','verifier','gateway','runner')}
     limits=['--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','128m','--pids-limit','64']
     code="""from pathlib import Path
 import json,subprocess
@@ -67,30 +67,21 @@ print('Verifier native harness passed')
             'scratch_bytes':1048576,'output_bytes':1048576,'task_bytes':1048576}
         private('executor.json',{'version':1,'deployment_id':deployment,'daemon_id':info['ID'],'daemon_session':marker['daemon_session'],
             'session_file':'/run/factory/session.json','engine_socket':'/run/engine.sock','state_root':'/run/factory/state',
-            'storage_root':'/run/factory/storage','capability_root':'/run/factory/caps','bearer_file':'/run/factory/bearer.json',
+            'storage_root':'/run/factory/storage','capability_root':'/run/factory/caps',
             'gateway_container_id':'a'*64,'gateway_port':8080,'admission_enabled':False,'profiles':{'verify':profile},
             'launch_policies':{'synthetic':{'stage':'verification','image_id':'verify','context_match':{'policy_hash':'b'*64},
                 'command':['/usr/local/bin/python','/opt/factory/harness.py'],'cwd':'/workspace','environment':{}}}})
-        container=None
-        try:
-            container=call(['run','-d',*limits,'--cgroupns','host','--security-opt','label=disable',
-                '--label','factory.deployment='+deployment,'--label','factory.role=image-smoke',
-                '-v',str(root)+':/run/factory:ro','-v',str(root/'state')+':/run/factory/state:rw',
-                '-v',str(root/'storage')+':/run/factory/storage:rw','-v',str(root/'caps')+':/run/factory/caps:rw','-v',f'/run/user/{os.getuid()}/docker.sock:/run/engine.sock:ro',
-                '-v','/proc:/host/proc:ro','-v','/sys/fs/cgroup:/host/cgroup:ro',ids['executor']]).decode().strip()
-            until=time.monotonic()+10
-            while True:
-                result=subprocess.run([*DOCKER,'exec',container,'python','-m','factory.executor','--health-check'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=4)
-                if result.returncode==0:break
-                if time.monotonic()>until:raise ValueError('executor bounded paused health failed')
-                time.sleep(.1)
-        finally:
-            if container:
-                observed=json.loads(call(['inspect',container]))[0]
-                if observed['Config']['Labels'].get('factory.deployment')!=deployment:raise ValueError('executor cleanup identity mismatch')
-                call(['rm','-f',container])
+        # Construction is runner-owned now; test the paused job module directly.
+        call(['run','--rm',*limits,'--cgroupns','host','--security-opt','label=disable',
+            '--label','factory.deployment='+deployment,'--label','factory.role=image-smoke',
+            '-v',str(root)+':/run/factory:ro','-v',str(root/'state')+':/run/factory/state:rw',
+            '-v',str(root/'storage')+':/run/factory/storage:rw','-v',str(root/'caps')+':/run/factory/caps:rw',
+            '-v',f'/run/user/{os.getuid()}/docker.sock:/run/engine.sock:ro',
+            '-v','/proc:/host/proc:ro','-v','/sys/fs/cgroup:/host/cgroup:ro',
+            '--entrypoint','/usr/local/bin/python',ids['runner'],'-c',
+            "from factory.executor.runtime import Runtime,load_config;r=Runtime(load_config('/run/factory/executor.json'));assert not r.ready();r.close()"])
     out=Path('factory/local/factory-test')/('image-check-'+uuid.uuid4().hex);out.mkdir(mode=0o700,parents=True)
-    evidence={'passed':True,'images':ids,'cli_version':version,'verifier_harness_tests':1,'gateway_health':'passed-network-none-synthetic-auth','executor_health':'passed-paused-network-none-read-only-control-mounts'}
+    evidence={'passed':True,'images':ids,'cli_version':version,'verifier_harness_tests':1,'gateway_health':'passed-network-none-synthetic-auth','runner_job_module':'passed-paused-network-none-read-only-control-mounts'}
     (out/'evidence.json').write_text(json.dumps(evidence));(out/'evidence.json').chmod(0o600)
     print(json.dumps({'passed':True,'private_evidence':str(out)}))
 

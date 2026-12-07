@@ -16,7 +16,7 @@ from .ledger import Conflict
 
 def package_identity(config):
     value={key:getattr(config,key) for key in ('deployment_id','repository','owner_id','target_kind',
-        'target_identity','runner_image','policy_hash','executor_url')}
+        'target_identity','runner_image','policy_hash','execution_config')}
     for key in ('paths','credentials'):value[key]={k:str(p) for k,p in getattr(config,key).items()}
     value.update(workflow_hashes=dict(config.workflow_hashes),coding_model=dict(config.coding_model),ownership_file=str(config.ownership_file))
     return digest(value)

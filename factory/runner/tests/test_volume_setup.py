@@ -19,7 +19,8 @@ class VolumeSetup(unittest.TestCase):
         first=retained_identity(self.root,**self.binding)
         second=retained_identity(self.root,**self.binding)
         self.assertEqual(first,second)
-        self.assertNotEqual(first['orchestrator_bearer'],first['executor_bearer'])
+        self.assertEqual(len(first['orchestrator_bearer']),64)
+        self.assertNotIn('executor_bearer',first)
         before=(self.root/'identity.json').read_bytes()
         for key in ('deployment','project','daemon'):
             with self.subTest(key=key),self.assertRaises(ValueError):

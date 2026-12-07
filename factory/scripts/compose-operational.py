@@ -30,7 +30,7 @@ def main():
     C=[*D,'compose','--env-file',str(env),'-p',v['project']]
     C+=['-f',str(REPO/'compose.yml')]
     model=json.loads(run([*C,'config','--format','json'],True).stdout)
-    for name in ('n8n','runner','executor','model-gateway'):
+    for name in ('n8n','runner','model-gateway'):
         labels=model['services'][name]['labels']
         if labels.get('factory.control-deployment')!='compose:'+v['project'] or labels.get('factory.target')!='operational' or labels.get('factory.repository')!=v['repository']:
             raise ValueError('Operational Compose identity mismatch')
@@ -46,7 +46,7 @@ def main():
         if run([*C,'ps','--status','running','-q','runner'],True).stdout.strip():
             state=json.loads(run([*cli,'pause','--config','/run/factory/runner.toml'],True).stdout)
             if not state['paused']:raise ValueError('Pause not confirmed')
-        run([*C,'stop','--timeout','30','runner','executor','model-gateway'])
+        run([*C,'stop','--timeout','30','runner','model-gateway'])
         print('Operational services stopped; containers, networks, volumes and histories retained.')
     else:run([*cli,args.action,'--config','/run/factory/runner.toml'])
 

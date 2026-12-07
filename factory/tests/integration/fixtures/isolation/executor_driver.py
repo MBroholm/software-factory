@@ -41,10 +41,10 @@ def main(selection_override=None):
                 raise
         setattr(runtime.engine,name,traced)
     outcomes=[]
-    raw_case=selection['case'];http_boundary=raw_case=='http-boundary'
-    selected='boundary' if http_boundary else raw_case
+    raw_case=selection['case'];local_boundary=raw_case=='local-boundary'
+    selected='boundary' if local_boundary else raw_case
     if selected not in ('boundary','oom','shutdown','agent','supervisor-death','controller-loss','agent-boundary'):raise ValueError('fixed fixture selection required')
-    memory_fd=None;memory_events={};server=None;server_thread=None;ack_seconds=None
+    memory_fd=None;memory_events={};ack_seconds=None
     try:
         if recover:
             if selected!='controller-loss' or len(runtime.registry.all())!=1:raise ValueError('exact interrupted fixture required')
@@ -126,18 +126,9 @@ def main(selection_override=None):
         runtime.registry.register_artifact({'contract_version':1,'execution':ref,'artifact_id':cfg['input_artifact_id'],
             'direction':'input',**receipt})
         runtime.registry.accept_input(cfg['input_artifact_id'],iter([data]))
-        if http_boundary:
-            import threading
-            import uvicorn
-            from factory_runner.executor_client import ExecutorClient
-            server=uvicorn.Server(uvicorn.Config(runtime.app,host='127.0.0.1',port=8788,workers=1,
-                access_log=False,log_level='warning',proxy_headers=False,server_header=False,timeout_graceful_shutdown=1))
-            server_thread=threading.Thread(target=server.run,daemon=True);server_thread.start()
-            until=time.monotonic()+5
-            while not server.started:
-                if time.monotonic()>until:raise ValueError('private fixture HTTP server unavailable')
-                time.sleep(.02)
-            client=ExecutorClient('http://127.0.0.1:8788',json.loads(Path(config['bearer_file']).read_text())['bearer'])
+        if local_boundary:
+            from factory_runner.execution import LocalExecution
+            client=LocalExecution(runtime)
             client.register(ref,cfg,deadline=deadline)
             started=time.monotonic();result=client.start(ref,deadline=deadline);ack_seconds=time.monotonic()-started
         else:result=runtime.jobs.start(ref['job_id'],ref['configuration_hash'])
@@ -209,8 +200,6 @@ def main(selection_override=None):
         # Retain exact registrations and event history, never retry a launch.
         raise
     finally:
-        if server:server.should_exit=True
-        if server_thread:server_thread.join(timeout=2)
         if memory_fd is not None:os.close(memory_fd)
         try:runtime.shutdown()
         finally:runtime.close()

@@ -61,18 +61,18 @@ def main():
     # and boot, rather than trusting a cached host-side setup flag.
     native_check="""import json
 from factory.executor.runtime import Runtime,load_config
-r=Runtime(load_config('/run/factory/executor.json'))
+r=Runtime(load_config('/run/factory-execution/executor.json'))
 try:
  assert r.preflight is not None and r.preflight.check()
  print(json.dumps({'native_qualified':True}))
 finally:r.close()
 """
-    native=json.loads(run([*C,'exec','-T','executor','python','-c',native_check]).stdout)
+    native=json.loads(run([*C,'exec','-T','runner','python','-c',native_check]).stdout)
     if native.get('native_qualified') is not True:raise ValueError('Current native qualification required')
     check="""import json
 from factory_runner.config import Config,secret
-from factory_runner.executor_client import ExecutorClient
-c=Config.load('/run/factory/runner.toml');client=ExecutorClient(c.executor_url,secret(c.credentials['executor_bearer']))
+from factory_runner.execution import LocalExecution
+c=Config.load('/run/factory/runner.toml');client=LocalExecution.from_config(c.execution_config)
 r=client.recovery();assert r['inventory_verified'] and r['quiescent'] and r['deployment_id']==c.deployment_id
 print(json.dumps({'quiescent':True}))
 """
@@ -96,15 +96,15 @@ print(json.dumps({'quiescent':True}))
     path=root/'runner-private/deployment-proof.json';path.write_text(json.dumps(proof));path.chmod(0o600)
     path=root/'executor-private/executor.json';config=json.loads(path.read_bytes());config['admission_enabled']=True;path.write_text(json.dumps(config,sort_keys=True));path.chmod(0o600)
     try:
-        run([*C,'restart','--timeout','30','executor'],60)
-        run([*C,'up','-d','--no-deps','--wait','--wait-timeout','90','executor'],120)
+        run([*C,'restart','--timeout','40','runner'],60)
+        run([*C,'up','-d','--no-deps','--wait','--wait-timeout','90','runner'],120)
         result=run([*cli,'resume','--config','/run/factory/runner.toml','--deployment-proof','/run/factory/deployment-proof.json','--owner-record',a.owner_record],45)
         log=parent/'owner-resume.log';log.write_text(result.stdout+result.stderr);log.chmod(0o600)
         if json.loads(result.stdout)['paused'] is not False:raise ValueError('Owner resume was not confirmed')
     except Exception as error:
         config['admission_enabled']=False;path.write_text(json.dumps(config,sort_keys=True));path.chmod(0o600)
         run([*cli,'pause','--config','/run/factory/runner.toml'])
-        run([*C,'restart','--timeout','30','executor'],60)
+        run([*C,'restart','--timeout','40','runner'],60)
         if isinstance(error,subprocess.CalledProcessError):
             log=parent/'owner-resume-failure.log';log.write_text((error.stdout or '')+(error.stderr or ''));log.chmod(0o600)
         raise

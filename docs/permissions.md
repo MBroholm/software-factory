@@ -1,6 +1,7 @@
 # Software Factory permissions
 
-These are the volume-based Fedora Compose boundaries. GitHub credentials remain in runner; provider sign-in remains in gateway.
+These are the combined-runner source boundaries; operational adoption and owner publishing are
+complete as recorded in [the adoption checklist](adopt-combined-runner.md). GitHub credentials remain in runner; provider sign-in remains in gateway.
 
 | Component | Private authority | Authorized behavior |
 |---|---|---|
@@ -8,7 +9,7 @@ These are the volume-based Fedora Compose boundaries. GitHub credentials remain 
 | Trusted runner, orchestration role | Repository-scoped Issues read/write, Pull requests read/write, Contents read and Metadata read | Independently validate owner/source/effects and publish issue/PR outcomes. No merge or initial task approval. |
 | Trusted runner, Git role | Separate repository-scoped Contents read/write and Issues read | Fetch and push the verified issue branch without force. No merge. |
 | Owner initializer | Input token/auth files, settings volume, read-only host process evidence, dedicated Engine socket | One-time settings and build-image discovery using read-only Engine requests; preserve identity/history. No task launch, model/GitHub request or workflow publication. Runs only during owner startup/update. |
-| Trusted executor | Dedicated rootless Engine socket, private registry/storage, read-only host process/cgroup evidence | Launch/stop only registered fixed profiles; enforce quotas/isolation; preserve immutable stopped output; return acknowledged quota slots; retire exact released stopped containers and expire acknowledged payloads after seven days. No GitHub or ChatGPT credential. |
+| Trusted runner, Docker job module | Dedicated rootless Engine socket, private registry/storage, read-only host process/cgroup evidence | Launch/stop only registered fixed profiles; enforce quotas/isolation; preserve immutable stopped output; return acknowledged quota slots; retire exact released stopped containers and expire acknowledged payloads after seven days. Shares the runner process and its GitHub custody; no ChatGPT sign-in. |
 | Trusted model gateway | Owner-provisioned ChatGPT sign-in; fixed GPT-6.1-Sol low model | Serve only job-bound approved model requests. No GitHub or Engine authority. |
 | Coding container | Job workspace and bounded job capability to gateway | Work only on approved source. No provider/GitHub credentials, push, PR, merge or service management. |
 | Independent verifier | Frozen candidate and bounded output mount | Run the reviewed verification suite offline. No model, GitHub or Engine access. |
@@ -17,12 +18,13 @@ Keep the two GitHub roles separate and restricted to the chosen repository.
 n8n stores neither GitHub credential. Only the gateway uses ChatGPT sign-in for provider requests; the trusted initializer
 copies the owner input into its private role subvolume.
 task source and model interactions may be sent to that provider, but credentials
-and runner/executor control files must not be included. Gemini refinement uses its own n8n credential and passed the real issue #23 cycle.
+and runner control files must not be included. Gemini refinement uses its own n8n credential and passed the real issue #23 cycle.
 
 The owner grants initial approval, approves expanded scope and decides merges.
 The runner retains current and completed history to prevent duplicate work. It
-serves authenticated public policy metadata and sends exact release receipts to
-the executor for retention; it receives no additional Engine/filesystem authority.
+serves authenticated policy metadata and passes release receipts directly to its
+local job module for retention. It owns the dedicated Engine socket and job storage.
+The agent and verifier still receive neither authority.
 Ordinary restart/reconciliation is supported; factory backup/restore is removed.
 A lost or rewound history is not permission to rerun published work.
 

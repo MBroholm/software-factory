@@ -1,4 +1,4 @@
-"""Full factory worker/client/API/storage graph with a synthetic Engine only."""
+"""Full runner/worker/local Docker/storage graph with a synthetic Engine only."""
 import copy
 import json
 from pathlib import Path
@@ -6,13 +6,11 @@ import sys
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 import test_worker as journey
-import test_docker_execution as boundary
 from factory.executor.registry import Registry
 from factory.executor.jobs import Jobs
 from factory.executor.storage import Storage
 from factory.executor.identity import digest
-from factory.executor.api import create_app
-from factory_runner.executor_client import ExecutorClient,StageExecution
+from factory_runner.execution import LocalExecution,StageExecution
 from factory_runner.codex import DockerCodex
 from support import outcome
 
@@ -57,7 +55,7 @@ class ExecutorJourney(unittest.TestCase):
                 value=self.containers[id];job=registry.get(value['execution']['job_id']);root=storage.workspace(job)
                 stage=job['execution']['stage']
                 if stage=='agent':
-                    (root/'task/code.py').write_text('print(1)\n');(root/'output/agent-result.json').write_text(json.dumps(outcome()))
+                    (root/'task/code.py').write_text('print(1)\n');(root/'output/agent-result.json').write_text(json.dumps(fixture.agent_result))
                 else:(root/'output/results.json').write_text(json.dumps({'version':1,'events':f.execution.report_events}))
                 abnormal=fixture.abnormal and stage=='verification';proof=f.execution.proof(job['execution'])
                 proof['container_id']=id
@@ -76,9 +74,10 @@ class ExecutorJourney(unittest.TestCase):
             def inspect(self,id):return copy.deepcopy(self.containers[id])
             def stopped_proof(self,job,inspection):return inspection['proof']
             def finalize_output(self,job):storage.snapshot(job)
-        self.abnormal=False;self.engine=Engine();jobs=Jobs(registry,self.engine)
-        transport=boundary.ASGITransport(create_app(registry,jobs,'s'*40,ready=lambda:True))
-        client=ExecutorClient('http://executor:8788','s'*40,transport=transport,clock=f.clock)
+        self.agent_result=outcome();self.abnormal=False;self.engine=Engine();jobs=Jobs(registry,self.engine)
+        from types import SimpleNamespace
+        runtime=SimpleNamespace(registry=registry,jobs=jobs,require_admission=lambda:None)
+        client=LocalExecution(runtime,clock=f.clock)
         execution=DockerCodex(StageExecution(client,f.ledger,f.candidates,f.policy,registry.deployment_id,sleep=lambda n:None))
         f.worker.execution=execution;f.verifier.executor=execution
     def test_real_adapter_graph_verifies_exact_stopped_snapshot_before_push(self):
@@ -91,3 +90,19 @@ class ExecutorJourney(unittest.TestCase):
         self.assertEqual(result['outcome'],'stuck');self.assertEqual(self.f.push.calls,[])
         self.assertEqual(len(result['stopped_proofs']),2)
         self.assertEqual(result['stopped_proofs'][-1]['evidence_path'],'abnormal')
+
+    def test_question_keeps_partial_files_without_verification_or_push(self):
+        self.agent_result={**outcome('question'),'question':{'text':'Which format?','context':'Approved format only.'}}
+        attempt=self.f.run_attempt();result=attempt['result']
+        self.assertEqual(result['outcome'],'question')
+        self.assertEqual(len(self.engine.launches),1)
+        self.assertEqual(self.f.push.calls,[])
+        self.assertIsNotNone(result['manifest'])
+        self.assertIsNone(result.get('runner_checks'))
+
+    def test_failed_real_report_blocks_push_despite_agent_done_claim(self):
+        self.f.execution.report_events=[{'id':'test.failure','outcome':'failed'}]
+        result=self.f.run_attempt()['result']
+        self.assertEqual(result['outcome'],'stuck')
+        self.assertEqual(self.f.push.calls,[])
+        self.assertEqual(len(self.engine.launches),2)

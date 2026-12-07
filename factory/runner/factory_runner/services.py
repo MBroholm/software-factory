@@ -1,4 +1,4 @@
-"""Named user units; missing invocation/cgroup evidence is unknown, never stopped."""
+"""Background task dispatch and exact Docker-job recovery."""
 import os
 import subprocess
 from pathlib import Path
@@ -48,7 +48,7 @@ class Dispatch:
 
 
 class DockerServices:
-    """All-job recovery through the executor; never invokes a service manager."""
+    """All-job recovery through the local Docker runtime; never invokes a service manager."""
     def __init__(self,ledger,client,*,active=None):
         self.ledger=ledger;self.client=client;self.is_active=active or (lambda id:False);self.deadline=None
 

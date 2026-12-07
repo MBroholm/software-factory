@@ -1,5 +1,7 @@
 # Compose setup
 
+For the combined runner refactor, first read [adoption status](adopt-combined-runner.md).
+
 The factory now builds and starts with:
 
 ```sh
@@ -76,7 +78,7 @@ docker compose ps -a
 
 Expect `agent-image`, `verifier-image` and `initialize` to exit successfully.
 They are image/preparation jobs, not failed runtime services. n8n, gateway,
-executor and runner should become healthy. Initialization is automatic and starts
+combined runner should become healthy. Initialization is automatic and starts
 ordinary task admission disabled; it does not import or publish workflows.
 
 Open <http://localhost:5678>. n8n uses its named volume for its encryption settings,
@@ -87,7 +89,7 @@ Rebuilds reuse those volumes; they do not generate replacement keys or erase his
 If startup fails, retain the volumes and inspect:
 
 ```sh
-docker compose logs --tail 60 initialize runner executor model-gateway
+docker compose logs --tail 60 initialize runner model-gateway
 ```
 
 Do not use `docker compose down -v`, delete storage or rerun provisioning as a fix.

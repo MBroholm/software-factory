@@ -37,7 +37,7 @@ def main():
         raise ValueError('designated rootless cgroup-v2 target required')
     if call(['ps','-aq','--filter','label=factory.deployment='+DEPLOYMENT]).strip():raise ValueError('existing designated jobs must be recovered first')
     versions=json.loads((ROOT/'factory/containers/versions.json').read_text());images={}
-    for role in ('executor','agent','verifier','gateway'):
+    for role in ('runner','agent','verifier','gateway'):
         record=versions['built_images'][role];image=json.loads(call(['image','inspect',record['reference']]))[0]
         if image['Id']!=record['image_id']:raise ValueError('reviewed image pin mismatch')
         images[role]=record['reference']
@@ -89,7 +89,7 @@ def main():
             (root/'probe','/probe','ro'),(root/'evidence','/evidence','rw'),(root/'native-receipts','/native-receipts','rw'),
             (root/'gateway-audit','/gateway-audit','ro'),(storage,str(storage),'rw'),(socket,'/run/engine.sock','rw'),('/proc','/host/proc','ro'),('/sys/fs/cgroup','/host/cgroup','ro')):
             argv+=['-v',str(source)+':'+target+':'+mode]
-        id=call([*argv,images['executor'],*command]).decode().strip();controllers.append(id)
+        id=call([*argv,images['runner'],*command]).decode().strip();controllers.append(id)
         call(['start',id]);status=call(['wait',id],timeout=205).decode().strip()
         logs=subprocess.run([*DOCKER,'logs',id],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=10)
         (root/(name+'.log')).write_bytes(logs.stdout)
@@ -112,7 +112,7 @@ def main():
         model={'model':'gpt-6.1-sol','reasoning_effort':'low','auth_mode':'chatgpt'}
         config={'version':1,'deployment_id':DEPLOYMENT,'daemon_id':info['ID'],'daemon_session':private_json(root/'config/session.json')['daemon_session'],
             'session_file':'/run/factory/session.json','engine_socket':'/run/engine.sock','state_root':'/state','storage_root':str(storage),
-            'capability_root':'/capabilities','bearer_file':'/run/factory/bearer.json','gateway_container_id':gateway,'gateway_port':8080,
+            'capability_root':'/capabilities','gateway_container_id':gateway,'gateway_port':8080,
             'gateway_image':versions['built_images']['gateway']['image_id'],'gateway_audit_root':'/gateway-audit','admission_enabled':True,
             'preflight_file':'/state/readiness.json','preflight_receipt_root':'/native-receipts','profiles':{'verifier.boundary':verifier,'agent.agent':agent},
             'launch_policies':{'boundary':{'stage':'verification','image_id':'verifier','context_match':{'policy_hash':'a'*64,'suite':suite},

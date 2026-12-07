@@ -32,7 +32,7 @@ class FactoryReadiness(unittest.TestCase):
         from factory_runner.ownership import accept_deployment,resume_deployment
         from factory_runner.lifecycle import pause
         self.config.owner_id=7;self.config.target_identity=self.config.repository;self.config.runner_image='runner@sha256:'+'f'*64
-        self.config.executor_url='http://executor:8788';self.config.credentials={}
+        self.config.execution_config='/run/factory-execution/executor.json';self.config.credentials={}
         self.config.paths['ledger']=Path(self.ledger.path)
         self.config.ownership_file=self.root/'owner.lock'
         self.config.ownership_file.write_text(json.dumps({'version':1,'deployment_id':self.config.deployment_id,'nonce':str(uuid.uuid4())}));self.config.ownership_file.chmod(0o600)

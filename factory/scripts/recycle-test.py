@@ -31,8 +31,8 @@ else:
 state=json.loads(subprocess.check_output([*C,'exec','-T','runner','python','-m','factory_runner','inspect','--config','/run/factory/runner.toml'],timeout=20));assert state['paused'] and state['slot']['attempt_id'] is None and not state['slot']['hold_reason']
 code="""import json,time
 from factory_runner.config import Config,secret
-from factory_runner.executor_client import ExecutorClient
-c=Config.load('/run/factory/runner.toml');client=ExecutorClient(c.executor_url,secret(c.credentials['executor_bearer']))
+from factory_runner.execution import LocalExecution
+c=Config.load('/run/factory/runner.toml');client=LocalExecution.from_config(c.execution_config)
 plan=json.load(open('/run/factory/workspace-reuse-plan.json'))
 for item in plan['items']:
  ref=item['execution'];job=client.status(ref,deadline=time.time()+30)

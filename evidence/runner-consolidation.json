@@ -1,0 +1,479 @@
+{
+  "base_commit": "1ce2427",
+  "date": "2026-12-07",
+  "offline_groups": 16,
+  "offline_failed_groups": 0,
+  "check_events": {
+    "passed": 412,
+    "skipped": 1
+  },
+  "native_task_isolation": {
+    "status": "passed isolated consolidation scenarios; operational qualification recorded separately",
+    "deployment_id": "7ecdfdc3-95d8-468b-bc2f-f94fd19d6551",
+    "image_prefix": "factory-test-volumes-d80933fc",
+    "test_pool_owner_provisioned": true,
+    "images": {
+      "runner": "factory-test-volumes-d80933fc-runner@sha256:06592167077a227084864d8641dc2be8baf63f2cd36409d9f8c0e7460e7a286e",
+      "verifier": "factory-test-volumes-d80933fc-verifier@sha256:60a246acbbc53111562949c2c04f3fec4df5ce1aa88c55c1175082ff04afe47e",
+      "agent": "factory-test-volumes-d80933fc-agent@sha256:fb5c2bd0286510c393f3c36051134646bbca1d9edebcc0b90098e8669bff1734",
+      "gateway": "factory-test-volumes-d80933fc-gateway@sha256:6a4526369ddaa146a49cec69b4a5bc13942d6320dfa6f438dff4048c847b670d"
+    },
+    "runner_image_source_hashes_verified": true,
+    "cases": [
+      {
+        "case": "agent-boundary",
+        "stage": "agent",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-dea0050d62d445fdac2078c6a56d1062/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [
+          "agent_gateway_allow",
+          "agent_network_deny",
+          "inspected_profiles"
+        ],
+        "native_collector_cli_readback": true,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 0,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "local-boundary",
+        "stage": "verification",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-ea08bceaf8dc4a52a62372b473d05348/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 7,
+            "passed": 7,
+            "exit_code": 0,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": true
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "boundary",
+        "stage": "agent",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-4f1c8575b2c04d5c99fc189aa40f80af/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 7,
+            "passed": 7,
+            "exit_code": 0,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "oom",
+        "stage": "verification",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-849d38e026a2489eb187a9b13c69d855/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 137,
+            "oom_killed": true,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "oom",
+        "stage": "agent",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-9bee9462a49744d59b947e5d3d34ab63/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 137,
+            "oom_killed": true,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "shutdown",
+        "stage": "verification",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-db708d9d5ab44becbf1e4cb53b9ccd26/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 143,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "shutdown",
+        "stage": "agent",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-11fa668e8fac4ebcbb132f8f92f30531/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 143,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "supervisor-death",
+        "stage": "verification",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-86b49fdb2ff74fb7af88f728bd23289c/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 137,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "abnormal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      },
+      {
+        "case": "controller-loss",
+        "stage": "verification",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-9f1d519d8fdb4da3bdf83a0a868f6f81/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [],
+        "native_collector_cli_readback": false,
+        "stopped_capability_denied": null,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 124,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": 0
+      },
+      {
+        "case": "agent",
+        "stage": "agent",
+        "passed": true,
+        "private_receipt": "factory/local/factory-test/quota-job-291d270c2c9b4fcda09d5336549d254a/evidence.json",
+        "slot_returned": true,
+        "readiness_evidence_produced": false,
+        "native_receipt_checks": [
+          "inspected_profiles",
+          "model_compatibility"
+        ],
+        "native_collector_cli_readback": true,
+        "stopped_capability_denied": true,
+        "outcomes": [
+          {
+            "tests": 0,
+            "passed": 0,
+            "exit_code": 0,
+            "oom_killed": false,
+            "descendants_terminated": true,
+            "proof_path": "normal",
+            "verification_can_succeed": false
+          }
+        ],
+        "new_launches_after_controller_loss": null
+      }
+    ],
+    "fixture_failures_retained": [
+      {
+        "case": "boundary",
+        "stage": "agent",
+        "private_receipt": "factory/local/factory-test/quota-job-c9b3ac1dea7e456f96622e3519892c0a",
+        "failure": "Verifier loopback-only assertion was incorrectly reused for an agent with a model-route interface.",
+        "fix": "Require the reviewed assertion to exist, then adapt only the agent resource fixture to eth0 plus loopback; separate denial probe checks destinations.",
+        "stopped_proof_confirmed": true,
+        "slot_returned": true,
+        "successful_rerun": "factory/local/factory-test/quota-job-4f1c8575b2c04d5c99fc189aa40f80af"
+      }
+    ],
+    "cleanup": {
+      "all_eight_slots_returned_and_empty": true,
+      "test_containers_remaining": 0,
+      "temporary_model_auth_copy_removed": true
+    },
+    "limits": [
+      "Synthetic probes are not genuine factory tasks.",
+      "No operational package qualification, workflow publishing, task approval, merge or deployment occurred.",
+      "The broader historical seventeen-case shared-service lifecycle matrix is not claimed complete."
+    ]
+  },
+  "operational_adoption": true,
+  "source_sha256": {
+    "factory/runner/factory_runner/execution.py": "cf448815c0639540f41a93a6efdfb5a7b5ccf565dd6be3de5bd56d89468d83e9",
+    "factory/runner/factory_runner/worker.py": "0fd5a5a5fb6711197d091aa8013c868aa72041693babdc59cdf03fe80d8003d7",
+    "factory/runner/factory_runner/runtime.py": "9dc0346ce9de101260f7aca92c2fd210c99bf0e634273d560ecc2a771e4d03bc",
+    "factory/executor/runtime.py": "69d3c2c9570e2dbc310c78a74e189947f56ba8aa374c8235eee3cdd142592513",
+    "factory/executor/engine.py": "5b1413381c918d0ee3797c19836abe4844178690738569538f72779cde62a8cb",
+    "factory/executor/__main__.py": "811ff3bd112985ea8768b1772712121f1a7270f811c9f23d89625cc31c9559a4",
+    "factory/setup/bootstrap.py": "6ddab6202dd45054fb57eaec8eba387377bef8e163faa708df0f8897936c8939",
+    "compose.yml": "7347f465ca0c8e084106c9a110a50786726b771be91f05aa529543dd930be4e7"
+  },
+  "native_helpers_sha256": {
+    "factory/tests/integration/probe-quota-job.py": "bff8a2338e2e4907d9c7f32a92bb8088c203dfca239bdf899adc5f2f685888f6",
+    "factory/tests/integration/recycle-quota-fixture.py": "1a2a1fad58995767ecbfdaff8760cad7ff5269d3dd585e34dabdf18840355aa8",
+    "factory/tests/integration/fixtures/isolation/executor_driver.py": "9c0c209511e57c848bb297292888a4908022329f2d3cc0d296773d26838fcc17",
+    "factory/tests/integration/fixtures/isolation/recycle_workspace.py": "9f0a927275b75c178d51dc048f68baa8ce15d759de51eadd98579c6ce45193b0"
+  },
+  "compose_rehearsal": {
+    "passed": true,
+    "project": "factory-test-volumes-d80933fc",
+    "private_receipt": "factory/local/factory-test/compose-volumes-xywfdgfk/evidence.json",
+    "ordinary_tasks": 0,
+    "provider_calls": 0
+  },
+  "adoption_precheck": {
+    "owner_review_approved": true,
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "runner_paused": true,
+    "runner_slot_empty": true,
+    "runner_hold": null,
+    "retained_attempts_released": 3,
+    "retained_jobs_proven_stopped": 18,
+    "unresolved_github_writes": 0,
+    "workflows_published": 4,
+    "guard": {
+      "busy": true,
+      "execution_id": "1239",
+      "issue_number": null,
+      "workflow": "Factory Track",
+      "last_node": "Select tracked issue",
+      "failure": "Invalid paginated response [line 41]",
+      "stopped_before_issue_selection_or_github_writes": true
+    },
+    "manual_recovery_pending": true,
+    "api_formatting_change_ast_equivalent": true
+  },
+  "adoption_progress": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "owner_workflows_unpublished_confirmed": true,
+    "owner_guard_release_confirmed": true,
+    "active_n8n_executions": 0,
+    "runner_resumed": true,
+    "runner_slot_empty": true,
+    "runner_hold": null,
+    "runner_health_http_status": 200,
+    "old_executor_container_retired": "fae02a7e1be2938edbb20dfc7cfd2a0a48e05d832cfd27ec2eff87a27c4dc27d",
+    "volumes_removed": false,
+    "operational_images": {
+      "agent": "software-factory-agent@sha256:35d5ab8ba1aad744608be9e3698adc65fff7138b027fb04062952c5a79d62280",
+      "gateway": "software-factory-gateway@sha256:3359d764faa857be38e87aad0c4efc20fb58d91eb100b0f98a7b03949002adee",
+      "runner": "software-factory-runner@sha256:b38370598fc0868b7c2687e4c7e36507f8a0d80279a0f7e06307f07ed9773ff4",
+      "verifier": "software-factory-verifier@sha256:f561f0bc58ab7fd725de08e153f23d5a2ddcb4125b5b12650b6542ab3ec3dc2c"
+    },
+    "operational_qualification_complete": true,
+    "installed_package_checks": [
+      "native verifier",
+      "model compatibility",
+      "agent network denial"
+    ],
+    "qualification_workspaces_returned": 3,
+    "available_empty_quota_slots": 8,
+    "retained_released_attempts": 3,
+    "retained_stopped_job_records": 21,
+    "workflow_publishing_performed": true,
+    "approved_issue_queue_empty": true,
+    "ordinary_post_consolidation_tasks_run": 0,
+    "formatting_equivalence": {
+      "semantics_match_isolated_test_image": true,
+      "modules_checked": 66,
+      "formatting_changes": [
+        "factory_runner/api.py",
+        "factory_runner/config.py",
+        "factory_runner/execution.py",
+        "factory_runner/runtime.py",
+        "factory_runner/worker.py"
+      ]
+    },
+    "startup_recoveries": [
+      {
+        "cause": "Original loop-backed workspace filesystem was unmounted after reboot",
+        "repair": "Owner remounted existing backing file; original deployment marker verified"
+      },
+      {
+        "cause": "Volatile device numbers changed across reboot/remount",
+        "ledger_inode_unchanged": true,
+        "full_history_hash_unchanged": true,
+        "repair": "Existing explicit stopped-deployment acceptance path rebound the ledger; no history reset"
+      },
+      {
+        "cause": "Original quota-slot receipts contained previous device numbers",
+        "all_eight_slot_inodes_and_kernel_subvolume_ids_unchanged": true,
+        "all_eight_kernel_quotas_reproven": "EDQUOT",
+        "quota_limits_changed": false,
+        "repair_audit": "/var/lib/software-factory/workspaces/.remount-rebind-97868a22fd8d4ef7890dc7b1eb8e2b05.json"
+      }
+    ],
+    "owner_workflows_published": true,
+    "workflow_published_by": "owner",
+    "workflow_publishing_performed_by_agent": false
+  },
+  "installed_source_sha256": {
+    "factory/runner/factory_runner/execution.py": "03c22188721dfad4c46177dc74c7ec262ab3eff4ce2a6311b8ff063b0754181a",
+    "factory/runner/factory_runner/worker.py": "2e55b0598fcacd1d3fb35126fe519ddd5a0780a74269491bf041567c68ae6b3c",
+    "factory/runner/factory_runner/runtime.py": "759a10cbeeff6b11c6d9ff918d7d0d58071cec2953b48b2a273f5183aba76352",
+    "factory/executor/runtime.py": "69d3c2c9570e2dbc310c78a74e189947f56ba8aa374c8235eee3cdd142592513",
+    "factory/executor/engine.py": "5b1413381c918d0ee3797c19836abe4844178690738569538f72779cde62a8cb",
+    "factory/executor/__main__.py": "811ff3bd112985ea8768b1772712121f1a7270f811c9f23d89625cc31c9559a4",
+    "factory/setup/bootstrap.py": "6ddab6202dd45054fb57eaec8eba387377bef8e163faa708df0f8897936c8939",
+    "compose.yml": "7347f465ca0c8e084106c9a110a50786726b771be91f05aa529543dd930be4e7"
+  },
+  "source_snapshot_description": "source_sha256 records isolated-test bytes; installed_source_sha256 records the formatter-only updates verified by comparing all 66 image-owned Python module ASTs.",
+  "owner_publishing_readback": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "all_four_active": true,
+    "executions": [
+      {
+        "id": 1892,
+        "workflowId": "8jcFVWeKV2qoqzCh",
+        "status": "success",
+        "startedAt": "2026-12-07 12:07:31.671",
+        "stoppedAt": "2026-12-07 12:07:32.033"
+      },
+      {
+        "id": 1891,
+        "workflowId": "GW6jFFDL9X0gkIlM",
+        "status": "success",
+        "startedAt": "2026-12-07 12:07:27.251",
+        "stoppedAt": "2026-12-07 12:07:31.642"
+      },
+      {
+        "id": 1890,
+        "workflowId": "5XGHsvt7GPIeMx8S",
+        "status": "success",
+        "startedAt": "2026-12-07 12:07:24.700",
+        "stoppedAt": "2026-12-07 12:07:27.216"
+      },
+      {
+        "id": 1889,
+        "workflowId": "bedFRxpAiNZpAxcu",
+        "status": "success",
+        "startedAt": "2026-12-07 12:07:13.744",
+        "stoppedAt": "2026-12-07 12:07:24.660"
+      },
+      {
+        "id": 1888,
+        "workflowId": "8jcFVWeKV2qoqzCh",
+        "status": "success",
+        "startedAt": "2026-12-07 12:06:34.737",
+        "stoppedAt": "2026-12-07 12:06:35.101"
+      },
+      {
+        "id": 1887,
+        "workflowId": "GW6jFFDL9X0gkIlM",
+        "status": "success",
+        "startedAt": "2026-12-07 12:06:30.481",
+        "stoppedAt": "2026-12-07 12:06:34.703"
+      },
+      {
+        "id": 1886,
+        "workflowId": "5XGHsvt7GPIeMx8S",
+        "status": "success",
+        "startedAt": "2026-12-07 12:06:27.804",
+        "stoppedAt": "2026-12-07 12:06:30.447"
+      },
+      {
+        "id": 1885,
+        "workflowId": "bedFRxpAiNZpAxcu",
+        "status": "success",
+        "startedAt": "2026-12-07 12:06:13.743",
+        "stoppedAt": "2026-12-07 12:06:27.764"
+      }
+    ],
+    "guard_free": true,
+    "guard_last_execution_id": "1892",
+    "active_n8n_executions": 0,
+    "runner": {
+      "status": 200,
+      "healthy": true,
+      "paused": false,
+      "attempt_id": null,
+      "hold_reason": null
+    },
+    "ordinary_task_demonstrated": false,
+    "source_changes_committed": false
+  }
+}

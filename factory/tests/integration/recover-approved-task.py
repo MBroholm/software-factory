@@ -22,27 +22,19 @@ def main():
     config=json.loads((root/'executor-private/executor.json').read_text())
     if config['deployment_id']!=DEPLOYMENT or config['daemon_id']!=info['ID']:raise ValueError('retained daemon/deployment mismatch')
     for name in ('runner-private','executor-private'):private_text(root/name/'recover-existing','Recovery only: no new execution.\n')
-    images={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['RepoDigests'][0] for role in ('runner','executor')}
+    images={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['RepoDigests'][0] for role in ('runner',)}
     roles=ROOT/'factory/local/factory-test/github-roles';containers=[];network=None
     labels=['--label','factory.control-deployment='+DEPLOYMENT,'--label','factory.target=isolated-test']
     limits=['--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','512m','--pids-limit','128','--tmpfs','/tmp:rw,size=32m,nosuid,nodev']
     try:
         network=call(['network','create','--internal','--label','factory.control-deployment='+DEPLOYMENT,'factory-approved-recovery-'+uuid.uuid4().hex]).decode().strip()
-        script=ROOT/'factory/tests/integration/fixtures/lifecycle/executor_service.py'
-        argv=['run','-d','--pull','never','--network',network,'--network-alias','executor',*limits,'--cap-add','CHOWN','--cgroupns','host','--security-opt','label=disable',*labels,'--entrypoint','/usr/local/bin/python']
-        for source,target,mode in ((root/'executor-private','/run/factory','ro'),(root/'executor-state','/state','rw'),
+        script=ROOT/'factory/tests/integration/fixtures/lifecycle/approved_task.py'
+        argv=['create','--network',network,*limits,'--cap-add','CHOWN','--cgroupns','host','--security-opt','label=disable',*labels,'--entrypoint','/usr/local/bin/python']
+        for source,target,mode in ((root/'runner-private','/run/factory','ro,Z'),(root/'runner-state','/var/lib/factory-runner','rw,Z'),
+                (root/'executor-private','/run/factory-execution','ro'),(root/'executor-state','/state','rw'),
                 (config['storage_root'],config['storage_root'],'rw'),(root/'capabilities','/var/lib/factory-capabilities','rw'),
                 (f'/run/user/{os.getuid()}/docker.sock','/run/engine.sock','rw'),('/proc','/host/proc','ro'),
-                ('/sys/fs/cgroup','/host/cgroup','ro'),(script,'/probe/service.py','ro')):argv+=['-v',str(source)+':'+target+':'+mode]
-        executor=call([*argv,images['executor'],'/probe/service.py']).decode().strip();containers.append(executor)
-        until=time.monotonic()+15
-        while subprocess.run([*DOCKER,'exec',executor,'python','-m','factory.executor','--health-check'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=4).returncode:
-            if time.monotonic()>until:raise ValueError('recovery API unavailable')
-            time.sleep(.2)
-        script=ROOT/'factory/tests/integration/fixtures/lifecycle/approved_task.py'
-        argv=['create','--network',network,*limits,*labels,'--entrypoint','/usr/local/bin/python']
-        for source,target,mode in ((root/'runner-private','/run/factory','ro,Z'),(root/'runner-state','/var/lib/factory-runner','rw,Z'),
-                (root/'evidence','/evidence','rw,Z'),(script,'/probe/task.py','ro,Z'),(roles/'orchestrator.token','/run/factory/github_orchestrator','ro,z'),
+                ('/sys/fs/cgroup','/host/cgroup','ro'),(root/'evidence','/evidence','rw,Z'),(script,'/probe/task.py','ro,Z'),(roles/'orchestrator.token','/run/factory/github_orchestrator','ro,z'),
                 (roles/'git.token','/run/factory/github_git','ro,z')):argv+=['-v',str(source)+':'+target+':'+mode]
         controller=call([*argv,images['runner'],'/probe/task.py']).decode().strip();containers.append(controller)
         call(['network','connect','bridge',controller]);call(['start',controller])

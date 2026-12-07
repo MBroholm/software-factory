@@ -20,7 +20,7 @@ class Ownership(unittest.TestCase):
         self.config=SimpleNamespace(deployment_id=str(uuid.uuid4()),ownership_file=lock,
             repository='test/fixture',owner_id=7,target_kind='isolated-test',target_identity='test/fixture',
             runner_image='runner@sha256:'+'a'*64,policy_hash='b'*64,workflow_hashes={k:'c'*64 for k in ('refine','reserve','collect','track')},
-            paths={'ledger':self.root/'ledger','work':self.root/'work'},credentials={},executor_url='http://executor:8788',
+            paths={'ledger':self.root/'ledger','work':self.root/'work'},credentials={},execution_config='/run/factory-execution/executor.json',
             coding_model={'model':'gpt-6.1-sol','reasoning_effort':'low','auth_mode':'chatgpt'})
         lock.write_text(json.dumps({'version':1,'deployment_id':self.config.deployment_id,'nonce':str(uuid.uuid4())}))
         self.proof={'source_manifest_sha256':'d'*64,'workers_stopped':True,'launch_path_disabled':True,'owner_reference':'synthetic current-deployment quiescence'}

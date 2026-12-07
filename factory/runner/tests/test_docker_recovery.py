@@ -103,11 +103,11 @@ class DockerRecovery(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);path=root/'policy.json';path.write_text(__import__('json').dumps(policy()));path.chmod(0o600)
             credentials={}
-            for role in ('orchestrator_bearer','executor_bearer','github_orchestrator','github_git'):
+            for role in ('orchestrator_bearer','github_orchestrator','github_git'):
                 value=root/role;value.write_text(role+'x'*40);value.chmod(0o600);credentials[role]=value
             cfg=SimpleNamespace(paths={'ledger':root/'db','policy':path,'work':root/'work','candidates':root/'candidates'},
                 repository='test/fixture',owner_id=7,target_kind='isolated-test',deployment_id=str(uuid.uuid4()),
-                policy_hash=Policy.from_mapping(policy()).policy_hash,executor_url='http://executor:8788',credentials=credentials)
+                policy_hash=Policy.from_mapping(policy()).policy_hash,execution_config='/run/factory-execution/executor.json',credentials=credentials)
             runner=Runner(cfg,github=object(),transport=object(),client=self.client,candidates=object(),ready=lambda:True,submit=lambda *a:None)
             self.addCleanup(runner.close);self.assertIsInstance(runner.execution,DockerCodex)
             with self.assertRaises(Conflict):Runner(cfg,github=object(),transport=object(),client=self.client,candidates=object(),submit=lambda *a:None)

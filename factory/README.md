@@ -1,8 +1,10 @@
 # Software Factory
 
-Root `compose.yml` builds the factory images and runs n8n, runner, executor and
+Root `compose.yml` builds the factory images and runs n8n, the combined runner and
 model gateway. Agent/verifier image jobs prepare task images; initialization
-creates missing settings once in persistent volumes. There is one factory codebase.
+creates missing settings once in persistent volumes. There is one factory codebase. Docker job management lives inside the runner;
+`factory/executor/` is now an internal module. See
+[consolidation adoption status](../docs/adopt-combined-runner.md) before upgrading.
 
 Start with [the setup walkthrough](../docs/compose-setup.md). After the one-time
 rootless Docker/dependency/storage prerequisites and owner `.env` inputs:

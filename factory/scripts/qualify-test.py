@@ -22,7 +22,7 @@ pointer=str(metadata_path()) if operational else 'factory/local/factory-test/mvp
 helper='compose-operational.py' if operational else 'compose-test.py'
 recycler='recycle-operational.py' if operational else 'recycle-test.py'
 v=json.loads(Path(pointer).read_bytes());root=Path(v['root']);deployment=v['deployment_id'];D=['docker','--context','factory-isolated']
-executor_image=v['package']['images']['executor'] if operational else compose_environment(v['compose_env'])['FACTORY_EXECUTOR_IMAGE']
+executor_image=v['package']['images']['runner'] if operational else compose_environment(v['compose_env'])['FACTORY_EXECUTOR_IMAGE']
 def call(args,timeout=30):return subprocess.check_output([*D,*args],stderr=subprocess.PIPE,timeout=timeout)
 def write(p,value):p.write_text(value if isinstance(value,str) else json.dumps(value,indent=2));p.chmod(0o600)
 C=['compose','--env-file',v['compose_env'],'-p',v['project']]
@@ -52,7 +52,7 @@ assert state['paused'] and state['slot']['attempt_id'] is None and not state['sl
 p=root/'executor-private/executor.json';config=json.loads(p.read_bytes());config['admission_enabled']=False;p.write_text(json.dumps(config,sort_keys=True));p.chmod(0o600)
 existing=call(['ps','-aq','--filter','label=factory.deployment='+deployment]).decode().split()
 if existing:assert all(not x['State']['Running'] for x in json.loads(call(['inspect',*existing])))
-call([*C,'stop','--timeout','25','runner','executor'],60)
+call([*C,'stop','--timeout','40','runner'],60)
 settings=owner_settings(v['mapping_env']) if operational and v.get('mapping_env') else {}
 auth=input_path(settings,'FACTORY_CHATGPT_AUTH_FILE',Path.home()/'.codex/auth.json',repository=REPO);Credentials.load(auth)
 if auth.read_bytes()!=(root/'gateway-private/auth.json').read_bytes():
@@ -96,6 +96,10 @@ agent=next(p['image'] for p in config['profiles'].values() if p['stage']=='agent
 labels=['--label','factory.control-deployment='+deployment,'--label','factory.target='+('operational' if operational else 'isolated-test'),'--label','factory.role=mvp-native-bootstrap']
 base=['run','--rm','--network','none','--read-only','--cap-drop','ALL','--cap-add','CHOWN','--security-opt','no-new-privileges','--security-opt','label=disable','--cgroupns','host','--memory','512m','--pids-limit','128','--tmpfs','/tmp:rw,nosuid,nodev,size=32m',*labels]
 for src,dst,mode in [(root/'executor-private','/run/factory','ro'),(root/'executor-state',config['state_root'],'rw'),(root/'capabilities',config['capability_root'],'rw'),(root/'gateway-audit',config['gateway_audit_root'],'ro'),(probe,'/probe','ro'),(probe/'evidence','/evidence','rw'),(v['storage_root'],config['storage_root'],'rw'),(f'/run/user/{os.getuid()}/docker.sock',config['engine_socket'],'rw'),('/proc','/host/proc','ro'),('/sys/fs/cgroup','/host/cgroup','ro')]:base+=['-v',str(src)+':'+str(dst)+':'+mode]
+# The combined runner uses this stable session-file alias. The maintenance CLI
+# still reads its config at /run/factory; both mounts contain job config only.
+if config['session_file'].startswith('/run/factory-execution/'):
+ base+=['-v',str(root/'executor-private')+':/run/factory-execution:ro']
 def control(args,timeout=190):return call([*base,'--entrypoint','python',image,*args],timeout)
 canaries=[]
 peer_network=next(n for n in json.loads(call(['inspect',gateway]))[0]['NetworkSettings']['Networks'] if n.endswith('_model-egress'))
@@ -128,7 +132,7 @@ finally:
 
 # Return only validated stopped workspaces through the normal acknowledged-output
 # API. Failed collections remain retained for investigation; no guard is reset.
-call([*C,'up','-d','--no-deps','--wait','--wait-timeout','60','executor','runner'],90)
+call([*C,'up','-d','--no-deps','--wait','--wait-timeout','60','runner'],90)
 subprocess.run([sys.executable,'factory/scripts/'+recycler],check=True)
 # Publish the setup handoff only after probes, service startup and workspace
 # return have all succeeded. Reload so other setup metadata is preserved.

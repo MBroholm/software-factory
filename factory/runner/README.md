@@ -2,8 +2,8 @@
 
 Runner serves the authenticated orchestration API, owns the durable singleton
 slot, and independently checks approvals, source identity and publication effects.
-It uses executor for coding/offline verification and separate scoped GitHub roles
-for orchestration and Git transport. Task code never runs in runner.
+It directly manages Docker jobs for coding/offline verification, using separate scoped GitHub roles
+for orchestration and Git transport. Task code runs in separate agent/verifier containers, never in the trusted runner process.
 
 The supported deployment is root `compose.yml`. See
 [single-file setup](../../docs/compose-setup.md), [owner setup](../../docs/real-repository-setup.md)
@@ -24,8 +24,8 @@ workflows, resets the n8n guard or merges a PR.
 
 Persist runner state, private deployment ownership and retained output metadata.
 Released raw bundles/logs have a seven-day retention period; history and Git
-candidates persist. Runner release notifications allow executor-owned cleanup
-without exposing Engine or executor storage to the runner.
+candidates persist. Local release notifications allow the runner's job module to clean up exact stopped jobs.
+The combined runner now owns both Engine access and GitHub custody.
 
 `GET /v2/policy` returns authenticated repository/owner/protocol/policy metadata.
 Reserve reads it before freezing a new attempt; the reservation API still rejects

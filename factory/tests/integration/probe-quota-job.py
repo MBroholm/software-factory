@@ -62,16 +62,25 @@ def readback(root,info):
 
 
 def main():
+    global DEPLOYMENT
     parser=argparse.ArgumentParser();parser.add_argument('--storage-root',required=True)
-    parser.add_argument('--case',choices=('boundary','http-boundary','oom','shutdown','agent','supervisor-death','controller-loss','agent-boundary'),default='boundary')
+    parser.add_argument('--deployment',default=DEPLOYMENT,help='Exact owner-provisioned isolated deployment UUID')
+    parser.add_argument('--image-prefix',default='factory',help='Built image prefix, e.g. factory-test-volumes-abc12345')
+    parser.add_argument('--case',choices=('boundary','local-boundary','oom','shutdown','agent','supervisor-death','controller-loss','agent-boundary'),default='boundary')
     parser.add_argument('--stage',choices=('agent','verification'),help='fixed resource probes only; defaults to verification')
     parser.add_argument('--live',action='store_true',help='allow the fixed synthetic agent to use existing ChatGPT sign-in')
     parser.add_argument('--readback',type=Path);parser.add_argument('--issue-native-receipts',action='store_true');args=parser.parse_args()
+    if str(uuid.UUID(args.deployment))!=args.deployment:raise ValueError('canonical deployment UUID required')
+    import re
+    if not re.fullmatch(r'factory(?:-test-[a-z0-9-]+)?',args.image_prefix):raise ValueError('isolated image prefix required')
+    DEPLOYMENT=args.deployment
+    expected_pool=Path('/var/lib')/('factory-isolated-quota-'+DEPLOYMENT)/'workspaces'
+    if Path(args.storage_root)!=expected_pool:raise ValueError('separate isolated quota pool required; operational storage is not a test target')
     if args.stage is not None and (args.case not in ('boundary','oom','shutdown','controller-loss','supervisor-death') or args.issue_native_receipts or args.readback):raise ValueError('stage override is restricted to fixed resource fixtures')
     resource_agent=args.stage=='agent'
     agent_stack=args.case in ('agent','agent-boundary') or resource_agent
     if args.case=='agent-boundary' and not args.issue_native_receipts:raise ValueError('agent boundary requires protected receipt validation')
-    if args.issue_native_receipts and (args.case not in ('boundary','http-boundary','agent','agent-boundary') or args.readback):raise ValueError('native receipt issuance requires the fixed live verifier probe')
+    if args.issue_native_receipts and (args.case not in ('boundary','local-boundary','agent','agent-boundary') or args.readback):raise ValueError('native receipt issuance requires the fixed live verifier probe')
     storage=private_directory(args.storage_root);marker=private_json(storage/'.deployment.json')
     if marker.get('deployment_id')!=DEPLOYMENT:raise ValueError('explicit owner-provisioned test deployment required')
     target=json.loads(call(['context','inspect','factory-isolated']))[0]
@@ -84,8 +93,8 @@ def main():
     if (args.case=='agent')!=args.live:raise ValueError('only the fixed agent case accepts/requires explicit --live')
     if call(['ps','-aq','--filter','label=factory.deployment='+DEPLOYMENT]).strip():
         raise ValueError('retained test jobs require exact recovery before another fixture')
-    images={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['RepoDigests'][0]
-        for role in ('executor','verifier',*(['agent','gateway'] if agent_stack else []))}
+    images={role:json.loads(call(['image','inspect',args.image_prefix+'-'+role+(':factory-dev' if args.image_prefix=='factory' else ':local')]))[0]['RepoDigests'][0]
+        for role in ('runner','verifier',*(['agent','gateway'] if agent_stack else []))}
     root=ROOT/'factory/local/factory-test'/('quota-job-'+uuid.uuid4().hex);root.mkdir(mode=0o700)
     for name in ('config','state','capabilities','probe','evidence'):(root/name).mkdir(mode=0o700)
     for name in ('tokens','revoked'):(root/'capabilities'/name).mkdir(mode=0o700)
@@ -112,19 +121,20 @@ class SyntheticShutdown(unittest.TestCase):
         (root/'probe/native_harness.py').write_bytes((ROOT/'factory/verification/harness.py').read_bytes())
         if args.case=='boundary':
             path=root/'probe/verifier_boundary.py'
-            path.write_text(path.read_text().replace("['lo']","['eth0','lo']"))
+            source=path.read_text()
+            if '["lo"]' not in source:raise ValueError('reviewed verifier interface assertion missing')
+            path.write_text(source.replace('["lo"]','["eth0", "lo"]'))
     (root/'probe/private-canary').write_text('known controller-only synthetic canary')
     suite={'argv':['/usr/local/bin/python','-I','/opt/factory/harness.py','--start-directory','/workspace','--report','/output/results.json'],
         'cwd':'.','image':images['verifier'],'environment':{}}
     write(root/'probe/suite.json',suite)
     marker=capture(socket,info['ID']);session=marker['daemon_session']
     write(root/'config/session.json',marker)
-    write(root/'config/bearer.json',{'bearer':'synthetic-unused-bearer-'+uuid.uuid4().hex})
     profile={'image':images['verifier'],'stage':'verification','policy_id':'boundary','cpu':.5,'memory_mb':64 if args.case=='oom' else 128,'pids':32,
         'scratch_bytes':1048576,'output_bytes':1048576,'task_bytes':67108864}
     config={'version':1,'deployment_id':DEPLOYMENT,'daemon_id':info['ID'],'daemon_session':session,
         'session_file':'/run/factory/session.json','engine_socket':'/run/engine.sock','state_root':'/state',
-        'storage_root':str(storage),'capability_root':'/capabilities','bearer_file':'/run/factory/bearer.json',
+        'storage_root':str(storage),'capability_root':'/capabilities',
         'gateway_container_id':'a'*64,'gateway_port':8080,'admission_enabled':True,
         'profiles':{'verifier.boundary':profile},'launch_policies':{'boundary':{'stage':'verification','image_id':'verifier',
             'context_match':{'policy_hash':'a'*64,'suite':suite},'command':suite['argv'],'cwd':'/workspace','environment':{}}}}
@@ -191,10 +201,7 @@ class SyntheticShutdown(unittest.TestCase):
             argv+=['-v',str(source)+':'+target+':'+mode]
         if agent_stack:argv+=['-v',str(root/'gateway-audit')+':/gateway-audit:ro']
         if args.issue_native_receipts:argv+=['-v',str(root/'native-receipts')+':/native-receipts:rw']
-        if args.case=='http-boundary':
-            (root/'probe/factory_runner').mkdir(mode=0o700)
-            argv+=['-v',str(ROOT/'factory/runner/factory_runner')+':/probe/factory_runner:ro']
-        controller=call([*argv,images['executor'],'/probe/executor_driver.py']).decode().strip()
+        controller=call([*argv,images['runner'],'/probe/executor_driver.py']).decode().strip()
         call(['start',controller])
         if args.case=='controller-loss':
             import time
@@ -228,7 +235,7 @@ class SyntheticShutdown(unittest.TestCase):
                 call(['rm',controller]);controller=None
                 write(root/'probe/selection.json',{'case':args.case,'recover':True})
                 argv[2]='factory-quota-recovery-'+uuid.uuid4().hex
-                controller=call([*argv,images['executor'],'/probe/executor_driver.py']).decode().strip()
+                controller=call([*argv,images['runner'],'/probe/executor_driver.py']).decode().strip()
                 call(['start',controller])
             finally:monitor.close()
         result=call(['wait',controller],timeout=205 if args.case=='agent' else 140).decode().strip()
@@ -245,7 +252,7 @@ class SyntheticShutdown(unittest.TestCase):
             config['admission_enabled']=False;write(root/'config/executor.json',config)
             before=jobs();id=before[0]['execution']['job_id'];cli_argv=list(argv)
             cli_argv[2]='factory-native-issuer-cli-'+uuid.uuid4().hex
-            collector=call([*cli_argv,images['executor'],'-m','factory.executor','--collect-native-model' if args.case=='agent' else '--collect-native-agent-network' if args.case=='agent-boundary' else '--collect-native-verifier',id]).decode().strip()
+            collector=call([*cli_argv,images['runner'],'-m','factory.executor','--collect-native-model' if args.case=='agent' else '--collect-native-agent-network' if args.case=='agent-boundary' else '--collect-native-verifier',id]).decode().strip()
             try:
                 call(['start',collector]);status=call(['wait',collector],timeout=30).decode().strip()
                 logs=subprocess.run([*DOCKER,'logs',collector],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=10)
@@ -284,7 +291,7 @@ except urllib.error.HTTPError as error:
             'fixture_delta':'fixed trusted in-process controller admission only; no ordinary API/task admission',
             'full_isolation_tested':False})
         print(json.dumps({'passed':True,'fixture':'quota-backed-native-verifier','case':args.case,'stage':args.stage or ('agent' if args.case in ('agent','agent-boundary') else 'verification'),
-            'tests':7 if args.case in ('boundary','http-boundary') else 0,'private_receipts':str(root.relative_to(ROOT))}))
+            'tests':7 if args.case in ('boundary','local-boundary') else 0,'private_receipts':str(root.relative_to(ROOT))}))
     finally:
         for cid in canaries:
             raw=json.loads(call(['inspect',cid]))[0]

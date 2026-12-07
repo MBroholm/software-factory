@@ -208,30 +208,6 @@ class FactoryJourney(unittest.TestCase):
         self.execution.on_suite=lambda:setattr(self.github,'valid',False)
         a=self.run_attempt();self.assertEqual(a['result']['outcome'],'stuck');self.assertEqual(self.push.calls,[])
 
-    def test_full_client_artifact_pipeline_to_verified_candidate(self):
-        from factory_runner.executor_client import ExecutorClient, StageExecution
-        from fakes.executor import StageTransport
-        transport=StageTransport(self.clock)
-        client=ExecutorClient('http://executor:8788','x'*32,transport=transport,clock=self.clock)
-        adapter=StageExecution(client,self.ledger,self.candidates,self.policy,str(uuid.uuid4()))
-        self.worker.execution=adapter;self.verifier.executor=adapter
-        a=self.run_attempt()
-        self.assertEqual(a['result']['outcome'],'done',a['result']['stuck_reason'])
-        self.assertEqual(len(transport.jobs),2)
-        self.assertEqual(sum(p.endswith('/start') for _,p in transport.calls),2)
-        self.assertEqual(len(a['result']['stopped_proofs']),2)
-
-    def test_lost_client_start_ack_holds_without_duplicate_execution(self):
-        from factory_runner.executor_client import ExecutorClient, StageExecution
-        from fakes.executor import StageTransport
-        transport=StageTransport(self.clock);transport.lose_start_ack=True
-        client=ExecutorClient('http://executor:8788','x'*32,transport=transport,clock=self.clock)
-        adapter=StageExecution(client,self.ledger,self.candidates,self.policy,str(uuid.uuid4()))
-        self.worker.execution=adapter;self.verifier.executor=adapter
-        a=self.run_attempt();self.assertIsNone(a['result']['stopped_proof'])
-        self.assertEqual(a['status'],'awaiting_stop');self.assertTrue(self.ledger.slot()['hold_reason'])
-        self.assertEqual(sum(p.endswith('/start') for _,p in transport.calls),1)
-
     def test_cancel_before_launch_has_no_fabricated_stop_proof(self):
         self.ledger.reserve(self.id,self.p)
         self.ledger.accept(self.id,{'generation':1,'building':{'issue_number':1,'state':'Building',

@@ -77,14 +77,14 @@ def command(case,config):
     if case=='network':return ['probe-network.py','--image','factory-agent:factory-dev']
     if case in ('clock','output','background','deadline'):
         return ['probe-supervisor.py','--case','clock-uncertainty' if case=='clock' else case]
-    return ['probe-quota-job.py','--case','http-boundary' if case=='boundary' else case,'--storage-root',config['storage_root']]
+    return ['probe-quota-job.py','--case','local-boundary' if case=='boundary' else case,'--storage-root',config['storage_root']]
 
 def target(config):
     def docker(args):return subprocess.check_output(['docker','--context','factory-isolated',*args],stderr=subprocess.PIPE,timeout=10)
     context=json.loads(docker(['context','inspect','factory-isolated']))[0];info=json.loads(docker(['info','--format','{{json .}}']))
     if context['Endpoints']['docker']['Host']!=f'unix:///run/user/{os.getuid()}/docker.sock' or info['ID']!=config['daemon_id'] or 'name=rootless' not in info['SecurityOptions'] or str(info['CgroupVersion'])!='2' or info['LiveRestoreEnabled']:raise ValueError('exact rootless cgroup-v2 target required')
     versions=json.loads((ROOT/'factory/containers/versions.json').read_text())
-    for role in ('executor','verifier','agent'):
+    for role in ('runner','verifier','agent'):
         image=json.loads(docker(['image','inspect','factory-'+role+':factory-dev']))[0]
         if image['Id']!=versions['built_images'][role]['image_id']:raise ValueError('reviewed native image mismatch: '+role)
     return {'daemon_id':info['ID'],'engine':info['ServerVersion'],'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()}

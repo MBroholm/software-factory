@@ -1,8 +1,10 @@
 # Simplifying the advanced factory
 
 Owner-selected scope, 2026-12-07: Basic B plus both advanced foundations from
-`project-brief.md`. This is a walkthrough and implementation checklist. It does
-not describe an already refactored deployment. SpecKit is optional.
+`project-brief.md`. This is a walkthrough and implementation checklist. The runner/executor consolidation is implemented in source and has passed
+offline, Compose and native checks. Operational qualification and owner-authorized
+resume and owner publishing are complete. A new genuine task remains pending.
+See [adoption status](adopt-combined-runner.md). SpecKit is optional.
 
 ## Start with one task
 
@@ -23,7 +25,7 @@ stages to today's source; it is not a replay or fresh live-service inspection.
 | Reserve | n8n checks eligibility, obtains the current runner policy, reserves the single slot and marks Building. | `factory/scripts/build-reserve.cjs`, `factory/scripts/reservation-runtime.cjs` |
 | Start | The runner accepts a start request and schedules background work. n8n does not wait for coding to finish. | `factory/runner/factory_runner/api.py`: `accept_start`, `factory_start` |
 | Prepare | Worker checks authorization, fetches the source and exports task files. Its private Git metadata and credentials stay outside the task workspace. | `factory/runner/factory_runner/worker.py`: `Worker.run`; `git.py`: `CandidateRepository` |
-| Code | StageExecution sends task files and context to executor. Executor creates the agent container. The agent reaches the model through the gateway. | `factory_runner/executor_client.py`: `StageExecution`; `factory/executor/runtime.py`, `engine.py`; `factory/gateway/app.py` |
+| Code | StageExecution calls the local Docker-job module, which creates the agent container. The agent reaches the model through the gateway. | `factory_runner/execution.py`: `StageExecution`; `factory/executor/runtime.py`, `engine.py`; `factory/gateway/app.py` |
 | Capture | After the agent stops, the runner imports its output and creates a candidate commit. A question retains partial work; a done claim proceeds to verification. | `worker.py`: `Worker.run`; `git.py`: `candidate` |
 | Verify | The runner checks for a qualifying change, runs its configured checks in an offline verifier container, checks outcomes and detects existing-test or automation changes. | `factory_runner/verification.py`: `VerificationService.verify`; `factory/verification/regression.py` |
 | Push | Only a passing candidate is eligible. The runner pushes that verified commit to the issue branch. | `worker.py`: `_push_guard`; `git.py`: `ScopedGitTransport.push_candidate` |
@@ -63,8 +65,8 @@ require those trusted responsibilities to be separate services.
 | --- | --- | --- |
 | Four n8n workflows | Keep | Clear correspondence to the brief; keep GitHub effects behind runner credential custody. |
 | Worker and independent verification | Keep | Already express the required task sequence. |
-| Separate executor service | Merge | Docker execution becomes a runner module using direct method calls. |
-| Runner-to-executor HTTP and bearer | Remove after consolidation | No network boundary remains between these modules. Do not retain loopback HTTP as the final design. |
+| Separate executor service | Merged in source | Docker execution becomes a runner module using direct method calls. |
+| Runner-to-executor HTTP and bearer | Removed from source | No network boundary remains between these modules. Do not retain loopback HTTP as the final design. |
 | Agent and verifier containers | Keep | They isolate untrusted coding and tests from credentials. |
 | Model gateway | Keep initially | Supports current ChatGPT sign-in and model-only agent access. |
 | Exported files and frozen candidate | Keep initially | Prevent private Git/credential exposure and bind tests to the pushed result. |
@@ -87,22 +89,22 @@ require those trusted responsibilities to be separate services.
 
 ### 2. Consolidate execution into the runner
 
-- [ ] Introduce direct Docker-job calls behind the existing worker stage interface.
+- [x] Introduce direct Docker-job calls behind the existing worker stage interface.
   Reuse reviewed container/network/termination code rather than rewriting isolation.
-- [ ] Have runner own execution startup, background supervision and shutdown.
+- [x] Have runner own execution startup, background supervision and shutdown.
   Acquire the job-store lock before using it. On startup, refuse admission if an
   earlier job's stopped state is uncertain. Stop child jobs on normal shutdown.
-- [ ] Replace executor HTTP and artifact endpoints with local file/method operations.
+- [x] Replace executor HTTP and artifact endpoints with local file/method operations.
   Preserve candidate snapshots, path validation and no task access to runner files.
-- [ ] Update startup configuration and Compose: move socket, job storage, capability
+- [x] Update startup configuration and Compose: move socket, job storage, capability
   writes and required host inspection mounts to runner; remove executor service,
   network, bearer and client. Keep gateway credentials in the gateway.
-- [ ] Update management scripts, dependency packaging, Compose checks and current
+- [x] Update management scripts, dependency packaging, Compose checks and current
   architecture/setup instructions in the same increment. No operational mode switch.
-- [ ] Exercise the combined runner with fake Docker/GitHub/model transports: success,
+- [x] Exercise the combined runner with fake Docker/GitHub/model transports: success,
   question/continuation, failed tests, deadline, cancellation, restart uncertainty and
   repeated collection without duplicate publication.
-- [ ] Run real isolated container probes: model-only coding access, offline tests,
+- [x] Run real isolated container probes: model-only coding access, offline tests,
   absent secrets/socket/private state, resource limits and process termination.
 
 ### 3. Reduce state and recovery complexity
@@ -121,11 +123,11 @@ require those trusted responsibilities to be separate services.
 
 ### 4. Adopt and evaluate
 
-- [ ] Prepare a concrete adoption checklist after isolated validation. Identify
+- [x] Prepare a concrete adoption checklist after isolated validation. Identify
   affected workflows, storage, active jobs and deployment changes.
-- [ ] Owner reviews the changed package; owner manually imports/publishes changed
+- [x] Owner reviews the changed package; owner manually imports/publishes changed
   workflow JSON. No reimport is needed merely because internal Python code changed.
-- [ ] Deploy through the existing rootless context after old work is confirmed
+- [x] Deploy through the existing rootless context after old work is confirmed
   stopped and scheduling is paused; preserve stores. Resume only after checks pass.
 - [ ] Run a small product task through refinement, approval, build, verification,
   PR and owner review. Record failures and interventions.

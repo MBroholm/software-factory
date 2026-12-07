@@ -64,16 +64,16 @@ def retained_identity(root,*,deployment,project,daemon):
         value=json.loads(_regular_private(path))
         if any(value.get(k)!=v for k,v in {'deployment_id':deployment,'project':project,'daemon_id':daemon}.items()):
             raise ValueError('Volume identity differs from quota storage/project/Engine; retained without changes')
-        expected={'version','deployment_id','project','daemon_id','ownership_nonce','orchestrator_bearer','executor_bearer'}
-        if set(value)!=expected or type(value['version']) is not int or value['version']!=1:
+        expected={'version','deployment_id','project','daemon_id','ownership_nonce','orchestrator_bearer'}
+        if not expected<=set(value)<=expected|{'executor_bearer'} or type(value['version']) is not int or value['version']!=1:
             raise ValueError('Unsupported volume identity; retained without changes')
         if str(uuid.UUID(value['ownership_nonce']))!=value['ownership_nonce']:
             raise ValueError('Invalid ownership identity')
-        if any(len(value[k])!=64 or any(c not in '0123456789abcdef' for c in value[k]) for k in ('orchestrator_bearer','executor_bearer')):
+        if any(len(value[k])!=64 or any(c not in '0123456789abcdef' for c in value[k]) for k in ('orchestrator_bearer',)):
             raise ValueError('Invalid retained service credentials')
         return value
     value={'version':1,'deployment_id':deployment,'project':project,'daemon_id':daemon,
-        'ownership_nonce':str(uuid.uuid4()),'orchestrator_bearer':secrets.token_hex(32),'executor_bearer':secrets.token_hex(32)}
+        'ownership_nonce':str(uuid.uuid4()),'orchestrator_bearer':secrets.token_hex(32)}
     write(path,value);return value
 
 
@@ -119,7 +119,7 @@ def initialize(root=ROOT,code=CODE):
         if str(uuid.UUID(deployment))!=deployment or not marker.get('slots'):raise ValueError('Provision quota storage first')
         identity=retained_identity(root,deployment=deployment,project=project,daemon=info['ID'])
         images={};image_ids={}
-        for role in ('runner','executor','gateway','agent','verifier'):
+        for role in ('runner','gateway','agent','verifier'):
             images[role],image_ids[role]=image_reference(engine,project+'-'+role+':local')
         policy=regression_policy(images,repository)
         model={'model':'gpt-6.1-sol','reasoning_effort':'low','auth_mode':'chatgpt'}
@@ -149,21 +149,21 @@ def initialize(root=ROOT,code=CODE):
         if not (candidates/'HEAD').exists():
             subprocess.run(['git','-c','core.hooksPath=/dev/null','init','--bare',str(candidates)],check=True,capture_output=True,timeout=10)
         paths.update(ledger='/var/lib/factory-runner/ledger.sqlite3',policy='/run/factory/policy.json')
-        roles.update(orchestrator_bearer=identity['orchestrator_bearer'],executor_bearer=identity['executor_bearer'])
+        roles.update(orchestrator_bearer=identity['orchestrator_bearer'])
         for name,value in roles.items():write(root/'runner-private'/name,value+'\n')
         runner={'version':1,'deployment_id':deployment,'repository':repository,'owner_id':202449424,'target_kind':'operational',
             'target_identity':repository,'runner_image':images['runner'],'policy_hash':policy.policy_hash,'workflow_hashes':workflows,
-            'paths':paths,'credentials':{k:'/run/factory/'+k for k in roles},'executor_url':'http://executor:8788','coding_model':model,
+            'paths':paths,'credentials':{k:'/run/factory/'+k for k in roles},'execution_config':'/run/factory-execution/executor.json','coding_model':model,
             'ownership_file':'/var/lib/factory-ownership/'+deployment+'.json'}
         write(root/'runner-private/policy.json',policy.data);write(root/'runner-private/runner.toml',toml(runner))
         write(root/'ownership'/(deployment+'.json'),{'version':1,'deployment_id':deployment,'nonce':identity['ownership_nonce']})
         write(root/'gateway-private/auth.json',Path('/inputs/chatgpt-auth.json').read_text())
         write(root/'gateway-private/gateway.toml',toml({'deployment_id':deployment,'registry_path':'/var/lib/factory-capabilities',
             'auth_path':'/run/factory/auth.json','audit_root':'/var/lib/factory-gateway-audit'}))
-        write(root/'executor-private/bearer.json',{'bearer':identity['executor_bearer']});write(root/'executor-private/session.json',session)
+        write(root/'executor-private/session.json',session)
         executor={'version':1,'deployment_id':deployment,'daemon_id':info['ID'],'daemon_session':session['daemon_session'],
-            'session_file':'/run/factory/session.json','engine_socket':socket,'state_root':'/var/lib/factory-executor',
-            'storage_root':pool,'capability_root':'/var/lib/factory-capabilities','bearer_file':'/run/factory/bearer.json',
+            'session_file':'/run/factory-execution/session.json','engine_socket':socket,'state_root':'/var/lib/factory-executor',
+            'storage_root':pool,'capability_root':'/var/lib/factory-capabilities',
             'gateway_container_id':'compose:'+project,'gateway_project':project,'gateway_image':image_ids['gateway'],'gateway_audit_root':'/var/lib/factory-gateway-audit',
             'gateway_port':8080,'admission_enabled':False,'preflight_file':'/var/lib/factory-executor/readiness.json',
             'preflight_receipt_root':'/var/lib/factory-executor/native-receipts',**execution_package(policy,model)}

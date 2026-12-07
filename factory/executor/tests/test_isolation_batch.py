@@ -22,7 +22,7 @@ class IsolationBatch(unittest.TestCase):
     def test_explicit_closed_cases_and_no_execute_during_plan(self):
         with patch.object(batch.subprocess,'run',side_effect=AssertionError('no execution during plan')):
             self.assertEqual(batch.load(self.path)['cases'],['boundary','clock'])
-            self.assertEqual(batch.command('boundary',self.config),['probe-quota-job.py','--case','http-boundary','--storage-root',str(self.storage)])
+            self.assertEqual(batch.command('boundary',self.config),['probe-quota-job.py','--case','local-boundary','--storage-root',str(self.storage)])
         with self.assertRaises(ValueError):batch.command('arbitrary-script.py',self.config)
     def test_operational_rootful_unknown_and_implicit_live_model_refused(self):
         for field,value in [('context','default'),('deployment_id','operational'),('cases',['agent']),

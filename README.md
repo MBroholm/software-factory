@@ -9,7 +9,8 @@ The clean-install design uses `docker compose up -d --build` with persistent
 settings volumes. Follow [the setup guide](docs/compose-setup.md) for one-time host
 prerequisites and owner n8n setup; existing deployments are not migrated.
 
-The current volume-based Fedora deployment completed issue #29 through verified
+The combined runner is deployed, qualified and resumed. The owner published all
+four workflows, and subsequent scheduled polls succeeded. The previous separate-executor deployment completed issue #29 through verified
 PR #30, owner merge and Done tracking. Coding uses GPT-6.1-Sol low via ChatGPT
 sign-in; refinement uses Gemini. Automatic retention and runtime policy discovery
 are adopted. All tasks run factory regression and available product tests;
@@ -20,7 +21,8 @@ unsupervised reliability. See [current commands and limits](factory/README.md),
 - [Fresh setup — start here](docs/compose-setup.md)
 - [Repository policy and adoption reference](docs/real-repository-setup.md)
 - [Architecture and task lifecycle](docs/architecture.md)
-- [Understand the task flow and planned simplification](docs/simplification-plan.md)
+- [Understand the task flow and simplification progress](docs/simplification-plan.md)
+- [Combined runner validation and adoption](docs/adopt-combined-runner.md)
 - [Deployment, upgrades and recovery](docs/operations.md)
 - [Daily health checklist](docs/daily-check.md)
 - [Review and manual QA rework](docs/review.md)

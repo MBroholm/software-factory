@@ -66,6 +66,8 @@ def decode(raw):
 
 class UnixHTTP:
     def __init__(self, path, *, api_version=API_VERSION, max_response=2 * 1024 * 1024):
+        from contextvars import ContextVar
+        self._budget = ContextVar("engine_request_deadline", default=None)
         self.path = Path(path)
         if (
             not self.path.is_absolute()
@@ -85,6 +87,15 @@ class UnixHTTP:
         self.api_version = api_version
         self.max_response = max_response
 
+    from contextlib import contextmanager
+
+    @contextmanager
+    def bounded(self, deadline):
+        previous = self._budget.get()
+        token = self._budget.set(min(previous, deadline) if previous is not None and deadline is not None else deadline or previous)
+        try:yield
+        finally:self._budget.reset(token)
+
     def request(self, method, path, body=None, *, timeout=5):
         if (
             (method not in ("GET", "POST") and not (method == "DELETE" and isinstance(path,str)
@@ -98,6 +109,9 @@ class UnixHTTP:
             raise ValueError("internal Engine route required")
         if type(timeout) not in (int, float) or not 0 < timeout <= 5:
             raise ValueError("bounded Engine timeout required")
+        if self._budget.get() is not None:
+            timeout = min(timeout, self._budget.get() - time.monotonic())
+            if timeout <= 0:raise TimeoutError("Docker operation budget exhausted")
         try:
             st = self.path.lstat()
         except OSError:

@@ -4,7 +4,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 import uuid
-from factory_runner.executor_client import StageExecution
+from factory_runner.execution import StageExecution
 from factory_runner.task_files import export_bundle
 
 

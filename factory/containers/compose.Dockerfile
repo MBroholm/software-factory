@@ -32,11 +32,6 @@ HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD ["python","-m","factory_
 ENTRYPOINT ["python","-m","factory_runner"]
 CMD ["serve","--config","/run/factory/runner.toml"]
 
-FROM source AS executor
-HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD ["python","-m","factory.executor","--health-check"]
-ENTRYPOINT ["python","-m","factory.executor"]
-CMD ["--config","/run/factory/executor.json"]
-
 FROM source AS gateway
 HEALTHCHECK --interval=15s --timeout=3s --retries=3 CMD ["python","-m","factory.gateway","--health-check"]
 ENTRYPOINT ["python","-m","factory.gateway"]

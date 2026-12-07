@@ -108,7 +108,7 @@ def main():
         ROOT / "factory/runner/schemas/agent-result.json",
         out / "runtime/agent-result.json",
     )
-    for name in ("agent", "verifier", "executor", "gateway", "runner"):
+    for name in ("agent", "verifier", "gateway", "runner"):
         source = ROOT / "factory/containers" / (name + ".Dockerfile")
         if source.exists():
             shutil.copyfile(source, out / (name + ".Dockerfile"))

@@ -89,8 +89,8 @@ class ProtectedConfiguration(unittest.TestCase):
                 'runner_image':'runner@sha256:'+'a'*64,'policy_hash':'b'*64,
                 'workflow_hashes':{name:'c'*64 for name in ('refine','reserve','collect','track')},
                 'paths':{name:str(root/name) for name in ('ledger','work','checkout','candidates','verification','bundles','policy')},
-                'credentials':{name:str(root/name) for name in ('orchestrator_bearer','executor_bearer','github_orchestrator','github_git')},
-                'executor_url':'http://executor:8788',
+                'credentials':{name:str(root/name) for name in ('orchestrator_bearer','github_orchestrator','github_git')},
+                'execution_config':'/run/factory-execution/executor.json',
                 'coding_model':{'model':'gpt-6.1-sol','reasoning_effort':'low','auth_mode':'chatgpt'}}
 
     def check(self, data):
@@ -101,10 +101,10 @@ class ProtectedConfiguration(unittest.TestCase):
         self.assertEqual(self.check(self.config()).repository,'test/fixture')
 
     def test_unknown_fields_versions_and_shared_secrets_rejected(self):
-        for change in ({'version':2},{'execution_backend':'systemd-v1'},{'executor_url':'https://public.example.com'},
+        for change in ({'version':2},{'execution_backend':'systemd-v1'},{'execution_config':'relative.json'},
                        {'deployment_id':'unknown'},{'target_identity':'other/repo'},{'runner_image':'runner:latest'}):
             with self.subTest(change=change),self.assertRaises(ValueError):self.check({**self.config(),**change})
-        data=self.config();data['credentials']['executor_bearer']=data['credentials']['orchestrator_bearer']
+        data=self.config();data['credentials']['github_git']=data['credentials']['orchestrator_bearer']
         with self.assertRaises(ValueError):self.check(data)
 
     def test_relative_overlapping_and_task_private_paths_rejected(self):
@@ -162,62 +162,3 @@ class TaskTransfer(unittest.TestCase):
             receipt={'manifest':[],'bundle_sha256':hashlib.sha256(data).hexdigest(),'byte_count':len(data),'file_count':len(names)}
             with self.subTest(names=names),self.assertRaises(ValueError):validate_bundle(data,receipt)
         with self.assertRaises(ValueError):validate_bundle(b'0'*100,{},max_bytes=10)
-
-
-class ExecutorBoundary(unittest.TestCase):
-    def test_deadline_unknown_and_identity_conflict(self):
-        from factory_runner.executor_client import ExecutorClient, UnknownExecution, configuration_hash
-        from fakes.executor import Transport
-        ref=VersionedExecution().reference()
-        config={'image_id':'approved','policy_id':'reviewed','input_artifact_id':str(uuid.uuid4()),'workspace_id':str(uuid.uuid4()),'context_ref':'c'*64}
-        ref['configuration_hash']=configuration_hash(ref,config,20)
-        transport=Transport([(202,{'execution':ref,'state':'intent'})])
-        client=ExecutorClient('http://executor:8788','x'*32,transport=transport,clock=lambda:10)
-        client.register(ref,config,deadline=20)
-        self.assertEqual(transport.calls[0]['timeout'],5)
-        with self.assertRaises(ValueError):client.register(ref,{**config,'image_id':'different'},deadline=20)
-        with self.assertRaises(ValueError):client.start(ref,deadline=21)
-        transport.steps.append(OSError('lost acknowledgement'))
-        with self.assertRaises(UnknownExecution):client.start(ref,deadline=20)
-        self.assertEqual(len(transport.calls),2)
-        with self.assertRaises(UnknownExecution):client.start(ref,deadline=20)
-        self.assertEqual(len(transport.calls),2)
-
-    def test_response_identity_and_stopped_only_output(self):
-        from factory_runner.executor_client import ExecutorClient
-        from fakes.executor import Transport
-        ref=VersionedExecution().reference();other={**ref,'job_id':str(uuid.uuid4())}
-        transport=Transport([(200,{'execution':other,'state':'stopped'})])
-        client=ExecutorClient('http://executor:8788','x'*32,transport=transport,clock=lambda:10)
-        with self.assertRaises(ValueError):client.status(ref,deadline=20)
-        with self.assertRaises(ValueError):client.download_output(ref,str(uuid.uuid4()),{},deadline=20)
-
-    def test_interrupted_artifact_can_restage_identically_without_start(self):
-        from factory_runner.executor_client import ExecutorClient, UnknownExecution
-        from factory_runner.contracts import digest
-        from factory_runner.task_files import export_bundle
-        from fakes.executor import Transport
-        with tempfile.TemporaryDirectory() as folder:
-            data,receipt=export_bundle(Path(folder))
-        ref=VersionedExecution().reference();artifact=str(uuid.uuid4())
-        metadata={'contract_version':1,'execution':ref,'artifact_id':artifact,'direction':'input',**receipt}
-        accepted={'state':'accepted','registration_hash':digest(metadata),'bundle_sha256':receipt['bundle_sha256']}
-        steps=[(201,{'registration_hash':digest(metadata)}),OSError('interrupted upload'),
-               (200,{'registration_hash':digest(metadata)}),(200,accepted)]
-        transport=Transport(steps)
-        client=ExecutorClient('http://executor:8788','x'*32,transport=transport,clock=lambda:10)
-        with self.assertRaises(UnknownExecution):client.upload_input(ref,artifact,data,receipt,deadline=20)
-        self.assertEqual(client.upload_input(ref,artifact,data,receipt,deadline=20),accepted)
-        self.assertFalse(any(c['path'].endswith('/start') for c in transport.calls))
-        with self.assertRaises(ValueError):client.upload_input({**ref,'attempt_id':str(uuid.uuid4())},artifact,data,receipt,deadline=20)
-
-    def test_malformed_write_ack_and_expired_execution_fail_closed(self):
-        from factory_runner.executor_client import ExecutorClient, UnknownExecution
-        from fakes.executor import Transport
-        ref=VersionedExecution().reference()
-        transport=Transport([(200,b'{"state":1,"state":2}')])
-        client=ExecutorClient('http://executor:8788','x'*32,transport=transport,clock=lambda:10)
-        with self.assertRaises(UnknownExecution):client.stop(ref,'owner',deadline=20)
-        with self.assertRaises(UnknownExecution):client.stop(ref,'owner',deadline=20)
-        with self.assertRaises(ValueError):client._call('PUT','/fixture',{},9)
-        self.assertEqual(len(transport.calls),1)

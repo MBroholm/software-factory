@@ -100,11 +100,11 @@ import json
 from factory_runner.config import Config,preflight,secret
 from factory_runner.ledger import Ledger
 from factory_runner.state_fence import attach
-from factory_runner.executor_client import ExecutorClient
+from factory_runner.execution import LocalExecution
 from factory_runner.github_broker import Broker,GitHubTransport
 from factory_runner.broker_policy import BrokerPolicy
 c=Config.load('/run/factory/runner.toml');l=Ledger(c.paths['ledger']);attach(l,c)
-x=ExecutorClient(c.executor_url,secret(c.credentials['executor_bearer']))
+x=LocalExecution.from_config(c.execution_config)
 p=BrokerPolicy(l,c.repository,c.owner_id,GitHubTransport(c.repository,c.credentials['github_orchestrator']))
 def ready():return preflight(c,l,x,allow_occupied=True)['ok']
 if not ready():raise ValueError('Current accepted deployment and executor package readiness required')

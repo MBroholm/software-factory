@@ -1,73 +1,71 @@
 # Software Factory architecture
 
-Root `compose.yml` builds and runs n8n, runner, executor and model gateway on
-the dedicated rootless `factory-isolated` Docker context. Named volumes preserve
-n8n settings and private factory state; host quota-backed storage holds temporary
-workspaces. Coding uses GPT-6.1-Sol low through ChatGPT sign-in; Gemini handles
-refinement. The current deployment completed issue #29 / PR #30 through owner
-merge and Done. This demonstrates the cycle, not unattended reliability.
+The source now uses three long-running services: n8n, runner and model gateway.
+The executor is a Python module inside the runner, rather than a separate service.
+Agent and verifier containers are created for each task. Initialization and image
+preparation are short-lived setup jobs.
+
+**Adoption status:** the combined runner is deployed, native-qualified and resumed
+as of 2026-12-07. n8n, runner and gateway are healthy. The owner republished all four workflows; subsequent scheduled polls succeeded.
+No ordinary task has run on this refactored package yet.
+Issue #29 / PR #30 is earlier separate-executor evidence. See
+[adoption and recovery details](adopt-combined-runner.md).
 
 ```mermaid
 flowchart LR
-    Owner["Owner: specification, approval, review and merge"]
-    GitHub["GitHub: issues, branches and PRs"]
-    n8n["n8n: refine, reserve, collect, track; shared fail-stop guard"]
-    Runner["Trusted runner: persistent ledger; one attempt slot; GitHub credentials"]
-    Executor["Trusted executor: rootless Engine socket; job registry; quota slots"]
-    Agent["Untrusted coding container"]
-    Verifier["Independent offline verifier container"]
-    Gateway["Trusted gateway: ChatGPT auth; fixed model; job-bound capabilities"]
-    Model["ChatGPT model service"]
-    Owner <-->|specification, approval and merge| GitHub
-    n8n <-->|private authenticated typed API| Runner
-    Runner <-->|scoped reads, publication and push| GitHub
-    Runner <-->|private authenticated job and artifact API| Executor
-    Executor -->|fixed reviewed profile| Agent
-    Executor -->|separate fixed reviewed profile| Verifier
-    Agent <-->|only approved model route| Gateway
-    Gateway <--> Model
+    Owner[Owner: approve, review and merge] <--> GitHub[GitHub: issues, branches and PRs]
+    n8n[n8n: refine, reserve, collect and track] <-->|authenticated task/result API| Runner[Runner: run records, GitHub and Docker jobs]
+    Runner <--> GitHub
+    Runner --> Agent[Untrusted coding container]
+    Runner --> Verifier[Independent offline test container]
+    Agent <-->|only permitted model route| Gateway[Model gateway: provider sign-in]
+    Gateway <--> Model[Model service]
 ```
 
-n8n uses a runner bearer for orchestration and a Gemini credential for refinement. The runner separately
-holds GitHub orchestration and Git transport credentials. Only the gateway holds
-ChatGPT sign-in. Executor receives the task Engine socket and host process/cgroup evidence, with
-no GitHub or provider credential. The trusted startup initializer also reads the
-Engine and copies owner inputs into private role storage; it never launches tasks. Tasks cannot select arbitrary
-mounts, Docker commands or network destinations. Tests execute offline in their
-own container, separately from coding.
+## Follow one task
 
-The owner explicitly approves the exact task scope. Reserve reads the current
-policy from the authenticated runner, freezes it into the attempt, and journals the
-Approved → Building handoff before starting an attempt. Runner validates source,
-executes coding, freezes the resulting candidate, independently verifies it and
-pushes the exact verified SHA. Collect publishes the PR or the matching question/
-failure outcome. Track verifies the exact PR/head and owner merge before Done.
-Changes to existing tests or repository automation produce the review warning;
-passing tests alone do not prove the implementation is correct.
+1. n8n refines an idea. The owner approves the resulting task.
+2. n8n reserves the runner's only task slot, marks Building and asks it to start.
+   The runner responds immediately and works in a background thread.
+3. `Worker.run` fetches approved source and exports task files. Its private Git
+   metadata, credentials and run records are not exported.
+4. `StageExecution` calls `LocalExecution`, which calls the Docker-job module
+   directly. It starts the agent with the task and a model-only network route.
+5. After the agent stops, the runner captures its files as a candidate commit.
+   Questions preserve partial work; failures return Stuck.
+6. A done claim triggers independent verification in a separate offline container.
+   No qualifying change or failing checks means Stuck. Existing-test or `.github/`
+   changes are flagged. The runner pushes only the commit it actually verified.
+7. n8n collects the result, opens the PR with real check results and applies Your QA.
+   The owner reviews; tracking updates the issue after the review outcome.
 
-The n8n guard serializes workflow writes and remains held on ambiguity. The
-runner ledger separately owns the durable attempt slot and effect receipts.
-Restarting containers, closing an issue or setting Done does not prove a job
-stopped. Unknown effects require readback/reconciliation, not replay or guard
-reset. Only the owner performs a reviewed guard reset.
+The main implementation is `factory/runner/factory_runner/worker.py`. Its
+`execution.py` adapts task stages to the job code in `factory/executor/`.
+That directory name is retained for now; it no longer means another service.
+See [the source walkthrough](simplification-plan.md) for workflow entry points.
 
-Current and completed attempt/publication history persists across restarts.
-After a validated immutable output download, runner acknowledges the exact output;
-executor archives protected receipts and returns only the original proven-stopped
-quota workspace. After confirmed release, stopped task containers are removed
-automatically; raw bundles/logs expire after seven days. Compact histories, proofs
-and Git candidates remain. Held/question/native jobs are protected; see
-[retention details](operations.md#automatic-job-cleanup). Factory backup/restore
-and retired-server migration have been removed.
+## Trust and persistence
 
-Fresh native probes may be explicitly owner-qualified for the exact executor
-package/configuration and host boot, without changing their original timestamps.
-Live identity and per-job isolation/quota enforcement remain checked. Changed
-package/boot/session/collection requires fresh qualification. Startup is paused;
-qualification, task approval and workflow activation are separate actions.
+The trusted runner now holds both GitHub credentials and the dedicated rootless
+Docker socket. Combining those authorities is an intentional simplification.
+Only the gateway holds model sign-in. n8n holds its runner bearer and separate
+Gemini refinement credential; its GitHub changes go through the runner broker.
+The agent and test payloads receive neither credentials nor Docker authority.
+The agent reaches only the approved model route; tests have no external network.
 
-See [current operation](operations.md),
-[permissions](permissions.md), [review](review.md) and
-[recorded MVP evidence](../evidence/advanced-foundations.md).
-The earlier [Basic B adoption record](../evidence/basic-b-adoption.md) is historical
-server evidence, not proof of current operational adoption.
+Run records still use SQLite for attempts/effects and a separate local job registry
+for container identities, deadlines and stopped evidence. Keeping these formats
+makes service consolidation independent of a later storage refactor. The settings
+volume retains `executor-private` and `executor-state` subdirectory names to
+preserve history, but only the runner mounts them. No executor URL or service
+bearer is used. Old unused bearer files are not automatically deleted.
+
+One supervision lock prevents two serving runners from managing the same job
+store. Startup is paused and inspects existing jobs. Missing or uncertain stopped
+proof blocks new admission. Normal shutdown pauses admission and stops owned jobs;
+restarting a service never grants approval or permission to replay publication.
+Per-job locks coordinate worker, supervision, maintenance and retention calls.
+
+Released stopped containers and acknowledged payloads retain the existing cleanup
+rules. Compact history and Git candidates remain. Passing tests is evidence about
+checks, not a substitute for owner QA or proof of unattended reliability.

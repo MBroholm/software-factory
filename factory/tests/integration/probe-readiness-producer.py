@@ -27,7 +27,7 @@ def main():
     context=json.loads(call(['context','inspect','factory-isolated']))[0];info=json.loads(call(['info','--format','{{json .}}']))
     if context['Endpoints']['docker']['Host']!='unix://'+socket or 'name=rootless' not in info['SecurityOptions']:raise ValueError('designated rootless endpoint required')
     marker=capture(socket,info['ID']);deployment=str(uuid.uuid4())
-    images={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['RepoDigests'][0] for role in ('executor','verifier')}
+    images={role:json.loads(call(['image','inspect','factory-'+role+':factory-dev']))[0]['RepoDigests'][0] for role in ('runner','verifier')}
     root=ROOT/'factory/local/factory-test'/('readiness-producer-'+uuid.uuid4().hex);root.mkdir(mode=0o700)
     for name in ('config','state','native','tasks','capabilities'):(root/name).mkdir(mode=0o700)
     write(root/'config/session.json',marker);write(root/'config/bearer.json',{'bearer':'synthetic-readiness-fixture-'+uuid.uuid4().hex})
@@ -35,7 +35,7 @@ def main():
         'scratch_bytes':1048576,'output_bytes':1048576,'task_bytes':1048576}
     config={'version':1,'deployment_id':deployment,'daemon_id':info['ID'],'daemon_session':marker['daemon_session'],
         'session_file':'/run/factory/session.json','engine_socket':'/run/engine.sock','state_root':'/state','storage_root':'/tasks',
-        'capability_root':'/caps','bearer_file':'/run/factory/bearer.json','gateway_container_id':'a'*64,'gateway_port':8080,
+        'capability_root':'/caps','gateway_container_id':'a'*64,'gateway_port':8080,
         'profiles':{'verifier':profile},'launch_policies':{'readiness.fixture':{'stage':'verification','image_id':'verifier',
             'context_match':{'policy_hash':'a'*64},'command':['/usr/local/bin/python'],'cwd':'/workspace','environment':{}}},
         'admission_enabled':False,'preflight_receipt_root':'/native','preflight_file':'/state/readiness.json'}
@@ -47,7 +47,7 @@ def main():
         (root/'tasks','/tasks','rw'),(root/'capabilities','/caps','rw'),(socket,'/run/engine.sock','rw'),('/proc','/host/proc','ro'),('/sys/fs/cgroup','/host/cgroup','ro')):
         base+=['-v',str(source)+':'+target+':'+mode]
     code="from factory.executor.runtime import load_config;from factory.executor.preflight import package_identity;print(package_identity(load_config('/run/factory/executor.json')))"
-    package=call([*base,'--entrypoint','/usr/local/bin/python',images['executor'],'-c',code]).decode().strip()
+    package=call([*base,'--entrypoint','/usr/local/bin/python',images['runner'],'-c',code]).decode().strip()
     if len(package)!=64:raise ValueError('image-owned package fingerprint unavailable')
     raw=root/'native/raw.bin';raw.write_bytes(b'EXPLICITLY SYNTHETIC READINESS TEST INPUT; NOT A NATIVE ISOLATION PROOF');raw.chmod(0o600)
     receipts={};collection_id=str(uuid.uuid4());collection_started=time.time()-2
@@ -63,7 +63,7 @@ def main():
     with registry.transaction() as connection:
         connection.execute('INSERT INTO events(kind,identity,body) VALUES(?,?,?)',('native_readiness_collection_intent',deployment,json.dumps({'id':collection_id,'package_hash':package,'boot_id':marker['boot_id'],'started_at':collection_started})))
         connection.execute('INSERT INTO events(kind,identity,body) VALUES(?,?,?)',('native_readiness_collection_confirmed',collection_id,json.dumps({'receipt_hashes':{k:digest(v) for k,v in receipts.items()}})))
-    args=[*base,images['executor'],'--refresh-readiness']
+    args=[*base,images['runner'],'--refresh-readiness']
     result=call(args);write(root/'successful-command.json',json.loads(result))
     evidence=root/'state/readiness.json'
     if not evidence.exists():raise ValueError('synthetic package evidence not produced')
@@ -74,8 +74,8 @@ def main():
         locked=subprocess.run([*D,*args],capture_output=True,timeout=15)
         if locked.returncode==0 or hashlib.sha256(evidence.read_bytes()).hexdigest()!=previous:raise ValueError('exclusive maintenance ownership failed')
     finally:os.close(fd)
-    health="import json;from factory.executor.runtime import Runtime,load_config;r=Runtime(load_config('/run/factory/executor.json'));endpoint=next(t.endpoint for t in r.app.routes if t.path=='/v1/health');v=endpoint();assert v.status_code==503 and json.loads(v.body)['ready'] is False;assert not r.registry.all();r.close();print('closed')"
-    if call([*base,'--entrypoint','/usr/local/bin/python',images['executor'],'-c',health]).decode().strip()!='closed':raise ValueError('fixture admission must remain disabled')
+    health="import json;from factory.executor.runtime import Runtime,load_config;r=Runtime(load_config('/run/factory/executor.json'));assert not r.ready();assert not r.registry.all();r.close();print('closed')"
+    if call([*base,'--entrypoint','/usr/local/bin/python',images['runner'],'-c',health]).decode().strip()!='closed':raise ValueError('fixture admission must remain disabled')
     raw.write_bytes(b'tampered synthetic input')
     rejected=subprocess.run([*D,*args],capture_output=True,timeout=15)
     if rejected.returncode==0 or evidence.exists():raise ValueError('tamper did not invalidate earlier green receipt')
