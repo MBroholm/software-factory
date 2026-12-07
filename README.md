@@ -20,6 +20,7 @@ unsupervised reliability. See [current commands and limits](factory/README.md),
 - [Fresh setup — start here](docs/compose-setup.md)
 - [Repository policy and adoption reference](docs/real-repository-setup.md)
 - [Architecture and task lifecycle](docs/architecture.md)
+- [Understand the task flow and planned simplification](docs/simplification-plan.md)
 - [Deployment, upgrades and recovery](docs/operations.md)
 - [Daily health checklist](docs/daily-check.md)
 - [Review and manual QA rework](docs/review.md)

@@ -1,6 +1,31 @@
-# Workflow documentation
+# Factory development instructions
 
-## Current deployment documentation
+## Simplification scope
+
+Constitution v3.1.0 and `../project-brief.md` govern current work. The target is a
+small advanced factory with independent verification and a model-only isolated
+agent. SpecKit is optional; do not generate or execute historical task lists by
+default. Use `../docs/simplification-plan.md` as the current change checklist.
+
+Keep the two trust boundaries that matter for this scope: trusted runner versus
+untrusted coding, and trusted runner versus untrusted tests. Runner and executor
+may become modules in one process. Keep a model gateway where it is needed to
+provide model-only access without putting provider credentials in the agent.
+Keep GitHub tokens in the runner; n8n's GitHub effects may use a runner API.
+
+Do not preserve a separate executor service, bearer, HTTP client, artifact transfer
+protocol or deployment qualification ceremony merely to satisfy an old plan.
+Replace each removed responsibility explicitly and test changed behavior before
+removing the old path. Retain uncertainty blocking, normal persistence and history.
+Do not introduce a second maintained implementation or an operational mode switch.
+
+Explain meaningful changes to the owner using purpose, task flow, checks and limits.
+Use proportional checks. Generated workflow changes still need their generator
+consistency checks and affected behavior tests; documentation-only edits do not
+need the full factory regression. Isolation changes require real container probes
+before operational use; fake transports alone cannot demonstrate isolation.
+
+## Current implementation documentation
 
 The current Fedora Compose coding MVP is documented in `README.md`,
 `../docs/compose-setup.md`, `../docs/operations.md` and `../docs/architecture.md`.
@@ -14,6 +39,8 @@ These accepted tasks are not evidence of unsupervised reliability.
 Factory backup/restore and retired-state migration are removed; normal persistence and completed history remain.
 Keep current instructions separate from historical evidence and preserve the
 owner approval/manual operational import/activation/merge gates below.
+
+## Workflow documentation
 
 When implementing or changing n8n workflows in this directory:
 
@@ -50,7 +77,7 @@ Documentation/layout changes alone do not require new behavior tests. When inten
 documentation-only, verify that execution parameters and connections remain unchanged.
 ## Isolated testing and operational adoption
 
-Constitution v3.0.0 and `project-brief.md` version 2 (2026-11-25) govern this feature.
+Constitution v3.1.0 and `../project-brief.md` version 2 (2026-11-25) govern this work.
 The coding agent may automatically import, update, and execute workflow JSON only in a
 designated isolated development/test n8n instance, using test data and scoped test credentials.
 External writes must target designated test resources. Testing must not replace or activate
@@ -72,8 +99,9 @@ Only the owner grants initial task approval. Unchanged-scope work may resume aft
 answer; expanded scope requires renewed explicit owner approval. This is accepted project
 policy and requires no instructor confirmation. Preserve the earlier manual stage’s answer and
 recovery evidence. The owner retains review and merge authority. Preserve completed tasks and
-valid evidence and run missing or change-affected checks. The initial implementation authorizations and remaining owner gates
-are superseded by the current owner-authorized single-factory cleanup and setup
-work. Operational workflow import/publishing, credentials and initial task
+valid evidence and run missing or change-affected checks. The owner has authorized
+local simplification and isolated validation. This does not authorize operational
+adoption or removal of deployment resources. Operational workflow
+import/publishing, credentials and initial task
 approval remain owner actions. Keep isolated test resources separate from the
 operational instance; this is an environment boundary, not a software mode.

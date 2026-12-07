@@ -1,0 +1,35 @@
+# Working on this exam project
+
+`project-brief.md` defines the assignment. `.specify/memory/constitution.md` v3.1.0
+records the owner's scope: a simplified advanced factory retaining Basic B and
+both advanced foundations. Read the applicable `factory/AGENTS.md` before changing
+factory code or workflows.
+
+## Development approach
+
+- SpecKit is optional. Do not invoke its workflows or generate new specifications
+  unless the owner requests them. Historical `specs/` files explain previous design;
+  their extra mechanisms are not current implementation obligations.
+- Prefer a short change checklist with purpose, affected files, checks and any
+  owner adoption step. Use `docs/simplification-plan.md` for the current refactor.
+- Explain one task's path through the affected code in plain language. Introduce
+  a service, protocol, store or dependency only for an assignment requirement or
+  a demonstrated problem, and document why a simpler option does not suffice.
+- Interactive maintenance is allowed. Only actual issue-driven factory tasks count
+  toward genuine-run evidence. Preserve existing issue/PR links and dated evidence.
+- Distinguish current implementation, target design and verified deployment state.
+  Do not describe a proposed simplification as implemented or deployed.
+
+## Boundaries
+
+Retain owner approval, one task at a time, issue branches, questions, the 30-minute
+limit, independent containerized tests, exact verified-candidate publication,
+Flagged warnings, and owner review/merge. The agent gets model-only network access,
+no GitHub credentials and no Docker socket. Only the runner holds GitHub tokens
+and pushes branches. Trusted runner and executor code may be consolidated.
+
+Local edits and isolated checks may proceed within the authorized scope. Do not
+change operational workflows, activate scheduling, approve tasks or merge on the
+owner's behalf. Report the exact manual action when an adoption step is ready.
+Do not delete deployment volumes, completed history or evidence as part of source
+simplification. An uncertain old run must be confirmed stopped before new admission.
