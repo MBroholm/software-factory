@@ -273,11 +273,18 @@ class Storage:
     def _payload_owner(path):
         # The rootless executor container's mapped root needs CHOWN for this
         # preparation. Failure is fatal; no same-UID payload fallback exists.
-        os.chown(path, 2000, 2000, follow_symlinks=False)
+        def unreadable(error):
+            raise error
+
+        # Finish traversing each directory before handing it to the payload.
+        # CHOWN does not grant permission to traverse another UID's private dir.
         if path.is_dir() and not path.is_symlink():
-            for folder, dirs, files in os.walk(path, followlinks=False):
+            for folder, dirs, files in os.walk(
+                path, topdown=False, followlinks=False, onerror=unreadable
+            ):
                 for leaf in dirs + files:
                     os.chown(Path(folder) / leaf, 2000, 2000, follow_symlinks=False)
+        os.chown(path, 2000, 2000, follow_symlinks=False)
 
     def workspace(self, job):
         ref = job["execution"]

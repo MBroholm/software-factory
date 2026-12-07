@@ -1,0 +1,55 @@
+{
+  "issue": 35,
+  "attempt_id": "b0d0217b-0623-53ee-8c4a-9f8e1ecd8988",
+  "base_sha": "a064f561c28a072f47d7d152854d404e94b16148",
+  "failed_candidate_sha": "56e6ef0dcc19fdce3563a739ab3d5643ebd691dd",
+  "outcome": "Stuck; no branch pushed or PR created",
+  "root_cause": "Runner umask 077 masked imported directory modes to 0700. Ownership changed before recursive traversal; directory walks silently skipped unreadable nested content.",
+  "retained_input_entries": 471,
+  "captured_agent_output_entries": 18,
+  "verifier_result": {
+    "groups": 16,
+    "errored": 15,
+    "skipped": 1,
+    "reason": "Required factory source and test paths missing"
+  },
+  "fix": {
+    "normalize_task_descendant_directories": "0755; keep private staging root 0700",
+    "ownership_handoff": "bottom-up, root last; traversal errors fatal",
+    "snapshot_traversal": "raise on unreadable directories rather than omit content"
+  },
+  "checks": {
+    "offline_regression_groups": 16,
+    "failed_groups": 0,
+    "check_events": {
+      "passed": 414,
+      "skipped": 1
+    },
+    "native_before_fix": {
+      "expected_entries": 5,
+      "captured_entries": 2,
+      "passed": false
+    },
+    "native_after_fix": {
+      "expected_entries": 5,
+      "captured_entries": 5,
+      "passed": true
+    },
+    "retained_issue_input_after_fix": {
+      "expected_task_entries": 469,
+      "captured_task_entries": 469,
+      "factory_entries": 294,
+      "exact_manifest_preserved": true
+    }
+  },
+  "deployed": false,
+  "issue_retried_or_reapproved": false,
+  "retry_note": "The retained partial candidate is incomplete. Do not blindly retry from it; use an explicitly reviewed recovery from the original base or a fresh issue after deploying the fix.",
+  "source_sha256": {
+    "factory/executor/task_files.py": "5aa5b512b7246dbfe6884fedf241d3544f47ce02459eb1ec8276560e1e2f9353",
+    "factory/runner/factory_runner/task_files.py": "230a22728f2f1e2cd0818e12b559b04747f323e85deeafd8fc3c5b7406b850a2",
+    "factory/executor/storage.py": "4b4444cacee9f752af39b824346f84385aa9056442ef782cb3a153b8aaa1af31",
+    "factory/runner/tests/test_nested_snapshots.py": "d3acc54c2240ac67f0a19437825cb30ea4163b143c577c627b054e8d7cbf9367",
+    "factory/tests/integration/fixtures/isolation/nested_snapshot.py": "8a72d5c1f11439d93b051688cdd3aa3b7842b3857d96e5c974ac9a5749700fdf"
+  }
+}

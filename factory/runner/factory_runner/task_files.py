@@ -81,9 +81,12 @@ def inventory(root, *, max_bytes=MAX_BYTES, max_files=MAX_FILES):
     root=Path(root)
     if root.is_symlink() or not root.is_dir():raise ValueError('real task directory required')
     entries={};total=0
+    def unreadable(error):
+        raise error
+
     # fwalk supplies stable parent directory descriptors. Open file leaves with
     # NOFOLLOW and compare inode metadata to reject replacement during reading.
-    for folder,dirs,files,fd in os.fwalk(root,follow_symlinks=False):
+    for folder,dirs,files,fd in os.fwalk(root,follow_symlinks=False,onerror=unreadable):
         for leaf in sorted(dirs+files):
             name=(Path(folder)/leaf).relative_to(root).as_posix();safe_path(name)
             st=os.stat(leaf,dir_fd=fd,follow_symlinks=False)
@@ -200,6 +203,12 @@ def import_bundle(data,receipt,destination,*,max_bytes=MAX_BYTES,max_files=MAX_F
         for name,(_,kind,content) in sorted(entries.items()):
             if kind=='symlink':
                 path=staging/name;path.parent.mkdir(parents=True,exist_ok=True,mode=0o755);path.symlink_to(content)
+        # mkdir's mode is filtered by the trusted process's private umask.
+        # Task directories must remain traversable after ownership handoff.
+        # Keep the staging root private; normalize only real descendant directories.
+        for folder, _, _ in os.walk(staging, topdown=False, followlinks=False):
+            if Path(folder) != staging:
+                Path(folder).chmod(0o755)
         if destination.exists():raise ValueError('import destination appeared')
         staging.rename(destination)
     finally:
