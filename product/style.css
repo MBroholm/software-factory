@@ -1,0 +1,32 @@
+:root { font-family: system-ui, sans-serif; color: #233d35; background: #f5f2e9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 820px; margin: auto; padding: 28px 16px; }
+h1 { font-family: Georgia, serif; font-size: 2.8rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0; }
+h3 { font-size: 1rem; }
+header p { margin: 8px 0 20px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
+.game { background: white; border: 1px solid #d5ddd5; border-radius: 16px; padding: 20px; }
+.turn-bar, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#bag, footer { font-size: .875rem; }
+#status { min-height: 2.5em; }
+.board-scroll { overflow-x: auto; padding: 3px; }
+.board { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; min-width: 465px; padding: 7px; background: #315a4b; border-radius: 6px; }
+button { font: inherit; cursor: pointer; border: 1px solid #71897b; border-radius: 5px; background: #fff; color: #233d35; padding: 10px 16px; }
+button:focus-visible { outline: 3px solid #b55215; outline-offset: 2px; }
+button:disabled { cursor: default; }
+.square { aspect-ratio: 1; padding: 0; min-width: 0; border: 0; border-radius: 2px; background: #dce8dd; font-weight: 700; font-size: clamp(.85rem, 2.3vw, 1.3rem); }
+.square:not(:disabled):hover { background: #fff7da; }
+.square.tile, .rack-tile { background: #f6dfaa; color: #382b15; box-shadow: 0 2px 0 #b89a5c; }
+.square.pending { outline: 2px solid #bd5b12; outline-offset: -2px; }
+.rack-area { text-align: center; }
+.rack { display: flex; justify-content: center; gap: 7px; min-height: 50px; flex-wrap: wrap; margin-bottom: 24px; }
+.rack-tile { width: 43px; height: 48px; padding: 0; font-size: 1.4rem; font-weight: 700; }
+.rack-tile[aria-pressed="true"] { outline: 3px solid #b55215; transform: translateY(-4px); }
+.primary { background: #315a4b; color: white; }
+.actions button:disabled { opacity: .5; }
+.handoff { margin-top: 20px; padding: 16px; background: #edf2eb; border-radius: 8px; text-align: center; }
+[hidden] { display: none !important; }
+footer { line-height: 1.6; }
+@media (max-width: 520px) { main { padding: 18px 10px; } .game { padding: 12px; } }

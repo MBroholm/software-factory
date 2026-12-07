@@ -1,0 +1,75 @@
+import { SIZE, newGame, placeTile, undoTurn, endTurn } from './game.mjs';
+
+const game = newGame();
+const el = id => document.getElementById(id);
+let selected = null;
+let handingOff = false;
+
+function render(message = 'Select a letter from your rack, then an empty square.') {
+  el('turn').textContent = `Player ${game.player + 1} · Turn ${game.turn}`;
+  el('bag').textContent = `${game.bag.length} tiles in the bag`;
+  el('status').textContent = message;
+  el('board').replaceChildren();
+  game.board.forEach((letter, cell) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'square';
+    if (letter) button.classList.add('tile');
+    if (game.pending.some(tile => tile.cell === cell)) button.classList.add('pending');
+    button.textContent = letter || (cell === 112 ? '☆' : '');
+    button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter || 'empty'}`);
+    button.disabled = handingOff || letter !== null;
+    button.addEventListener('click', () => {
+      if (selected === null) {
+        el('status').textContent = 'Select a letter from your rack first.';
+        return;
+      }
+      if (placeTile(game, selected, cell)) {
+        selected = null;
+        render('Tile placed. Select another letter or end your turn.');
+      }
+    });
+    el('board').append(button);
+  });
+  el('rack').replaceChildren();
+  if (!handingOff) game.racks[game.player].forEach((letter, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rack-tile';
+    button.textContent = letter;
+    button.setAttribute('aria-label', `Tile ${index + 1}: ${letter}`);
+    button.setAttribute('aria-pressed', String(selected === index));
+    button.addEventListener('click', () => {
+      selected = selected === index ? null : index;
+      // Keep focus on the rack button while updating selection.
+      [...el('rack').children].forEach((tile, i) => tile.setAttribute('aria-pressed', String(i === selected)));
+      el('status').textContent = selected === null ? 'Selection cleared.' : `${letter} selected. Choose an empty square.`;
+    });
+    el('rack').append(button);
+  });
+  el('rack-title').textContent = handingOff ? 'Tiles hidden' : `Player ${game.player + 1}'s tiles`;
+  el('undo').disabled = handingOff || game.pending.length === 0;
+  el('end').disabled = handingOff;
+  el('end').textContent = game.pending.length ? 'End turn' : 'Pass turn';
+  el('handoff').hidden = !handingOff;
+  el('handoff-title').textContent = `Player ${game.player + 1}, your turn`;
+}
+
+el('undo').addEventListener('click', () => {
+  undoTurn(game);
+  selected = null;
+  render('This turn’s tiles returned to your rack.');
+});
+el('end').addEventListener('click', () => {
+  endTurn(game);
+  selected = null;
+  handingOff = true;
+  render('Turn finished. Pass the computer to the next player.');
+  el('ready').focus();
+});
+el('ready').addEventListener('click', () => {
+  handingOff = false;
+  render();
+  (el('rack').firstElementChild || el('end')).focus();
+});
+render();
