@@ -9,25 +9,46 @@ deployments are not initialization inputs; there is no state-migration procedure
 
 ## Workspace storage after a reboot
 
-The loop-backed workspace filesystem is not mounted through fstab. Before startup,
-check the operational mount:
+The loop-backed workspace filesystem is not mounted through fstab. Recovery now
+has a supported owner command; it uses the existing backing file, never the
+first-time provisioning tool. Leave n8n running, manually unpublish all four
+workflows, and let current work finish and collect before recovery. If n8n is
+stopped, start only that existing container to inspect/unpublish its workflows.
+The rootless Docker service must be available.
 
 ```sh
-findmnt --mountpoint /var/lib/software-factory/workspaces
+python3 factory/scripts/manage.py recover
 ```
 
-If it is unmounted and the existing backing file is present, restore that mount:
+This command only inspects state. It refuses an occupied/held slot, unreleased
+attempts, uncertain GitHub writes, active containers, active n8n executions or a
+busy workflow guard. Read the refusal and investigate; do not clear a guard or
+replay its execution merely to make recovery pass.
+
+After reviewing the plan:
 
 ```sh
-sudo mount -o loop,nosuid,nodev,compress=no \
-  /var/lib/software-factory/filesystem.img \
-  /var/lib/software-factory/workspaces
+python3 factory/scripts/manage.py recover --apply
+python3 factory/scripts/manage.py qualify
+python3 factory/scripts/manage.py resume
+python3 factory/scripts/manage.py resume --apply
 ```
 
-Then recheck the mount and run the usual startup/qualification steps. Keep the
-existing backing file and settings volumes. First-time provisioning is not a
-reboot recovery command. A missing mount can appear as a permission error reading
-`workspaces/.deployment.json` inside initialization.
+Run as the factory owner, not under sudo. Only a missing mount invokes the fixed
+`sudo mount` command and may request your password. Recovery stops the idle runner
+and gateway, checks the exact loop-backed btrfs mount, and checks every original
+slot is present, empty, privately owned and has the recorded inode and kernel
+subvolume ID. If only device numbers changed, it proves each affected quota with
+EDQUOT, retains the previous receipts in `.remount-rebind-*.json`, and atomically
+refreshes the device receipts. Unchanged receipts require no rewrite. A failed
+check leaves admission stopped; partial mounts/audits remain for inspection.
+
+The stack restarts paused. Qualification/resume are the existing runtime checks,
+not replacements inside the recovery command. Publish workflows manually only
+after they pass. Recovery never approves tasks, releases held jobs, resets guards,
+formats storage or changes quota limits. It does not repair copied/rewound ledger
+history: if resume reports an ownership/history mismatch, preserve it for explicit
+inspection. First-time provisioning is not a reboot recovery command.
 
 ## Routine controls
 

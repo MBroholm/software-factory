@@ -27,6 +27,20 @@ installed in the verifier image; the public entry point is this folder's `run.py
 
 ## What runs every time
 
+For native reboot-recovery testing, use only a separately provisioned test pool
+whose deployment UUID appears in `/var/lib/factory-isolated-quota-<UUID>`.
+After the owner mounts that pool's existing backing file, run:
+
+```sh
+python3 factory/tests/host/probe_recovery.py --deployment <UUID>
+```
+
+This opt-in probe never mounts or provisions storage. It checks the original
+loop-backed filesystem, refuses occupied/changed slots or running test jobs,
+exercises device-only recovery with real EDQUOT proofs when devices changed,
+then repeats to verify a no-op. It cannot select operational storage. Default
+regression tests use temporary directories and fake kernel replies instead.
+
 | Group | Location | Execution |
 |---|---|---|
 | Runner | `factory/runner/tests/test*.py` | Structured unittest discovery |

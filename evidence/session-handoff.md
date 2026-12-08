@@ -139,3 +139,28 @@ All four workflows remain unpublished, awaiting owner publishing. Issue #36's
 merged PR can then be tracked to Done. No ordinary issue approval or merge was
 performed by maintenance. Source/evidence edits remain local and uncommitted.
 See [the fix evidence](database-contention-fix.json).
+
+## Supported reboot recovery — 2026-12-08
+
+`manage.py recover` now provides a read-only plan; explicit `--apply` checks
+quiescence, restores only the existing mount if missing, checks original empty
+subvolumes, and refreshes only changed device receipts after real EDQUOT probes.
+It retains original receipts in an audit and restarts the stack paused. Existing
+qualification/resume checks and manual workflow publishing remain separate.
+
+All sixteen offline groups passed with nine initial recovery tests; the final
+ten recovery tests also passed separately. The isolated pre-provisioned pool
+passed native eight-slot device recovery, real EDQUOT checks and a repeated
+no-op. Its original provisioning was unchanged. The privileged missing-mount
+invocation is covered by a fixed-command regression; the owner mounted the test
+filesystem manually. Operational storage was not unmounted or artificially
+modified for this test.
+
+The operational command passed its plan and unchanged-storage paused restart.
+Existing qualification matched the current package/boot, so resume succeeded
+without an additional model request. Final readback: healthy HTTP 200 runner,
+empty unheld slot, free guard, no active n8n executions, eight empty quota slots
+and all four workflows unpublished. GitHub readback confirmed issue #36 Done.
+Owner may publish all four without reimport. This increment's source and evidence
+remain uncommitted locally. See
+[the recovery evidence](reboot-recovery-command.json).

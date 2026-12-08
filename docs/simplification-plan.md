@@ -3,7 +3,9 @@
 Owner-selected scope, 2026-12-07: Basic B plus both advanced foundations from
 `project-brief.md`. This is a walkthrough and implementation checklist. The runner/executor consolidation is implemented in source and has passed
 offline, Compose and native checks. Operational qualification and owner-authorized
-resume and owner publishing are complete. A new genuine task remains pending.
+resume and owner publishing are complete. Issue #36 / PR #37 subsequently
+completed coding, independent checks, owner merge and Done, with supervised
+recovery documented in the session handoff.
 See [adoption status](adopt-combined-runner.md). SpecKit is optional.
 
 ## Start with one task
@@ -109,6 +111,22 @@ require those trusted responsibilities to be separate services.
 
 ### 3. Reduce state and recovery complexity
 
+The first bounded increment replaces improvised reboot repairs with
+`python3 factory/scripts/manage.py recover`: inspect first, then explicit apply.
+It reuses the existing mount, quota probe, records, startup and readiness checks;
+it does not merge databases or weaken uncertain-write handling. The implementation
+is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequence.
+
+- [x] Add an owner recovery command for original mounts and device-only quota
+  receipt changes, with retained audit and refusal of active/uncertain work.
+- [x] Add regression coverage for wrong mounts, changed/occupied slots, failed
+  quota proofs, unresolved effects, read-only planning and paused restart.
+- [x] Complete native adoption checks with scheduling off. No reboot/remount is
+  performed against the operational filesystem merely to manufacture evidence.
+  The separate eight-slot pool passed real EDQUOT recovery and a repeated no-op;
+  the operational command passed its unchanged-storage paused restart and resume
+  plan. See [the recovery evidence](../evidence/reboot-recovery-command.json).
+
 - [ ] Inventory each record against a concrete question: what is running, what
   source was checked, what result was published, and is it safe to start again?
 - [ ] Consolidate run/stage records where useful. Preserve existing durable history;
@@ -129,7 +147,7 @@ require those trusted responsibilities to be separate services.
   workflow JSON. No reimport is needed merely because internal Python code changed.
 - [x] Deploy through the existing rootless context after old work is confirmed
   stopped and scheduling is paused; preserve stores. Resume only after checks pass.
-- [ ] Run a small product task through refinement, approval, build, verification,
+- [x] Run a small product task through refinement, approval, build, verification,
   PR and owner review. Record failures and interventions.
 - [ ] Complete the architecture diagram, evaluation and five-page report using
   the implementation actually demonstrated, with limitations stated plainly.

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-08",
+  "base_revision": "ee19cf7",
+  "increment": "Supported owner storage recovery; existing qualification/resume retained",
+  "implemented_in_source": true,
+  "operational_apply_performed": true,
+  "native_isolated_probe": {
+    "passed": true,
+    "deployment_id": "7ecdfdc3-95d8-468b-bc2f-f94fd19d6551",
+    "slots": 8,
+    "changed_device_receipts": 8,
+    "real_edquot_proofs": 8,
+    "unchanged_inodes_and_kernel_subvolume_ids": true,
+    "repeat_noop": true,
+    "original_provisioning_sha256": "e67798bef1d335598338b32160b5e6d218deabe426425681a1ec7c33d945b8ef",
+    "audit": "/var/lib/factory-isolated-quota-7ecdfdc3-95d8-468b-bc2f-f94fd19d6551/workspaces/.remount-rebind-2f93c618abf54d258d47f21b56f40adc.json",
+    "operational_storage_changed": false
+  },
+  "checks": {
+    "offline_regression_groups_passed": 16,
+    "full_run_passing_events": 427,
+    "full_run_product_test_skip": 1,
+    "recovery_tests_in_full_run": 9,
+    "final_recovery_tests_separately_passed": 10,
+    "live_readonly_operational_mount_and_slot_check": "passed; no changed receipts",
+    "live_recovery_command": "correctly refused published workflows; no operational mutation"
+  },
+  "owner_actions_needed": [
+    "Publish all four workflows; imports are unchanged"
+  ],
+  "limits": [
+    "Fixed sudo mount invocation covered by regression; original test filesystem mounted manually by owner before native recovery probe",
+    "No operational filesystem unmount or artificial receipt mutation was performed for testing",
+    "Ledger identity/history repair is deliberately not automatic"
+  ],
+  "source_sha256": {
+    "factory/setup/recovery.py": "5e2c07f4de90fa2f9e509c27028199e0a11b144e1902931c0a42103b600f4460",
+    "factory/scripts/recover-operational.py": "54b11e4be64c850c539aa731bac443c8fdc3e22ccc772ef50ab3c032a32e3d39",
+    "factory/scripts/manage.py": "db70aafc9a0fb067cc3d61c7e3b229bf4578ac11f7e1ba79e3e689c01aa67283",
+    "factory/executor/tests/test_recovery.py": "9156adfe896b7d47e8c308cb93f33283ff2fade058c887ebd752e4db92513eef",
+    "factory/tests/host/probe_recovery.py": "10d6409619230067065dd077c65f613e2a9aaa7b3443575bd131ff47b2d32093"
+  },
+  "operational_adoption": {
+    "owner_unpublished_workflows": true,
+    "readonly_plan_passed": true,
+    "original_mount_already_present": true,
+    "device_receipts_changed": 0,
+    "paused_restart_passed": true,
+    "resume_plan_passed": true,
+    "existing_current_package_boot_qualification_reused": true,
+    "new_model_request_required": false,
+    "resume_apply": "passed",
+    "workflow_publishing_performed": false,
+    "issue36_done_label_readback": true
+  },
+  "final_readback": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "runner": {
+      "http_status": 200,
+      "healthy": true,
+      "paused": false,
+      "slot_attempt": null,
+      "hold_reason": null
+    },
+    "all_workflows_unpublished": true,
+    "guard_free": true,
+    "active_n8n_executions": 0,
+    "available_quota_slots": 8,
+    "all_slots_empty": true
+  }
+}
