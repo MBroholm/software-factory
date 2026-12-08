@@ -21,6 +21,10 @@ for(const kind of ['refine','reserve','collect','track']){
   for(const c of Object.values(n.credentials??{})){assert(!c.id.includes('GITHUB'),'GitHub credential leaked');assert(/RUNNER|GEMINI/.test(c.id),'Unexpected role');}
   if(n.type.endsWith('.httpRequest')){
    assert(!n.parameters.url.includes('api.github.com'));assert.equal(n.retryOnFail,false);
+   if(/RUNNER/.test(n.credentials?.httpHeaderAuth?.id??'')){
+    assert.equal(n.parameters.options.timeout,60000,'Runner budget must cover bounded SQLite waits');
+    assert.match(n.notes,/bounded database contention/);
+   }
    if(n.parameters.url.endsWith('/v2/github/dispatch')){
     assert.equal(n.parameters.method,'POST');assert.match(n.credentials.httpHeaderAuth.id,/RUNNER/);
     if(n.parameters.options.pagination){const p=n.parameters.options.pagination.pagination;assert.deepEqual(p.parameters.parameters.map(x=>[x.type,x.name]),[['body','parameters'],['body','request_id']]);assert.equal(p.maxRequests,100);}

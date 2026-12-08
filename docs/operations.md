@@ -106,6 +106,19 @@ Owner task approval, scope changes, PR review and merge remain manual decisions.
 | Held slot, unknown write or busy guard after an error | Preserve execution/job IDs and reconcile exact effects/stopped proof. Do not retry the execution or clear the guard blindly. |
 | Done label but GitHub issue still open or Flagged | Done tracks the verified merge; it does not automatically close the issue or erase review warnings. |
 
+Runner SQLite connections wait up to ten seconds for a lock. Generated workflow
+requests to the runner allow sixty seconds for that wait, GitHub reads and durable
+receipt recording. A lock timeout returns JSON HTTP 503 with
+`reconcile_required: true`; it does not prove that an external write was unissued.
+Inspect the original request receipt before recovery. Never replay a failed
+execution or automatically clear its guard. The longer wait handles observed
+worker/poll contention; retained-history hashing still grows with history size.
+
+If the coding container exits unsuccessfully, the result reports its exit code
+and memory status and directs you to the retained task log. A model gateway 502
+does not by itself establish exhausted allowance. No automatic model or write
+retry follows from either error.
+
 
 ## Automatic job cleanup
 

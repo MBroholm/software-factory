@@ -97,3 +97,45 @@ or authorization to delete current deployment resources.
 The owner clean-install trial (T084) is complete. Other unchecked lifecycle and
 isolation acceptance items in [the feature task list](../specs/004-advanced-agent-foundations/tasks.md)
 remain open; the clean trial does not close those broader criteria.
+
+## First product task after consolidation — 2026-12-07
+
+Issue #36 produced [PR #37](https://github.com/MBroholm/software-factory/pull/37),
+merged by the owner at 15:30:54 UTC. Read-only GitHub verification confirmed
+merged status and head `0471ab2c40007bb2fe5f6e104fb2156260f43151`, the exact
+independently verified candidate. All sixteen factory groups passed; the
+verifier did not discover the agent's new product tests. The successful retry
+followed a model gateway failure and inspected manual guard recoveries for
+database-lock failures. This is a genuine task with owner merge, with supervised
+recovery; it does not demonstrate unattended reliability.
+
+Only Collect remains published. Reserve, Refine and Track are unpublished.
+Issue #36 remains open with Your QA because Track is off. The database-lock
+handling remains unfixed. Full incident and recovery details are in
+[the issue #36 evidence](issue-36-model-and-collection-failure.json).
+
+## Database contention maintenance — adopted 2026-12-08
+
+The ten-second SQLite wait and JSON busy response passed real contention
+regressions, including preservation of an uncertain write without redispatch.
+Final offline checks passed all sixteen groups (418 passing events; one
+product-test discovery skip). Model failures now report agent exit/memory status
+before attempting to parse the result JSON. History hashing still grows with
+retained data; this change adds bounded contention tolerance.
+
+The owner imported all four mapped workflows. Readback verified their original
+IDs, sixty-second runner request budgets and unpublished state. After reboot,
+the owner remounted the original backing file. All eight empty quota slots had
+unchanged inodes/subvolume IDs but new device numbers. Each limit was proven
+again with EDQUOT before refreshing only its device receipt; the original
+receipts and full repair audit were retained. Ledger identity was unchanged.
+The first refused qualification launch has a retained not-started proof.
+
+Current-boot native qualification passed verifier boundaries, a real model edit
+and agent network denial; all three probe workspaces were returned. Binding,
+resume plan and owner-authorized resume passed. Final readback: HTTP 200 healthy
+idle runner, free guard, no active n8n executions and eight empty quota slots.
+All four workflows remain unpublished, awaiting owner publishing. Issue #36's
+merged PR can then be tracked to Done. No ordinary issue approval or merge was
+performed by maintenance. Source/evidence edits remain local and uncommitted.
+See [the fix evidence](database-contention-fix.json).

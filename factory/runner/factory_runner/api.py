@@ -6,7 +6,7 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from .contracts import MAX_BODY, validate
-from .ledger import Conflict, Missing
+from .ledger import Busy, Conflict, Missing
 
 
 def create_app(
@@ -114,6 +114,10 @@ def create_app(
     @app.exception_handler(Missing)
     async def missing(request, exc):
         return response(404, {"error": "unknown attempt; reconcile before replacement"})
+
+    @app.exception_handler(Busy)
+    async def busy(request, exc):
+        return response(503, {"error": "runner database busy", "reconcile_required": True})
 
     @app.post("/v2/github/operations")
     async def broker_operation(request: Request):

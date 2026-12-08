@@ -14,6 +14,9 @@ class Conflict(Exception):
 class Missing(Exception):
     pass
 
+class Busy(Exception):
+    """The bounded SQLite lock wait expired; no permission to replay effects."""
+
 class Connection(sqlite3.Connection):
 
     def __exit__(self, *args):
@@ -25,6 +28,7 @@ SCHEMA = "\n            CREATE TABLE IF NOT EXISTS control (id INTEGER PRIMARY K
 
 class Ledger:
     SCHEMA_VERSION = 2
+    LOCK_WAIT_SECONDS = 10
     EVIDENCE_TABLES = ('advanced_events', 'schema_migrations')
 
     def __init__(self, path, clock=time.time):
@@ -98,7 +102,7 @@ class Ledger:
             return [dict(row, body=json.loads(row['body'])) for row in c.execute('SELECT * FROM advanced_events WHERE kind=? AND identity=? ORDER BY sequence', (kind, identity))]
 
     def connect(self):
-        c = sqlite3.connect(self.path, timeout=2, isolation_level=None, factory=Connection)
+        c = sqlite3.connect(self.path, timeout=self.LOCK_WAIT_SECONDS, isolation_level=None, factory=Connection)
         c.row_factory = sqlite3.Row
         version = c.execute('PRAGMA user_version').fetchone()[0]
         if version not in (0, self.SCHEMA_VERSION):
@@ -121,6 +125,11 @@ class Ledger:
             c.commit()
             if self.fence and ticket is not None:
                 self.fence.confirm(ticket)
+        except sqlite3.OperationalError as error:
+            c.rollback()
+            if getattr(error, 'sqlite_errorcode', 0) & 0xff in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise Busy('runner database busy; reconcile the original operation before retrying') from None
+            raise
         except Exception:
             c.rollback()
             raise

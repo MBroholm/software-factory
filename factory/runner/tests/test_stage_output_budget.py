@@ -4,6 +4,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 import uuid
+from unittest.mock import patch
 from factory_runner.execution import StageExecution
 from factory_runner.task_files import export_bundle
 
@@ -43,3 +44,13 @@ class Budget(unittest.TestCase):
             self.run_stage(32*1024*1024)
         self.assertEqual(len(self.registered),1)
         self.assertEqual(len(self.uploads),1)
+
+    def test_failed_agent_reports_exit_before_parsing_empty_model_result(self):
+        policy=SimpleNamespace(data={'limits':{'stage_timeout':100},'agent_image':'fixture'},policy_hash='a'*64)
+        stage=StageExecution(self.client,self.ledger,None,policy,str(uuid.uuid4()))
+        for exit_code,oom in ((1,False),(137,True)):
+            stopped={'stopped_proof':{'inspection':{'exit_code':exit_code,'oom_killed':oom}}}
+            with self.subTest(exit_code=exit_code),patch.object(stage,'_stage',return_value=({},stopped,{},b'')):
+                with self.assertRaisesRegex(ValueError,'Coding agent failed.*Inspect the retained task log'):
+                    stage.run_agent({},str(uuid.uuid4()),deadline=900,on_registered=lambda r:None,
+                                    cancelled=lambda:False,input_bundle=b'',input_receipt={})

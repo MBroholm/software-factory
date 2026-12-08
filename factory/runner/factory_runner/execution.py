@@ -409,6 +409,14 @@ class StageExecution:
             on_registered=on_registered,
             cancelled=cancelled,
         )
+        inspection = status.get("stopped_proof", {}).get("inspection", {})
+        if inspection.get("exit_code") != 0 or inspection.get("oom_killed"):
+            raise ValueError(
+                "Coding agent failed before producing a reviewable result "
+                f"(exit code {inspection.get('exit_code')}, "
+                f"out of memory: {bool(inspection.get('oom_killed'))}). "
+                "Inspect the retained task log for model or command errors."
+            )
         with tempfile.TemporaryDirectory(prefix="factory-agent-output-") as folder:
             root = Path(folder) / "output"
             import_bundle(data, result["output_receipt"], root)

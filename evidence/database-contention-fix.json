@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-07",
+  "incidents": [
+    {
+      "issue": 36,
+      "execution": "2134",
+      "workflow": "Collect"
+    },
+    {
+      "issue": 36,
+      "execution": "2359",
+      "workflow": "Track"
+    }
+  ],
+  "cause": "Concurrent broker receipt persistence exceeded the two-second SQLite lock budget while worker transactions hashed and persisted retained history. Plain-text uncaught SQLite error made n8n JSON parsing fail and retained its guard.",
+  "read_only_operational_measurement": {
+    "events": 8798,
+    "event_body_bytes": 92973950,
+    "single_history_hash_seconds": 0.8683556479991239
+  },
+  "changes": {
+    "sqlite_lock_wait_seconds": 10,
+    "runner_workflow_request_timeout_seconds": 60,
+    "exhausted_wait_http_status": 503,
+    "exhausted_wait_json": {
+      "error": "runner database busy",
+      "reconcile_required": true
+    },
+    "agent_nonzero_exit_checked_before_result_json": true,
+    "history_fence_preserved": true,
+    "automatic_guard_reset": false,
+    "automatic_write_replay": false
+  },
+  "validation": {
+    "old_two_second_budget_reproduced_failure": true,
+    "real_sqlite_contention_regressions_passed": 3,
+    "image_owned_code_contention_regressions_passed": 3,
+    "synthetic_history_body_bytes": 94507200,
+    "synthetic_concurrent_broker_reads": [
+      "confirmed",
+      "confirmed"
+    ],
+    "synthetic_history_fence_valid": true,
+    "offline_groups_passed": 16,
+    "check_events_passed": 418,
+    "check_events_skipped": 1
+  },
+  "adoption": {
+    "owner_unpublished_all_workflows": true,
+    "runner_package_installed": true,
+    "runner_paused": false,
+    "native_qualification": "passed on current boot 2026-12-08: verifier boundaries, real model edit, agent network denial",
+    "mapped_files_prepared_and_checked": true,
+    "owner_workflow_import": "verified 2026-12-08: all four original IDs, sixty-second runner timeouts, unpublished",
+    "resume_performed": true,
+    "qualification_workspaces_returned": 3,
+    "all_workflows_unpublished_confirmed": true,
+    "resume_plan_passed": true,
+    "binding_verified_and_recorded": true
+  },
+  "limits": [
+    "History hashing still grows with retained data; bounded waits can still expire under a longer stall.",
+    "No ordinary issue used to test this fix.",
+    "Original model gateway failure was not proven to be a usage-limit response."
+  ],
+  "source_sha256": {
+    "factory/runner/factory_runner/ledger.py": "7ef5ffebbe66261e78a496509954bf26f807b7f5d381325fd6f34b5dc1f209b7",
+    "factory/runner/factory_runner/api.py": "ae49544ba0f73a711b05c63f8a94a1e512a19a0e8e7b1a55b46d541ccb50de31",
+    "factory/runner/factory_runner/execution.py": "1ce80e82bf4f82e3f5e400ddc11174279123839e8984d812d68554d52fe8896f",
+    "factory/scripts/broker-workflows.cjs": "c058399b1a8c9ad5b1ff575f4f6df9e0010cc657e02ab31742a0c69bd2b804c5",
+    "factory/runner/tests/test_database_contention.py": "8c16e6f4c6c6f32388211a4e3e46c01b9cf0f2d2533ed3f2addc53476c754ee4",
+    "factory/runner/tests/test_stage_output_budget.py": "d256ecf808c20a408a665eb97b3a4d9b6204298ba7d0fd7f14cd681a6bdbd56b",
+    "factory/tests/integration/check-workflows.cjs": "ec565cc6400198fc74f447cb5a1e86892729d8c4647f595189676d729acedf60",
+    "factory/workflows/refine.json": "53d1a385b946605dfd9c32ffc6d55e871b23fd9e53aeff85ab9db83f788ab937",
+    "factory/workflows/reserve.json": "1f6fec1205ffa83dd726a36c23feb81503335b752640542d79f3e4991c672fae",
+    "factory/workflows/collect.json": "626b1925c06cfc980e609fa4fed95bfee9961d9b34f3881af3888ef27d8729fb",
+    "factory/workflows/track.json": "302d6c53604fc6485616d59375b93269b911df5ec5d36c9f5528e929d0360db0"
+  },
+  "reboot_recovery": {
+    "date": "2026-12-08",
+    "original_backing_file": "/var/lib/software-factory/filesystem.img",
+    "owner_remounted": true,
+    "original_deployment_preserved": true,
+    "ledger_device_and_inode_unchanged": true,
+    "quota_device_numbers_changed": true,
+    "all_eight_subvolume_ids_and_inodes_unchanged": true,
+    "all_eight_edquot_limits_reproven": true,
+    "receipt_audit": "/var/lib/software-factory/workspaces/.remount-rebind-7e814bf951774097808f9749a2a45fb8.json",
+    "failed_initial_qualification_job": "32b68305-0333-4648-9288-be67d7673bb6",
+    "failed_job_not_started_proof_retained": true,
+    "history_or_volumes_deleted": false
+  },
+  "final_readback": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "runner": {
+      "http_status": 200,
+      "healthy": true,
+      "paused": false,
+      "slot_attempt": null,
+      "hold_reason": null
+    },
+    "all_workflows_unpublished": true,
+    "guard_free": true,
+    "active_n8n_executions": 0,
+    "available_quota_slots": 8,
+    "all_slots_empty": true
+  }
+}

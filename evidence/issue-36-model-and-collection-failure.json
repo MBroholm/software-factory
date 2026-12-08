@@ -1,0 +1,116 @@
+{
+  "issue": 36,
+  "attempt_id": "4d726926-c8e3-5e79-a178-ef8707845c59",
+  "job_id": "7336fcd4-0f8d-4d45-94d6-fbc5821b93ca",
+  "observed_date": "2026-12-07",
+  "agent_failure": "502 fixed model upstream unavailable",
+  "usage_limit_confirmed": false,
+  "agent_stopped": true,
+  "agent_exit_code": 1,
+  "runner_outcome": "stuck",
+  "runner_result_reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "candidate": null,
+  "collect_failure": {
+    "execution_id": "2134",
+    "node": "Read result issue",
+    "root_exception": "sqlite3.OperationalError: database is locked",
+    "operation": "read",
+    "write_intents": 0
+  },
+  "recovery_precheck": {
+    "workflows_unpublished": true,
+    "active_n8n_executions": 0,
+    "unresolved_broker_writes": 0,
+    "guard_busy": true,
+    "guard_owner": "2134"
+  },
+  "recovery_applied": true,
+  "task_retried": false,
+  "next": "PR 37 merged by owner and verified. Track remains unpublished, so issue 36 still has Your QA. Fix database-lock handling before restoring Track; no label writes or merge performed by maintenance agent.",
+  "recovery": {
+    "owner_cleared_exact_guard_busy": true,
+    "fresh_collect_execution": "2339",
+    "fresh_collect_status": "success",
+    "following_collect_execution": "2340",
+    "following_collect_status": "success",
+    "failure_comment_confirmed": true,
+    "stuck_state_confirmed": true,
+    "runner_slot_released": true,
+    "guard_free": true,
+    "unresolved_broker_writes": 0,
+    "workflows_active": [
+      "collect"
+    ],
+    "workflows_inactive": [
+      "refine",
+      "reserve",
+      "track"
+    ],
+    "coding_retried": false,
+    "original_execution_replayed": false
+  },
+  "model_availability_recheck": {
+    "date": "2026-12-07",
+    "owner_reported_five_hour_allowance_reset": true,
+    "trusted_gateway_fixed_upstream_probe": {
+      "http_status": 200,
+      "response_completed": true,
+      "error_events": 0,
+      "model": "gpt-6.1-sol"
+    },
+    "ordinary_task_launched": false,
+    "retry_queue_contains_issue36": true,
+    "issue36_partial_manifest": null,
+    "limit_exhaustion_original_cause_confirmed": false
+  },
+  "owner_approved_retry": {
+    "attempt_id": "46e058b0-7ad8-57dd-a588-18559c96a61c",
+    "outcome": "done",
+    "pushed_sha": "0471ab2c40007bb2fe5f6e104fb2156260f43151",
+    "verification_id": "5d6e05fa-4e77-4e82-8adc-d00f89baffec",
+    "independent_factory_groups": 16,
+    "failed_groups": 0,
+    "agent_reported_game_tests_passed": 4,
+    "verifier_product_tests_discovered": false,
+    "review_handoff_collected": true
+  },
+  "second_guard_failure": {
+    "execution_id": "2359",
+    "workflow": "Track",
+    "node": "Read issue",
+    "root_exception": "sqlite3.OperationalError: database is locked",
+    "write_intents": 0,
+    "active_n8n_executions": 0,
+    "unresolved_broker_writes": 0
+  },
+  "successful_review_handoff": {
+    "fresh_collect_execution": "2371",
+    "following_collect_execution": "2372",
+    "both_executions_succeeded": true,
+    "pr_number": 37,
+    "pr_url": "https://github.com/MBroholm/software-factory/pull/37",
+    "verified_and_pr_head_sha": "0471ab2c40007bb2fe5f6e104fb2156260f43151",
+    "comment_id": 7486592217,
+    "issue_state": "Your QA",
+    "attempt_status": "released",
+    "runner_slot_empty": true,
+    "guard_free": true,
+    "all_attempt_effects_confirmed": true,
+    "owner_review_or_merge_performed": true,
+    "workflows_active": [
+      "collect"
+    ]
+  },
+  "owner_merge": {
+    "pr_number": 37,
+    "merged": true,
+    "merged_at": "2026-12-07T15:30:54Z",
+    "head_sha": "0471ab2c40007bb2fe5f6e104fb2156260f43151",
+    "read_only_github_verified": true,
+    "issue_state": "open",
+    "issue_labels": [
+      "Your QA"
+    ],
+    "automatic_done_tracking_performed": false
+  }
+}
