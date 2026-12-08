@@ -1,7 +1,14 @@
 # Letter Table
 
 A small Scrabble-style browser prototype for two people sharing one computer.
-No dependencies, word checking, scoring, or placement rules.
+No dependencies, word checking, or placement rules.
+
+Both players' running scores remain visible, including during handoff. Ending a
+turn adds the English Scrabble values of that turn's placed letters to its
+player's total. Undo and passing earn no points. Only newly placed tiles score;
+there are no word, square, or seven-tile bonuses. Refresh resets both scores.
+Letter values: A/E/I/L/N/O/R/S/T/U = 1; D/G = 2; B/C/M/P = 3;
+F/H/V/W/Y = 4; K = 5; J/X = 8; Q/Z = 10.
 
 ## Open and play
 

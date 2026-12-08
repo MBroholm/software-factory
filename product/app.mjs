@@ -8,6 +8,9 @@ let handingOff = false;
 function render(message = 'Select a letter from your rack, then an empty square.') {
   el('turn').textContent = `Player ${game.player + 1} · Turn ${game.turn}`;
   el('bag').textContent = `${game.bag.length} tiles in the bag`;
+  game.scores.forEach((score, player) => {
+    el(`score-${player}`).textContent = `Player ${player + 1}: ${score} points`;
+  });
   el('status').textContent = message;
   el('board').replaceChildren();
   game.board.forEach((letter, cell) => {

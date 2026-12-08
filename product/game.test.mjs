@@ -1,8 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newGame, placeTile, undoTurn, endTurn } from './game.mjs';
+import { LETTER_VALUES, newGame, placeTile, undoTurn, endTurn } from './game.mjs';
 
 const sorted = letters => [...letters].sort().join('');
+
+test('all English letters have their standard tile values', () => {
+  const groups = { 1: 'AEILNORSTU', 2: 'DG', 3: 'BCMP', 4: 'FHVWY', 5: 'K', 8: 'JX', 10: 'QZ' };
+  assert.equal(Object.keys(LETTER_VALUES).length, 26);
+  for (const [value, letters] of Object.entries(groups)) {
+    for (const letter of letters) assert.equal(LETTER_VALUES[letter], Number(value));
+  }
+});
+
+test('scores accumulate for each player only when new tiles are committed', () => {
+  const game = newGame();
+  assert.deepEqual(game.scores, [0, 0]);
+  game.racks = [['A', 'Q', 'D'], ['Z', 'K']];
+  game.bag = [];
+  placeTile(game, 0, 0);
+  placeTile(game, 0, 1);
+  assert.deepEqual(game.scores, [0, 0]);
+  endTurn(game);
+  assert.deepEqual(game.scores, [11, 0]);
+  placeTile(game, 0, 2);
+  undoTurn(game);
+  endTurn(game);
+  assert.deepEqual(game.scores, [11, 0]);
+  placeTile(game, 0, 3);
+  endTurn(game);
+  assert.deepEqual(game.scores, [13, 0]);
+  placeTile(game, 0, 4);
+  placeTile(game, 0, 5);
+  endTurn(game);
+  assert.deepEqual(game.scores, [13, 15]);
+  endTurn(game);
+  assert.deepEqual(game.scores, [13, 15]);
+  assert.deepEqual(newGame().scores, [0, 0]);
+});
 
 test('starts with an empty 15×15 board and two seven-letter racks', () => {
   const game = newGame();
