@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-08",
+  "issue": 38,
+  "pr": 39,
+  "pr_merged": true,
+  "merged_at": "2026-12-08T09:56:52Z",
+  "verified_pushed_merged_head": "6acdc03683341b3d547127884a7db32683884aa1",
+  "attempt_id": "9cd7aca1-4a10-57f1-a029-4a782d9426ac",
+  "attempt_status": "released",
+  "issue_label_observed": "Your QA",
+  "blocking_execution": {
+    "id": "2590",
+    "workflow": "Reserve",
+    "node": "Select candidate",
+    "error": "Invalid paginated response",
+    "failed_request": "5d9ddacd-1e7b-553c-a4be-5082f193bbe6",
+    "upstream_method": "GET",
+    "upstream_path": "issues/events?per_page=100&page=4",
+    "receipt_state": "unknown",
+    "upstream_status": null,
+    "write_effects_issued": false
+  },
+  "cause": "Read-only repository event discovery failed before candidate selection and retained the shared global guard. Subsequent Track polls skipped work. Original transport exception type was not retained, so a timeout is not proven.",
+  "recovery_precheck": {
+    "no_active_n8n_executions": true,
+    "all_runner_attempts_released": true,
+    "all_jobs_reconciled_stopped": true,
+    "unresolved_github_writes": false,
+    "guard_owner": "2590"
+  },
+  "changes": {
+    "fresh_get_transient_retries": 1,
+    "retryable_statuses": [
+      500,
+      502,
+      503,
+      504
+    ],
+    "retryable_transport_exceptions": "OSError including TimeoutError",
+    "write_retries": 0,
+    "stored_receipt_replay": false,
+    "reserve_skips_events_if_no_eligible_approved_work": true,
+    "orphan_building_still_blocks": true,
+    "complete_history_still_required_for_approved_work": true
+  },
+  "checks": {
+    "offline_regression_groups_passed": 16,
+    "events": {
+      "passed": 432,
+      "skipped": 1
+    },
+    "image_owned_read_retry_tests_passed": 4,
+    "approved_queue_gate_cases": "empty, QA, Stuck, closed, foreign owner, PR, Approved, orphan Building and failed issue page"
+  },
+  "operational_deployment_performed": true,
+  "owner_import_required": "factory/local/mapped/operational/reserve.json",
+  "owner_recovery_required": "Unpublish all four workflows; confirm global execution_id 2590, change only busy to false; preserve original execution and other fields. Do not retry 2590. Leave workflows unpublished.",
+  "task_retried": false,
+  "source_sha256": {
+    "factory/runner/factory_runner/github_broker.py": "570c98228b202a6333374b93985d44b56597070062f9aa67afe396a8dbaa3239",
+    "factory/scripts/build-reserve.cjs": "ce8dc1444245e46a2e345596ae7219164584c17f5147ed7696645f5054c40780",
+    "factory/workflows/reserve.json": "a848729e52bd8340b5a6da63cd54f007f10f1fb5391a1e23f7d28a60700ce873",
+    "factory/runner/tests/test_broker_read_retry.py": "74f1f788a8203140df9c12b2636d3fc0a4cd6b3aabb1d994f1e6b08676a378ab",
+    "factory/tests/integration/check-workflows.cjs": "edd01b7e2a146e7d940cf44f1955942b8777b3178b0f4bf3638cf4b2b60e259b"
+  },
+  "adoption": {
+    "owner_unpublished_workflows": true,
+    "owner_cleared_busy_on_guard2590": true,
+    "recovery_plan_verified_guard_free_and_runner_reconciled": true,
+    "owner_reserve_import_verified": true,
+    "editor_omitted_code_mode_default_verified_in_deployed_node_package": true,
+    "reserve_gate_code_and_connections_match": true,
+    "installed_broker_and_reserve_hashes_match": true,
+    "native_qualification": [
+      "verifier boundaries",
+      "real model edit",
+      "agent network denial"
+    ],
+    "resume_performed": true,
+    "original_execution2590_replayed": false,
+    "issue38_retried": false,
+    "workflows_published": true,
+    "qualification_workspaces_returned": 3,
+    "qualification_job_ids": [
+      "1a48ab48-cf3f-4749-8021-70e6e7bb668c",
+      "0ed443dc-1b56-4483-90c4-278818cfdab4",
+      "0279eb91-f5ec-4b36-9e37-e0a7bf96c52b"
+    ],
+    "resume_plan_passed": true,
+    "complete_reserve_connections_verified": true,
+    "images": {
+      "agent": "software-factory-agent@sha256:77004ae1f8ff519e57633cd73c69dc516db5388fd3330123de49b2cd8e15c498",
+      "gateway": "software-factory-gateway@sha256:9e7f326702e10487d47e2c17c6f54f58f7a4d58f0f9011043ea04a9625863bc9",
+      "runner": "software-factory-runner@sha256:13a9c593cf830fb9eea6ee28a4fa489f7a764873685cbf70cddc207d657c671d",
+      "verifier": "software-factory-verifier@sha256:e3fab33fa3bd0359d41f609e6a649557fe3deb3187828748a817802cbbfc7fe8"
+    },
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8"
+  },
+  "final_readback_before_owner_publishing": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "runner": {
+      "http_status": 200,
+      "healthy": true,
+      "paused": false,
+      "slot_attempt": null,
+      "hold_reason": null
+    },
+    "all_workflows_unpublished": true,
+    "guard_free": true,
+    "active_n8n_executions": 0,
+    "available_quota_slots": 8,
+    "all_slots_empty": true
+  },
+  "next": "Recovery complete. Commit the fix and evidence before approving another ordinary coding task.",
+  "live_recovery_result": {
+    "issue38_label": "Done",
+    "github_readback_verified": true,
+    "fresh_track_execution": "2776",
+    "track_status": "success",
+    "fresh_reserve_execution": "2774",
+    "reserve_status": "success",
+    "reserve_executed_nodes": [
+      "Check approved queue",
+      "Approved work exists",
+      "No work",
+      "Report completion"
+    ],
+    "reserve_repository_event_history_skipped": true,
+    "all_four_workflows_published": true,
+    "runner_reconciled_no_unresolved_writes": true,
+    "subsequent_successful_polls": [
+      "2778",
+      "2779",
+      "2780",
+      "2781"
+    ],
+    "latest_guard_observation": {
+      "busy": true,
+      "execution_id": "2782",
+      "owner_status": "running",
+      "interpretation": "normal active Reserve ownership, not a stranded guard"
+    },
+    "coding_task_retried": false,
+    "original_execution2590_replayed": false
+  }
+}

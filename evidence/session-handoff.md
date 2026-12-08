@@ -186,3 +186,35 @@ Final readback: HTTP 200 healthy idle runner, free guard, no active n8n executio
 eight empty quota slots and all four workflows unpublished. Owner may republish
 all four without reimport. This increment's source/evidence remain uncommitted
 locally. See [the evidence](shared-task-snapshots.json).
+
+## Issue #38 — tracking recovered to Done
+
+Issue #38 produced PR #39, merged at 09:56:52 UTC on 2026-12-08. Read-only GitHub
+and runner checks confirmed merged head `6acdc03683341b3d547127884a7db32683884aa1`
+matches the verified/pushed result and its attempt is released. Reserve execution
+`2590` failed on repository event page 4 before candidate selection and retained
+the shared guard. No upstream status or transport exception type was retained.
+Later Track polls therefore skipped work and the issue stayed Your QA.
+
+After stopped/effect inspection, the owner unpublished all workflows, cleared
+only the inspected guard's busy field, and imported updated Reserve into its
+original workflow. Readback verified gate code and the complete connection graph;
+the editor omitted only the Code mode's verified default. No execution replay or
+coding retry occurred. Original execution evidence and unknown read receipt remain.
+
+The deployed broker retries a fresh GET once on network/server failure, never a
+write or cached receipt. Reserve skips event discovery without eligible Approved
+work; orphan Building and complete approval history for actual candidates remain.
+All sixteen regression groups passed (432 passing events, one product-test skip),
+as did four image-owned retry tests. Installed source hashes matched. Native
+qualification passed verifier boundaries, a real model edit and agent network
+denial; all three workspaces were returned. Resume plan/apply passed. Final
+readback: healthy HTTP 200 idle runner, free guard, no active n8n executions,
+eight empty quota slots and all workflows unpublished. The owner then published
+all four. Fresh Reserve execution `2774` completed via Check approved queue →
+No work without reading repository events. Track `2776` completed successfully
+and GitHub readback confirmed #38 Done. Later polls `2778`–`2781` succeeded; the
+latest observed guard belonged to actively running Reserve `2782`, not the old
+failed execution. Runner reconciliation found no unresolved writes/jobs. No task
+retry or execution replay occurred. Source/evidence edits remain uncommitted locally.
+See [the incident evidence](issue-38-tracking-blocked.json).

@@ -38,6 +38,19 @@ for(const kind of ['refine','reserve','collect','track']){
    'Read retry queue':{body:[]},'Read continuation queue':{body:[]},'Select candidate':{issue:task.issue},
    'Read approved comments':{statusCode:200,body:[task.comment]},'Read approval events':{statusCode:200,body:task.events}};
   const run=name=>new Function('$',graph.nodes.find(n=>n.name===name).parameters.jsCode)(name=>({first:()=>({json:rows[name]}),all:()=>[{json:rows[name]}]}));
+  const queue=issues=>{rows['Discover all issues']={statusCode:200,body:issues,headers:{}};return run('Check approved queue')[0].json.approved;};
+  assert.equal(queue([]),false);
+  assert.equal(queue([{...task.issue,labels:[{name:'Your QA'}]}]),false);
+  assert.equal(queue([{...task.issue,labels:[{name:'Stuck'}]}]),false,'A retry still requires owner Approved');
+  assert.equal(queue([{...task.issue,state:'closed'}]),false);
+  assert.equal(queue([{...task.issue,user:{id:7}}]),false);
+  assert.equal(queue([{...task.issue,pull_request:{}}]),false);
+  assert.equal(queue([task.issue]),true,'Approved work must still read full event history');
+  assert.throws(()=>queue([{...task.issue,state:'closed',user:{id:7},labels:[{name:'Building'}]}]),/Orphan Building/);
+  rows['Discover all issues']={statusCode:503,body:[],headers:{}};
+  assert.throws(()=>run('Check approved queue'),/Invalid paginated response/);
+  assert.equal(graph.connections['Approved work exists'].main[0][0].node,'Read queue events');
+  assert.equal(graph.connections['Approved work exists'].main[1][0].node,'No work');
   const policy={protocol_version:2,repository:'MBroholm/software-factory',owner_id:202449424,policy_hash:'a'.repeat(64)};
   const read=body=>{rows['Read runner policy']={statusCode:200,body};return run('Validate runner policy');};
   read(policy);const first=run('Freeze approved input')[0].json;

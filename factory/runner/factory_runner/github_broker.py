@@ -240,6 +240,19 @@ class Broker:
             self.authorize.confirmed(intent,value)
         return {**value,'state':'unknown'} if value['state']=='intent' else value
 
+    def _request(self,method,path,body):
+        # A fresh GET has no external effect to duplicate. Retry only transient
+        # transport/server failures, once, within the transport's existing
+        # per-call deadline. Never retry writes, rate limits, auth errors,
+        # redirects or malformed responses. Stored receipts remain immutable.
+        for attempt in range(2 if method=='GET' else 1):
+            try:result=self.transport.request(method,path,body)
+            except OSError:
+                if method=='GET' and attempt==0:continue
+                raise
+            if method=='GET' and attempt==0 and result[0] in (500,502,503,504):continue
+            return result
+
     def execute(self,request,*,role):
         method,path,body,page=self.plan(request,role)
         id=request['request_id'];hash=digest(request);write=request['operation'] in WRITES
@@ -271,7 +284,7 @@ class Broker:
             except Forbidden:
                 with self.ledger.tx() as c:self._event(c,id,{**receipt,'state':'definitive_failure','upstream_status':403})
                 raise
-        try:status,data=self.transport.request(method,path,body)
+        try:status,data=self._request(method,path,body)
         except Exception:
             result={**receipt,'state':'unknown'}
         else:

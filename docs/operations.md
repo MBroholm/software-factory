@@ -127,6 +127,19 @@ Owner task approval, scope changes, PR review and merge remain manual decisions.
 | Held slot, unknown write or busy guard after an error | Preserve execution/job IDs and reconcile exact effects/stopped proof. Do not retry the execution or clear the guard blindly. |
 | Done label but GitHub issue still open or Flagged | Done tracks the verified merge; it does not automatically close the issue or erase review warnings. |
 
+A guard held by Reserve can also prevent Track from observing a merged PR.
+Inspect the recorded guard owner's failed execution, rather than assuming the
+workflow responsible for the stale label failed. Reserve now skips repository
+event history when complete issue discovery finds no eligible Approved work;
+orphan Building issues still require reconciliation. Approved work still needs
+complete event history before ordering or accepting a task.
+
+For fresh broker GETs, one transient network failure or HTTP 500/502/503/504 may
+be retried once within the existing per-call deadline. Permission errors, rate
+limits, redirects and malformed responses are not retried. Stored request
+receipts stay immutable, and POST/DELETE writes are never automatically retried.
+Two failed reads still stop the workflow with its guard retained for inspection.
+
 Runner SQLite connections wait up to ten seconds for a lock. Generated workflow
 requests to the runner allow sixty seconds for that wait, GitHub reads and durable
 receipt recording. A lock timeout returns JSON HTTP 503 with
