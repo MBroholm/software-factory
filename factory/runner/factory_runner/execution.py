@@ -13,7 +13,7 @@ import uuid
 from pathlib import Path
 import tempfile
 from .contracts import canonical, digest, strict_json, validate_execution
-from .task_files import validate_bundle, import_bundle, export_bundle
+from factory.executor.task_files import validate_bundle, import_bundle, export_bundle
 
 
 class UnknownExecution(Exception):

@@ -16,7 +16,7 @@ from factory.executor.registry import Registry, Held, Conflict
 from factory.executor.jobs import Jobs
 from factory.executor.tests import test_jobs as fixtures
 from factory_runner.execution import LocalExecution, configuration_hash
-from factory_runner.task_files import export_bundle
+from factory.executor.task_files import export_bundle
 
 
 class DockerExecutionBoundary(unittest.TestCase):

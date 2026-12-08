@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 from .contracts import canonical, digest
-from .task_files import validate_bundle, export_bundle, MAX_BYTES, MAX_FILES, safe_path
+from factory.executor.task_files import validate_bundle, export_bundle, MAX_BYTES, MAX_FILES, safe_path
 import re
 import tempfile
 import signal

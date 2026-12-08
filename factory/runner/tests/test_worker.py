@@ -12,7 +12,7 @@ from factory_runner.contracts import attempt_uuid, digest
 from factory_runner.ledger import Ledger, Conflict
 from factory_runner.git import CandidateRepository
 from factory_runner.verification import Policy, VerificationService
-from factory_runner.task_files import export_bundle
+from factory.executor.task_files import export_bundle
 
 
 class Execution:

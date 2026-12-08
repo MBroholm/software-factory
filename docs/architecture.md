@@ -7,7 +7,8 @@ preparation are short-lived setup jobs.
 
 **Adoption status:** the combined runner is deployed, native-qualified and resumed
 as of 2026-12-07. n8n, runner and gateway are healthy. The owner republished all four workflows; subsequent scheduled polls succeeded.
-No ordinary task has run on this refactored package yet.
+Issue #36 / PR #37 subsequently completed a genuine product task through owner
+merge and Done, with supervised recovery recorded in the session handoff.
 Issue #29 / PR #30 is earlier separate-executor evidence. See
 [adoption and recovery details](adopt-combined-runner.md).
 
@@ -69,3 +70,12 @@ Per-job locks coordinate worker, supervision, maintenance and retention calls.
 Released stopped containers and acknowledged payloads retain the existing cleanup
 rules. Compact history and Git candidates remain. Passing tests is evidence about
 checks, not a substitute for owner QA or proof of unattended reliability.
+
+See [the state inventory](state-records.md) for what each record answers and how
+an attempt, container jobs, verification and publication receipts fit together.
+The current source shares task snapshot handling through
+`factory/executor/task_files.py`; the runner's duplicate implementation has been
+removed. This increment does not change stored formats or require history
+migration. It is deployed, natively qualified and resumed as of 2026-12-08;
+all four workflows remain unpublished awaiting owner publishing. Details are in
+the session handoff and [snapshot evidence](../evidence/shared-task-snapshots.json).

@@ -127,8 +127,18 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   the operational command passed its unchanged-storage paused restart and resume
   plan. See [the recovery evidence](../evidence/reboot-recovery-command.json).
 
-- [ ] Inventory each record against a concrete question: what is running, what
+- [x] Inventory each record against a concrete question: what is running, what
   source was checked, what result was published, and is it safe to start again?
+  See [the state inventory](state-records.md). Retain both database formats in
+  this increment; no history migration is needed for the duplication below.
+- [x] Remove the runner's duplicate task snapshot implementation. Runner and job
+  code now import `factory/executor/task_files.py`; archive/receipt formats remain
+  unchanged. Remove the obsolete copy-comparison assertion and retain snapshot
+  behavior, attack and nested-directory regressions.
+- [x] Adopt the shared snapshot implementation after source/native validation.
+  Installed hashes/imports matched, native qualification passed, and the runner
+  resumed healthy and idle. Owner workflow publishing remains separate; no
+  workflow reimport is needed. See [the evidence](../evidence/shared-task-snapshots.json).
 - [ ] Consolidate run/stage records where useful. Preserve existing durable history;
   choose a specific history strategy before changing database formats.
 - [ ] Replace automatic recovery branches with owner inspect/stop/retry where this

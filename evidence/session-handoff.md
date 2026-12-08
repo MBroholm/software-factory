@@ -164,3 +164,25 @@ and all four workflows unpublished. GitHub readback confirmed issue #36 Done.
 Owner may publish all four without reimport. This increment's source and evidence
 remain uncommitted locally. See
 [the recovery evidence](reboot-recovery-command.json).
+
+## Shared task snapshots — adopted 2026-12-08
+
+The runner's 216-line duplicate task snapshot implementation is removed. Runner
+preparation, Git candidate capture and stage execution now import
+`factory.executor.task_files`; its implementation is unchanged. Old/new archive
+bytes and receipts matched, including cross-import under umask 077. All sixteen
+offline groups passed (428 passing check events, one product-test discovery skip).
+A separate networkless image passed CHOWN-only nested-file capture, shared imports
+and absence of the deleted module. The first graph-test run found a test-helper
+import path omission; its correction passed the full rerun.
+
+`docs/state-records.md` inventories approval, task, job, verification, publication,
+capability, quota and ownership records. Existing database formats/history are
+retained. The owner unpublished all workflows before package adoption. Installed
+module hashes and shared imports matched validated source; the deleted module
+was absent. Qualification passed verifier boundaries, a real model edit and agent
+network denial; all three workspaces were returned. Resume plan/apply passed.
+Final readback: HTTP 200 healthy idle runner, free guard, no active n8n executions,
+eight empty quota slots and all four workflows unpublished. Owner may republish
+all four without reimport. This increment's source/evidence remain uncommitted
+locally. See [the evidence](shared-task-snapshots.json).

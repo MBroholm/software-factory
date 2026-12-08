@@ -6,7 +6,7 @@ import unittest
 import uuid
 from unittest.mock import patch
 from factory_runner.execution import StageExecution
-from factory_runner.task_files import export_bundle
+from factory.executor.task_files import export_bundle
 
 
 class UploadReached(Exception):

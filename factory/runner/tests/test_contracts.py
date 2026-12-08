@@ -48,9 +48,6 @@ class VersionedExecution(unittest.TestCase):
                          (root/'executor/contracts.py').read_bytes())
         self.assertEqual((root/'runner/factory_runner/verification_adapters.py').read_bytes(),
                          (root/'verification/adapters.py').read_bytes())
-        import ast
-        runner=(root/'runner/factory_runner/task_files.py').read_text().replace('from .contracts import canonical','from .identity import canonical')
-        self.assertEqual(ast.dump(ast.parse(runner)),ast.dump(ast.parse((root/'executor/task_files.py').read_text())))
 
     def test_docker_normal_and_abnormal_bind_exact_receipts(self):
         r=self.reference()
@@ -121,7 +118,7 @@ class TaskTransfer(unittest.TestCase):
         self.root=Path(self.tmp.name)/'task';self.root.mkdir()
 
     def test_round_trip_manifest_and_digest(self):
-        from factory_runner.task_files import export_bundle, import_bundle
+        from factory.executor.task_files import export_bundle, import_bundle
         (self.root/'hello').write_text('hello\n')
         (self.root/'link').symlink_to('hello')
         bundle, receipt=export_bundle(self.root)
@@ -134,7 +131,7 @@ class TaskTransfer(unittest.TestCase):
         with self.assertRaises(ValueError):import_bundle(bundle,receipt,destination)
 
     def test_hostile_source_files_refused(self):
-        from factory_runner.task_files import export_bundle
+        from factory.executor.task_files import export_bundle
         for name,target in (('.git','hello'),('escape','../../secret')):
             entry=self.root/name;entry.symlink_to(target)
             with self.subTest(name=name),self.assertRaises(ValueError):export_bundle(self.root)
@@ -144,14 +141,14 @@ class TaskTransfer(unittest.TestCase):
         with self.assertRaises(ValueError):export_bundle(self.root)
 
     def test_symlink_dotdot_chain_cannot_escape_after_resolution(self):
-        from factory_runner.task_files import export_bundle
+        from factory.executor.task_files import export_bundle
         (self.root/'dir').mkdir();(self.root/'x').mkdir()
         (self.root/'dir/a').symlink_to('../x')
         (self.root/'escape').symlink_to('dir/a/../../outside')
         with self.assertRaises(ValueError):export_bundle(self.root)
 
     def test_archive_traversal_duplicate_link_and_limits_refused(self):
-        from factory_runner.task_files import validate_bundle
+        from factory.executor.task_files import validate_bundle
         import tarfile,io,hashlib
         for names in (['../escape'],['/absolute'],['.git/config'],['a','a']):
             buf=io.BytesIO()

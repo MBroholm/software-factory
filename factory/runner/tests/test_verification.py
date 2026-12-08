@@ -103,7 +103,7 @@ class VerificationRules(unittest.TestCase):
 class CandidateSafety(unittest.TestCase):
     def test_plumbing_commit_does_not_run_hooks_or_filters(self):
         from factory_runner.git import CandidateRepository
-        from factory_runner.task_files import export_bundle
+        from factory.executor.task_files import export_bundle
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);repo=root/'repo';task=root/'task';task.mkdir()
             subprocess.run(['git','init','--bare',str(repo)],check=True,capture_output=True)

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-08",
+  "base_revision": "b58f73e",
+  "change": "Runner and Docker-job module use factory.executor.task_files; delete duplicate runner/task_files.py",
+  "duplicate_implementation_lines_removed": 216,
+  "canonical_implementation_unchanged": true,
+  "state_inventory": "docs/state-records.md",
+  "database_formats_changed": false,
+  "workflow_json_changed": false,
+  "operational_deployment_performed": true,
+  "checks": {
+    "offline_regression_groups_passed": 16,
+    "check_events": {
+      "passed": 428,
+      "skipped": 1
+    },
+    "old_and_shared_archive_bytes_identical": true,
+    "old_and_shared_receipts_identical": true,
+    "cross_import_with_private_umask": true,
+    "native_image_nested_entries": 5,
+    "native_image_missing_entries": 0,
+    "native_worker_git_stage_share_same_functions": true,
+    "duplicate_module_absent_from_native_test_image": true
+  },
+  "initial_failed_check": "Collector graph-test bridge lacked repository root on sys.path; corrected and full suite passed. No operational failure occurred.",
+  "native_test_image": "factory-test-shared-snapshots:local",
+  "owner_step": "Unpublish all four workflows for package adoption; no workflow reimport required",
+  "source_sha256": {
+    "factory/runner/factory_runner/execution.py": "c15bc1b463032e71012e1309dbd7cc043b7b5d372fc0506769170776d731ce71",
+    "factory/runner/factory_runner/git.py": "d9a978927bac4e2b95f58a6fa741cb6515d5babcb90deb718d569cc34ad6b81b",
+    "factory/runner/factory_runner/worker.py": "6fdcb0319be764159077af937ef3d64ddb4ffbf0dead450d398643e4bffae7b5",
+    "factory/executor/task_files.py": "5aa5b512b7246dbfe6884fedf241d3544f47ce02459eb1ec8276560e1e2f9353"
+  },
+  "adoption": {
+    "owner_unpublished_all_workflows": true,
+    "precheck_idle_and_storage_unchanged": true,
+    "installed_source_hashes_match": true,
+    "installed_shared_function_identity_checked": true,
+    "duplicate_module_absent_from_installed_package": true,
+    "native_qualification": [
+      "verifier boundaries",
+      "real model edit",
+      "agent network denial"
+    ],
+    "resume_performed": true,
+    "workflows_published": false,
+    "qualification_workspaces_returned": 3,
+    "qualification_job_ids": [
+      "c117d838-f2dc-4163-ac48-98c89c3cafcd",
+      "c8cbbea5-67fb-4ae0-848c-ed3e765520bb",
+      "75bf29f0-05b6-45e8-a865-3ad63c61fe2b"
+    ],
+    "resume_plan_passed": true,
+    "images": {
+      "agent": "software-factory-agent@sha256:24c0bbacbd2dea7ed741a7fdbd68a4053f9027579271ccbd82348be214bbce87",
+      "gateway": "software-factory-gateway@sha256:3d3e24e72187ceeeb94bef59f29a3093d944c0f4dd0aaf6a13ff582a24e01da6",
+      "runner": "software-factory-runner@sha256:eae49f5d740056a05a291d9631959939875f01ca06e16a0aa62de4c89fd30fd9",
+      "verifier": "software-factory-verifier@sha256:f688683c9ec936754cceee327a06bdc76a03f957413d0b418e5eb104b3b926e6"
+    },
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8"
+  },
+  "final_readback": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "runner": {
+      "http_status": 200,
+      "healthy": true,
+      "paused": false,
+      "slot_attempt": null,
+      "hold_reason": null
+    },
+    "all_workflows_unpublished": true,
+    "guard_free": true,
+    "active_n8n_executions": 0,
+    "available_quota_slots": 8,
+    "all_slots_empty": true
+  }
+}

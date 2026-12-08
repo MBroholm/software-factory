@@ -2,6 +2,7 @@
 import json
 import sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 from support import ASGIClient, GitHub
 from factory_runner.ledger import Ledger
 from factory_runner.api import create_app
@@ -20,7 +21,7 @@ if request.get('action')=='seed_task':
     from factory_runner.git import CandidateRepository
     from factory_runner.verification import Policy, VerificationService
     from factory_runner.contracts import attempt_uuid
-    from factory_runner.task_files import export_bundle
+    from factory.executor.task_files import export_bundle
     root=Path(sys.argv[1]).parent
     repo=root/'candidates';subprocess.run(['git','init','--bare',str(repo)],check=True,capture_output=True)
     candidates=CandidateRepository(repo);p=request['payload'];p['contract_version']=2;p['base_sha']=candidates.empty_base()

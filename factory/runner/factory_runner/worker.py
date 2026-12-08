@@ -6,7 +6,7 @@ from .effects import push_dispatch
 from .contracts import canonical, digest, validate_execution
 from .results import public_outcome, stuck
 from .ledger import Conflict
-from .task_files import validate_bundle
+from factory.executor.task_files import validate_bundle
 import uuid
 import time
 
