@@ -1,11 +1,28 @@
 # Software Factory evidence index
 
-**Current volume-based deployment:** [session handoff](session-handoff.md) records
-issue #29 / [PR #30](https://github.com/MBroholm/software-factory/pull/30), owner
-merge and Done, plus adopted automatic retention and runtime policy discovery.
-The current generic verifier runs all factory regression and available product
-tests; there is no per-task trusted acceptance image. Native qualification is
-separate evidence, not an additional genuine task.
+**Latest product runs on the combined runner:**
+[issue #36 / PR #37](https://github.com/MBroholm/software-factory/pull/37)
+created the browser game, and
+[issue #38 / PR #39](https://github.com/MBroholm/software-factory/pull/39)
+added scoring. Both reached owner merge and Done after supervised recovery. See
+[the #36 record](issue-36-model-and-collection-failure.json),
+[the #38 record](issue-38-tracking-blocked.json) and
+[session handoff](session-handoff.md). Issue #29 /
+[PR #30](https://github.com/MBroholm/software-factory/pull/30) is earlier evidence
+on the current volume-based deployment.
+
+**Verification limitation found 2026-12-08:** the earlier generic verifier ran
+factory regression and discovered Python product tests under `product/tests`. It
+did not discover Scrabble's `product/game.test.mjs`, and its default existing-test
+warning paths omitted that file. Issue #38 changed it. Six current Node game
+tests pass when explicitly invoked locally, but that is not retrospective proof
+that the factory independently ran them. Native qualification is separate evidence,
+not an additional genuine task. There is no per-task trusted acceptance image.
+The [Node product verification fix](node-product-verification.json) passed local
+and separate-image positive/negative checks, is installed and qualified, and the
+runner resumed after explicit owner authorization. It now supports the game tests
+and existing-JavaScript-test warnings. Owner workflow publishing remains pending.
+That new evidence does not change what the earlier task verifiers actually ran.
 
 **Earlier, now-retired Fedora Compose cycle:** [advanced foundations](advanced-foundations.md)
 records real repository issue #23 / [PR #24](https://github.com/MBroholm/software-factory/pull/24):

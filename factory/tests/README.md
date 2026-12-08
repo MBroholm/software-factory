@@ -27,6 +27,21 @@ installed in the verifier image; the public entry point is this folder's `run.py
 
 ## What runs every time
 
+JavaScript product tests must register named cases using `node:test` and use
+`.test.js`, `.test.cjs` or `.test.mjs` filenames under `product/`. The verifier
+runs one Node test process with file isolation disabled inside its existing
+offline container. Node's JUnit output is converted to the same test-event report
+as Python results; both product suites run when both are present. Failed,
+skipped, empty, missing/malformed reports and unsuccessful processes cannot
+certify a passing Node product suite. No package install, npm script or network
+access is introduced. Test-file symlinks are refused.
+
+The optional `product.no-tests-available` skip applies only when neither
+supported Python nor Node tests are found. Existing JavaScript test-file edits
+and deletions are included in the default Flagged warning paths. Adding tests
+does not itself trigger the existing-test warning. Passing game logic tests is
+not a browser/UI acceptance check; owner QA remains required.
+
 For native reboot-recovery testing, use only a separately provisioned test pool
 whose deployment UUID appears in `/var/lib/factory-isolated-quota-<UUID>`.
 After the owner mounts that pool's existing backing file, run:
@@ -46,7 +61,7 @@ regression tests use temporary directories and fake kernel replies instead.
 | Runner | `factory/runner/tests/test*.py` | Structured unittest discovery |
 | Executor | `factory/executor/tests/test*.py` | Structured unittest discovery |
 | Gateway | `factory/gateway/tests/test*.py` | Structured unittest discovery |
-| Product | `product/tests/test*.py`, when present | Structured unittest discovery |
+| Product | `product/tests/test*.py` and `product/**/*.test.js`, `.test.cjs`, `.test.mjs`, when present | Python unittest and named Node test results |
 | Compose configuration | `integration/check-compose.py` | Offline CLI render/boundary checks |
 | Four workflow generators | `factory/scripts/build-*.cjs --check` | Source/export consistency |
 | Refinement scenarios | `check-refinement.cjs` | Synthetic Node scenarios |
@@ -54,7 +69,7 @@ regression tests use temporary directories and fake kernel replies instead.
 | Workflow requests/isolation | `integration/check-workflows.cjs`, `integration/check-isolated-boundary.cjs` | Synthetic Node checks |
 | Publication/collector | `integration/check-publication.cjs`, `integration/check-collector-journey.cjs` | Fake transports and temporary SQLite/Git |
 
-An absent or empty product test folder is explicitly reported as
+If neither supported Python nor Node product tests are present, this is reported as
 `product.no-tests-available`, the only allowed skip in the repository policy.
 It does not bypass the required factory suites. Zero discovered tests in a
 required factory directory fails the run. A present failing or broken

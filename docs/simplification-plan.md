@@ -162,6 +162,44 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
 - [ ] Complete the architecture diagram, evaluation and five-page report using
   the implementation actually demonstrated, with limitations stated plainly.
 
+## Deliverable readiness review — 2026-12-08
+
+The brief requires at least five real issue/PR-linked tasks and a report of at
+most five pages. The evidence index already records five historical genuine
+runs; product issues #36 and #38 add newer examples on the combined runner.
+Do not count repeated attempts, native probes or maintenance sessions as extra
+tasks. Keep the older deployment contexts and supervised recoveries explicit.
+
+| Deliverable | Current material | Remaining work |
+| --- | --- | --- |
+| Architecture and permission explanation | `docs/architecture.md`, `docs/state-records.md` | Select a readable diagram and explain the actual three-service design orally. |
+| Specification template | `factory/templates/task.md` | Explain why goal, constraints, observable criteria and questions are separated. |
+| Refinement prompt and example | `factory/prompts/refinement.md`, `docs/refinement-example.md` | Distinguish historical examples from the latest product runs and explain the owner's design choices. |
+| Five genuine tasks | `evidence/index.md` and linked issue/PR records | Select five concise examples and include failures/interventions rather than synthetic counts. |
+| Evaluation | Incident records for #35, #36 and #38; native and regression evidence | Explain successful builds, capture/model/read failures, manual recovery and limits. |
+| Five-page report | Required sections are in `project-brief.md` | Not yet prepared; owner reflections and final formatting remain. |
+
+One concrete verification gap was found during this review: the then-deployed
+runner discovered only Python product tests, while the game uses
+`product/game.test.mjs`. The old default test warning paths also omitted that file. Issue #38 changed
+the existing Node tests. An explicit local Node invocation passed six named
+tests; the earlier factory runs must not be described as having independently
+run those game tests. Resolve this small gap or state the limitation plainly
+before claiming complete product-test coverage in the evaluation.
+
+- [x] Add source support for named Node product tests alongside Python tests,
+  with failure/skip/zero-test refusal and real test identities in the report.
+- [x] Add existing JavaScript test patterns to the default Flagged policy and
+  check changed/deleted versus newly added tests.
+- [x] Complete native positive/negative verifier checks: six real game tests
+  passed offline; changing letter A's value in a separate copy failed two game
+  tests while the other factory groups passed. The test file was unchanged.
+- [x] Adopt the updated package: installed source/policy verified, native
+  qualification and explicitly owner-authorized resume passed. The runner is
+  healthy and idle; workflows remain unpublished for owner publishing. Earlier
+  issue results are not retroactively reverified. See
+  [the verification evidence](../evidence/node-product-verification.json).
+
 ## Owner actions
 
 No owner action is needed for local guidance edits, code inspection or isolated

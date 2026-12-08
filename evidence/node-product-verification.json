@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-08",
+  "base_revision": "9b5b68b",
+  "purpose": "Independently run Scrabble Node tests and flag changes to existing JavaScript tests",
+  "audit_findings": {
+    "old_verifier_discovered_python_only": true,
+    "old_warning_patterns_omitted_product_game_test_mjs": true,
+    "issue38_changed_existing_game_test": true,
+    "historical_verification_records_rewritten": false
+  },
+  "source_changes": {
+    "node_test_suffixes": [
+      ".test.js",
+      ".test.cjs",
+      ".test.mjs"
+    ],
+    "node_reporter": "built-in JUnit normalized into existing event JSON",
+    "node_file_isolation": "none; suite remains in separate offline verifier container",
+    "empty_file_stand_in_rejected": true,
+    "skip_failure_or_broken_reports_rejected": true,
+    "node_test_symlinks_refused": true,
+    "python_and_node_both_run_when_available": true,
+    "no_tests_skip_only_if_neither_found": true,
+    "existing_javascript_tests_in_flagged_patterns": true,
+    "new_dependency": false,
+    "workflow_json_changed": false
+  },
+  "offline_groups_passed": 16,
+  "offline_check_events": {
+    "passed": 444
+  },
+  "native_verifier": {
+    "image": "factory-test-node-verifier:local",
+    "network": "none",
+    "uid": 2000,
+    "capabilities": "none",
+    "memory_mb": 512,
+    "cpus": 1,
+    "pids_limit": 128,
+    "credentials_or_socket_mounted": false,
+    "passing_and_failing_game_test_files_identical": true,
+    "negative_fixture_change": "Letter A value changed from 1 to 9 in separate source copy",
+    "results": {
+      "passing": {
+        "events": {
+          "passed": 444
+        },
+        "product_tests": [
+          {
+            "id": "product.node.0.all English letters have their standard tile values",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.1.scores accumulate for each player only when new tiles are committed",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.2.starts with an empty 15\u00d715 board and two seven-letter racks",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.3.placement consumes the selected tile and rejects overwrites or invalid input",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.4.two players alternate; committed tiles survive undo on a later turn",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.5.passing preserves tiles and empty bag permits turns without undefined draws",
+            "outcome": "passed"
+          }
+        ],
+        "failed_groups": []
+      },
+      "failing": {
+        "events": {
+          "passed": 442,
+          "failed": 2
+        },
+        "product_tests": [
+          {
+            "id": "product.node.0.all English letters have their standard tile values",
+            "outcome": "failed"
+          },
+          {
+            "id": "product.node.1.scores accumulate for each player only when new tiles are committed",
+            "outcome": "failed"
+          },
+          {
+            "id": "product.node.2.starts with an empty 15\u00d715 board and two seven-letter racks",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.3.placement consumes the selected tile and rejects overwrites or invalid input",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.4.two players alternate; committed tiles survive undo on a later turn",
+            "outcome": "passed"
+          },
+          {
+            "id": "product.node.5.passing preserves tiles and empty bag permits turns without undefined draws",
+            "outcome": "passed"
+          }
+        ],
+        "failed_groups": [
+          "product"
+        ]
+      }
+    },
+    "image_owned_policy_flag_check_passed": true
+  },
+  "operational_deployment_performed": true,
+  "owner_action_needed": "Owner may publish all four workflows when ready; no reimport required. Commit source and evidence before next ordinary build.",
+  "limitations": [
+    "Historical product runs are not retrospectively reverified or relabelled",
+    "Game logic tests do not establish browser/UI acceptance",
+    "Default test detection is limited to the documented Python/Node conventions"
+  ],
+  "source_sha256": {
+    "factory/verification/regression.py": "7d34e710670096d0998b1a7ee994c2d4c49651101aeba8081b7101cbfc311bfd",
+    "factory/setup/bootstrap.py": "433f68d1cb2eee96fcb945001e27e2d56712d255f5c443417cdc661b047df5b8",
+    "factory/runner/tests/test_regression_command.py": "495a6ea6b21bd430a0f4311dc349b5b28b28e0229b44e979461f36dced50a9d8",
+    "factory/runner/tests/test_volume_setup.py": "6b7fd8fb5ad2e14e0a17955ad38ce3378bd2f5a44de9d51bba7aa482ec3a8e36"
+  },
+  "pre_adoption_guard": {
+    "execution_id": "2959",
+    "workflow": "Refine",
+    "node": "Discover candidates",
+    "status": "error",
+    "request_id": "08e0fa83-16ef-55e3-a401-cfbe0c27a321",
+    "operation": "list_issues",
+    "broker_state": "unknown",
+    "upstream_status": null,
+    "failure_type_not_recorded": true,
+    "active_n8n_executions": 0,
+    "unresolved_runner_jobs_or_writes": false,
+    "all_workflows_unpublished": true,
+    "owner_guard_clear_pending": false,
+    "execution_replayed": false,
+    "owner_guard_clear_verified": true
+  },
+  "adoption": {
+    "owner_unpublished_workflows": true,
+    "precheck_reconciled_guard_free": true,
+    "installed_source_hashes_match": true,
+    "active_policy_covers_game_test": true,
+    "installed_verifier_image": "software-factory-verifier@sha256:3eca60704fa430a0369d119ea1cbc04b76305aa31d8888cce5f5e1e9c28da86f",
+    "native_qualification": [
+      "verifier boundaries",
+      "real model edit",
+      "agent network denial"
+    ],
+    "resume_performed": true,
+    "workflow_publishing_performed": false,
+    "qualification_workspaces_returned": 3,
+    "qualification_job_ids": [
+      "3203e164-5817-43aa-ac6c-2b83a80a0458",
+      "a5c5be5d-27ee-4809-b795-7c4322027e44",
+      "d1be5d76-976d-4acb-9be6-77460f274e73"
+    ],
+    "resume_plan_executed": true,
+    "runner_paused": false,
+    "resume_blocker": null,
+    "resume_plan_passed": true,
+    "explicit_owner_resume_authorization": "User answered yes to resume checks and enabling admission, keeping workflows unpublished",
+    "images": {
+      "agent": "software-factory-agent@sha256:59dc32d47714f31f46c1f685bfea77f6f54bcd52ba5e75799138f299bca10aab",
+      "gateway": "software-factory-gateway@sha256:0d1e4db468630b478b75855d5d8fd2d7cb06c3ce42b53ef05259c4afbec02e56",
+      "runner": "software-factory-runner@sha256:eb6bdfbee1b4c6abb08453461da8df0b1d046600ebb22a90c091c8016db4b90e",
+      "verifier": "software-factory-verifier@sha256:3eca60704fa430a0369d119ea1cbc04b76305aa31d8888cce5f5e1e9c28da86f"
+    },
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "initial_resume_review_rejection": "Original command rejected before execution; explicit owner authorization obtained, then resume plan/apply succeeded"
+  },
+  "paused_readback": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "runner_paused": true,
+    "slot_empty_unheld": true,
+    "all_workflows_unpublished": true,
+    "guard_free": true,
+    "active_n8n_executions": 0,
+    "available_quota_slots": 8,
+    "all_slots_empty": true,
+    "native_qualified": true
+  },
+  "final_readback": {
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "runner": {
+      "http_status": 200,
+      "healthy": true,
+      "paused": false,
+      "slot_attempt": null,
+      "hold_reason": null
+    },
+    "all_workflows_unpublished": true,
+    "guard_free": true,
+    "active_n8n_executions": 0,
+    "available_quota_slots": 8,
+    "all_slots_empty": true
+  }
+}

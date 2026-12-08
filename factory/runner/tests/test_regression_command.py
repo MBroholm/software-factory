@@ -61,4 +61,49 @@ class RegressionCommand(unittest.TestCase):
         for name in ('generator.refine','generator.track'):self.assertFalse(next(g for g in groups if g['id']==name)['passed'])
 
 
+
+
+class NodeProductTests(unittest.TestCase):
+    setUp=RegressionCommand.setUp
+    run_checks=RegressionCommand.run_checks
+    def node_test(self,body):
+        path=self.root/'product/game.test.mjs';path.parent.mkdir(exist_ok=True)
+        path.write_text("import test from 'node:test';\nimport assert from 'node:assert/strict';\n"+body)
+        return path
+
+    def test_node_only_product_runs_named_tests_without_optional_skip(self):
+        self.node_test("test('score',()=>assert.equal(2+3,5));\ntest('turn',()=>assert.equal(1,1));")
+        report,groups=self.run_checks()
+        self.assertTrue(all(g['passed'] for g in groups));counts=parse_report('unittest-json',json.dumps(report).encode())
+        self.assertNotIn(regression.OPTIONAL_PRODUCT,counts['skipped_test_ids'])
+        product=[e for e in report['events'] if e['id'].startswith('product.node.')]
+        self.assertEqual(len(product),2);self.assertTrue(all(e['outcome']=='passed' for e in product))
+
+    def test_failing_node_product_blocks_success_and_keeps_real_test_identity(self):
+        self.node_test("test('broken scoring',()=>assert.equal(2+3,0));")
+        report,groups=self.run_checks()
+        self.assertFalse(next(g for g in groups if g['id']=='product')['passed'])
+        self.assertTrue(any('broken scoring' in e['id'] and e['outcome']=='failed' for e in report['events']))
+        self.assertTrue(next(g for g in groups if g['id']=='generator.track')['passed'])
+
+    def test_empty_skipped_or_syntax_error_node_suite_is_not_certified(self):
+        for body in ('',"test.skip('not run',()=>{});",'invalid syntax ?!'):
+            with self.subTest(body=body):
+                self.node_test(body);_,groups=self.run_checks()
+                self.assertFalse(next(g for g in groups if g['id']=='product')['passed'])
+
+    def test_python_and_node_product_suites_both_run(self):
+        self.node_test("test('node case',()=>assert.equal(1,1));")
+        path=self.root/'product/tests';path.mkdir();(path/'test_python.py').write_text(self.test)
+        report,groups=self.run_checks()
+        self.assertTrue(next(g for g in groups if g['id']=='product')['passed'])
+        self.assertTrue(next(g for g in groups if g['id']=='product.node')['passed'])
+        self.assertTrue(any(e['id'].startswith('product.test_python.') for e in report['events']))
+        self.assertTrue(any('node case' in e['id'] for e in report['events']))
+
+    def test_node_test_symlink_is_rejected(self):
+        path=self.node_test("test('case',()=>{});");path.unlink();path.symlink_to(self.root/'not-a-test')
+        _,groups=self.run_checks();self.assertFalse(next(g for g in groups if g['id']=='product')['passed'])
+
+
 if __name__=='__main__':unittest.main()

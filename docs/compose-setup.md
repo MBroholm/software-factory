@@ -170,8 +170,9 @@ python3 factory/scripts/manage.py resume --apply
 Run apply only after the plan succeeds. Then manually publish the four workflows
 in n8n. Initial task approval and PR merge remain your actions.
 
-Verification runs all repeatable factory checks and any product tests for every
-task. A missing product test folder is explicit; modified/deleted existing tests
+Verification runs all repeatable factory checks and supported Python/Node
+product tests for every task. An absence of both product test types is explicit;
+modified/deleted existing tests
 or `.github/` files are flagged for your review. No hardcoded text-statistics
 acceptance suite remains. See [the test guide](../factory/tests/README.md).
 

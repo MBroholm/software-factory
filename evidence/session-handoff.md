@@ -218,3 +218,41 @@ latest observed guard belonged to actively running Reserve `2782`, not the old
 failed execution. Runner reconciliation found no unresolved writes/jobs. No task
 retry or execution replay occurred. Source/evidence edits remain uncommitted locally.
 See [the incident evidence](issue-38-tracking-blocked.json).
+
+## Product verification audit — adopted, awaiting owner publishing
+
+The audit found that the earlier generic verifier discovered only Python product
+tests, while Scrabble uses `product/game.test.mjs`. The old default test warning
+patterns omitted that file, which issue #38 modified. Historical reports/labels
+remain unchanged and must not be described as having run the game tests.
+
+The installed update discovers named `.test.js`, `.test.cjs` and `.test.mjs`
+product tests, normalizes Node JUnit into existing event JSON and includes
+existing JavaScript test edits/deletions in Flagged patterns. Python and Node
+both run when present. Optional no-tests skip applies only when neither exists;
+empty, skipped, failing, symlinked or broken-report Node suites cannot certify
+success. No dependency, service or workflow JSON was added.
+
+All sixteen local groups passed with 444 passing events and no skips. A separate
+immutable offline verifier at UID 2000, with no network, credentials, socket or
+capabilities, passed all 444 including six named game tests. A copied game with
+only letter A's value changed failed two game tests/product group while all
+factory groups passed; its test file was unchanged. Image-owned policy checks
+flagged existing test edits/deletions. These are fixtures, not extra genuine runs.
+
+Adoption found old Refine execution `2959` holding the global guard after read-
+only discovery failed. Owner unpublished all workflows and cleared only busy
+after stopped/effect inspection. No replay or task retry occurred. The update
+was installed; active policy and protected verifier hashes matched tested source.
+Qualification passed verifier boundaries, a real model edit and agent network
+denial; all three workspaces were returned.
+
+Automatic approval review initially rejected the resume command, classifying
+resume as enabling admission without explicit owner authorization. The rejected
+command did not execute. The owner then explicitly authorized resume checks and
+runner admission while keeping workflows unpublished; plan and apply passed.
+Final readback: HTTP 200 healthy idle runner, empty unheld slot, free guard, no
+active n8n executions, eight empty quota slots and all four workflows unpublished.
+Owner may publish all four without reimport. Source/evidence remain uncommitted;
+commit before another ordinary build. Historical runs are not retrospectively
+reverified. See [the evidence](node-product-verification.json).

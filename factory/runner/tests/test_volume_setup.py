@@ -60,5 +60,17 @@ class VolumeSetup(unittest.TestCase):
         for folder in ('product/tests/**','factory/tests/**','factory/runner/tests/**','factory/executor/tests/**','factory/gateway/tests/**'):
             self.assertIn(folder,policy['existing_test_paths'])
 
+    def test_existing_javascript_test_edits_and_deletions_are_flagged(self):
+        from factory_runner.verification import classify_changes
+        images={role:'factory-'+role+'@sha256:'+'a'*64 for role in ('agent','verifier')}
+        policy=regression_policy(images,'test/fixture').data
+        for path in ('product/game.test.mjs','product/deep/score.test.js','product/score.test.cjs'):
+            before=[{'path':path,'kind':'file','sha256':'a'*64}]
+            after=[{'path':path,'kind':'file','sha256':'b'*64}]
+            with self.subTest(path=path):
+                self.assertEqual(classify_changes(policy,before,after)['flagged_paths'],[path])
+                self.assertEqual(classify_changes(policy,before,[])['flagged_paths'],[path])
+                self.assertEqual(classify_changes(policy,[],after)['flagged_paths'],[])
+
 
 if __name__=='__main__':unittest.main()

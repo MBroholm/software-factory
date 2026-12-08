@@ -49,7 +49,7 @@ def regression_policy(images,repository):
     # policy. There is no task-specific protected-source baseline anymore.
     return Policy.from_mapping({'version':1,'policy_id':'repository-regression-v1','repository':repository,
         'target_kind':'operational','reviewed_revision':'0'*40,'qualifying_paths':['**'],
-        'existing_test_paths':['product/tests/**','factory/tests/**','factory/runner/tests/**',
+        'existing_test_paths':['product/tests/**','product/*.test.js','product/*.test.cjs','product/*.test.mjs','factory/tests/**','factory/runner/tests/**',
             'factory/executor/tests/**','factory/gateway/tests/**','factory/verification/**'],
         'excluded_paths':[],'agent_image':images['agent'],
         'limits':{'cpu':1.0,'memory_mb':512,'pids':128,'scratch_bytes':64*1024**2,'output_bytes':32*1024**2,'stage_timeout':600},
