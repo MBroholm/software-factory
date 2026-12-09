@@ -9,14 +9,24 @@ The clean-install design uses `docker compose up -d --build` with persistent
 settings volumes. Follow [the setup guide](docs/compose-setup.md) for one-time host
 prerequisites and owner n8n setup; existing deployments are not migrated.
 
-The combined runner is deployed, qualified and resumed. The owner published all
-four workflows, and subsequent scheduled polls succeeded. The previous separate-executor deployment completed issue #29 through verified
-PR #30, owner merge and Done tracking. Coding uses GPT-6.1-Sol low via ChatGPT
-sign-in; refinement uses Gemini. Automatic retention and runtime policy discovery
-are adopted. All tasks run factory regression and available product tests;
-missing product tests are explicit. This demonstrates the coding cycle, not
-unsupervised reliability. See [current commands and limits](factory/README.md),
-[the session handoff](evidence/session-handoff.md) and [historical evidence](evidence/index.md).
+The current source uses three long-running services: n8n, a combined runner and
+model gateway. Agent and independent verifier containers run per task; setup
+containers exit after preparation. Coding uses GPT-6.1-Sol low via ChatGPT sign-in;
+refinement uses Gemini. The runner holds GitHub credentials and Docker authority;
+the coding agent receives task files and model-only access.
+
+**Current work:** keep the documentation aligned with the code and continue
+simplifying the factory. Consolidation, shared snapshots, guarded reboot recovery
+and Node product-test discovery are implemented. State, recovery and startup
+complexity still need review. Report writing is paused; optional advanced features
+will be considered when the core is easier to explain and operate.
+
+**Last recorded deployment check, 2026-12-08:** all four workflows published,
+recent scheduled polls successful, runner unpaused with an empty unheld slot.
+Issues #36/PR #37 and #38/PR #39 reached owner merge and Done after supervised
+recovery. Their then-current verifier did not independently discover the game's
+Node tests. The corrected verifier was separately checked and adopted; no newer
+ordinary task is claimed here. See [the dated handoff](evidence/session-handoff.md).
 
 - [Fresh setup — start here](docs/compose-setup.md)
 - [Repository policy and adoption reference](docs/real-repository-setup.md)
@@ -30,3 +40,17 @@ unsupervised reliability. See [current commands and limits](factory/README.md),
 - [Source, setup and local validation](factory/README.md)
 - [Current MVP and historical task evidence](evidence/index.md)
 - [Assignment brief](project-brief.md)
+
+## Which documentation to use
+
+Use [architecture](docs/architecture.md) to understand the current task path,
+[operations](docs/operations.md) for running/recovering it, and
+[the simplification plan](docs/simplification-plan.md) for proposed changes and
+checks. [The test guide](factory/tests/README.md) defines supported product test
+discovery; passing tests still require owner acceptance review.
+
+`evidence/` contains dated observations, including failed attempts and older
+deployments. Historical `specs/` explain earlier decisions and are not the active
+backlog. The [parked report draft](docs/report.html) and its
+[PDF](output/pdf/software-factory-report.pdf) are reference material from
+2026-12-08; they are not current design authority or a claim of report readiness.

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="480" height="190" preserveAspectRatio="xMinYMin meet" viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="480" height="190"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-190)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="130" width="85" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,94%,86%); fill-rule: evenodd;"/>
+			<text x="28.496" y="152" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,304) scale(1,-1)">Owner</text>
+			<text x="16.047" y="139" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,278) scale(1,-1)">approval / review</text>
+			<rect x="115" y="130" width="90" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,97%); fill-rule: evenodd;"/>
+			<text x="145.0015" y="152" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,304) scale(1,-1)">GitHub</text>
+			<text x="140.5505" y="139" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,278) scale(1,-1)">issues / PRs</text>
+			<rect x="245" y="130" width="95" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,97%); fill-rule: evenodd;"/>
+			<text x="284.499" y="152" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,304) scale(1,-1)">n8n</text>
+			<text x="270.135" y="139" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,278) scale(1,-1)">four workflows</text>
+			<rect x="380" y="130" width="100" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,97%); fill-rule: evenodd;"/>
+			<text x="414.25" y="152" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,304) scale(1,-1)">Runner</text>
+			<text x="404.0335" y="139" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,278) scale(1,-1)">GitHub + Docker</text>
+			<rect x="380" y="65" width="100" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,93%,98%); fill-rule: evenodd;"/>
+			<text x="401.2495" y="87" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,174) scale(1,-1)">Coding agent</text>
+			<text x="399.6585" y="74" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,148) scale(1,-1)">model-only network</text>
+			<rect x="245" y="65" width="95" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,93%,98%); fill-rule: evenodd;"/>
+			<text x="276.993" y="87" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,174) scale(1,-1)">Verifier</text>
+			<text x="274.797" y="74" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,148) scale(1,-1)">offline tests</text>
+			<rect x="380" y="0" width="100" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,97%); fill-rule: evenodd;"/>
+			<text x="397.9915" y="22" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,44) scale(1,-1)">Model gateway</text>
+			<text x="406.0775" y="9" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,18) scale(1,-1)">provider sign-in</text>
+			<rect x="245" y="0" width="95" height="37" rx="4" ry="0" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,95%,96%); fill-rule: evenodd;"/>
+			<text x="262.737" y="22" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,44) scale(1,-1)">Model service</text>
+			<text x="266.4355" y="9" style="font-family: Helvetica; font-size: 7px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,18) scale(1,-1)">external provider</text>
+			<path d="M 85,148 L 115,148 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="115 148, 111.3982 149.7399, 111.3982 146.2601" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<polygon points="85 148, 88.60179 146.2601, 88.60179 149.7399" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 205,148 L 245,148 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="245 148, 241.3982 149.7399, 241.3982 146.2601" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<polygon points="205 148, 208.6018 146.2601, 208.6018 149.7399" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 340,148 L 380,148 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="380 148, 376.3982 149.7399, 376.3982 146.2601" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<polygon points="340 148, 343.6018 146.2601, 343.6018 149.7399" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 160,183 L 160,167 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="160 167, 161.7399 170.6018, 158.2601 170.6018" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 160,183 L 430,183 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<path d="M 430,183 L 430,167 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="430 167, 431.7399 170.6018, 428.2601 170.6018" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 430,130 L 430,102 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="430 102, 431.7399 105.6018, 428.2601 105.6018" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 395,130 L 330,102 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="330 102, 333.9963 101.827, 332.6196 105.0229" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 430,65 L 430,37 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="430 37, 431.7399 40.60179, 428.2601 40.60179" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<polygon points="430 65, 428.2601 61.39821, 431.7399 61.39821" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<path d="M 380,18 L 340,18 Z" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="340 18, 343.6018 16.26014, 343.6018 19.73986" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<polygon points="380 18, 376.3982 19.73986, 376.3982 16.26014" style="stroke: rgb(8%,30%,38%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,30%,38%); fill-rule: evenodd;"/>
+			<text x="0" y="94" style="font-family: Helvetica; font-size: 8px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,188) scale(1,-1)">Permanent: n8n, runner, gateway</text>
+			<text x="0" y="80" style="font-family: Helvetica; font-size: 8px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,160) scale(1,-1)">Per task: coding agent, verifier</text>
+			<text x="0" y="66" style="font-family: Helvetica; font-size: 8px;fill: rgb(9%,18%,26%); stroke:none;" transform="translate(0,132) scale(1,-1)">Setup jobs omitted</text>
+		</g>
+	</g>
+</svg>

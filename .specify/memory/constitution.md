@@ -1,15 +1,3 @@
-<!-- Sync Impact Report
-Version: 3.0.0 → 3.1.0 (added simplicity and optional planning guidance).
-Modified principles: III. Incremental Automation (interactive simplification permitted).
-Added sections: VI. Explainable Scope and Simple Design.
-Modified sections: Assignment Requirements; Planning and Review Gates; Governance.
-Removed sections: none.
-Deferred work: align factory/AGENTS.md; trace one real task; prepare and implement
-runner/executor consolidation with isolated validation before operational adoption.
-No unresolved placeholders. Historical specs and evidence remain preserved.
-Remove this temporary report before committing the amendment.
--->
-
 # Software Factory Constitution
 
 ## Core Principles

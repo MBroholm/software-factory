@@ -21,7 +21,9 @@ See [permissions](permissions.md). Never put token values into issues, Git or ch
 ## Verification and policy discovery
 
 Every task runs the repository regression verifier: all offline factory suites
-and any product tests, regardless of changed paths. No task-specific acceptance
+and supported product tests, regardless of changed paths. Supported discovery is
+Python `product/tests/test*.py` and named Node `.test.js`, `.test.cjs`, `.test.mjs`
+files under `product/`, not arbitrary package scripts or browser acceptance. No task-specific acceptance
 image or protected-file baseline is prepared for each issue. Missing product
 checks are reported explicitly; modified/deleted existing tests or `.github/`
 files are flagged for owner QA. No changes, missing mandatory suites, failures,

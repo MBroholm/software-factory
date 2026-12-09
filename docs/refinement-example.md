@@ -1,5 +1,33 @@
 # Refinement output example
 
+## Recent product example — issue #38
+
+The runtime v3 prompt/template v1 posted
+[this scoring refinement](https://github.com/MBroholm/software-factory/issues/38#issuecomment-7512163797)
+on 2026-12-08 at 09:19:02 UTC using Gemini 3.5 Flash Lite. The following excerpt
+decodes HTML entities and omits the workflow-supplied Source/usage fields; it is
+not a newly generated example.
+
+> **Goal:** Show a running score for each player using letter values.
+>
+> **Why:** Reason not supplied.
+>
+> **Constraints:** None supplied.
+>
+> **Acceptance criteria:** A running score is displayed for each player. Scores
+> are calculated using letter values.
+>
+> **Questions for the project owner:** None supplied.
+
+Reported usage was 527 input and 76 output tokens. The owner approved the task;
+[PR #39](https://github.com/MBroholm/software-factory/pull/39) added scoring and
+later reached merge and Done after tracking recovery. Refinement did not add
+word validation, bonus squares or an opponent, but the scoring convention was
+implicit. An owner review should resolve material ambiguity before approval.
+This example demonstrates actual refinement, not complete acceptance coverage.
+The task's verifier did not yet independently discover Node game tests; see
+[the later correction](../evidence/node-product-verification.json).
+
 ## Live workflow example
 
 Execution 753 on 2026-11-25 posted the first real refinement for

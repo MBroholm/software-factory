@@ -1,3 +1,42 @@
+# Current direction — documentation and continued simplification
+
+Owner correction, 2026-12-08: report writing was premature. Keep documentation
+current, continue simplifying the factory and consider optional advanced features
+when the core is understandable and stable. The earlier recommendation to close
+the overall simplification plan is superseded; completed implementation and run
+evidence remain valid. The report stays parked as reference material.
+
+Use [the working plan](../docs/simplification-plan.md) for next work,
+[architecture](../docs/architecture.md) for the current design and
+[operations](../docs/operations.md) for owner commands. Next candidate: trace and
+simplify the local stage handoff before attempting a database migration or
+removing native checks. No runtime/workflow changes or new live checks were made
+for this documentation correction. The last deployment observation is the
+post-publication readback below, not a fresh health claim.
+
+The documentation review corrected stale task examples, product-test discovery
+limits and clean-install/adoption wording. Both AGENTS files now preserve this
+owner priority. Stores, recovery and startup reviews remain open; their existing
+implementations are not permanent requirements. Future changes still need
+proportional checks and explicit owner operational adoption where applicable.
+
+# Previous closeout recommendation — superseded on 2026-12-08
+
+The owner committed the Node verification update as `83f34ae` and published all
+four workflows. Read-only inspection found all four active, executions
+`3360`–`3367` successful, global guard free at `3367`, runner unpaused and its
+slot empty with no hold. This updates the earlier awaiting-publication snapshot
+below; it does not retroactively reverify #36 or #38 or add a new product run.
+
+The simplification checklist now records explicit retain/defer decisions for
+stores, recovery, qualification and startup helpers. No runtime or workflow change
+was made during this closeout. Architecture SVG, editable report HTML and a
+rendered/visually checked five-page PDF draft are prepared. Owner reflection,
+identity, actual cost information, manual QA confirmation and final submission
+review remain. See [the working plan, since reopened](../docs/simplification-plan.md)
+and [report draft](../docs/report.html). No import/rebuild/publishing is required
+for these documentation edits. Earlier evidence below remains dated history.
+
 # Session handoff — 2026-12-07
 
 This is a dated observation. The combined runner is now deployed, native-qualified

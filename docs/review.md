@@ -10,8 +10,18 @@ authority. After merge, Track must verify the exact associated merged PR before
 Done. This terminal tracking can run while task admission is paused under the
 restricted current-package/ownership/empty-slot gate.
 
-The complete real-repository cycle passed on issue #23 / PR #24, including
-Gemini refinement, explicit owner approval, coding, verification, merge and Done.
-See [recorded evidence](../evidence/advanced-foundations.md) and
-[owner setup](real-repository-setup.md). The owner can delete a merged task branch
-after confirming merge; tracking relies on the exact PR/SHA and durable receipts.
+Issues #36/PR #37 and #38/PR #39 completed the combined-runner product cycle
+through owner merge and Done after supervised recovery. At that time the
+independent verifier ran factory regression, but did not discover the Node game
+tests; #38 also preceded the corrected JavaScript test-warning patterns. Do not
+interpret those historical PRs as evidence that the game tests ran independently.
+Current Node verification and warnings were adopted after separate positive and
+negative checks; see [the verification record](../evidence/node-product-verification.json).
+Issue #29/PR #30 is earlier separate-executor evidence, and #23/PR #24 belongs to
+the retired deployment. See [the evidence index](../evidence/index.md).
+
+For the current game, compare the named Node results with the scoring and turn
+criteria and perform the relevant browser checks in [the product guide](../product/README.md).
+Automated logic checks do not establish browser usability or complete Scrabble
+rules. The owner can delete a merged task branch after confirming merge;
+tracking relies on the exact PR/SHA and durable receipts.

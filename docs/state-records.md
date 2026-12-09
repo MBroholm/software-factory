@@ -6,8 +6,10 @@ links an attempt to a container job. It contains deployment, attempt and job IDs
 stage, generation and configuration hash. A GitHub label is a view of progress;
 it is not permission to forget an unfinished local operation.
 
-This inventory describes source at the snapshot-sharing increment after
-`b58f73e`. It does not report a fresh inspection of live databases.
+This inventory was checked against source through `83f34ae`; the snapshot-sharing
+change did not merge or migrate these stores. This is a source inventory, not a
+fresh inspection of live databases. Further simplification is open in
+[the working plan](simplification-plan.md).
 
 ## Four questions to ask
 
@@ -71,8 +73,9 @@ not separate implementations of the product task. See the
 
 Retain the existing ledger and job registry formats for this increment. Their
 logical responsibilities remain useful even if a future version stores them in
-one SQLite file. Changing the schema now would require a history/ownership
-migration alongside code that already works through a real product task.
+one SQLite file. Changing the schema would require a history/ownership migration. Keeping formats
+for a bounded handoff change is not a permanent decision against consolidation;
+first identify which duplicate writes, lookups or operator decisions it removes.
 
 The concrete duplication removed here is task snapshot validation and transfer.
 Runner preparation, agent capture and verifier input now use one implementation

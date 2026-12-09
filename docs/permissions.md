@@ -17,8 +17,9 @@ complete as recorded in [the adoption checklist](adopt-combined-runner.md). GitH
 Keep the two GitHub roles separate and restricted to the chosen repository.
 n8n stores neither GitHub credential. Only the gateway uses ChatGPT sign-in for provider requests; the trusted initializer
 copies the owner input into its private role subvolume.
-task source and model interactions may be sent to that provider, but credentials
-and runner control files must not be included. Gemini refinement uses its own n8n credential and passed the real issue #23 cycle.
+Task source and model interactions may be sent to that provider, but credentials
+and runner control files must not be included. Gemini refinement uses its own n8n credential. Combined-runner product examples
+include issues #36 and #38; issue #23 is historical retired-deployment evidence.
 
 The owner grants initial approval, approves expanded scope and decides merges.
 The runner retains current and completed history to prevent duplicate work. It

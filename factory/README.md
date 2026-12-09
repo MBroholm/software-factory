@@ -38,7 +38,10 @@ python3 factory/tests/run.py
 
 See [the test guide](tests/README.md) for dependencies, included offline checks and
 separate native probes. The same full regression suite runs in the isolated task
-verifier for every task. Missing product tests are reported explicitly; existing
+verifier for every task. Product discovery covers Python `product/tests/test*.py`
+and named Node `product/**/*.test.js`, `.test.cjs`, `.test.mjs` tests; it does not
+automatically run arbitrary package scripts or browser QA. Missing supported
+product tests are reported explicitly; existing
 test or `.github/` changes are flagged. The previous task-specific verifier and
 host-generated runtime/image setup scripts are removed.
 
@@ -48,11 +51,19 @@ commands are included in the unified test suite. Private inputs, mapped outputs 
 local probe receipts stay under ignored `factory/local/`; they are not Docker build
 inputs. Runtime identity/settings now live in volumes, not a local pointer file.
 
-The current volume-based deployment completed issue #29 / PR #30 through owner
-merge and Done. Automatic retention and runtime policy discovery are adopted and
-qualified; see [the session handoff](../evidence/session-handoff.md). Issue #23 /
-PR #24 belongs to the retired earlier deployment. Successful tasks do not establish
-unsupervised reliability; implementation checks remain in [cleanup evidence](../evidence/factory-cleanup.md).
+The combined runner completed product issues #36/PR #37 and #38/PR #39 through
+owner merge and Done after supervised recovery. Their independent verifier ran
+factory checks but did not yet discover Node game tests. Node discovery and
+JavaScript test warnings were subsequently corrected and adopted with separate
+positive/negative native checks. Issue #29/PR #30 is earlier separate-executor
+volume-based evidence; #23/PR #24 belongs to the retired deployment. See
+[the dated handoff](../evidence/session-handoff.md) and
+[verification evidence](../evidence/node-product-verification.json).
+
+Continue with [the simplification plan](../docs/simplification-plan.md). Report
+writing is paused; keeping a required boundary does not require keeping every
+current adapter, helper or startup step. Successful checks and merged tasks do
+not establish unattended reliability.
 
 Released jobs clean up automatically: stopped containers promptly, bundles/logs
 after seven days. Active/unresolved work, questions, compact history and Git

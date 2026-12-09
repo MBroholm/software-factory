@@ -21,7 +21,7 @@ not an additional genuine task. There is no per-task trusted acceptance image.
 The [Node product verification fix](node-product-verification.json) passed local
 and separate-image positive/negative checks, is installed and qualified, and the
 runner resumed after explicit owner authorization. It now supports the game tests
-and existing-JavaScript-test warnings. Owner workflow publishing remains pending.
+and existing-JavaScript-test warnings. The owner published all four workflows; subsequent scheduled polls succeeded.
 That new evidence does not change what the earlier task verifiers actually ran.
 
 **Earlier, now-retired Fedora Compose cycle:** [advanced foundations](advanced-foundations.md)
@@ -140,3 +140,13 @@ US2 fixture evidence adds no real-run or operational-adoption claim.
 - [Second operational Basic B run](basic-b-real-run.md#second-operational-basic-b-run): issue #15 incorporated owner feedback, then reached automatic PR #16, owner merge, and Done. Four of five genuine runs are recorded.
 
 - [Third operational Basic B run](basic-b-real-run.md#third-operational-basic-b-run). Issue #19 reached automatic PR #20, owner merge, and Done. Five genuine runs are recorded.
+
+## Parked report draft — 2026-12-08
+
+The [editable draft](../docs/report.html) and
+[PDF](../output/pdf/software-factory-report.pdf) select seven genuine issue/PR
+pairs and discuss failures and owner intervention. Five pages were rendered and
+visually checked. The owner subsequently deferred report writing to continue
+simplification and documentation work. These artifacts are reference material,
+not the current design authority, a submitted report or a readiness decision.
+Preserve the original evidence; update the report later when the design settles.

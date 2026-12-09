@@ -7,6 +7,12 @@ factory code or workflows.
 
 ## Development approach
 
+- Current owner priority (2026-12-08): accurate documentation and continued factory
+  simplification. Report writing is paused. A completed increment or passing run
+  does not close the overall simplification plan. Retain the report as a parked
+  draft; consider optional advanced features only after reviewing the core's
+  understandability and stability with the owner.
+
 - SpecKit is optional. Do not invoke its workflows or generate new specifications
   unless the owner requests them. Historical `specs/` files explain previous design;
   their extra mechanisms are not current implementation obligations.

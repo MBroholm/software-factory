@@ -5,12 +5,17 @@ The executor is a Python module inside the runner, rather than a separate servic
 Agent and verifier containers are created for each task. Initialization and image
 preparation are short-lived setup jobs.
 
-**Adoption status:** the combined runner is deployed, native-qualified and resumed
-as of 2026-12-07. n8n, runner and gateway are healthy. The owner republished all four workflows; subsequent scheduled polls succeeded.
-Issue #36 / PR #37 subsequently completed a genuine product task through owner
-merge and Done, with supervised recovery recorded in the session handoff.
-Issue #29 / PR #30 is earlier separate-executor evidence. See
-[adoption and recovery details](adopt-combined-runner.md).
+**Last recorded adoption state, 2026-12-08:** the combined runner and corrected
+Node verifier are installed and qualified. The owner resumed admission and
+published all four workflows; subsequent polling succeeded. Issues #36/PR #37
+and #38/PR #39 reached owner merge and Done with supervised recovery before the
+Node discovery correction. Issue #29/PR #30 is earlier separate-executor evidence.
+These are dated observations, not a live health dashboard. See
+[the session handoff](../evidence/session-handoff.md) and
+[the adoption history](adopt-combined-runner.md).
+
+This describes the current implementation. Further simplification is open in
+[the working plan](simplification-plan.md); report writing is paused.
 
 ```mermaid
 flowchart LR
@@ -36,7 +41,10 @@ flowchart LR
    Questions preserve partial work; failures return Stuck.
 6. A done claim triggers independent verification in a separate offline container.
    No qualifying change or failing checks means Stuck. Existing-test or `.github/`
-   changes are flagged. The runner pushes only the commit it actually verified.
+   changes are flagged. Current product discovery covers Python tests under
+   `product/tests` and named `.test.js`, `.test.cjs`, `.test.mjs` files under
+   `product/`; arbitrary package scripts/browser checks are not auto-discovered.
+   The runner pushes only the commit it actually verified.
 7. n8n collects the result, opens the PR with real check results and applies Your QA.
    The owner reviews; tracking updates the issue after the review outcome.
 
@@ -77,5 +85,10 @@ The current source shares task snapshot handling through
 `factory/executor/task_files.py`; the runner's duplicate implementation has been
 removed. This increment does not change stored formats or require history
 migration. It is deployed, natively qualified and resumed as of 2026-12-08;
-all four workflows remain unpublished awaiting owner publishing. Details are in
+the owner has published all four workflows and subsequent polls succeeded. Details are in
 the session handoff and [snapshot evidence](../evidence/shared-task-snapshots.json).
+
+The [standalone SVG](architecture.svg) shows the same service boundaries. The
+remaining design questions concern the local stage handoff, recovery/inspection,
+record responsibilities and startup procedure. Their current implementations are
+not permanent requirements; see [the next increments](simplification-plan.md#next-simplification-increments).

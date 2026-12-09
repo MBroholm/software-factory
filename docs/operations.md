@@ -1,7 +1,10 @@
 # Software Factory operations
 
 The source now combines runner and executor. Follow [the adoption checklist](adopt-combined-runner.md)
-for the completed qualification, remount recovery and owner publishing record.
+for dated qualification, remount recovery and owner publishing records. This is
+the maintained command guide, not a live health dashboard. The source still has
+substantial startup/recovery machinery; [further simplification](simplification-plan.md)
+is open. A documented responsibility does not require keeping its current implementation.
 
 Use the dedicated rootless `factory-isolated` Docker context. See [Compose setup](compose-setup.md)
 for the clean installation. The retired server and earlier host-configured laptop

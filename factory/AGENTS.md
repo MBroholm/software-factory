@@ -6,10 +6,13 @@ Constitution v3.1.0 and `../project-brief.md` govern current work. The target is
 small advanced factory with independent verification and a model-only isolated
 agent. SpecKit is optional; do not generate or execute historical task lists by
 default. Use `../docs/simplification-plan.md` as the current change checklist.
+The owner has deferred report writing in favor of accurate documentation and
+continued simplification. Do not equate adoption of one increment with completion
+of that plan. Optional extensions require a concrete need and owner selection.
 
 Keep the two trust boundaries that matter for this scope: trusted runner versus
 untrusted coding, and trusted runner versus untrusted tests. Runner and executor
-may become modules in one process. Keep a model gateway where it is needed to
+are now modules in one process. Keep a model gateway where it is needed to
 provide model-only access without putting provider credentials in the agent.
 Keep GitHub tokens in the runner; n8n's GitHub effects may use a runner API.
 
@@ -34,7 +37,10 @@ and Done. Issue #23 / PR #24 is evidence from the retired earlier deployment.
 The source now combines GitHub custody and Docker job authority in the runner;
 gateway owns provider sign-in and initializer handles private startup inputs.
 The combined runner is deployed, qualified, resumed and owner-published. Readback
-confirmed successful scheduled polls and an idle healthy runner. Earlier genuine task evidence predates consolidation; see
+confirmed successful scheduled polls and an idle healthy runner. Issues #36/PR #37
+and #38/PR #39 are later combined-runner product runs with supervised recovery;
+their earlier verifiers did not discover the Node game tests. The corrected Node
+verifier and JavaScript Flagged paths are adopted separately; see
 `../docs/adopt-combined-runner.md` for current checks, remount recovery and limits.
 Automatic released-job retention and runtime policy discovery are adopted;
 `../evidence/session-handoff.md` records the latest observed state and limits.

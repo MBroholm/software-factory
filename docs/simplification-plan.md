@@ -1,12 +1,86 @@
 # Simplifying the advanced factory
 
-Owner-selected scope, 2026-12-07: Basic B plus both advanced foundations from
-`project-brief.md`. This is a walkthrough and implementation checklist. The runner/executor consolidation is implemented in source and has passed
-offline, Compose and native checks. Operational qualification and owner-authorized
-resume and owner publishing are complete. Issue #36 / PR #37 subsequently
-completed coding, independent checks, owner merge and Done, with supervised
-recovery documented in the session handoff.
-See [adoption status](adopt-combined-runner.md). SpecKit is optional.
+Owner-selected scope: Basic B plus both advanced foundations from
+`project-brief.md`. SpecKit is optional. This is the current working plan, not a
+completed-project checklist. **Owner direction, 2026-12-08: keep documentation
+accurate, continue simplifying the factory, and consider optional advanced
+features only when the core is understandable and stable. Report writing is
+paused.** The existing report is a parked draft, not evidence of readiness.
+
+Implemented so far: the separate executor service was merged into the runner,
+snapshot handling was shared, guarded reboot recovery was added, and Node product
+test discovery/Flagged paths were corrected. Issues #36/PR #37 and #38/PR #39
+reached merge and Done with supervised recovery. Their earlier verifiers did not
+independently discover the Node game tests. See [current architecture](architecture.md),
+[verification evidence](../evidence/node-product-verification.json) and
+[dated deployment observations](../evidence/session-handoff.md).
+
+## Next simplification increments
+
+The previous closeout recommendation was premature. Owner direction keeps this
+plan open. Retaining a mechanism in the deployed package is not a permanent design
+decision. Work one bounded change at a time; update these notes as code changes.
+
+### Next: simplify the local stage handoff
+
+**Purpose:** follow one agent/verifier stage without reasoning about a former
+service-to-service transfer. `StageExecution._stage` currently imports a task
+bundle into a temporary directory, adds context and exports another bundle.
+`LocalExecution.upload_input` and `download_output` still express artifact
+registration/acceptance even though execution is local. These are current code
+facts, not proof that all those checks are redundant.
+
+- [ ] Trace the handoff through `factory/runner/factory_runner/execution.py`,
+  `factory/executor/registry.py`, job launch/capture and shared `task_files.py`.
+  Identify each serialization, validation and durable receipt and its consumer.
+- [ ] Choose one removable round trip or adapter responsibility. Compare a local
+  file/method handoff with the current path. Keep snapshot validation at untrusted
+  boundaries, complete task capture, stopped-output identity and acknowledgement
+  before quota return. If no simpler safe replacement is found, record why and
+  move to the next candidate instead of creating another abstraction.
+- [ ] Implement only that replacement, with no simultaneous database migration,
+  workflow behavior change or new service. Record which calls/representations
+  disappear and explain one task's new path in plain language.
+- [ ] Check nested/private directories, malformed bundles, wrong-job output,
+  question/continuation, deadline/cancellation and pending workspace return.
+  Run affected regression checks; use real isolated containers if launch,
+  mounts, capture or isolation changes. Update docs before declaring adoption.
+- [ ] Present the tested package and exact adoption steps. Owner workflow
+  import/publishing remain manual; unchanged workflow JSON needs no reimport.
+
+### Then: choose the next demonstrated source of complexity
+
+Review recovery/inspection first: operators currently need to connect an n8n
+execution/guard, runner attempt, broker receipt and container job. Compare a
+clearer owner-facing inspection path and shared maintenance checks with the
+existing separate scripts. This is a candidate, not an implemented command.
+History hashing is another observed problem: full retained-history scans grow
+with broker polling and contributed to SQLite contention. Any change there must
+preserve unknown-write blocking and the anti-rewind behavior; deleting the fence
+or retaining only labels is not an acceptable shortcut.
+
+Revisit records and startup only with a specific reduction in maintained code,
+manual steps or concepts. Rename-only cleanups and deleting valid evidence do not
+satisfy that purpose. Keep current database formats and native checks in use until
+an alternative passes the relevant checks.
+
+## When to consider additional advanced features
+
+These are working readiness checkpoints, not new assignment requirements:
+
+- The owner can explain one task from idea to reviewed PR and identify who owns
+  approval, coding, verification, publication and failure handling.
+- Current docs agree with the source and distinguish recorded deployment state
+  from proposals. Ordinary operation does not require reading historical plans.
+- A small product task can be evaluated through the current verifier, with any
+  owner intervention and unresolved limitation recorded honestly.
+- The next feature addresses a concrete need, and the owner chooses it after a
+  short comparison of benefit, new dependencies, permissions and maintenance.
+
+Possible later choices include small run metrics, advisory AI review, task memory
+or an MCP tool. None is selected or authorized for implementation by this list.
+Start with the least additional machinery that solves the chosen problem; graph
+storage or another model call is not a prerequisite for continued simplification.
 
 ## Start with one task
 
@@ -44,7 +118,7 @@ The central function is `Worker.run`. Read its main stages before following the
 helper implementations. Runner initialization below it mainly wires dependencies
 together; it is not another task flow.
 
-## Target responsibilities
+## Implemented responsibilities
 
 ```mermaid
 flowchart LR
@@ -70,16 +144,16 @@ require those trusted responsibilities to be separate services.
 | Separate executor service | Merged in source | Docker execution becomes a runner module using direct method calls. |
 | Runner-to-executor HTTP and bearer | Removed from source | No network boundary remains between these modules. Do not retain loopback HTTP as the final design. |
 | Agent and verifier containers | Keep | They isolate untrusted coding and tests from credentials. |
-| Model gateway | Keep initially | Supports current ChatGPT sign-in and model-only agent access. |
-| Exported files and frozen candidate | Keep initially | Prevent private Git/credential exposure and bind tests to the pushed result. |
-| Two job/attempt stores | Keep during first change; then review | First remove the service boundary without simultaneously changing crash recovery and data formats. Aim for one run store containing stage/container IDs and outcomes. |
-| Package qualification and deployment identity machinery | Simplify later | Retain actual isolation checks and refuse uncertain jobs; avoid routine ceremonies unrelated to a changed boundary. |
+| Model gateway | Retain | Supports current ChatGPT sign-in and model-only agent access. |
+| Exported files and frozen candidate | Retain | Prevent private Git/credential exposure and bind tests to the pushed result. |
+| Two job/attempt stores | Retain formats during the next bounded change; review remains open | Distinct attempt/effect and stopped-container facts remain necessary. Consolidate only if it removes code or operator decisions and preserves existing history. |
+| Package qualification and deployment identity machinery | Keep safety checks; simplify procedure remains open | Native isolation evidence and uncertain-job blocking remain required. Compare the current ceremony with a smaller startup/update procedure before removing steps. |
 | Rootless Docker and resource limits | Keep initially | Already configured; not the first place to spend refactoring effort. |
-| Init and image-preparation services | Review later | Short-lived setup jobs, not extra runners. Remove only if setup becomes clearer. |
+| Init and image-preparation services | Current implementation; review remains open | These exit after private-input/image preparation and are not extra runners. Review whether startup and helper code can express the same responsibilities more simply. |
 | Workflow generators | Keep initially | Editing source and regenerating JSON is safer than maintaining two versions by hand. |
 | Historical specs and evidence | Preserve | Design history and genuine-run evidence; no longer an active backlog. |
 
-## Ordered change checklist
+## Implementation record and open reviews
 
 ### 1. Align guidance and understand the existing flow
 
@@ -139,17 +213,25 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   Installed hashes/imports matched, native qualification passed, and the runner
   resumed healthy and idle. Owner workflow publishing remains separate; no
   workflow reimport is needed. See [the evidence](../evidence/shared-task-snapshots.json).
-- [ ] Consolidate run/stage records where useful. Preserve existing durable history;
-  choose a specific history strategy before changing database formats.
-- [ ] Replace automatic recovery branches with owner inspect/stop/retry where this
-  reduces code. Keep uncertain external writes visible and require readback before
-  retry; do not silently repeat pushes or PR creation.
-- [ ] Remove qualification procedures only alongside replacement startup checks
-  and retained evidence that isolation works. Passing fake tests is insufficient.
-- [ ] Review startup-only services and old helper scripts after the task path is
-  simpler. Remove tests for deleted protocols; retain tests of required behavior.
+- [ ] Review record consolidation against a concrete code/operator benefit.
+  The [state inventory](state-records.md) is the baseline. Retain both database
+  formats until a specific history strategy preserves completed attempts,
+  unknown writes, job stopped proofs and ownership records. Inventory is complete;
+  consolidation is neither implemented nor permanently ruled out.
+- [ ] Simplify recovery paths around owner inspect/stop/retry where that reduces
+  code. The reboot command is implemented, but targeted publication/not-started
+  helpers and guard diagnosis still need review. Preserve uncertain-write blocking,
+  exact readback and stopped evidence; do not replace them with automatic replay.
+- [ ] Separate necessary native isolation checks from deployment ceremony.
+  The current `qualify-test.py` checks verifier boundaries, a real model edit and
+  agent network denial. Keep them until a reviewed smaller startup/update path
+  provides equivalent evidence. No qualification procedure has been removed.
+- [ ] Review startup services, wrappers and helper scripts for shared or obsolete
+  control code. Their current purposes are documented, not proof that every layer
+  must remain. Remove a helper only after tracing its callers and replacing any
+  necessary responsibility; remove obsolete tests with deleted protocols.
 
-### 4. Adopt and evaluate
+### 4. Validate and adopt each increment
 
 - [x] Prepare a concrete adoption checklist after isolated validation. Identify
   affected workflows, storage, active jobs and deployment changes.
@@ -159,10 +241,15 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   stopped and scheduling is paused; preserve stores. Resume only after checks pass.
 - [x] Run a small product task through refinement, approval, build, verification,
   PR and owner review. Record failures and interventions.
-- [ ] Complete the architecture diagram, evaluation and five-page report using
-  the implementation actually demonstrated, with limitations stated plainly.
+- [ ] Demonstrate a fresh owner-approved product task through the updated Node
+  verifier when useful for the next increment. Retain the issue/PR, named game
+  test results, Flagged behavior when applicable and owner QA. Do not start a task
+  merely to inflate the existing task count.
+- [ ] Revisit reporting after the simplification/understanding checkpoints above.
+  A five-page draft and diagram exist, but report writing and submission readiness
+  are not the current work.
 
-## Deliverable readiness review — 2026-12-08
+## Evidence and parked deliverables — 2026-12-08
 
 The brief requires at least five real issue/PR-linked tasks and a report of at
 most five pages. The evidence index already records five historical genuine
@@ -177,15 +264,15 @@ tasks. Keep the older deployment contexts and supervised recoveries explicit.
 | Refinement prompt and example | `factory/prompts/refinement.md`, `docs/refinement-example.md` | Distinguish historical examples from the latest product runs and explain the owner's design choices. |
 | Five genuine tasks | `evidence/index.md` and linked issue/PR records | Select five concise examples and include failures/interventions rather than synthetic counts. |
 | Evaluation | Incident records for #35, #36 and #38; native and regression evidence | Explain successful builds, capture/model/read failures, manual recovery and limits. |
-| Five-page report | Required sections are in `project-brief.md` | Not yet prepared; owner reflections and final formatting remain. |
+| Report draft (parked) | `docs/report.html`, `docs/build-report.py`, `output/pdf/software-factory-report.pdf` | Reference material only. Owner deferred report writing while simplification continues; do not treat it as the current design authority. |
 
 One concrete verification gap was found during this review: the then-deployed
 runner discovered only Python product tests, while the game uses
 `product/game.test.mjs`. The old default test warning paths also omitted that file. Issue #38 changed
 the existing Node tests. An explicit local Node invocation passed six named
 tests; the earlier factory runs must not be described as having independently
-run those game tests. Resolve this small gap or state the limitation plainly
-before claiming complete product-test coverage in the evaluation.
+run those game tests. The update below resolves the discovery gap for the current package; it does not
+retroactively change earlier verification results or establish complete coverage.
 
 - [x] Add source support for named Node product tests alongside Python tests,
   with failure/skip/zero-test refusal and real test identities in the report.
@@ -195,10 +282,19 @@ before claiming complete product-test coverage in the evaluation.
   passed offline; changing letter A's value in a separate copy failed two game
   tests while the other factory groups passed. The test file was unchanged.
 - [x] Adopt the updated package: installed source/policy verified, native
-  qualification and explicitly owner-authorized resume passed. The runner is
-  healthy and idle; workflows remain unpublished for owner publishing. Earlier
-  issue results are not retroactively reverified. See
+  qualification and explicitly owner-authorized resume passed. At the recorded
+  readback the runner was healthy and idle. The owner published all four
+  workflows; subsequent polls succeeded. Earlier issue results are not
+  retroactively reverified. See
   [the verification evidence](../evidence/node-product-verification.json).
+
+## Last recorded deployment observation
+
+Read-only post-publication inspection at source `83f34ae` found all four workflows
+active, executions `3360`–`3367` successful, the global guard free at `3367`,
+and runner admission enabled with an empty unheld slot. This is a dated polling
+snapshot, not a live health claim or a new task through the Node verifier.
+Documentation edits in this pass do not change the deployed runtime.
 
 ## Owner actions
 

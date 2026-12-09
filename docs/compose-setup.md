@@ -241,10 +241,21 @@ build checks installed package versions and refuses a stale layer. Public regist
 distribution/source-only dependency bootstrap is not
 provided by this project.
 
-## Validation limits
+## Validation evidence and limits
 
-The clean Compose path is tested with isolated synthetic inputs, disabled task
-admission and no provider/GitHub calls. Cold start and rebuild preserve service
-keys, n8n settings/data and runner history. Host quota provisioning and the full
-owner n8n/import/qualification/task cycle remain to be exercised on the clean
-installation. The current deployment is not migrated or replaced by source edits.
+The clean Compose path was first checked with isolated synthetic inputs, disabled
+task admission and no provider/GitHub calls. Cold start and rebuild preserved
+service keys, n8n settings/data and runner history. The owner then completed the
+volume-based clean-install trial on 2026-12-04: host quota setup, n8n credentials
+and manual import, native qualification/resume and issue #29/PR #30 through merge
+and Done. See [the dated handoff](../evidence/session-handoff.md) and
+[the recorded T084 completion](../specs/004-advanced-agent-foundations/tasks.md).
+That is evidence of this installation, not portability to an arbitrary host.
+
+The runner/executor consolidation and later Node verifier were adopted on that
+installation with separate regression and native checks. Issues #36/PR #37 and
+#38/PR #39 predate independent Node game-test discovery; historical results stay
+unchanged. Other historical lifecycle/isolation acceptance items are not closed
+by the clean trial. Current source updates preserve existing named volumes; they
+do not migrate or replace a retired deployment. Follow
+[the working plan](simplification-plan.md) for further simplification.

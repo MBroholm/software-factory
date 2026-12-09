@@ -1,4 +1,15 @@
-# Combined runner: validation and adoption
+# Combined runner: validation and adoption history
+
+**How to read this record:** the sections below are dated increment snapshots;
+"unpublished", "uncommitted" and "no ordinary task" refer to those snapshots,
+not today's deployment. For maintained commands use [operations](operations.md).
+The [session handoff](../evidence/session-handoff.md) records later #36/PR #37
+and #38/PR #39 completion, shared snapshots, supported reboot recovery and the
+Node verification correction. Latest recorded post-publication inspection at
+`83f34ae` found all four workflows active and successful polls. No fresh live
+inspection is claimed by this documentation update. Simplification remains open
+in [the working plan](simplification-plan.md); report writing is paused.
+
 
 This source change merges Docker job management into the runner. It removes the
 executor service, HTTP API/client, private service bearer and control network.
@@ -157,8 +168,9 @@ Startup exposed two reboot-related problems:
   refreshing only its receipt. Original receipts and a repair audit were retained.
 
 These are recorded recovery steps, not permission to clear holds after any restart.
-A future remount may need the same inspected reacceptance. This device-number
-coupling remains a candidate for the next recovery simplification.
+A future remount may need the same inspected reacceptance. That device-number
+coupling was later addressed by the guarded `manage.py recover` command; see
+[the current reboot procedure](operations.md#workspace-storage-after-a-reboot).
 
 Installed-package native qualification passed verifier boundaries, a real model
 edit and agent network denial. All three qualification workspaces were returned.
@@ -175,7 +187,7 @@ The installed images' 66 Python modules have the same syntax trees as the isolat
 native-tested images. Five runner modules had formatting-only byte changes. Image
 references and source fingerprints are in [the evidence](../evidence/runner-consolidation.json).
 
-## Workflow publishing — owner completed
+## Workflow publishing — owner completed, 2026-12-07 snapshot
 
 The owner republished **Factory Refine**, **Factory Reserve**, **Factory Collect**
 and **Factory Track**. Readback confirmed all four active versions. Scheduled

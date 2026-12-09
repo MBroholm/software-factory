@@ -15,7 +15,10 @@ that an old editor URL, fixture directory or credential still identifies one.
    Approve scope/retries explicitly, inspect PR diffs and runner verification,
    and decide merges. Track marks a verified merged result Done; the label does
    not itself close the GitHub issue or remove an unrelated Flagged warning.
-4. Verification runs all offline factory regression checks and any product tests.
+4. Verification runs all offline factory regression checks and supported product
+   tests: Python `product/tests/test*.py` and named Node `.test.js`, `.test.cjs`,
+   `.test.mjs` files under `product/`. Browser QA and arbitrary package scripts
+   are not automatically discovered.
    There is no per-task acceptance-image or baseline rebuild. Missing product
    tests are reported; changed existing tests/automation remain flagged for QA.
    Reserve reads the current runner policy and pins it into the new attempt.
