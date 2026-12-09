@@ -29,7 +29,7 @@ the runner, not another running service.
 | Record | Purpose and writer | Lifetime or recovery rule |
 | --- | --- | --- |
 | GitHub issue labels, refinement and owner answer/approval events | Owner decisions and visible progress; n8n orchestrates runner-authorized GitHub writes. | Preserve source references. A new task approval is an owner action. |
-| n8n `factory_control` row and execution history | Serializes workflow executions and explains which execution owns a guard. | A failed execution may retain its guard. Inspect its exact effects before owner recovery. |
+| n8n `factory_control` row and execution history | Current source: Refine alone owns the row, preserving its legacy `global` key. Other workflows coordinate through runner records. | A failed refinement keeps its hold. Maintenance still requires drain/free row. Owner imports/publishing and fresh scheduled polls verified table access only in Refine. |
 | `runner-state/ledger.sqlite3`: `control`, `reservation` | Admission pause and one durable task slot, generation, hold and release evidence. | Release requires the original terminal result and stopped/effect evidence. |
 | Ledger `tasks`, `authorizations`, `attempts`, `questions` | Issue/branch association, frozen approved input, attempts, stage references, result and owner questions. | Retry is a new attempt retaining the original baseline and partial-work provenance. |
 | Ledger `effects`, `push_recovery`, `rejected_pr_recovery` | Task publication intents/receipts and narrowly scoped recovery evidence. | Unknown writes block progress until exact readback. A timeout does not authorize another write. |

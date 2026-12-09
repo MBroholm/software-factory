@@ -1,5 +1,21 @@
 # Software Factory evidence index
 
+**Owner-published workflow coordination — 2026-12-09:**
+[Runner-owned coordination evidence](runner-owned-workflow-coordination.json)
+keeps the existing refinement row and removes table coordination from
+Reserve/Collect/Track. All sixteen groups (447 events) and native VM checks
+passed. Owner imports, resume/health and publishing were verified. Fresh
+scheduled runs `3838`–`3841` succeeded; only Refine accessed the table. These
+polls are not another genuine task or live build/refinement-overlap test.
+
+
+**Earlier Collect-only candidate, superseded before import — 2026-12-09:**
+[Collect polling/layout checks](workflow-polling-simplification.json) reduce
+executable nodes from 196 to 185, keep the short guard separate from the task slot
+and exercise refinement with another Building issue. Native strict If/VM checks
+passed. Owner import/publishing remains pending; this is not a genuine task run.
+
+
 **Latest product runs on the combined runner:**
 [issue #36 / PR #37](https://github.com/MBroholm/software-factory/pull/37)
 created the browser game, and

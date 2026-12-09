@@ -21,7 +21,52 @@ The previous closeout recommendation was premature. Owner direction keeps this
 plan open. Retaining a mechanism in the deployed package is not a permanent design
 decision. Work one bounded change at a time; update these notes as code changes.
 
-### Next: simplify the local stage handoff
+### Current: refinement guard and runner-owned coordination — 2026-12-09
+
+Owner-selected direction: retain a dedicated refinement row; remove the shared
+n8n guard from Reserve, Collect and Track once runner coordination is verified.
+This supersedes the earlier Collect-only polling/layout adoption candidate.
+
+- [x] Keep the existing refinement table/row and `global` key; no row migration,
+  automatic reset or new service. Only Refine has Data Table nodes in source.
+- [x] Remove guard acquisition, context and release stages from the other three
+  generators. Reserve uses the atomic runner slot; Collect uses durable effects;
+  Track requires a released verified result. Completion validates the poll result
+  without modifying the refinement row or implicitly releasing a task slot.
+- [x] Preserve closure checks, stopped-output identity, Flagged, publication
+  journaling/readback, issue-specific ownership and uncertain-write refusal.
+  Running Collect polls skip unnecessary comments/PR history after checking closure.
+- [x] Update failure-publication recovery: require a free refinement row and an
+  exact failed execution belonging to the configured Collect workflow, rather
+  than a former Collect-owned busy row. Retain all pending-body, no-prior-POST,
+  source, owner-review, quiescent-job and stopped-proof checks.
+- [x] Source counts: Refine 113 nodes (unchanged); Reserve 62 (was 82), Collect
+  173 (was 200 before both increments), Track 83 (was 101). Collect now has 167
+  executable nodes and six outcome/completion notes. The workflow is still large;
+  no monolithic Code node or hidden publication service was introduced.
+- [x] Complete checks for independent held refinement, atomic competing reservation,
+  repeated/lost-ack publication, partial Collect versus Track, mapping and native
+  n8n expressions. All sixteen groups passed with 447 passing events; native
+  counts were Refine 142, Reserve 54, Collect 184 and Track 95. Retain the failed
+  resource-pressure/sandbox trials separately in [the evidence](../evidence/runner-owned-workflow-coordination.json).
+- [x] Owner imported all four mapped graphs after recovery/drain and free old
+  guard/empty slot. Saved code, branches, strict validation, credential IDs and
+  connections matched after installed-default normalization. Workflow IDs and
+  the existing table/history were preserved. Current-boot qualification and
+  runner resume passed; health HTTP 200 and empty unheld slot verified.
+- [x] Owner published all four. Fresh scheduled executions `3838`–`3841`
+  succeeded; their saved traces show table access only in Refine. Later Refine
+  `3842` succeeded and released its row. No real build/refinement overlap is
+  inferred from these polls. Further simplification and task evaluation remain open.
+- [ ] Verify adoption and one relevant genuine task observation separately from
+  fixtures. Further structural workflow simplification remains open.
+
+Purpose/files/checks/adoption details are in
+[architecture](architecture.md#refinement-guard-versus-runner-coordination),
+[tests](../factory/tests/README.md#collect-polling-and-guard-regression) and
+[operations](operations.md#runner-coordination-update--2026-12-09).
+
+### Later: simplify the local stage handoff
 
 **Purpose:** follow one agent/verifier stage without reasoning about a former
 service-to-service transfer. `StageExecution._stage` currently imports a task

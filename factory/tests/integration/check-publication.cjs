@@ -77,6 +77,11 @@ assert.equal(g.trackingPlan(qa,[...comments,resultComment],approvedEvents,[pr],a
 assert.equal(g.trackingPlan(qa,[...comments,resultComment],approvedEvents,[{...pr,state:'closed',merged:true,merged_at:'2026-11-27T12:00:00Z'}],accepted).target,'Done');
 assert.throws(()=>g.trackingPlan({...qa,labels:[{name:'Your QA'}]},[...comments,resultComment],approvedEvents,[pr],accepted));
 assert.throws(()=>g.trackingPlan(qa,[...comments,{...resultComment,body:resultComment.body.replace(':v3 ',':v2 ')}],approvedEvents,[pr],accepted));
+// A previous Collect failure must not let a later Track poll finish partial publication.
+for(const incomplete of [
+ {...clone(accepted),status:'terminal'},
+ {...clone(accepted),effects:accepted.effects.map(e=>e.kind==='state'?{...e,status:'pending'}:e)},
+])assert.throws(()=>g.trackingPlan(qa,[...comments,resultComment],approvedEvents,[{...pr,state:'closed',merged:true,merged_at:'2026-11-27T12:00:00Z'}],incomplete),/unresolved effects/);
 console.log('Factory QA/merge tracking and missing-warning/cross-version rejection fixtures passed.');
 
 const failed=clone(a);failed.status='released';failed.result.outcome='stuck';failed.result.flagged=false;failed.effects=[];

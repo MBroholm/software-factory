@@ -1,7 +1,11 @@
 # Map factory workflows
 
 There is one workflow format and runner architecture. No mode or generation
-variable is required. Refine, Reserve, Collect and Track share one control table.
+variable is required. In current source only Refine uses the existing control
+table; Reserve, Collect and Track have runner-owned coordination and no table
+references. The owner imported/published all four as one package; saved-version comparison
+and fresh scheduled polling passed. Future updates must not mix shared-guard and refinement-only
+versions.
 All use runner bearer references; Refine also uses Gemini. GitHub tokens belong
 only to runner, ChatGPT sign-in only to gateway.
 

@@ -249,6 +249,11 @@ test('model HTML/Markdown/mentions and fake markers are escaped in fixed templat
 test('unexpected failure before/after remote effect retains interlock; later polls skip',()=>{
   for(const fault of [{at:'Discover issues',throw:true},{at:'Add Refining',after:true},{at:'Gemini generateContent',throw:true},{at:'Post refinement',after:true},{at:'Add Ready',after:true},{at:'Release control',throw:true}]) held(run({fault}));
 });
+test('another Building issue does not block refinement under a free workflow guard',()=>{
+  const building=issue(2,['Building']);const r=run({issues:[building,issue()],nativeLabel:'refine-during-build'});
+  good(r);assert(r.trace.includes('Post refinement'));assert.deepEqual(building.labels,[{name:'Building'}]);
+  assert(!r.calls.some(c=>c.url?.includes('/slot')),'Refinement must not wait for an empty build slot');
+});
 test('failed acquisition prevents all HTTP calls; held row remains untouched',()=>{
   const r=run({fault:{at:'Acquire control',throw:true}});assert(r.error);assert.equal(r.calls.length,0);assert.equal(r.row.busy,false);
   const row={...idle(),busy:true,execution_id:'prior',issue_number:99};const before=JSON.stringify(row),s=run({row});assert.equal(s.error,null);assert.equal(s.calls.length,0);assert.equal(JSON.stringify(row),before);

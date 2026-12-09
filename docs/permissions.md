@@ -5,7 +5,7 @@ complete as recorded in [the adoption checklist](adopt-combined-runner.md). GitH
 
 | Component | Private authority | Authorized behavior |
 |---|---|---|
-| n8n reserve/collect/track | Runner bearer only; isolated control table | Typed orchestration requests. No GitHub/provider token or Engine socket. |
+| n8n reserve/collect/track | Runner bearer only; no control table in current source | Typed orchestration requests. No GitHub/provider token or Engine socket. |
 | Trusted runner, orchestration role | Repository-scoped Issues read/write, Pull requests read/write, Contents read and Metadata read | Independently validate owner/source/effects and publish issue/PR outcomes. No merge or initial task approval. |
 | Trusted runner, Git role | Separate repository-scoped Contents read/write and Issues read | Fetch and push the verified issue branch without force. No merge. |
 | Owner initializer | Input token/auth files, settings volume, read-only host process evidence, dedicated Engine socket | One-time settings and build-image discovery using read-only Engine requests; preserve identity/history. No task launch, model/GitHub request or workflow publication. Runs only during owner startup/update. |

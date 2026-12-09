@@ -145,3 +145,30 @@ Automatic-retention coverage is in runner `test_automatic_retention.py` and exec
 API receipts, lost acknowledgement readback, prompt container removal, seven-day
 expiry, restart recovery, and refusal of held/live/foreign/uncertain jobs. Engine
 deletes are fake; no test prunes live Docker storage or changes real workflows.
+
+## Collect polling and guard regression
+
+`integration/check-collector-journey.cjs` exercises the generated graph with a
+real temporary SQLite/API fixture and fake GitHub transport. Running/uncertain
+result polls must skip comments/PR history and keep the task reservation, even
+with a held refinement row. Collect never reads or changes that row. Closed issues reach cancellation first. Invalid target
+reads, lost acknowledgements and removed Flagged labels must not bypass runner
+publication checks or task-slot ownership.
+`check-refinement.cjs` also refines an Ideas issue while another issue is Building.
+These are fixtures, not a genuine simultaneous operational build/refinement run.
+
+`integration/check-workflows.cjs --native-fixtures` includes every combined
+Collect closure branch with open/closed, failed-status, wrong-issue/owner and null
+read cases. `integration/probe-workflow-vm.py` runs those in disposable offline
+n8n containers. The native checker exercises strict If execution for invalid
+values: throwing inside an expression is insufficient because the VM may return
+undefined and route false. Preserve explicit invalid-type refusal and native
+coverage when changing these combined gates.
+
+The structural/mapping checks require zero Data Table nodes in Reserve, Collect
+and Track, and retain them in Refine. Runner tests cover competing task
+reservations, distinct poll request IDs for the same logical write, issue-scoped
+ownership and failure-publication recovery tied to the configured Collect ID.
+Publication fixtures ensure Track refuses an unreleased or partially confirmed
+Collect result. These replace the old global table interlock's responsibilities;
+they do not grant permission to replay unknown writes.

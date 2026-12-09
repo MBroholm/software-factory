@@ -48,7 +48,7 @@ function brokerize(workflow,kind){
    n.notes=(n.notes??'')+' Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete.';
   }
   n.parameters=p;n.credentials={httpHeaderAuth:{id:'OWNER_SELECT_RUNNER_BEARER_CREDENTIAL',name:'Factory runner bearer'}};
-  n.retryOnFail=false;n.notes=(n.notes??'')+' Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.';
+  n.retryOnFail=false;n.notes=(n.notes??'')+' Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.';
   if(kind==='track' && ['Add result state','Remove previous state'].includes(n.name))n.notes+=' While task admission is paused, only merged Your QA to Done tracking is permitted, with an empty unheld runner slot, valid deployment ownership, reconciled broker effects and an independently verified released factory result. Other writes remain paused.';
  }
  // Include direct runner reads added by individual workflow builders as well
@@ -59,7 +59,7 @@ function brokerize(workflow,kind){
    if(!n.notes.includes('bounded database contention'))n.notes+=' Runner requests allow 60 seconds for bounded database contention and receipt persistence; timeout never authorizes replay.';
   }
  }
- workflow.meta??={};workflow.meta.factory={protocol_version:2,result_version:3,github_access:'runner-broker'};
+ workflow.meta??={};workflow.meta.factory={protocol_version:2,result_version:3,github_access:'runner-broker',coordination:kind==='refine'?'refinement-table':'runner-owned'};
  workflow.settings??={};workflow.settings.executionOrder='v1';workflow.active=false;
  return workflow;
 }

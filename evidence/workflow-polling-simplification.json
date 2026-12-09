@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-09",
+  "baseline": "91e424a4d6e7898f26d93f0e6dcdc579f2364649",
+  "status": "superseded-before-owner-import",
+  "purpose": "Simplify Collect polling and canvas while allowing refinement between polls during a background build.",
+  "source_sha256": {
+    "factory/scripts/build-collect.cjs": "05d8cf020d85a14b786351d79ac46d0fdcd1e89fd26c6d8481423b9cbbcf6235",
+    "factory/scripts/workflow-builder.cjs": "08e14b5f7d697faf2bc7842eeb66e356f1059f49fb88bc8c3b3a4bf7566699c0",
+    "factory/scripts/collection-layout.cjs": "6698a3d2c2947e5e0bb19eefdce548f7b94a7467f396a6f01562d05ab8aa7228",
+    "factory/workflows/collect.json": "846d507ee8a0f2a30ec33f71a8a4c58c694062e58d6f5e59de88941c4164534f",
+    "factory/tests/integration/check-collector-journey.cjs": "246ec14b6149f1cc29a2450b9dacb42392ec2262d91718e21dc0bad776006501",
+    "factory/tests/integration/check-workflows.cjs": "7bda80b5edc4ad8eb9b8f070636abab7d20391820a3fca483b12abe415720626",
+    "factory/tests/integration/check-broker-native.cjs": "66e150fc072bb05a9a934a36f6e7c2694ec7d254df66a7ee3f171efa967306f6",
+    "factory/tests/check-refinement.cjs": "d9f7a08745b19cae63cbc723e211519916e2e04ceed4c3019466c01000cf0dfc"
+  },
+  "node_counts": {
+    "before": {
+      "executable": 196,
+      "notes": 4,
+      "total": 200
+    },
+    "after": {
+      "executable": 185,
+      "notes": 7,
+      "total": 192
+    }
+  },
+  "changes": [
+    "Combine thirteen closure check/branch pairs; keep status, exact issue and owner validation. Invalid evidence produces a diagnostic non-boolean refused by strict If.",
+    "Observe closure before a running-result shortcut. Running or uncertain output skips comments/PR history and normally releases only the workflow guard.",
+    "Seven labelled canvas bands replace arbitrary creation-order wrapping.",
+    "Preserve all publication journaling, readback, Flagged, cancellation, stopped proof and task-slot release checks."
+  ],
+  "checks": {
+    "offline_regression": {
+      "groups": 16,
+      "failed": 0,
+      "note": "Complete regression passed after native-If correction. Final null-read strengthening separately passed regenerated structural/typed fixtures and native VM checks.",
+      "passing_events": 444,
+      "skips": 0
+    },
+    "collector_fixture_cases": [
+      "verified PR and all-job release",
+      "lost Flagged acknowledgement without duplicate write",
+      "lost PR acknowledgement without duplicate write",
+      "removed warning blocks QA/release",
+      "running and uncertain results release guard without comment/PR reads or task release",
+      "closure reaches cancellation before shortcut",
+      "wrong issue/owner/failed read blocks publication and guard release"
+    ],
+    "refinement": "36 local scenario groups passed, including Ideas refinement while a different issue is Building. No build-slot read in Refine.",
+    "final_structural_typed_parameters": 356,
+    "native_vm": {
+      "image": "docker.n8n.io/n8nio/n8n@sha256:e0df076a41076127d5f765e05acb8ba746bddff86442a92269c0f5a7219a7e4b",
+      "network": "none",
+      "credentials": "none",
+      "workflow_imports": false,
+      "counts": {
+        "refine": 142,
+        "reserve": 54,
+        "collect": 184,
+        "track": 95
+      },
+      "invalid_cases": [
+        "HTTP 503",
+        "wrong issue",
+        "wrong owner",
+        "null body",
+        "null response"
+      ]
+    },
+    "final_collector_journey": "Passed all existing and added scenarios after the final null-read strengthening."
+  },
+  "failed_trials": [
+    "Sandbox API fixtures timed out; rerun outside sandbox passed.",
+    "Throwing inside a native If parameter expression was suppressed to undefined and did not stop the node. That implementation was rejected before adoption; explicit diagnostic invalid-type refusal passed native strict If checks."
+  ],
+  "last_live_observation": {
+    "date": "2026-12-09",
+    "all_four_workflows_active": true,
+    "successful_executions": [
+      3537,
+      3538,
+      3539,
+      3540,
+      3541,
+      3542,
+      3543,
+      3544
+    ],
+    "guard": {
+      "busy": false,
+      "execution_id": "3544"
+    },
+    "scope": "Read-only idle poll snapshot before source changes. No live build/refinement observation."
+  },
+  "adoption": {
+    "mapped_artifact": "factory/local/mapped/operational/collect.json",
+    "mapped_artifact_private": true,
+    "owner_import_publishing_pending": true,
+    "runner_rebuild_required": false,
+    "workflow_source_changed": [
+      "collect"
+    ],
+    "steps_documented": "docs/operations.md#collect-workflow-update--2026-12-09"
+  },
+  "limits": [
+    "Still a large 192-node graph; further structural simplification remains open.",
+    "No operational workflow changed or published by the agent.",
+    "No genuine task was run or counted; fixtures are not real-run evidence.",
+    "A genuine concurrent background build and refinement still needs owner-approved task evidence."
+  ],
+  "superseded_by": "evidence/runner-owned-workflow-coordination.json"
+}

@@ -42,6 +42,12 @@ and #38/PR #39 are later combined-runner product runs with supervised recovery;
 their earlier verifiers did not discover the Node game tests. The corrected Node
 verifier and JavaScript Flagged paths are adopted separately; see
 `../docs/adopt-combined-runner.md` for current checks, remount recovery and limits.
+The 2026-12-09 workflow source keeps the existing table row for Refine alone;
+Reserve/Collect/Track coordinate through runner records. The owner imported and saved readback verified all four graphs. Runner resume,
+health, owner publishing and fresh scheduled polls passed. Traces `3838`–`3841`
+confirmed that only Refine accessed the table. No genuine task or live
+refinement/build overlap is claimed on these graphs yet.
+See the current plan and operations guide before adoption.
 Automatic released-job retention and runtime policy discovery are adopted;
 `../evidence/session-handoff.md` records the latest observed state and limits.
 These accepted tasks are not evidence of unsupervised reliability.

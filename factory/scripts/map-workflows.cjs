@@ -60,7 +60,7 @@ function mapWorkflow(source,config,changes=[]){
    changes.push({node:n.name,field:'parameters.jsCode',replace:'OWNER_CONFIGURE_MODEL_ID',with:model});
   }
  }
- demand(tables>0 && credentials>0,'Expected control and saved-credential mappings');
+ demand((tables>0 || w.meta.factory.coordination==='runner-owned') && credentials>0,'Expected refinement-table or runner-owned coordination and saved credentials');
  demand(!/(OWNER_SELECT_|RUNNER_PRIVATE_HOST|OWNER_CONFIGURE_MODEL_ID|OWNER_CONFIGURE_POLICY_HASH)/.test(JSON.stringify(w)),'Unresolved mapping placeholder');
  return w;
 }

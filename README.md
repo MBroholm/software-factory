@@ -15,6 +15,12 @@ containers exit after preparation. Coding uses GPT-6.1-Sol low via ChatGPT sign-
 refinement uses Gemini. The runner holds GitHub credentials and Docker authority;
 the coding agent receives task files and model-only access.
 
+**Workflow update, deployed and polling — 2026-12-09:** Refine retains its existing guard
+row; Reserve, Collect and Track now coordinate through runner records without
+Data Table nodes. Owner publishing and fresh scheduled polls passed for all four. The runner is
+healthy and idle; only Refine accessed the table in those traces. See
+[the package and manual steps](docs/operations.md#runner-coordination-update--2026-12-09).
+
 **Current work:** keep the documentation aligned with the code and continue
 simplifying the factory. Consolidation, shared snapshots, guarded reboot recovery
 and Node product-test discovery are implemented. State, recovery and startup

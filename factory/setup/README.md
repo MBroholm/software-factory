@@ -1,11 +1,14 @@
-# Initialize the control table
+# Initialize the refinement control table
 
 Create `factory_control` manually in n8n's Data Tables UI so each column has the required
-type. Test and operational instances each use their own table.
+type. Test and operational instances each use their own table. Current source
+uses this table only in Refine. Reserve, Collect and Track coordinate through
+the runner. The existing table name and `global` key are retained for continuity;
+no new row or data migration is needed. See [adoption](../../docs/operations.md#runner-coordination-update--2026-12-09).
 
 With schedules paused, check whether the table already exists. Inspect and reuse an existing
 table rather than adding another row or replacing diagnostic context. Never clear an existing
-failure hold as part of setup. Duplicate rows block the workflows.
+failure hold as part of setup. Duplicate rows block refinement and maintenance readiness.
 
 For a new table, add these five user columns and exactly one initial row:
 

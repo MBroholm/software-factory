@@ -9,7 +9,9 @@ that an old editor URL, fixture directory or credential still identifies one.
    `python3 factory/scripts/manage.py inspect`. An occupied slot must match its
    issue/attempt. Healthy services do not imply admission is enabled.
 2. Check recent Refine/Reserve/Collect/Track executions and the global control
-   row. For errors or a retained guard, use [observed-state recovery](operations.md#held-workflows-or-uncertain-submissions).
+   row. In the refinement-only package, that row belongs only to Refine; use
+   runner attempt/effect receipts for other workflow failures. Before adoption
+   the old shared guard still applies. For errors or a retained guard, use [observed-state recovery](operations.md#held-workflows-or-uncertain-submissions).
    Do not replay an uncertain write or reset `busy` automatically.
 3. Review Ready for approval, Waiting for you, Stuck, Building and Your QA issues.
    Approve scope/retries explicitly, inspect PR diffs and runner verification,

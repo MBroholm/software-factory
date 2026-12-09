@@ -28,8 +28,8 @@ class PendingFailure(unittest.TestCase):
         plan=MODULE['failure_plan'](f.policy,f.policy._snapshot(23),a)
         f.ledger.effect(f.id,'comment',{'phase':'intent','content':{'body':plan['body']},'external':None})
         self.meta={'workflows':[{'active':False,'activeVersionId':None} for _ in range(4)],'writers':[],
-                   'failed':{'id':239,'status':'error'},
-                   'rows':[{'key':'global','busy':1,'execution_id':'239','issue_number':23}]}
+                   'failed':{'id':239,'status':'error','workflowId':'collect-fixture'},'collect_workflow_id':'collect-fixture',
+                   'rows':[{'key':'global','busy':0,'execution_id':'refine-previous','issue_number':99}]}
         self.before=f.ledger.get(f.id)
 
     def call(self,apply=False):
@@ -60,12 +60,13 @@ class PendingFailure(unittest.TestCase):
         self.assertEqual(f.ledger.get(f.id),self.before)
 
     def test_active_writer_guard_change_output_hold_or_proof_change_is_refused(self):
-        for change in ('active','writer','guard','output','proof'):
+        for change in ('active','writer','guard','execution','output','proof'):
             with self.subTest(change=change):
                 meta=copy.deepcopy(self.meta);job=copy.deepcopy(self.job)
                 if change=='active':self.meta['workflows'][0]['active']=True
                 if change=='writer':self.meta['writers']=[{'id':240}]
-                if change=='guard':self.meta['rows'][0]['execution_id']='238'
+                if change=='guard':self.meta['rows'][0]['busy']=1
+                if change=='execution':self.meta['failed']['workflowId']='reserve-fixture'
                 if change=='output':self.job['output_hold']=True
                 if change=='proof':self.job['stopped_proof']['inspection']['sha256']='0'*64
                 with self.assertRaises(Conflict):self.call(True)

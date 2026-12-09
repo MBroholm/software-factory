@@ -15,6 +15,14 @@ for(const kind of ['refine','reserve','collect','track']){
  const graph=JSON.parse(fs.readFileSync('factory/workflows/'+kind+'.json'));
  assert.equal(graph.active,false);assert.equal(graph.meta.factory.protocol_version,2);assert.deepEqual(graph.pinData,{});
  const names=new Set(graph.nodes.map(n=>n.name));assert.equal(names.size,graph.nodes.length);
+ if(kind==='refine')assert(graph.nodes.some(n=>n.type.endsWith('.dataTable')));
+ else{
+  assert.equal(graph.meta.factory.coordination,'runner-owned');
+  assert(!graph.nodes.some(n=>n.type.endsWith('.dataTable')),'Only Refine owns the n8n control row');
+  assert(!JSON.stringify(graph).includes('Prepare acquisition'));
+  for(const trigger of ['Manual isolated test','Poll inactive'])assert(graph.connections[trigger]?.main?.[0]?.length===1);
+ }
+
  for(const n of graph.nodes){
   assert(n.type.endsWith('.stickyNote')?n.parameters.content?.trim():n.notes?.trim(),'Missing note '+n.name);
   for(const output of graph.connections[n.name]?.main??[])for(const edge of output??[])assert(names.has(edge.node));
@@ -62,6 +70,28 @@ for(const kind of ['refine','reserve','collect','track']){
  }
  const original={fixtures:require('./broker-fixtures.cjs').fixtures(graph)};
  const fixtures=[];const covered=new Set();
+ if(kind==='collect'){
+  const run=value=>[{data:{main:[[{json:value}]]}}];
+  for(const node of graph.nodes.filter(n=>n.name.startsWith('Closed at '))){
+   assert(node.type.endsWith('.if'));
+   const read=node.name.slice('Closed at '.length),issue={number:23,user:{id:202449424},state:'open'};
+   for(const [response,expected,error] of [
+    [{statusCode:200,body:issue},false,null],
+    [{statusCode:200,body:{...issue,state:'closed'}},true,null],
+    [{statusCode:503,body:issue},null,'Publication target read failed'],
+    [{statusCode:200,body:{...issue,number:24}},null,'Publication target read failed'],
+    [{statusCode:200,body:{...issue,user:{id:7}}},null,'Publication target read failed'],
+    [{statusCode:200,body:null},null,'Publication target read failed'],
+    [null,null,'Publication target read failed'],
+   ]){
+    const f={node:node.name,path:'conditions.conditions.0.leftValue',runIndex:0,execution_id:'synthetic-closure',input:[{json:{}}],runData:{[read]:run(response),'Read attempt':run({body:{payload:{issue_number:23}}})},expected,...(error?{error}:{}),label:'combined-closure-gate'};
+    if(error){assert.equal(evaluate(node.parameters.conditions.conditions[0].leftValue,f),error);assert.equal(node.parameters.conditions.options.typeValidation,'strict');}
+    else assert.equal(evaluate(node.parameters.conditions.conditions[0].leftValue,f),expected);
+    fixtures.push(f);count++;
+   }
+  }
+ }
+
  for(const f of original.fixtures){
   const node=graph.nodes.find(n=>n.name===f.node);
   if(!node?.parameters.url?.endsWith('/v2/github/dispatch')||covered.has(node.name))continue;

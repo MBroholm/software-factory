@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-09",
+  "baseline": "91e424a4d6e7898f26d93f0e6dcdc579f2364649",
+  "status": "owner-published-fresh-scheduled-polls-verified",
+  "decision": "Keep the existing refinement row; remove shared n8n table coordination from Reserve, Collect and Track.",
+  "stored_row": {
+    "table": "factory_control",
+    "key": "global",
+    "migration": "none; only Refine workflow uses the row in current source; owner maintenance still checks it"
+  },
+  "source_sha256": {
+    "factory/scripts/workflow-builder.cjs": "07f7edb68551c199a0bb969f75a9f4984206d4a7bded96cbade645834de9399f",
+    "factory/scripts/build-reserve.cjs": "5f49e6df524e63ceaca78548de0543fb2ad2dfb6c6469d86fd870b26b04c94c3",
+    "factory/scripts/build-collect.cjs": "13e441f4360c51ca71323e76bfbf0aab0cc224b003e7b6094cbc595a77fcc043",
+    "factory/scripts/build-collect-recovery.cjs": "ff2f9bee3d07ada94055f6171adea1c69cce8a0778dffc95b4b8c02c6c76aa58",
+    "factory/scripts/build-track.cjs": "b74e5addd4a4f31d2719a7535c41c10ced974da38f2442c077a5f0ba3b865ac2",
+    "factory/scripts/build-refine.cjs": "c94b89069e89dc887ded6b44065776d3c86ac8010e3eb3bc688dbb29f58b53ab",
+    "factory/scripts/refinement-notes.cjs": "77af9b7e9254046d6ef0626d010a3620fde6830ae5bb6ae4b896665fb39071ba",
+    "factory/scripts/broker-workflows.cjs": "113c763c8066312064654dd5c67877889d96fa4927f76c2e9026cd560377f1a1",
+    "factory/scripts/map-workflows.cjs": "d95352c143f00126bbfbae4d9c718348b46c7663c2d748c402e2090a4f6cf1e2",
+    "factory/scripts/collection-layout.cjs": "296b36ec62c05cc0741f686eec2497ccb044a971804bfd401de503267c11cf49",
+    "factory/scripts/recover-failure-publication.py": "e2f44d5269c480d49b41aa7c9a9e7c49759d49fc15c687dcec547f9efd1ec134",
+    "factory/workflows/refine.json": "50b1200f49d289d3e64088b215253a503db5515fd4410078610ecb1f2bb93c3e",
+    "factory/workflows/reserve.json": "fe485f831cc48c150e4b379d5528da0b15f1ec13166af22ff1213656ecae1efc",
+    "factory/workflows/collect.json": "16947fdf91ce8f5717f0a2d9ba6f553c7f2775d865e77f9a8022db9f34994678",
+    "factory/workflows/track.json": "bc6384dc64765bfad70b458109c1ff1bbaad141852e6c3010ebc8bd3103bd7e5"
+  },
+  "nodes": {
+    "refine": {
+      "total": 113,
+      "executable": 105,
+      "data_table": 8
+    },
+    "reserve": {
+      "before_total": 82,
+      "total": 62,
+      "executable": 58,
+      "data_table": 0
+    },
+    "collect": {
+      "before_total": 200,
+      "total": 173,
+      "executable": 167,
+      "data_table": 0
+    },
+    "track": {
+      "before_total": 101,
+      "total": 83,
+      "executable": 79,
+      "data_table": 0
+    }
+  },
+  "retained_responsibilities": [
+    "Runner atomically reserves one task slot and persists it across restart.",
+    "Broker records intent before external effects, binds logical effect identity independently of poll request ID and does not replay unknown writes.",
+    "Issue-specific broker claims persist interrupted tracking/refinement ownership.",
+    "Collect verifies stopped jobs, exact candidate, Flagged, publication receipts and target-state readback before task release.",
+    "Track refuses partial/unreleased Collect results and newer approval conflicts.",
+    "Refinement errors retain only the refinement row.",
+    "Maintenance requires drained workflows, reconciled work and a free refinement row."
+  ],
+  "changed_recovery": "Failure-publication recovery checks exact failed execution and configured Collect workflow ID with free refinement row; no dependency on obsolete Collect-owned table diagnostics. Existing stopped/source/no-prior-POST/pending-body constraints retained.",
+  "validation": {
+    "offline_regression": {
+      "groups": 16,
+      "failed": 0,
+      "passing_events": 447,
+      "skipped_events": 0,
+      "environment": "CPython 3.12.14 temporary locked environment, fake GitHub/Engine/model transports and temporary state"
+    },
+    "structural_typed_parameters": 356,
+    "native_vm": {
+      "image": "docker.n8n.io/n8nio/n8n@sha256:e0df076a41076127d5f765e05acb8ba746bddff86442a92269c0f5a7219a7e4b",
+      "network": "none",
+      "credentials": "none",
+      "workflow_imports": false,
+      "counts": {
+        "refine": 142,
+        "reserve": 54,
+        "collect": 184,
+        "track": 95
+      }
+    },
+    "important_cases": [
+      "Collector success/lost-ack/error paths run with refinement row held and never change it.",
+      "Running/uncertain result polls retain build slot without publication history.",
+      "Closed issue cancellation precedes running shortcut.",
+      "Competing tasks reserve exactly one persisted build slot.",
+      "Competing poll request IDs for one logical effect produce one external write.",
+      "Unknown issue ownership does not block a different issue; competing same-issue ownership is refused.",
+      "Track rejects unreleased or partially confirmed Collect publication.",
+      "Recovery rejects a failed execution from the wrong workflow or occupied refinement row.",
+      "Only Refine retains Data Table nodes; mapped graphs preserve connections and role isolation."
+    ]
+  },
+  "failed_trials": [
+    "First broad regression had a refinement timeout under high host load/swap pressure.",
+    "Concurrent native probe timed out under host resource pressure; its exact disposable fixture was later confirmed absent.",
+    "Sandbox broker-policy fixture stalled in an ASGI case and was explicitly terminated; final checks outside that restrictive sandbox passed."
+  ],
+  "adoption": {
+    "required": "Owner review and manual replacement of all four existing workflows as one package.",
+    "mapped_directory": "factory/local/mapped/operational/",
+    "mapped_files": [
+      "refine.json",
+      "reserve.json",
+      "collect.json",
+      "track.json"
+    ],
+    "keep": [
+      "workflow IDs",
+      "existing control table and global row",
+      "credential references",
+      "history and volumes"
+    ],
+    "no_runtime_rebuild_or_remount_required": true,
+    "steps": "docs/operations.md#runner-coordination-update--2026-12-09",
+    "imported": true,
+    "published_by_agent": false,
+    "saved_import_verified": true,
+    "runner_resumed": true,
+    "owner_publishing_pending": false,
+    "readback": {
+      "workflow_ids_preserved": true,
+      "nodes": {
+        "refine": 113,
+        "reserve": 62,
+        "collect": 173,
+        "track": 83
+      },
+      "data_table_nodes": {
+        "refine": 8,
+        "reserve": 0,
+        "collect": 0,
+        "track": 0
+      },
+      "execution_parameters_connections_credential_ids": "match",
+      "normalized_omissions": "Installed n8n 2.48.8 node defaults; credential display names differ but saved credential IDs match.",
+      "critical_defaults_verified": [
+        "Code runOnceForAllItems",
+        "HTTP GET",
+        "pagination updateAParameterInEachRequest/maxRequests 100",
+        "Data Table row/id/eq and single-row reads",
+        "SplitInBatches v3 batchSize 1",
+        "Wait v1.1 unit seconds and timeInterval",
+        "strict Boolean validation unchanged"
+      ],
+      "timezone": "Europe/Copenhagen",
+      "resume_plan_verified": true,
+      "runner_health_http": 200,
+      "runner_healthy": true,
+      "runner_paused": false,
+      "slot_empty_unheld": true,
+      "all_four_unpublished": true,
+      "no_active_n8n_executions": true,
+      "refinement_row_free": true,
+      "retained_guard_execution_context": "3818"
+    },
+    "published_by_owner": true
+  },
+  "limits": [
+    "No genuine task was launched or counted.",
+    "No live operational refinement/build overlap was demonstrated by this maintenance.",
+    "The deployed shared-guard graphs remain unchanged pending owner adoption.",
+    "Collect still has 173 nodes; further structural simplification remains open."
+  ],
+  "pre_adoption_recovery": {
+    "date": "2026-12-09",
+    "workflows_unpublished_by_owner": true,
+    "old_guard": {
+      "execution": "3818",
+      "workflow": "Track",
+      "state": "crashed",
+      "last_node": "Discover tracked issues",
+      "reported_error": "Workflow did not finish, possible out-of-memory issue",
+      "writes_issued": false,
+      "cleared_by_owner": true
+    },
+    "task_state_before_recovery": {
+      "slot_empty": true,
+      "unreleased_attempts": 0,
+      "unresolved_broker_writes": 0,
+      "job_states": {
+        "stopped": 46,
+        "not_started": 1
+      }
+    },
+    "workspace_mount": "Owner ran manage.py recover --apply; original loop-backed btrfs mount restored and quota receipts refreshed before startup failed. No provisioning or formatting.",
+    "startup_refusal": "Ledger device identity changed from 57 to 56; inode stayed 5474327.",
+    "retained_history_sha256": "c478616586ef12c04cdc7886f916240e4ea5a72b0914f56bc30208039c38fe42",
+    "history_and_ownership_verified": "Exact history hash, ledger inode and ownership file inode/content matched original retained records.",
+    "device_reacceptance": "Existing accept_deployment function used only after paused/quiescent/unpublished checks; before-state audit retained. No fence deletion or baseline reset.",
+    "private_audit_name": ".device-reaccept-82442fe80bde43219c258ceab0526e6d.json",
+    "runtime": "Current-package/current-boot qualification passed; runner paused, empty unheld slot, all workflows unpublished, free guard and no active n8n executions.",
+    "workflow_import_pending": true,
+    "native_probes": {
+      "verifier_boundary": true,
+      "real_model_edit": true,
+      "agent_network_boundary": true,
+      "all_three_workspaces_returned": true,
+      "jobs": [
+        "1c679a35-bb1b-4a0f-8109-585fe34f5c6d",
+        "d551ea10-8622-4ba3-8230-51975850e39d",
+        "49900f66-059c-4de9-9544-a649e46df09b"
+      ]
+    }
+  },
+  "post_publication": {
+    "date": "2026-12-09",
+    "all_four_active": true,
+    "active_versions_match_verified_saved_nodes_and_connections": true,
+    "versions": {
+      "collect": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+      "refine": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+      "reserve": "96e1c68d-960f-402d-be61-d5777e252f9e",
+      "track": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+    },
+    "fresh_scheduled_successes": [
+      {
+        "execution": 3838,
+        "workflow": "refine",
+        "executed_nodes": 21,
+        "table_nodes_executed": 6,
+        "guard_skip": false
+      },
+      {
+        "execution": 3839,
+        "workflow": "track",
+        "executed_nodes": 23,
+        "table_nodes_executed": 0,
+        "guard_skip": false
+      },
+      {
+        "execution": 3840,
+        "workflow": "collect",
+        "executed_nodes": 6,
+        "table_nodes_executed": 0,
+        "guard_skip": false
+      },
+      {
+        "execution": 3841,
+        "workflow": "reserve",
+        "executed_nodes": 13,
+        "table_nodes_executed": 0,
+        "guard_skip": false
+      }
+    ],
+    "additional_refine_success": 3842,
+    "refinement_row": {
+      "busy": false,
+      "execution_id": "3842"
+    },
+    "runner": {
+      "health_http": 200,
+      "healthy": true,
+      "paused": false,
+      "slot_empty_unheld": true
+    },
+    "limits": "Normal polling verified; no genuine product task, forced failure or live refinement/build overlap was manufactured. Older successes 3822\u20133837 were not counted as new-package execution."
+  }
+}

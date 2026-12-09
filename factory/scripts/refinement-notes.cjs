@@ -2,8 +2,8 @@
 // Each entry: node name, owner-facing explanation, optional visible canvas subtitle.
 module.exports = [
   {
-    title: '1. Acquire the shared guard',
-    summary: 'Both triggers enter here. Read the single control row and claim busy before any GitHub write or model request. An existing hold exits unchanged. An invalid row or uncertain acquisition stops processing. The final release is in stage 7.',
+    title: '1. Acquire the refinement guard',
+    summary: 'Both triggers enter here. Read the refinement control row and claim busy before refinement writes or model requests. Reserve, Collect and Track use runner coordination and do not read this row. An existing hold exits unchanged. An invalid row or uncertain acquisition stops processing. The final release is in stage 7.',
     color: 4,
     nodes: [
       ['Manual isolated test', 'Starts a whole-workflow test manually. Use only while all factory schedules are paused and executions have drained; manual runs are outside production serialization.'],

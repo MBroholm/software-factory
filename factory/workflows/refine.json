@@ -605,7 +605,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Reads all pages of open repository issues. No GitHub write occurs. A pagination cap, API error or incomplete list is rejected downstream rather than treated as an empty queue. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Reads all pages of open repository issues. No GitHub write occurs. A pagination cap, API error or incomplete list is rejected downstream rather than treated as an empty queue. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -745,7 +745,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Builds the URL from the incoming candidate issue number, without looking back through the loop output. Reads all event pages; the latest Ideas/Ready label event identifies when the current discussion stage began. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Builds the URL from the incoming candidate issue number, without looking back through the loop output. Reads all event pages; the latest Ideas/Ready label event identifies when the current discussion stage began. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -817,7 +817,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Reads all comment pages for the latest candidate on the loop output. Uses the default latest run; explicit negative run indices fail in the deployed VM expression evaluator. Discussion and marked output identify revisions and repeats. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Reads all comment pages for the latest candidate on the loop output. Uses the default latest run; explicit negative run indices fail in the deployed VM expression evaluator. Discussion and marked output identify revisions and repeats. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1038,7 +1038,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches current issue content, author, open/closed state and labels immediately before the first transition. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches current issue content, author, open/closed state and labels immediately before the first transition. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1110,7 +1110,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches current issue events again to detect a changed source-stage label event since planning. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches current issue events again to detect a changed source-stage label event since planning. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1182,7 +1182,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches current discussion again so new comments, edits/deletions and changed refinement history can be detected before mutation. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches current discussion again so new comments, edits/deletions and changed refinement history can be detected before mutation. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1246,7 +1246,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "GitHub write: adds Refining while preserving existing labels. The source label remains temporarily; if interrupted here, the owner must reconcile the two-state issue. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "GitHub write: adds Refining while preserving existing labels. The source label remains temporarily; if interrupted here, the owner must reconcile the two-state issue. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1310,7 +1310,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "GitHub write: removes only the previous Ideas/Ready label after Refining was acknowledged. Unrelated labels are preserved. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "GitHub write: removes only the previous Ideas/Ready label after Refining was acknowledged. Unrelated labels are preserved. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1374,7 +1374,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches the issue after the label transition. The next validation requires it to remain open, owner-authored and solely Refining. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches the issue after the label transition. The next validation requires it to remain open, owner-authored and solely Refining. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1446,7 +1446,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches discussion after entering Refining to detect changed captured source or new owner input before inference/reuse. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches discussion after entering Refining to detect changed captured source or new owner input before inference/reuse. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1691,7 +1691,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches current issue content/status/labels before each model attempt. Together with the next comment read, detects owner changes during backoff. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches current issue content/status/labels before each model attempt. Together with the next comment read, detects owner changes during backoff. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1763,7 +1763,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Runs once per activation despite upstream page items, then reads all current discussion before each model attempt, so captured edits/deletions, new owner instructions and changed refinement history stop a retry. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Runs once per activation despite upstream page items, then reads all current discussion before each model attempt, so captured edits/deletions, new owner instructions and changed refinement history stop a retry. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -1965,7 +1965,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches current issue status/content after inference and before publishing. Helps detect edits, closure or state changes while Gemini was working. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches current issue status/content after inference and before publishing. Helps detect edits, closure or state changes while Gemini was working. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2037,7 +2037,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Reads all discussion again before publication to detect source edits/deletions, new owner instructions or changed refinement history during inference. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Reads all discussion again before publication to detect source edits/deletions, new owner instructions or changed refinement history during inference. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2101,7 +2101,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "GitHub write: posts the validated, marked Markdown as a new comment; prior revisions remain intact. A lost response is uncertain even if GitHub accepted the comment: never retry blindly. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "GitHub write: posts the validated, marked Markdown as a new comment; prior revisions remain intact. A lost response is uncertain even if GitHub accepted the comment: never retry blindly. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2165,7 +2165,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches the current issue before the Ready transition. Both newly posted and reused-output paths converge here. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches the current issue before the Ready transition. Both newly posted and reused-output paths converge here. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2237,7 +2237,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Reads all discussion to verify that exactly one matching, intact refinement is current before leaving Refining. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Reads all discussion to verify that exactly one matching, intact refinement is current before leaving Refining. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2301,7 +2301,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "GitHub write: adds Ready for approval after output is verified. This requests owner review; it does not grant Approved. Refining remains until the next acknowledged removal. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "GitHub write: adds Ready for approval after output is verified. This requests owner review; it does not grant Approved. Refining remains until the next acknowledged removal. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2365,7 +2365,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "GitHub write: removes only Refining after Ready for approval was acknowledged. Preserves unrelated labels; never adds Approved. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "GitHub write: removes only Refining after Ready for approval was acknowledged. Preserves unrelated labels; never adds Approved. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2429,7 +2429,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Fetches the final issue after the Ready transition, before declaring successful work. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Fetches the final issue after the Ready transition, before declaring successful work. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2501,7 +2501,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Reads discussion one last time to confirm captured input and the matching output still exist before the release path. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Reads discussion one last time to confirm captured input and the matching output still exist before the release path. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2646,7 +2646,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Read current author, closure and sole Waiting state before considering a reply. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Read current author, closure and sole Waiting state before considering a reply. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2718,7 +2718,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Read every comment page; exact question, captured source and owner answer must remain intact. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Read every comment page; exact question, captured source and owner answer must remain intact. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -2934,7 +2934,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Read current issue after the durable claim and immediately before derived approval. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Read current issue after the durable claim and immediately before derived approval. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3006,7 +3006,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Recheck exact question/answer, authorship, edits/deletions and source before the label write. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Recheck exact question/answer, authorship, edits/deletions and source before the label write. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3070,7 +3070,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Add Approved only for a persisted answer-derived authorization of previously explicitly approved scope. Never grants initial approval. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Add Approved only for a persisted answer-derived authorization of previously explicitly approved scope. Never grants initial approval. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3134,7 +3134,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Remove only Waiting after acknowledged derived Approved addition; preserve unrelated labels. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Remove only Waiting after acknowledged derived Approved addition; preserve unrelated labels. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3198,7 +3198,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Read back open owner-authored sole Approved before reporting the continuation eligible. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Read back open owner-authored sole Approved before reporting the continuation eligible. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3270,7 +3270,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Revalidate exact current question/answer and approved source after transition. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Revalidate exact current question/answer and approved source after transition. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3342,7 +3342,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Read complete Approved-entry history; bind the derived event without confusing it with initial approval. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Read complete Approved-entry history; bind the derived event without confusing it with initial approval. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3470,7 +3470,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Observe closure and current Waiting state before changed-scope routing. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Observe closure and current Waiting state before changed-scope routing. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3542,7 +3542,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Re-read the exact changed-scope owner answer so edits cannot trigger stale routing. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Re-read the exact changed-scope owner answer so edits cannot trigger stale routing. Pagination advances the typed page and its request identity from the original request with small native expressions; every page is fetched before planning, up to 100 pages. Identical responses or incomplete reads stop before treating evidence as complete. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3606,7 +3606,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Add Ideas for renewed refinement; this path never adds Approved. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Add Ideas for renewed refinement; this path never adds Approved. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3670,7 +3670,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Remove only Waiting after Ideas acknowledgement, retaining the prior question and partial work. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Remove only Waiting after Ideas acknowledgement, retaining the prior question and partial work. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3734,7 +3734,7 @@
       },
       "retryOnFail": false,
       "executeOnce": true,
-      "notes": "Read back the changed-scope task before confirming the journal. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity; an unknown receipt retains the guard.",
+      "notes": "Read back the changed-scope task before confirming the journal. Typed runner broker request; n8n holds no GitHub token. A 60-second request budget covers bounded database contention and receipt persistence; timeout never authorizes replay. The runner independently checks source/effect identity and retains unknown writes for reconciliation. Only Refine has an n8n table guard.",
       "notesInFlow": false
     },
     {
@@ -3833,8 +3833,8 @@
       }
     },
     {
-      "id": "8cdb38133fa2a02ce5354f25fadcdda8",
-      "name": "1. Acquire the shared guard",
+      "id": "5de4fc25aeb115a7e91f1ec116a87c4d",
+      "name": "1. Acquire the refinement guard",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -3842,7 +3842,7 @@
         -60
       ],
       "parameters": {
-        "content": "## 1. Acquire the shared guard\n\nBoth triggers enter here. Read the single control row and claim busy before any GitHub write or model request. An existing hold exits unchanged. An invalid row or uncertain acquisition stops processing. The final release is in stage 7.",
+        "content": "## 1. Acquire the refinement guard\n\nBoth triggers enter here. Read the refinement control row and claim busy before refinement writes or model requests. Reserve, Collect and Track use runner coordination and do not read this row. An existing hold exits unchanged. An invalid row or uncertain acquisition stops processing. The final release is in stage 7.",
         "height": 480,
         "width": 420,
         "color": 4
@@ -5163,7 +5163,8 @@
     "factory": {
       "protocol_version": 2,
       "result_version": 3,
-      "github_access": "runner-broker"
+      "github_access": "runner-broker",
+      "coordination": "refinement-table"
     }
   }
 }

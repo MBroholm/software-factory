@@ -7,9 +7,11 @@ const {NodeExecutionContext}=require(root+'/node_modules/n8n-core/dist/execution
 const {HttpRequestV3}=require(root+'/node_modules/n8n-nodes-base/dist/nodes/HttpRequest/V3/HttpRequestV3.node.js');
 const {Wait}=require(root+'/node_modules/n8n-nodes-base/dist/nodes/Wait/Wait.node.js');
 const wait=new Wait();
+const {IfV2}=require(root+'/node_modules/n8n-nodes-base/dist/nodes/If/V2/IfV2.node.js');
+const ifNode=new IfV2({name:'if',displayName:'If',group:['transform'],version:2.2,defaults:{name:'If'}});
 const set=JSON.parse(fs.readFileSync(0,'utf8'));
 const http=new HttpRequestV3({name:'httpRequest',displayName:'HTTP Request',group:['transform'],version:4.2,defaults:{name:'HTTP Request'},inputs:['main'],outputs:['main']});
-const nodeTypes={getByNameAndVersion:type=>type.endsWith('.httpRequest')?http:type.endsWith('.wait')?wait:{description:{name:type.split('.').at(-1),properties:[],inputs:['main'],outputs:['main','main']}}};
+const nodeTypes={getByNameAndVersion:type=>type.endsWith('.httpRequest')?http:type.endsWith('.wait')?wait:type.endsWith('.if')?ifNode:{description:{name:type.split('.').at(-1),properties:[],inputs:['main'],outputs:['main','main']}}};
 async function main(){
  await Expression.initExpressionEngine({engine:'vm',poolSize:1,maxCodeCacheSize:256,bridgeTimeout:5000,bridgeMemoryLimit:128,sharedCaller:true});
  let checks=0;
@@ -20,7 +22,14 @@ async function main(){
   for(const n of set.graph.nodes)workflow.getNode(n.name).parameters=structuredClone(n.parameters);
   for(const f of set.fixtures){
    const node=workflow.getNode(f.node),context={workflow,node,nodeType:nodeTypes.getByNameAndVersion(node.type),mode:'manual',runIndex:f.runIndex,runExecutionData:{resultData:{runData:f.runData}},connectionInputData:f.input,additionalKeys:{$execution:{id:f.execution_id},...(f.additionalKeys??{})},executeData:{source:{main:f.source?[f.source]:[]}}};
-   let value;try{value=NodeExecutionContext.prototype._getNodeParameter.call(context,f.path,0);}catch(e){throw Error(f.node+'.'+f.path+': '+e.message);}
+   let value;try{value=NodeExecutionContext.prototype._getNodeParameter.call(context,f.path,0);}catch(e){if(f.error){assert.match(e.message,new RegExp(f.error));checks++;continue;}throw Error(f.node+'.'+f.path+': '+e.message);}
+   if(f.error){
+    // Exercise the real strict If node: the diagnostic string must be rejected
+    // as a non-boolean, never converted into the open/false branch.
+    assert.equal(value,f.error);
+    await assert.rejects(ifNode.execute.call({getInputData:()=>f.input,getNode:()=>node,continueOnFail:()=>false,getNodeParameter:(...args)=>NodeExecutionContext.prototype._getNodeParameter.call(context,...args)}));
+    checks++;continue;
+   }
    assert.deepEqual(JSON.parse(JSON.stringify(value)),f.expected,f.node+'.'+f.path);checks++;
    if(node.type.endsWith('.wait')&&f.path==='amount'){
     assert(Number.isFinite(value)&&value>0&&value*1000<MAX_IN_PROCESS_WAIT_MS,'Unsafe resolved Wait');

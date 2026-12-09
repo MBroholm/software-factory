@@ -1,3 +1,129 @@
+# Owner publishing and fresh polling verified — 2026-12-09
+
+All four active versions match their verified saved imports. Fresh scheduled
+executions passed: Refine `3838`, Track `3839`, Collect `3840`, Reserve `3841`.
+Their traces started at Poll inactive and were not old guard-skip executions.
+Refine used six table nodes and completed guard release. The other three used
+zero table nodes and ended at Require acknowledged completion. Refine `3842`
+also succeeded; its row was free at readback. Runner health HTTP 200, admission
+resumed and task slot empty/unheld. All workflows are owner-published.
+
+This completes adoption of the current increment, not the overall simplification
+plan. No genuine task or live refinement/build overlap was exercised. Prior
+successes `3822`–`3837` predated this publication and were excluded. Source/evidence
+remain uncommitted; save/review them before evaluating another factory task.
+See [the dated adoption evidence](runner-owned-workflow-coordination.json) and
+[the open working plan](../docs/simplification-plan.md).
+
+# Owner imports verified and runner resumed — publishing pending, 2026-12-09
+
+The owner imported all four mapped workflows into their original IDs. Read-only
+saved-graph comparison verified every execution parameter, connection, credential
+ID, strict condition and error/retry setting. n8n omitted installed defaults and
+changed credential display names; native package descriptions confirmed those
+defaults, including pagination cap 100, Code mode, row filters, batch size 1 and
+Wait v1.1 seconds. Runtime timezone is Europe/Copenhagen. Only Refine has table
+nodes (8); Reserve, Collect and Track have none. Counts remain 113/62/173/83.
+
+Read-only resume plan passed; apply resumed the runner without workflow activation
+or task approval. Final authenticated health: HTTP 200, healthy/alive true;
+runner unpaused with empty unheld slot. All four workflows remain unpublished,
+no active n8n executions, refinement row busy=false with old `3818` context intact.
+No ordinary task has run on this package. Owner may now publish all four, then
+verify scheduled polls. Keep source/fixture evidence distinct from that later
+operational observation. See [adoption evidence](runner-owned-workflow-coordination.json).
+
+# Pre-import recovery complete — paused, 2026-12-09
+
+Owner unpublished all workflows. Readback found old Track execution `3818`
+crashed during `Discover tracked issues` with a possible out-of-memory error;
+its trace had no writes. No unresolved broker writes or unreleased attempts
+remained. Owner cleared only its busy flag after inspection, retaining context.
+
+The host had rebooted and the original workspace filesystem was unmounted.
+Owner ran `manage.py recover --apply`: original btrfs/loop mount and quota receipt
+recovery completed, but runner startup refused the settings ledger's changed
+Linux device number (57 → 56). Exact ledger history hash and inode `5474327`,
+and ownership record inode/content, matched the retained accepted records.
+With workflows unpublished, runner stopped and its slot paused/empty, the existing
+`accept_deployment` path reaccepted that device identity and retained a before
+state audit `.device-reaccept-82442fe80bde43219c258ceab0526e6d.json`. No fence deletion,
+baseline reset, storage formatting or history removal occurred.
+
+Existing images restarted successfully. Current-boot qualification passed
+verifier boundaries, real model editing and agent network denial; all three
+probe workspaces returned. Final readback: runner paused with empty unheld slot,
+all four workflows unpublished, no active executions and guard free with old
+execution context `3818` retained. No admission resume or workflow import occurred.
+Owner can now import the four mapped graphs below into their existing workflows,
+keeping them unpublished; verify saved imports before resume/publishing.
+See [recovery evidence](runner-owned-workflow-coordination.json).
+
+# Runner-owned workflow coordination — tested source, adoption pending, 2026-12-09
+
+Owner chose a refinement-only n8n guard and runner-owned coordination for Reserve,
+Collect and Track. Source now has Data Table nodes only in Refine. Preserve its
+existing `factory_control` row/key `global`; no row migration, new service or
+automatic guard reset is needed. The deployed shared-guard graphs are unchanged
+until the owner imports all four updated workflows together.
+
+Counts: Refine 113 nodes, Reserve 62 (was 82), Collect 173 (was 200 before both
+increments), Track 83 (was 101). Collect has 167 executable nodes and six notes.
+Runner reservation/effect/issue ownership, stopped proof, Flagged and exact
+candidate publication remain. Failure-publication recovery now verifies a failed
+Collect execution ID/workflow identity with a free refinement row, preserving
+its existing source/stopped/no-prior-POST checks.
+
+Validation: all sixteen offline groups passed with 447 passing events, no skips.
+Native offline n8n checks passed: Refine 142, Reserve 54, Collect 184, Track 95.
+Cases include held refinement during Collect, lost acknowledgements, atomic
+competing reservation, duplicate logical write requests, issue-scoped ownership
+and partial Collect versus Track. Earlier runs timed out under host load/swap
+pressure or the restrictive ASGI sandbox; final checks passed serially outside
+that sandbox. The exact disposable timed-out native fixture was confirmed absent.
+
+Mapped artifacts are `factory/local/mapped/operational/{refine,reserve,collect,track}.json`.
+Owner review/unpublish/drain/free old guard/empty runner slot, manual replacement
+of the four existing workflows, then owner publishing remain pending. No runner
+rebuild, qualification or remount is required for importing these graphs. Preserve
+IDs, credentials, the existing table/row, volumes and history. No ordinary task,
+GitHub publication or operational workflow import was performed by this work.
+See [adoption steps](../docs/operations.md#runner-coordination-update--2026-12-09)
+and [source/check evidence](runner-owned-workflow-coordination.json). Report writing
+and further simplification remain open; the previous Collect-only candidate below
+was superseded before adoption.
+
+# Earlier Collect-only candidate — superseded before adoption, 2026-12-09
+
+Owner priority is workflow readability, especially Collect, and refinement while
+coding continues. This takes precedence over the next local-stage handoff change.
+The workflow `busy` row is a short execution guard; the runner task slot lasts
+through a build. Reserve already releases the former after accepting start, and
+Refine has no empty-build-slot check. Idle readback found all four active and
+successful executions `3537`–`3544`, with the guard free at `3544`. No operational
+build/refinement concurrency was exercised by this maintenance.
+
+Source Collect now has 185 executable nodes plus seven notes (192 total), versus
+196 plus four (200). Thirteen check/branch pairs were combined; a stopped-result
+gate skips comments/PR history while building, after checking issue closure.
+Seven labelled canvas bands separate outcomes and poll release. Publication
+intents/readbacks, warnings, stopped proof and build-slot release remain.
+
+All sixteen offline groups passed after the native If correction. Final null-read
+strengthening passed regenerated structural fixtures and native VM checks (Collect
+184 checks). Native strict If rejects invalid evidence; throwing inside a parameter
+expression alone proved unsafe and was rejected before adoption. Running/uncertain
+poll fixtures keep the task slot while releasing the workflow guard; another
+Building issue does not block Refine in its fixture.
+
+Only source and private mapping changed. The tested import candidate is
+`factory/local/mapped/operational/collect.json`, generated but not imported.
+Owner review, unpublishing/drain/guard-and-slot checks, import into the existing
+Collect ID and manual publishing remain pending. No runner rebuild or remount is
+needed for this workflow-only adoption. See [the exact steps](../docs/operations.md#runner-coordination-update--2026-12-09)
+and [sanitized evidence](workflow-polling-simplification.json). The graph remains
+large; this is a bounded first increment, not a closed simplification plan.
+
 # Current direction — documentation and continued simplification
 
 Owner correction, 2026-12-08: report writing was premature. Keep documentation

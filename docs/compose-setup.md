@@ -96,6 +96,11 @@ Do not use `docker compose down -v`, delete storage or rerun provisioning as a f
 
 ## 4. Create n8n credentials and control table
 
+Current source reserves this table for Refine alone. Its `global` key is a retained
+storage name; Reserve, Collect and Track use runner coordination without table
+nodes. Existing installations must adopt all four graphs together as described in
+[operations](operations.md#runner-coordination-update--2026-12-09).
+
 Create the new n8n owner account. Create two **Header Auth** credentials:
 
 | Suggested name | Header | Value |

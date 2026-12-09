@@ -33,15 +33,16 @@ def recover(ledger,client,policy,broker,metadata,attempt_id,execution_id,owner_r
     require(not metadata['writers'] and len(metadata['workflows'])==4,'Four workflows and no active writers required')
     inactive=all(not w['active'] and not w['activeVersionId'] for w in metadata['workflows'])
     if apply:require(inactive,'Deactivate/unpublish all workflows before apply')
-    require(str(metadata['failed']['id'])==execution_id and metadata['failed']['status']=='error','Exact failed execution required')
+    require(str(metadata['failed']['id'])==execution_id and metadata['failed']['status']=='error' and
+            isinstance(metadata.get('collect_workflow_id'),str) and
+            metadata['failed'].get('workflowId')==metadata['collect_workflow_id'],'Exact failed Collect execution required')
     a=ledger.get(attempt_id);slot=ledger.slot()
     require(a['payload'].get('contract_version')==2 and a['status']=='terminal' and a['result'] and
             a['result']['outcome']=='stuck' and not a['cancellation'] and not a['result']['pushed_sha'] and
             slot['attempt_id']==attempt_id and not slot['hold_reason'],'Owned unheld terminal failure required')
     rows=metadata['rows']
-    require(len(rows)==1 and rows[0]['key']=='global' and rows[0]['busy']==1 and
-            rows[0]['execution_id']==execution_id and rows[0]['issue_number']==a['issue_number'],
-            'Preserve the exact failed Collect guard until publication finishes')
+    require(len(rows)==1 and rows[0]['key']=='global' and rows[0]['busy']==0,
+            'Free refinement guard required for owner maintenance')
     pending=[e for e in a['effects'] if e['status']!='confirmed']
     require(len(pending)==1 and pending[0]['kind']=='comment' and pending[0]['status']=='pending' and
             {e['kind'] for e in a['effects']}=={'building','attempt','comment'},'Only one pending failure comment is recoverable')
@@ -91,9 +92,10 @@ def main():
     c+=['-f',str(REPO/'compose.yml')]
     table=v['control_table_id']
     if not table.isalnum() or not a.execution.isdigit():raise ValueError('Exact table and execution identities required')
-    js="const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:d.prepare('SELECT id,active,activeVersionId FROM workflow_entity').all(),rows:d.prepare('SELECT key,busy,execution_id,issue_number FROM data_table_user_"+table+"').all(),writers:d.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all(),failed:d.prepare('SELECT id,status FROM execution_entity WHERE id=?').get("+json.dumps(a.execution)+")}));d.close()"
+    js="const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:d.prepare('SELECT id,active,activeVersionId FROM workflow_entity').all(),rows:d.prepare('SELECT key,busy,execution_id,issue_number FROM data_table_user_"+table+"').all(),writers:d.prepare(\"SELECT id FROM execution_entity WHERE status IN ('new','running','waiting')\").all(),failed:d.prepare('SELECT id,status,workflowId FROM execution_entity WHERE id=?').get("+json.dumps(a.execution)+")}));d.close()"
     m=json.loads(subprocess.run(c+['exec','-T','n8n','node','-e',js],check=True,capture_output=True,text=True,timeout=20).stdout)
     if {w['id'] for w in m['workflows']}!=set(v['workflow_ids'].values()):raise ValueError('Exact workflow identities required')
+    m['collect_workflow_id']=v['workflow_ids']['collect']
     payload=json.dumps([m,a.attempt,a.execution,a.owner_record,a.apply])
     code=inspect.getsource(failure_plan)+'\n'+inspect.getsource(publish_failure)+'\n'+inspect.getsource(recover)+'\n'+'''
 import json

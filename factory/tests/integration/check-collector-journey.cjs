@@ -13,7 +13,7 @@ function bridge(w,request){
 function world(){
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'factory-factory-collector-'));
  const w={root,db:path.join(root,'ledger.db'),issue:{...clone(fixture.issue),labels:[{name:'Building'}]},
-  comments:[clone(fixture.comment)],pulls:[],writes:[],row:{id:1,key:'global',busy:false,execution_id:'',issue_number:null,started_at:''},trace:[]};
+  comments:[clone(fixture.comment)],pulls:[],writes:[],row:{id:1,key:'global',busy:true,execution_id:'refine-failed',issue_number:99,started_at:'2026-12-09T00:00:00Z'},trace:[]};
  try{
   w.a=bridge(w,{action:'seed_task',payload:clone(fixture.input.payload),flagged:true});
   assert.equal(w.a.result.outcome,'done',w.a.result.stuck_reason);
@@ -32,7 +32,7 @@ function run(w,fault=null){
   assert(step<250,'collector graph loop');w.trace.push(name);const n=nodes.get(name),p=n.parameters;let result=input,branch=0;
   if(fault?.at===name && fault.before)fault.before(w);
   if(n.type.endsWith('.code'))result=vm.runInNewContext('(()=>{'+p.jsCode+'\n})()',env(),{timeout:1000});
-  else if(n.type.endsWith('.if'))branch=evaluate(p.conditions.conditions[0].leftValue)?0:1;
+  else if(n.type.endsWith('.if')){const value=evaluate(p.conditions.conditions[0].leftValue);if(typeof value!=='boolean')throw Error(String(value));branch=value?0:1;}
   else if(n.type.endsWith('.dataTable')){
    let rows=[w.row];
    if(p.operation==='update'){
@@ -61,6 +61,7 @@ function run(w,fault=null){
     if(method!=='GET')w.writes.push({name,method,url,body});
     response={statusCode,body:clone(data),headers:{}};
    }
+   if(fault?.responses?.[name])response=fault.responses[name](clone(response));
    result=[{json:response}];if(fault?.at===name && fault.after)throw Error('lost acknowledgement: '+name);
   }
   outputs.set(name,clone(result));input=result;name=graph.connections[name]?.main?.[branch]?.[0]?.node;
@@ -70,13 +71,12 @@ for(const lost of [null,'Add Flagged','Create review PR']){
  const w=world();try{
   const first=run(w,lost?{at:lost,after:true}:null);
   if(lost){
-   assert(first);assert.equal(w.row.busy,true);
-   // Explicit fixture-owner recovery after observing the exact remote effect.
-   // No production guard reset or automatic error-release is implemented.
-   w.row.busy=false;assert.equal(run(w),null);
+   assert(first);assert.equal(w.row.execution_id,'refine-failed');
+   // Exact existing publication is read back on the next poll; no guard reset.
+   assert.equal(run(w),null);
   }else assert.equal(first,null,first?.stack);
   const a=bridge(w,{method:'GET',path:'/v2/attempts/'+w.a.id}).body;
-  assert.equal(a.status,'released');assert.equal(w.row.busy,false);
+  assert.equal(a.status,'released');assert.equal(w.row.busy,true);
   assert(w.issue.labels.some(l=>l.name==='Flagged'));assert(w.issue.labels.some(l=>l.name==='Your QA'));
   assert.equal(w.writes.filter(x=>x.name==='Add Flagged').length,1);
   assert.equal(w.writes.filter(x=>x.name==='Create review PR').length,1);
@@ -94,3 +94,38 @@ for(const lost of [null,'Add Flagged','Create review PR']){
   console.log('PASS generated factory collector: removed Flagged blocks QA and release');
  }finally{fs.rmSync(w.root,{recursive:true,force:true});}
 }
+
+// A real seeded ledger remains reserved while only its poll response represents
+// running/uncertain execution. No external service or operational state is used.
+for(const uncertain of [false,true]){
+ const w=world();try{
+  const responses={'Read attempt':r=>({...r,body:{...r.body,status:'running',result:uncertain?{...r.body.result,stopped_proofs:[]}:null}})};
+  assert.equal(run(w,{responses}),null);
+  assert.equal(w.row.busy,true,'Held refinement guard remains untouched');
+  assert.equal(w.writes.length,0);
+  assert(!w.trace.includes('Read result comments')&&!w.trace.includes('Read result pulls'));
+  assert.notEqual(bridge(w,{method:'GET',path:'/v2/attempts/'+w.a.id}).body.status,'released','Poll must keep the build slot');
+  console.log('PASS collector running/uncertain build polls independently of held refinement guard');
+ }finally{fs.rmSync(w.root,{recursive:true,force:true});}
+}
+{
+ const w=world();try{
+  w.issue.state='closed';
+  const responses={'Read attempt':r=>({...r,body:{...r.body,status:'running',result:null}})};
+  const error=run(w,{responses,at:'Record closure cancellation',before:()=>{throw Error('closure reached');}});
+  assert.match(String(error),/closure reached/);
+  assert(!w.trace.includes('Check result readiness'),'Closure must be handled before the running shortcut');
+  assert.equal(w.row.execution_id,'refine-failed','Cancellation failure must not change refinement ownership');
+  console.log('PASS running build still observes closure before early poll release');
+ }finally{fs.rmSync(w.root,{recursive:true,force:true});}
+}
+
+for(const bad of [{statusCode:503},{body:{number:24,user:{id:202449424},state:'open'}},{body:{number:23,user:{id:7},state:'open'}}]){
+ const w=world();try{
+  const error=run(w,{responses:{'Read result issue':r=>({...r,...bad})}});
+  assert.match(String(error),/Publication target read failed/);
+  assert.equal(w.row.busy,true);assert.equal(w.writes.length,0);
+  assert(!w.trace.includes('Check result readiness'));
+ }finally{fs.rmSync(w.root,{recursive:true,force:true});}
+}
+console.log('PASS invalid issue evidence stops publication without changing refinement guard');

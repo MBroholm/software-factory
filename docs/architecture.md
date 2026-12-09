@@ -53,6 +53,42 @@ The main implementation is `factory/runner/factory_runner/worker.py`. Its
 That directory name is retained for now; it no longer means another service.
 See [the source walkthrough](simplification-plan.md) for workflow entry points.
 
+## Refinement guard versus runner coordination
+
+**Owner-published and scheduled polling verified, 2026-12-09:** only Refine reads/writes the n8n
+control row. The existing table and `key: global` are retained as stored names;
+the row now belongs to refinement alone. No extra row or database is introduced.
+A failed refinement keeps its row held for inspection, stopping further
+refinement without stopping Reserve, Collect or Track.
+
+Reserve asks `GET /v2/slot` and atomically reserves an approved attempt in the
+runner's SQLite ledger. Collect reads that attempt, journals each publication
+intent, confirms actual GitHub effects and releases the task slot only with
+stopped/publication proof. Track requires the exact associated released result
+before completing QA/merge tracking. Runner-side issue claims and immutable write
+receipts protect retries and competing writes; these are not n8n table rows.
+
+The runner's slot stays occupied while background coding and verification run.
+A Collect poll checks closure before skipping publication history for a running
+or uncertain result. Refine can process a different Ideas issue during that build.
+Production n8n still executes one workflow at a time; the background build is
+outside its execution queue. This change does not add parallel builds.
+
+A failed read ends its poll; a later scheduled read can try again. A possibly
+issued write remains recorded and must not be blindly repeated. Removal of the
+table guard is not removal of runner publication safety. Operator startup/rebuild
+checks still require all workflows unpublished, stopped work and a free refinement
+row before maintenance.
+
+All four saved workflows now match this package after normalization of installed
+node defaults and credential display names. IDs, credential IDs and execution
+behavior match; only Refine has table nodes. The runner is healthy and resumed,
+and owner publishing plus fresh scheduled polls passed for all four. Traces
+`3838`–`3841` show table access only in Refine; this is normal polling evidence,
+not a real-task/build-overlap demonstration. The earlier
+Collect-only import candidate is superseded. Follow
+[the adoption steps](operations.md#runner-coordination-update--2026-12-09).
+
 ## Trust and persistence
 
 The trusted runner now holds both GitHub credentials and the dedicated rootless

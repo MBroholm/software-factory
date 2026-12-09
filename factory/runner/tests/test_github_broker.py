@@ -148,6 +148,21 @@ class BrokerContracts(unittest.TestCase):
         intent=self.ledger.evidence_history('broker_intent',request['request_id'])
         self.assertEqual(len(intent),1);self.assertEqual(intent[0]['body']['request'],request)
 
+    def test_competing_poll_request_ids_cannot_duplicate_one_logical_effect(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        request=self.write();other=copy.deepcopy(request);other['request_id']=str(uuid.uuid4())
+        self.remote.status=201;self.remote.data={'id':10,'body':'fixture refinement','user':{'id':7}}
+        gate=Barrier(2)
+        def dispatch(value):
+            gate.wait(timeout=5)
+            try:return self.broker.execute(value,role='orchestrator')['state']
+            except Conflict:return 'conflict'
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            outcomes=list(pool.map(dispatch,[request,other]))
+        self.assertCountEqual(outcomes,['confirmed','conflict'])
+        self.assertEqual(len(self.remote.calls),1)
+
     def test_malformed_write_receipt_is_explicit_unknown_and_never_replayed(self):
         request=self.write();self.remote.status=201;self.remote.data={'id':10,'body':'wrong','user':{'id':8}}
         result=self.broker.execute(request,role='orchestrator')

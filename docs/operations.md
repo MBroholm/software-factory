@@ -25,7 +25,7 @@ python3 factory/scripts/manage.py recover
 
 This command only inspects state. It refuses an occupied/held slot, unreleased
 attempts, uncertain GitHub writes, active containers, active n8n executions or a
-busy workflow guard. Read the refusal and investigate; do not clear a guard or
+busy refinement guard. Read the refusal and investigate; do not clear a guard or
 replay its execution merely to make recovery pass.
 
 After reviewing the plan:
@@ -70,7 +70,7 @@ approves tasks, clears a guard or merges a PR.
 ## Rebuild or update
 
 Let owned tasks finish normally. Unpublish all four workflows, wait for running
-n8n executions to finish and confirm the global guard is free. Check that the
+n8n executions to finish and confirm the existing refinement row is free. Check that the
 runner slot is empty/unheld before updating; never clear a guard just to proceed.
 Then run from the checkout on the dedicated context:
 
@@ -84,7 +84,7 @@ python3 factory/scripts/manage.py resume --apply
 ```
 
 Run apply only after the plan succeeds, then manually publish all four workflows.
-Unpublish even when idle: a schedule can otherwise acquire the guard during the
+Unpublish even when idle: a schedule can otherwise start a poll during the
 rebuild. No `bind`, host provisioning or workflow import is needed for an ordinary
 runtime-only update with unchanged saved n8n references.
 
@@ -109,7 +109,59 @@ manually replace the existing unpublished Reserve workflow once with
 one-time import introduces the discovery nodes; later runtime-only rebuilds use
 the updated runner policy automatically.
 
+## Runner coordination update — 2026-12-09
+
+Current recorded status: owner imported all four existing workflows; saved
+execution parameters, connections and credential IDs verified against the tested
+package using installed node defaults. Resume plan/apply and HTTP 200 health
+passed. Owner published all four. Fresh executions `3838`–`3841` succeeded and
+used the table only in Refine; later Refine `3842` also succeeded. Runner slot
+empty/unheld and refinement row free at readback. The steps below document this
+completed adoption and remain the procedure for a future reviewed update.
+
+This package keeps the existing n8n row for Refine alone and removes table-guard
+nodes from Reserve, Collect and Track. It includes the earlier Collect polling,
+strict closure conditions and canvas layout. The earlier Collect-only import
+candidate is superseded; review/import the four graphs together.
+
+Private mapped artifacts are under `factory/local/mapped/operational/`:
+`refine.json`, `reserve.json`, `collect.json`, `track.json`. They are generated
+for review, never imported automatically. Versioned source is in
+`factory/workflows/`; local saved IDs and credential references stay private.
+
+After checks and owner review:
+
+1. Unpublish all four workflows and let current work finish/collect. Confirm no
+   active n8n executions, a free existing guard and an empty unheld runner slot.
+   Investigate an old held guard/effect before import; do not reset it merely to
+   adopt the change.
+2. Manually replace the four **existing** workflows using their corresponding
+   mapped files. Preserve workflow IDs, runner bearer, Gemini credential and
+   Refine's existing table ID. Keep the existing table, row and `global` key.
+   Do not add a second row or delete the table/history. Only Refine should have
+   Data Table nodes; the other three should have none.
+3. Check schedules and strict Boolean validation on Collect's closure branches
+   (no loose type conversion). Then publish the four workflows yourself.
+4. Observe successful polls. Reserve/Collect/Track must not read or change the
+   refinement row. During a task, the runner slot remains occupied; unrelated
+   Ideas may still be refined. Record actual issue/PR-linked behavior separately
+   from fixture checks.
+
+No runner rebuild, mount change or qualification run is needed to import these
+workflow graphs. This applies to the workflow change itself; a host reboot or
+missing mount still requires the separate recovery/readiness procedure above. The source helper `recover-failure-publication.py` now checks a
+failed Collect workflow identity rather than a Collect table hold; it remains an
+explicit owner maintenance tool, not automatic retry. A later source-image rebuild
+uses the normal runtime update procedure. No old task approval or retry is granted.
+
 ## Held workflows or uncertain submissions
+
+After the runner-coordination package is adopted, `busy` holds refinement only.
+Inspect Refine's recorded execution for that row. Reserve/Collect/Track errors
+are investigated through their failed executions and runner attempt/effect
+receipts; they must never clear the refinement row. Until adoption, the deployed
+shared-row behavior remains and the older guard may belong to any workflow.
+
 
 Inspect the failed execution, runner slot and durable broker receipts before
 changing anything. Preserve execution/issue/time context. Unknown writes are not
@@ -130,7 +182,8 @@ Owner task approval, scope changes, PR review and merge remain manual decisions.
 | Held slot, unknown write or busy guard after an error | Preserve execution/job IDs and reconcile exact effects/stopped proof. Do not retry the execution or clear the guard blindly. |
 | Done label but GitHub issue still open or Flagged | Done tracks the verified merge; it does not automatically close the issue or erase review warnings. |
 
-A guard held by Reserve can also prevent Track from observing a merged PR.
+In the earlier shared-guard graphs, a guard held by Reserve could also prevent
+Track from observing a merged PR. That coupling is removed by the source update.
 Inspect the recorded guard owner's failed execution, rather than assuming the
 workflow responsible for the stale label failed. Reserve now skips repository
 event history when complete issue discovery finds no eligible Approved work;
@@ -200,7 +253,7 @@ removed. Add `--verbose` for full job IDs, paths and file identities.
 
 Use this only to discard retained diagnostics before their automatic expiry.
 Wait for the current task to finish, unpublish all four workflows, let running
-executions finish and confirm the global guard is free. Then:
+executions finish and confirm the existing refinement row is free. Then:
 
 ```sh
 python3 factory/scripts/manage.py pause

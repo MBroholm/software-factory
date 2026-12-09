@@ -64,6 +64,22 @@ class LivePolicy(unittest.TestCase):
         self.assertEqual([v['name'] for v in self.world.issue['labels']],['Refining'])
         with self.assertRaises(Forbidden):self.broker.execute(self.req(guard='refine:other'),role='orchestrator')
         self.assertEqual(len(self.world.writes),2)
+    def test_unresolved_issue_ownership_does_not_block_another_issue(self):
+        other=World();other.issue['number']=2
+        original=self.world.request
+        def request(method,path,body=None):
+            if path.startswith('issues/2'):
+                return other.request(method,path.replace('issues/2','issues/1',1),body)
+            return original(method,path,body)
+        self.world.request=request
+        self.broker.execute(self.req(),role='orchestrator')
+        second=self.req(args={'issue_number':2,'from_state':'Ideas','to_state':'Refining'},guard='refine:other-issue')
+        self.assertEqual(self.broker.execute(second,role='orchestrator')['state'],'confirmed')
+        self.assertEqual(len(other.writes),1)
+        with self.assertRaises(Forbidden):
+            self.broker.execute(self.req(guard='track:competing-issue-1'),role='orchestrator')
+        self.assertEqual(len(self.world.writes),1)
+
     def _failed_refinement_recovery(self):
         import runpy
         recover = runpy.run_path('factory/scripts/recover-refinement.py')['recover']
