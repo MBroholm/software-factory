@@ -1,4 +1,4 @@
-# Poll-retention transition — deployed, historical Track cleanup pending, 2026-12-12
+# Poll-retention transition — deployed and fresh polls verified, 2026-12-12
 
 Owner explicitly authorized clearing runtime history and old n8n executions after
 private archive. Full 16-group offline regression passed as non-root. A 10,000-GET
@@ -36,11 +36,15 @@ roughly 25–32 ms, an empty/unheld task slot, zero durable broker requests and 
 98,304-byte ledger. A CPU snapshot was 1.48%, versus about 101% before. Refine,
 Collect and Reserve scheduled polls succeeded. Track selected historical closed
 issue #26 (closed 2026-12-07, still Stuck) and correctly refused its missing retired
-attempt. Track was unpublished again; the other three remain published. Owner was
-asked whether to change only that closed issue's Stuck label to Done, which is
-outside the runtime-history reset. No issue label change has yet been performed.
-Restore the exact saved Track version after owner reconciliation, then observe
-fresh successful polls. Initial observation is not long-term reliability proof.
+attempt. Track was temporarily unpublished. The owner then explicitly authorized
+replacing only issue #26's Stuck label with Done; GitHub readback confirmed it
+remained closed. The exact original Track version was restored after verifying
+its graph unchanged and runner health. Fresh scheduled polls then succeeded for
+all four workflows (including Track executions `10158` and `10162`), with no new errors in the
+post-cleanup observation. Health remained around 25–32 ms and the ledger remained
+98,304 bytes with zero durable broker read receipts. All four original workflow
+versions are published. No new task approval, graph import or merge occurred.
+Initial observation is not long-term reliability proof.
 
 See [transition evidence](poll-retention-transition.json) and
 [the simplification plan](../docs/simplification-plan.md).

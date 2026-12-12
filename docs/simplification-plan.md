@@ -198,8 +198,16 @@ and old n8n execution history after private archive.
 - [x] Complete full offline regression and retained-history/reset probes.
 - [x] Stop old work, archive, reset runtime state and old n8n executions; verify
   workflow/credential preservation and database integrity.
-- [ ] Rebuild, qualify, resume and observe fresh scheduled polls with ledger size
+- [x] Rebuild, qualify, resume and observe fresh scheduled polls with ledger size
   and health latency measured. Record actual deployment separately from source.
+
+Adoption completed after the owner separately authorized replacing the Stuck
+label on already-closed issue #26 with Done. Its obsolete attempt reference had
+blocked Track after the fresh-history reset. The original Track version was
+restored without graph changes; subsequent fresh scheduled polls succeeded for
+all four workflows. Health remained around 25–32 ms and the ledger stayed at
+98,304 bytes with no durable polling receipts. This is a short observation, not
+long-term reliability proof. See [transition evidence](../evidence/poll-retention-transition.json).
 
 Affected source: `github_broker.py`, `ownership.py`, `api.py`, broker/lifecycle
 regressions and Compose retention settings. One-time reset is an owner-supervised
@@ -215,14 +223,13 @@ checks remain in place; no database schema or digest migration is introduced.
 
 ### Then: choose the next demonstrated source of complexity
 
-The ledger-device recovery and scheduling-maintenance packages are deployed.
-The next observed bottleneck is repeated full-history hashing during readiness
-and broker polling. Read-only inspection found a 251 MB ledger, with about
-240 MB of broker-request bodies, a CPU-saturated runner and repeated health
-check timeouts. Health invokes full preflight, which checks the history fence
-more than once. Compare a cheaper liveness/readiness path and reduced repeated
-scans while preserving unknown-write blocking and anti-rewind checks. Do not
-claim operational stability from the successful maintenance receipt alone.
+The ledger-device recovery, scheduling-maintenance and poll-retention packages
+are deployed. Before the transition, a 251 MB ledger held about 240 MB of routine
+broker responses; repeated full-history scans coincided with CPU saturation and
+health timeouts. The change above removes that polling-driven growth. Further
+hash caching or readiness consolidation should follow new measurements of the
+retained task/write history, preserving unknown-write blocking and anti-rewind
+checks. Short successful observations do not establish unattended reliability.
 
 Read-only follow-up on 2026-12-12 measured full-history hashes at 1.15–1.17
 seconds on a consistent copy. Every transaction does two hashes. Write-effect
@@ -239,8 +246,8 @@ Review recovery/inspection first: operators currently need to connect an n8n
 execution/guard, runner attempt, broker receipt and container job. Compare a
 clearer owner-facing inspection path and shared maintenance checks with the
 existing separate scripts. This is a candidate, not an implemented command.
-History hashing is another observed problem: full retained-history scans grow
-with broker polling and contributed to SQLite contention. Any change there must
+History hashing remains linear in retained task/write history, although routine
+polls no longer append to it. Any further change there must
 preserve unknown-write blocking and the anti-rewind behavior; deleting the fence
 or retaining only labels is not an acceptable shortcut.
 

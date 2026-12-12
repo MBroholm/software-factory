@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "status": "deployed-healthy-track-paused-for-historical-issue",
+  "status": "deployed-and-fresh-polls-verified",
   "source_sha256": {
     "factory/runner/factory_runner/github_broker.py": "7c02e4c71d58b1562d1362b05933abefc60ca163546fa58d095e5c4d65da2ae6",
     "factory/runner/factory_runner/ownership.py": "4637dc2b7e451c8ff35d477b61d1959919c798e0a2f21b366ebee623bd749c88",
@@ -68,7 +68,7 @@
     "max_count": 500,
     "automatic_pruning": "Asynchronous, finished records only; imported workflow save-success setting still all."
   },
-  "deployment": "Source installed and qualified; runner resumed. Refine/Collect/Reserve polls pass, Track temporarily unpublished after missing historical attempt for closed Stuck issue #26. Owner asked about GitHub label cleanup; no issue state changed yet.",
+  "deployment": "Rebuilt, natively qualified, resumed, exact original workflow versions restored. After separately owner-authorized closed issue #26 label cleanup, two scheduled polling cycles succeeded for each workflow with unchanged 98,304-byte ledger. Short observation only; no long-term reliability claim.",
   "private_archive": {
     "path": "/home/broholm/EK-projects/AI-agents/software-factory/factory/local/operational/archives/history-reset-20261212T211856Z",
     "artifacts": {
@@ -474,5 +474,330 @@
     }
   ],
   "observed_runner_cpu_percent": 1.48,
-  "remaining_adoption": "Restore original Track version and verify successful fresh polls after owner-authorized historical issue #26 cleanup."
+  "source_commit": "ae7a1cf",
+  "post_issue_26_observations": [
+    {
+      "at": 1797112620.0680077,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.0292,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.026,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0253,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "10152"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    },
+    {
+      "at": 1797112665.5215907,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.03,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0259,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0256,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [
+          {
+            "count": 1,
+            "latest_id": 10155,
+            "status": "success",
+            "workflowId": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "count": 1,
+            "latest_id": 10156,
+            "status": "success",
+            "workflowId": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "count": 1,
+            "latest_id": 10157,
+            "status": "success",
+            "workflowId": "bedFRxpAiNZpAxcu"
+          }
+        ],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "10155"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    },
+    {
+      "at": 1797112710.9724622,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.0299,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.027,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0251,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [
+          {
+            "count": 1,
+            "latest_id": 10155,
+            "status": "success",
+            "workflowId": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "count": 1,
+            "latest_id": 10156,
+            "status": "success",
+            "workflowId": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "count": 1,
+            "latest_id": 10158,
+            "status": "success",
+            "workflowId": "GW6jFFDL9X0gkIlM"
+          },
+          {
+            "count": 1,
+            "latest_id": 10157,
+            "status": "success",
+            "workflowId": "bedFRxpAiNZpAxcu"
+          }
+        ],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "10155"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    },
+    {
+      "at": 1797112756.4222534,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.032,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0262,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0264,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [
+          {
+            "count": 2,
+            "latest_id": 10159,
+            "status": "success",
+            "workflowId": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "count": 2,
+            "latest_id": 10160,
+            "status": "success",
+            "workflowId": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "count": 2,
+            "latest_id": 10162,
+            "status": "success",
+            "workflowId": "GW6jFFDL9X0gkIlM"
+          },
+          {
+            "count": 2,
+            "latest_id": 10161,
+            "status": "success",
+            "workflowId": "bedFRxpAiNZpAxcu"
+          }
+        ],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "10159"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    }
+  ],
+  "issue_26_cleanup": {
+    "owner_explicitly_authorized": true,
+    "url": "https://github.com/MBroholm/software-factory/issues/26",
+    "before": {
+      "state": "CLOSED",
+      "managed_label": "Stuck"
+    },
+    "after": {
+      "state": "CLOSED",
+      "managed_label": "Done"
+    },
+    "comments_unchanged": true
+  },
+  "final_verification": {
+    "all_four_original_versions_and_graph_hashes_match": true,
+    "all_four_workflows_published": true,
+    "successful_polls_per_workflow": 2,
+    "new_poll_errors_after_cleanup": 0,
+    "observation_seconds": 136.4,
+    "ledger_bytes": 98304,
+    "durable_broker_requests": 0,
+    "health_seconds_min": 0.0251,
+    "health_seconds_max": 0.032,
+    "slot_empty_unheld": true,
+    "task_approval_granted": false
+  }
 }
