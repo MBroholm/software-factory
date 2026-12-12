@@ -1,3 +1,42 @@
+# Owner resumed and republished — 2026-12-11
+
+Owner ran `manage.py resume --apply` successfully and manually published all four
+workflows. Read-only verification confirms four active versions, runner health
+HTTP 200 (`alive=true`, `healthy=true`), admission unpaused, an empty/unheld slot,
+no active n8n executions and a free refinement guard. Fresh post-recovery
+scheduled execution success has not yet been established; the latest retained
+execution list alone does not demonstrate it. The paused recovery snapshot below
+is retained as history and is superseded by this readback. The local stage-handoff
+source change still has not been rebuilt/adopted. See
+[recovery evidence](ledger-device-recovery-2026-12-11.json).
+
+# Restart recovery complete — paused, 2026-12-11
+
+Owner stopped the stack while doing other work. On restart, initialization failed
+because the original workspace filesystem was unmounted. Owner reports manually
+clearing the busy refinement guard, then ran recovery. The mount and initializer
+succeeded, but runner startup refused the settings-ledger device change 56 → 39.
+Ledger inode `5474327`, exact full history hash, ownership inode `5473580` and
+ownership contents matched retained records. Readback found all workflows
+unpublished, no active executions/task containers, a free guard and paused,
+empty/unheld runner state. Owner explicitly authorized the inspected repair.
+
+The existing installed `accept_deployment` path reaccepted only the changed ledger
+identity, retaining private before-state audit
+`.device-reaccept-01e63c33ce5848f48628b4e55bf7db86.json`. No fence deletion, history
+reset, task approval, workflow publishing or image rebuild occurred. Full history
+remained unchanged. Native qualification passed verifier boundary, real agent/model
+and agent network boundary probes; all three workspaces returned. The resume plan
+passed without workflow pin alignment. Final runner container health passes; API
+is alive with HTTP 503 while admission remains disabled after qualification.
+Runner remains paused, slot empty/unheld and workflows unpublished. Owner next:
+`python3 factory/scripts/manage.py resume --apply`, then manually publish all four.
+
+The local stage-handoff source increment has not been adopted by this recovery.
+The settings-ledger device coupling remains a separate gap in `manage.py recover`;
+current operations docs now state that limitation explicitly. See
+[the recovery evidence](ledger-device-recovery-2026-12-11.json).
+
 # Owner publishing and fresh polling verified — 2026-12-09
 
 All four active versions match their verified saved imports. Fresh scheduled

@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-11",
+  "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+  "purpose": "Owner-authorized stopped device-only ledger reacceptance after workspace mount recovery",
+  "owner_interventions": [
+    "Owner reports manually clearing busy guard before recover plan passed; final readback confirmed no active executions.",
+    "Owner ran recover --apply; mount/initializer succeeded, runner failed on changed settings-ledger device.",
+    "Owner explicitly authorized inspected reacceptance, paused restart and qualification in chat."
+  ],
+  "before": {
+    "ledger_identity": {
+      "device": 56,
+      "inode": 5474327
+    },
+    "new_ledger_identity": {
+      "device": 39,
+      "inode": 5474327
+    },
+    "history_hash_matched": true,
+    "pending_history": null,
+    "ownership_inode": 5473580,
+    "ownership_content_matched": true,
+    "runner_stopped": true,
+    "workflows_unpublished": true,
+    "guard_free": true,
+    "no_live_tasks": true,
+    "quota_receipts_current": true
+  },
+  "repair": {
+    "method": "Existing installed accept_deployment function in a one-off runner container; no build and no fence deletion.",
+    "audit_name": ".device-reaccept-01e63c33ce5848f48628b4e55bf7db86.json",
+    "audit_sha256": "fb01a443291583586a6cc769cb1f9f9eb9177328fe468e45b3b980fc44d8b37e",
+    "history_unchanged": true,
+    "fence_matches_current": true,
+    "ledger_identity": {
+      "device": 39,
+      "inode": 5474327
+    }
+  },
+  "qualification": {
+    "command": "python3 factory/scripts/manage.py qualify",
+    "passed": true,
+    "native_stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "workspaces_returned": [
+      "ca33c5c2-b104-4b3a-82d7-04cb2d7fe573",
+      "e601e7f5-e7b4-407c-ae79-3861ac1b30fb",
+      "af2ec3ff-6125-4991-9e2c-58142ec409b0"
+    ],
+    "private_evidence": "native-bootstrap-f21561bd6f25438caf7f409cef350f0f/evidence.json",
+    "evidence_sha256": "3a0c96d204a95f5e594d504b6bb27619fbc08263432ab3594e84a244d897af81",
+    "boot_id": "a06c378e-f4a1-448c-ab33-be5372a9007a"
+  },
+  "final": {
+    "health_http": 503,
+    "alive": true,
+    "healthy": false,
+    "installed_execution_sha256": "c15bc1b463032e71012e1309dbd7cc043b7b5d372fc0506769170776d731ce71",
+    "container_healthy": true,
+    "paused": true,
+    "slot_empty_unheld": true,
+    "workflows_unpublished": true,
+    "guard_free": true,
+    "no_active_executions_or_task_containers": true,
+    "resume_plan_verified": true,
+    "workflow_pin_alignment_required": false,
+    "admission_resume_performed": false,
+    "workflow_publishing_performed": false
+  },
+  "limits": [
+    "Qualification probes are not genuine issue-driven tasks.",
+    "Local stage-handoff simplification was not rebuilt or adopted by this recovery.",
+    "Recovery command does not yet include settings-ledger device-only reacceptance; explicit inspected repair remains necessary.",
+    "Final evidence collection initially expected HTTP 200; actual health is HTTP 503 with alive=true while admission remains disabled after qualification. Container health and resume plan pass."
+  ],
+  "owner_followup": {
+    "owner_report": "Owner ran resume --apply successfully, then reported publishing all four workflows.",
+    "readback": {
+      "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+      "paused": false,
+      "slot": [
+        null,
+        null
+      ],
+      "health": {
+        "status": 200,
+        "body": {
+          "alive": true,
+          "healthy": true,
+          "protocol_version": 2,
+          "execution_backend": "docker-v1",
+          "result_versions": [
+            3
+          ],
+          "schema_version": 2
+        }
+      },
+      "workflows": [
+        {
+          "id": "8jcFVWeKV2qoqzCh",
+          "name": "Factory Collect",
+          "active": 1,
+          "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+        },
+        {
+          "id": "5XGHsvt7GPIeMx8S",
+          "name": "Factory Refine",
+          "active": 1,
+          "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+        },
+        {
+          "id": "bedFRxpAiNZpAxcu",
+          "name": "Factory Reserve",
+          "active": 1,
+          "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e"
+        },
+        {
+          "id": "GW6jFFDL9X0gkIlM",
+          "name": "Factory Track",
+          "active": 1,
+          "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+        }
+      ],
+      "guard": [
+        {
+          "key": "global",
+          "busy": 0
+        }
+      ],
+      "active": [],
+      "recent": [
+        {
+          "id": 7069,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "canceled",
+          "startedAt": null
+        },
+        {
+          "id": 7068,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:41.303"
+        },
+        {
+          "id": 7067,
+          "workflowId": "GW6jFFDL9X0gkIlM",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:41.196"
+        },
+        {
+          "id": 7066,
+          "workflowId": "5XGHsvt7GPIeMx8S",
+          "status": "success",
+          "startedAt": "2026-12-11 11:31:41.143"
+        },
+        {
+          "id": 7065,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:41.101"
+        },
+        {
+          "id": 7064,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:41.041"
+        },
+        {
+          "id": 7063,
+          "workflowId": "5XGHsvt7GPIeMx8S",
+          "status": "success",
+          "startedAt": "2026-12-11 11:31:40.932"
+        },
+        {
+          "id": 7062,
+          "workflowId": "GW6jFFDL9X0gkIlM",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:40.812"
+        },
+        {
+          "id": 7061,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:40.751"
+        },
+        {
+          "id": 7060,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:40.646"
+        },
+        {
+          "id": 7059,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:40.590"
+        },
+        {
+          "id": 7058,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "canceled",
+          "startedAt": "2026-12-11 11:31:40.501"
+        }
+      ]
+    },
+    "limits": "Published flags and runner health verified. Listed recent executions predate this verification; fresh post-recovery scheduled success not yet established."
+  }
+}

@@ -153,6 +153,10 @@ def inventory(root, *, max_bytes=MAX_BYTES, max_files=MAX_FILES):
 
 def export_bundle(root, *, max_bytes=MAX_BYTES, max_files=MAX_FILES):
     entries, manifest = inventory(root, max_bytes=max_bytes, max_files=max_files)
+    return _export_entries(entries, manifest, max_bytes=max_bytes)
+
+
+def _export_entries(entries, manifest, *, max_bytes):
     output = io.BytesIO()
     with tarfile.open(fileobj=output, mode="w", format=tarfile.USTAR_FORMAT) as archive:
         for name, (mode, kind, content) in sorted(entries.items()):
@@ -177,6 +181,28 @@ def export_bundle(root, *, max_bytes=MAX_BYTES, max_files=MAX_FILES):
         "byte_count": len(data),
         "file_count": len(entries),
     }
+
+
+def stage_bundle(data, receipt, context):
+    """Wrap validated task entries with trusted context, without host extraction.
+
+    Materialize implicit parent entries just as import/export did. The job store
+    still validates and durably accepts this bundle before workspace preparation.
+    """
+    task = validate_bundle(data, receipt)
+    entries = {
+        "task": (0o755, "directory", None),
+        "context.json": (0o644, "file", canonical(context).encode()),
+    }
+    for name, entry in task.items():
+        entries["task/" + name] = entry
+        for parent in PurePosixPath(name).parents:
+            if str(parent) != ".":
+                entries.setdefault("task/" + str(parent), (0o755, "directory", None))
+    if len(entries) > MAX_FILES:
+        raise ValueError("task snapshot limit exceeded")
+    manifest = _manifest(entries)
+    return _export_entries(entries, manifest, max_bytes=MAX_BYTES)
 
 
 def validate_bundle(data, receipt, *, max_bytes=MAX_BYTES, max_files=MAX_FILES):

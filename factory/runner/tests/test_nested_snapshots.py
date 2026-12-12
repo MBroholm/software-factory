@@ -36,4 +36,76 @@ class NestedSnapshots(unittest.TestCase):
                 with self.assertRaises(PermissionError):module.export_bundle(temporary)
 
 
+class StageBundles(unittest.TestCase):
+    def test_wrapping_matches_previous_filesystem_path_under_private_umask(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source"
+            (source / "nested/empty").mkdir(parents=True)
+            (source / "nested/run.py").write_text("print('ø')\n")
+            (source / "nested/run.py").chmod(0o755)
+            (source / "link").symlink_to("nested/run.py")
+            data, receipt = module.export_bundle(source)
+            context = {"attempt_id": "fixture", "stage": "agent"}
+            previous = os.umask(0o077)
+            try:
+                old = root / "old"
+                old.mkdir()
+                module.import_bundle(data, receipt, old / "task")
+                (old / "context.json").write_text(module.canonical(context))
+                expected = module.export_bundle(old)
+                actual = module.stage_bundle(data, receipt, context)
+            finally:
+                os.umask(previous)
+            self.assertEqual(actual, expected)
+            module.import_bundle(*actual, root / "new")
+            self.assertEqual((root / "new/task/link").read_bytes(),
+                             (source / "nested/run.py").read_bytes())
+
+    def test_implicit_parents_and_empty_task_are_preserved(self):
+        import hashlib
+        import io
+        import tarfile
+        for name in (None, "nested/deep/file"):
+            with self.subTest(name=name):
+                output = io.BytesIO()
+                with tarfile.open(fileobj=output, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+                    if name:
+                        info = tarfile.TarInfo(name)
+                        info.mode = 0o644
+                        info.size = 1
+                        archive.addfile(info, io.BytesIO(b"x"))
+                data = output.getvalue()
+                manifest = [] if name is None else [{"path": name, "mode": 0o644,
+                    "kind": "file", "sha256": hashlib.sha256(b"x").hexdigest()}]
+                receipt = {"manifest": manifest, "file_count": len(manifest),
+                           "bundle_sha256": hashlib.sha256(data).hexdigest(), "byte_count": len(data)}
+                with tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    module.import_bundle(data, receipt, root / "task")
+                    (root / "context.json").write_text("{}")
+                    self.assertEqual(module.stage_bundle(data, receipt, {}), module.export_bundle(root))
+
+    def test_bad_receipt_and_envelope_limits_are_refused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data, receipt = module.export_bundle(temporary)
+            with self.assertRaises(ValueError):
+                module.stage_bundle(data, {**receipt, "bundle_sha256": "0" * 64}, {})
+            # Keep the empty input valid under the smaller test limits, so the
+            # rejection must come from the newly added envelope/context.
+            validate = module.validate_bundle
+            with patch.object(module, "MAX_FILES", 1), patch.object(
+                module, "validate_bundle",
+                side_effect=lambda d, r: validate(d, r, max_files=1),
+            ):
+                with self.assertRaisesRegex(ValueError, "task snapshot limit exceeded"):
+                    module.stage_bundle(data, receipt, {})
+            with patch.object(module, "MAX_BYTES", len(data)), patch.object(
+                module, "validate_bundle",
+                side_effect=lambda d, r: validate(d, r, max_bytes=len(data)),
+            ):
+                with self.assertRaisesRegex(ValueError, "bundle limit exceeded"):
+                    module.stage_bundle(data, receipt, {"large": "x" * len(data)})
+
+
 if __name__=='__main__':unittest.main()

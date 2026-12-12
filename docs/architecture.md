@@ -53,6 +53,33 @@ The main implementation is `factory/runner/factory_runner/worker.py`. Its
 That directory name is retained for now; it no longer means another service.
 See [the source walkthrough](simplification-plan.md) for workflow entry points.
 
+## Local stage handoff
+
+**Source increment, 2026-12-11; not yet deployed.** A task reaches the agent as
+follows: the worker exports approved source, `StageExecution` validates those
+entries and wraps them with trusted context in memory, and `LocalExecution`
+passes the bytes to the durable job registry. Storage verifies the job and
+context, then unpacks the accepted input into the quota workspace. Only `task/`
+is mounted as the payload's source tree. The intermediate runner temporary
+directory used solely to add context has been removed.
+
+| Representation or check | Consumer and reason retained |
+| --- | --- |
+| Source bundle and manifest | Worker/candidate export fixes task content without private Git data; `stage_bundle` validates paths, links, counts and digest before wrapping. |
+| Stage bundle with `task/` and `context.json` | Registry records immutable input identity and accepts bytes durably; storage checks context hash, stage, attempt, image and deadlines before preparation. |
+| Prepared workspace and private control record | Docker launch consumes reviewed mount/command policy; job storage retains ownership and quota facts. |
+| Complete stopped task/report bundle | Storage captures only after exact termination; registry binds output to job and stopped proof. LocalExecution checks that binding and validates the bundle. |
+| Output acknowledgement | Jobs confirms exact artifact/digest before workspace quota return; an unconfirmed return stays pending for retention retry. |
+| Candidate bundle or machine report | Agent adapter imports captured task files for candidate creation; verifier adapter reads actual reports and compares source manifests. |
+
+`task_files.stage_bundle` shares the ordinary archive writer and preserves the
+previous bundle bytes, including normalized implicit parent directories. The
+remaining output-side extraction/capture steps and input registration are current
+implementation, not declared redundant by this change. Existing database formats,
+container mounts and isolation controls are unchanged. All sixteen offline regression
+groups passed (450 events); see [the dated source evidence](../evidence/local-stage-handoff.json).
+This does not establish operational adoption or a genuine task observation.
+
 ## Refinement guard versus runner coordination
 
 **Owner-published and scheduled polling verified, 2026-12-09:** only Refine reads/writes the n8n

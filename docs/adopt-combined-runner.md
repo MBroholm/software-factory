@@ -168,9 +168,10 @@ Startup exposed two reboot-related problems:
   refreshing only its receipt. Original receipts and a repair audit were retained.
 
 These are recorded recovery steps, not permission to clear holds after any restart.
-A future remount may need the same inspected reacceptance. That device-number
-coupling was later addressed by the guarded `manage.py recover` command; see
-[the current reboot procedure](operations.md#workspace-storage-after-a-reboot).
+A future remount may need the same inspected ledger reacceptance. The guarded
+`manage.py recover` command handles workspace quota device receipts, but the
+settings-ledger identity remains a separate recovery gap, confirmed again on
+2026-12-11. See [the current reboot procedure](operations.md#workspace-storage-after-a-reboot).
 
 Installed-package native qualification passed verifier boundaries, a real model
 edit and agent network denial. All three qualification workspaces were returned.

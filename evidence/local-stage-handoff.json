@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-11",
+  "scope": "Interactive local source simplification; no genuine task or deployment",
+  "revision": {
+    "base_commit": "20a35dce62b988c64173759c788df5a28ffb3a6a",
+    "worktree_sha256": {
+      "factory/executor/task_files.py": "40dc4a42c1894b445c5e6df23a11fd59fbcb91543ec5ad581a9f7c8cfbc46042",
+      "factory/runner/factory_runner/execution.py": "be7dc8f9ec0d02b76c2ca3d8fdd136303dced744f2838d23a91edb0e5bbc55f3",
+      "factory/runner/tests/test_nested_snapshots.py": "a4518fb24b2ec40a08fbeeb6345d19087c1ccd375828c73d62c25d5bd45e64d3"
+    }
+  },
+  "change": "Replace StageExecution task extraction/context write/reinventory with validated in-memory wrapping using the shared bounded archive writer.",
+  "environment": {
+    "python": "3.12.14",
+    "dependencies": "Existing cached versions matching runner/requirements.lock copied into a temporary Python 3.12 venv; no dependency lock change.",
+    "transports": "Offline fixtures; fake Engine/GitHub/model; local test sockets permitted outside sandbox. No operational services accessed."
+  },
+  "command": "/tmp/factory-stage-venv/bin/python factory/tests/run.py --report /tmp/stage-handoff-recovered-regression.json --summary /tmp/stage-handoff-recovered-summary.json",
+  "results": {
+    "groups": 16,
+    "failed_groups": 0,
+    "events": {
+      "passed": 450
+    },
+    "per_group": [
+      {
+        "id": "runner",
+        "passed": true,
+        "events": {
+          "passed": 196
+        }
+      },
+      {
+        "id": "executor",
+        "passed": true,
+        "events": {
+          "passed": 211
+        }
+      },
+      {
+        "id": "gateway",
+        "passed": true,
+        "events": {
+          "passed": 25
+        }
+      },
+      {
+        "id": "product",
+        "passed": true,
+        "events": {
+          "passed": 6
+        }
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.refine",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.collect",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.track",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      }
+    ]
+  },
+  "affected_checks": [
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_corrupt_input_does_not_create_a_job",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_direct_full_input_start_status_and_original_deadline",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_expired_recovery_budget_prevents_calls_without_changing_deadline",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_foreign_deployment_cannot_stage_input",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_mutated_reference_deadline_and_general_command_are_refused",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_readiness_loss_blocks_launch_but_not_status",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_stopped_output_is_bound_to_exact_job_and_content",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_execution.DockerExecutionBoundary.test_unknown_docker_start_is_inspected_without_duplicate_launch",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_docker_recovery.DockerRecovery.test_cancellation_requests_exact_stop_and_preserves_incomplete_ownership",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_executor_journey.ExecutorJourney.test_abnormal_verifier_without_supervisor_receipt_is_stuck_never_pushed",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_executor_journey.ExecutorJourney.test_failed_real_report_blocks_push_despite_agent_done_claim",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_executor_journey.ExecutorJourney.test_question_keeps_partial_files_without_verification_or_push",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_executor_journey.ExecutorJourney.test_real_adapter_graph_verifies_exact_stopped_snapshot_before_push",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_nested_snapshots.NestedSnapshots.test_private_umask_import_retains_nested_files_and_searchable_directories",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_nested_snapshots.NestedSnapshots.test_unreadable_directory_cannot_be_exported_as_an_empty_directory",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_nested_snapshots.StageBundles.test_bad_receipt_and_envelope_limits_are_refused",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_nested_snapshots.StageBundles.test_implicit_parents_and_empty_task_are_preserved",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_nested_snapshots.StageBundles.test_wrapping_matches_previous_filesystem_path_under_private_umask",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_stage_output_budget.Budget.test_existing_source_larger_than_output_budget_is_refused_before_any_job_or_upload",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_stage_output_budget.Budget.test_failed_agent_reports_exit_before_parsing_empty_model_result",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_stage_output_budget.Budget.test_reviewed_larger_budget_accepts_same_source_for_staging",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_worker.FactoryJourney.test_cancellation_during_verification_prevents_push",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_worker.FactoryJourney.test_question_answer_keeps_original_baseline_and_partial_fingerprint",
+      "outcome": "passed"
+    },
+    {
+      "id": "runner.test_worker.FactoryJourney.test_question_retains_partial_work_without_claiming_verification",
+      "outcome": "passed"
+    },
+    {
+      "id": "executor.test_network_retirement_integration.Retirement.test_ack_keeps_valid_workspace_result_when_network_cleanup_is_pending",
+      "outcome": "passed"
+    },
+    {
+      "id": "executor.test_storage.StorageContracts.test_live_container_wrong_acknowledgement_and_output_hold_cannot_clear_workspace",
+      "outcome": "passed"
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "result": "16 groups; 6 failed",
+      "reason": "System Python 3.15 lacked jsonschema and other runner dependencies."
+    },
+    {
+      "result": "16 groups; 6 failed",
+      "reason": "PYTHONPATH dependency trial did not equip isolated (-I) child processes and used Python 3.12 native extensions with Python 3.15."
+    },
+    {
+      "result": "Incomplete; runner timeout and executor local socket PermissionError observed",
+      "reason": "Equipped Python 3.12 sandbox trial; daemon restart interrupted final report."
+    },
+    {
+      "result": "15 groups observed passing; no final report",
+      "reason": "First unrestricted run interrupted by daemon restart before final collector result."
+    }
+  ],
+  "limits": [
+    "No new native container isolation evidence: launch, mounts, capture and isolation code unchanged.",
+    "No operational adoption, workflow import/publishing or genuine task performed.",
+    "Durable artifact registrations, stopped-output checks and workspace acknowledgement retained."
+  ],
+  "adoption": "Owner reviews package and follows docs/operations.md Rebuild or update; unchanged workflow JSON needs no reimport.",
+  "review_validation": {
+    "date": "2026-12-12",
+    "findings": "No blocking runtime findings. Strengthened the envelope-limit regression so valid input passes validation before the new wrapper rejects its added context/file entries.",
+    "command": "PYTHONPATH=factory/runner:. python3 -m unittest discover -s factory/runner/tests -p test_nested_snapshots.py",
+    "result": {
+      "tests": 5,
+      "passed": 5
+    },
+    "test_file_sha256": "73b0dd0a6423825c8f1909c7209c24aa13d9c8edf30332593f288bc6b48c8f64",
+    "reused_evidence": "The earlier 16-group, 450-event run covers byte-identical runtime source; only the limit assertions changed during review.",
+    "diff_check": "git diff --check passed",
+    "deployment": "No operational changes during review."
+  }
+}

@@ -12,8 +12,10 @@ import time
 import uuid
 from pathlib import Path
 import tempfile
-from .contracts import canonical, digest, strict_json, validate_execution
-from factory.executor.task_files import validate_bundle, import_bundle, export_bundle
+from .contracts import digest, strict_json, validate_execution
+from factory.executor.task_files import (
+    validate_bundle, import_bundle, export_bundle, stage_bundle,
+)
 
 
 class UnknownExecution(Exception):
@@ -308,21 +310,16 @@ class StageExecution:
         generation = self.ledger.slot()["generation"]
         job = str(uuid.uuid4())
         artifact = str(uuid.uuid4())
-        # The trusted executor consumes context.json from the accepted bundle and
-        # checks this hash before mounting only task/ as the payload workspace.
-        with tempfile.TemporaryDirectory(prefix="factory-stage-") as folder:
-            root = Path(folder)
-            import_bundle(task_bundle, task_receipt, root / "task")
-            context = {
-                **context,
-                "version": 1,
-                "attempt_id": attempt,
-                "stage": stage,
-                "stage_deadline": deadline,
-                "attempt_deadline": original_deadline,
-            }
-            (root / "context.json").write_text(canonical(context))
-            bundle, receipt = export_bundle(root)
+        # Storage checks the context hash before mounting only task/ as workspace.
+        context = {
+            **context,
+            "version": 1,
+            "attempt_id": attempt,
+            "stage": stage,
+            "stage_deadline": deadline,
+            "attempt_deadline": original_deadline,
+        }
+        bundle, receipt = stage_bundle(task_bundle, task_receipt, context)
         image = context["image"]
         profile = ("agent-" if stage == "agent" else "verifier-") + digest(
             {"policy": self.policy.policy_hash, "suite": context.get("suite_id")}

@@ -66,34 +66,55 @@ Purpose/files/checks/adoption details are in
 [tests](../factory/tests/README.md#collect-polling-and-guard-regression) and
 [operations](operations.md#runner-coordination-update--2026-12-09).
 
-### Later: simplify the local stage handoff
+### Current source increment: simplify the local stage handoff — 2026-12-11
 
-**Purpose:** follow one agent/verifier stage without reasoning about a former
-service-to-service transfer. `StageExecution._stage` currently imports a task
-bundle into a temporary directory, adds context and exports another bundle.
-`LocalExecution.upload_input` and `download_output` still express artifact
-registration/acceptance even though execution is local. These are current code
-facts, not proof that all those checks are redundant.
+**Purpose:** remove the temporary filesystem round trip used only to add trusted
+stage context. Local source is changed; deployment and genuine task observation
+remain pending. The previous workflow increment's genuine-task check remains open.
 
-- [ ] Trace the handoff through `factory/runner/factory_runner/execution.py`,
-  `factory/executor/registry.py`, job launch/capture and shared `task_files.py`.
-  Identify each serialization, validation and durable receipt and its consumer.
-- [ ] Choose one removable round trip or adapter responsibility. Compare a local
-  file/method handoff with the current path. Keep snapshot validation at untrusted
-  boundaries, complete task capture, stopped-output identity and acknowledgement
-  before quota return. If no simpler safe replacement is found, record why and
-  move to the next candidate instead of creating another abstraction.
-- [ ] Implement only that replacement, with no simultaneous database migration,
-  workflow behavior change or new service. Record which calls/representations
-  disappear and explain one task's new path in plain language.
-- [ ] Check nested/private directories, malformed bundles, wrong-job output,
-  question/continuation, deadline/cancellation and pending workspace return.
-  Run affected regression checks; use real isolated containers if launch,
-  mounts, capture or isolation changes. Update docs before declaring adoption.
-- [ ] Present the tested package and exact adoption steps. Owner workflow
-  import/publishing remain manual; unchanged workflow JSON needs no reimport.
+- [x] Trace `StageExecution._stage`, `LocalExecution`, `Registry`, and
+  `Storage.prepare`/`snapshot`. See the responsibility table in
+  [architecture](architecture.md#local-stage-handoff).
+- [x] Replace `_stage`'s temporary directory, task import, context file write and
+  directory export with `task_files.stage_bundle`. It validates the existing
+  task bundle, prefixes entries with `task/`, adds trusted `context.json`, and
+  uses the same bounded archive writer as ordinary exports. Implicit directories
+  are retained. No database or workflow changes.
+- [x] Retain durable input acceptance, launch identity/context checks, complete
+  stopped capture, exact-job output receipts and acknowledgement before workspace
+  return. A direct mutable task-directory handoff would need new ownership and
+  restart rules; removing those receipts is outside this increment.
+- [x] Complete offline regression: all sixteen groups passed, with 450 passing
+  events (196 runner and 211 executor). Checks include malformed bundles,
+  private/nested directories, wrong-job output, question/continuation,
+  deadline/cancellation and pending workspace return. New wrapping checks compare
+  exact bytes with the old path and cover implicit parents, empty tasks and
+  envelope limits. Retain dependency/sandbox failures and interrupted attempts in
+  [the evidence](../evidence/local-stage-handoff.json).
+- [ ] Owner adoption: review the changed runner package, then follow the existing
+  [paused rebuild procedure](operations.md#rebuild-or-update): unpublish all four
+  workflows, drain executions, confirm a free refinement row and empty/unheld slot,
+  inspect, pause, rebuild, qualify, run the resume plan and apply, then manually
+  republish.
+  Confirm old work stopped before admission. Workflow JSON is unchanged and needs
+  no reimport. No operational action was performed in this increment.
+
+Changed files: `factory/executor/task_files.py`,
+`factory/runner/factory_runner/execution.py`, snapshot regressions and current docs.
+This removes a host extraction/reinventory step, not the snapshot format or job
+registry. Container launch, mounts, capture and isolation are unchanged; this
+increment uses offline checks and does not claim a new native isolation run.
 
 ### Then: choose the next demonstrated source of complexity
+
+Concrete recurrence, 2026-12-11: after the original workspace remount, runner
+startup again refused a changed settings-ledger device number despite an unchanged
+inode and full retained history hash. Owner-authorized stopped reacceptance was
+needed separately from `manage.py recover`. Compare bringing that narrowly checked
+repair into the existing recovery plan/apply command with retaining the manual
+path. Preserve the before-state audit, exact-history comparison, ownership lease,
+paused/quiescent checks and refusal of copied/rewound history. This extension is
+not implemented; see [the recovery evidence](../evidence/ledger-device-recovery-2026-12-11.json).
 
 Review recovery/inspection first: operators currently need to connect an n8n
 execution/guard, runner attempt, broker receipt and container job. Compare a

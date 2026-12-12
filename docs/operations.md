@@ -53,6 +53,17 @@ formats storage or changes quota limits. It does not repair copied/rewound ledge
 history: if resume reports an ownership/history mismatch, preserve it for explicit
 inspection. First-time provisioning is not a reboot recovery command.
 
+Known recovery gap, confirmed again 2026-12-11: `recover` refreshes workspace
+quota device receipts, but does not reaccept a changed **settings-ledger** device
+number. The mount/initializer can succeed while the runner exits with
+`copied state requires explicit stopped owner migration`. Keep workflows
+unpublished and inspect the retained fence, ledger inode/full history hash,
+ownership record and stopped state. A device-only match can use the existing
+owner-authorized `accept_deployment` path with a private before-state audit;
+this is an explicit inspected repair, not an automatic reset. Do not delete the
+history fence or retry qualification/resume while the runner is stopped.
+See [the dated recovery evidence](../evidence/ledger-device-recovery-2026-12-11.json).
+
 ## Routine controls
 
 ```sh
