@@ -103,6 +103,67 @@ Pause stops new admission; it does not discard an owned task. Stop retains volum
 history and host quota storage. Startup alone never imports/publishes workflows,
 approves tasks, clears a guard or merges a PR.
 
+## Owner-invoked scheduling maintenance
+
+Owner authorization, 2026-12-12: the maintenance command may unpublish the four
+bound workflows and restore only the exact versions that were published when
+maintenance began. It does not import workflow JSON, publish edited drafts,
+approve tasks or merge PRs. Ordinary runner `pause` and `resume` remain unchanged.
+
+Create an owner n8n API key through Settings → n8n API, with workflow read,
+publish/activate and unpublish/deactivate permissions. Save it privately to
+`factory/local/operational/n8n-api-key` and `chmod 600` that file. This ignored
+file is used only by the owner-side loopback API client; it is not passed to the
+runner, agent or verifier images. No proxy or HTTP redirect is followed.
+
+For an idle factory, run one command at a time and stop on failure:
+
+```sh
+python3 factory/scripts/manage.py maintenance pause
+python3 factory/scripts/manage.py maintenance pause --apply
+```
+
+The first command plans without changing publication/admission state. Apply saves
+a private receipt in the existing settings volume. It unpublishes Refine, lets
+its existing execution finish and requires its guard to be free. It then pauses
+the runner in the same SQLite transaction that checks the task slot and unresolved
+effects, unpublishes the other three workflows and waits for executions to drain.
+An in-flight task is not cancelled. A busy/uncertain slot or held guard stops the
+command; never rebuild until it returns `maintenance_paused: true`.
+
+If a task races with entry, only Refine has been unpublished and Collect remains
+available to finish it. Let the task collect, then retry the same maintenance
+pause. A timed-out execution or held guard needs inspection, not an automatic
+reset. `maintenance status` reports the retained receipt phase. Publication
+intents are saved before POST; lost acknowledgements require exact readback.
+Unknown writes are not blindly repeated. Authentication/authorization refusals
+may be explicitly retried after correcting the key.
+
+After a successful pause, rebuild and qualify as below. Then use **maintenance
+resume**, rather than ordinary runner resume plus manual publication:
+
+```sh
+docker --context factory-isolated compose up -d --build
+python3 factory/scripts/manage.py qualify
+python3 factory/scripts/manage.py maintenance resume
+python3 factory/scripts/manage.py maintenance resume --apply
+```
+
+The plan runs the existing resume checks. Apply runs the existing explicit runner
+resume, requires health HTTP 200, then restores the recorded published versions,
+with Reserve last. It preserves any workflow that was already unpublished and
+refuses saved-graph/version changes. A newer draft is not published by maintenance.
+This command is for runtime updates; use the manual import/publication procedure
+when intentionally changing workflows. Completed receipts are retained when a
+new cycle begins. Repeating a completed resume verifies rather than republishes.
+
+A restoration failure records the cause, attempts to pause admission and
+unpublish any restored versions, and leaves its receipt for inspection. Do not
+assume scheduling is off if the API was unreachable. An uncertain request remains
+blocked; inspect its actual outcome. Qualification failure leaves workflows
+unpublished. `maintenance.json` and archived `maintenance-<id>.json` files are
+private owner records, not task-run evidence or a new database.
+
 ## Rebuild or update
 
 Let owned tasks finish normally. Unpublish all four workflows, wait for running

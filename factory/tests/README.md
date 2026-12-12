@@ -94,6 +94,24 @@ services; the original mount/quota checks remain. No test approves a task,
 publishes a workflow or operates against the live deployment. The real container
 run validates Python/CLI execution and OS locks, not a manufactured reboot.
 
+## Scheduling maintenance checks
+
+`runner/tests/test_maintenance.py` covers plans, atomic idle pause/rollback,
+original version/inactive-set restoration, drain timeouts, held guards, API
+refusals, lost acknowledgements, unknown-write refusal, graph changes and partial
+restoration cleanup. The loopback HTTP test verifies private-key handling, no
+proxy forwarding and no redirect credential forwarding.
+
+`integration/probe-maintenance-api.py` is an explicit isolated n8n probe, not an
+automatic regression group. It refuses an unlabelled/operational container,
+non-internal networks, operational settings volumes or incorrect port bindings.
+It creates inert fixture webhooks and scoped synthetic credentials, tests a
+published version with a newer unpublished draft, restores the exact set, then
+leaves fixture workflows unpublished. Runner/qualification and free-guard inputs
+are synthetic in this probe; the n8n publication API is real. Rootless internal
+networks use docker-exec loopback HTTP transport instead of a host-published port.
+Operational trial evidence is separate.
+
 ## Files that are not independent test commands
 
 Fixtures (`task-fixture.cjs`, `broker-fixtures.cjs`, `fixtures/`), API bridges,

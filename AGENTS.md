@@ -36,6 +36,10 @@ and pushes branches. Trusted runner and executor code may be consolidated.
 
 Local edits and isolated checks may proceed within the authorized scope. Do not
 change operational workflows, activate scheduling, approve tasks or merge on the
-owner's behalf. Report the exact manual action when an adoption step is ready.
+owner's behalf without explicit session authorization. On 2026-12-12 the owner
+authorized the explicit maintenance pause/resume command to unpublish and restore
+only previously published versions of the four bound workflows, including its
+trial during the recovery-package deployment. This does not authorize graph
+imports, task approval or merging. Report remaining manual adoption actions.
 Do not delete deployment volumes, completed history or evidence as part of source
 simplification. An uncertain old run must be confirmed stopped before new admission.

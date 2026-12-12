@@ -54,7 +54,7 @@ Automatic released-job retention and runtime policy discovery are adopted;
 These accepted tasks are not evidence of unsupervised reliability.
 Factory backup/restore and retired-state migration are removed; normal persistence and completed history remain.
 Keep current instructions separate from historical evidence and preserve the
-owner approval/manual operational import/activation/merge gates below.
+owner approval, manual operational import and owner merge gates below.
 
 ## Workflow documentation
 
@@ -120,6 +120,10 @@ approved the reviewed combined-runner package for adoption after local and nativ
 validation. Check the manual recovery and adoption steps in
 `../docs/adopt-combined-runner.md` before changing services. This does not authorize
 volume/history deletion, unrelated resource removal or automatic guard reset.
-Operational workflow import/publishing, credentials and initial task
-approval remain owner actions. Keep isolated test resources separate from the
+Operational workflow import, credentials and initial task approval remain owner
+actions. Owner direction on 2026-12-12 permits the explicitly invoked maintenance
+pause/resume command to unpublish and restore the exact previously published
+versions of the four bound workflows, including its deployment trial. It does
+not import graphs, publish changed/unreviewed versions or grant task approval.
+Ordinary runner resume still leaves publishing separate. Keep isolated test resources separate from the
 operational instance; this is an environment boundary, not a software mode.

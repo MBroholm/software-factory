@@ -139,6 +139,38 @@ Affected files: `factory/setup/recovery.py`, `factory/setup/ledger_recovery.py`,
 `factory/runner/factory_runner/ownership.py`, affected tests and current docs.
 One task still follows the same build path; only stopped owner maintenance changes.
 
+### Current source work: owner-invoked scheduling maintenance — 2026-12-12
+
+Owner requested trying an API-driven maintenance pause/resume during adoption of
+commit `4573055`. This is explicit authorization to unpublish and restore only
+previously published versions of the four bound workflows. Manual graph import,
+initial task approval and owner merge remain unchanged.
+
+- [x] Add `manage.py maintenance pause|resume|status`; default is a plan and
+  `--apply` performs the owner-requested actions. Ordinary runner pause/resume
+  retain their existing scope.
+- [x] Keep a private synced maintenance receipt in the existing settings volume,
+  remembering original published versions and journaling publication requests.
+  A shared lock serializes maintenance commands. No new service or database.
+- [x] Unpublish/drain Refine before pausing the runner broker; atomically refuse
+  an occupied/uncertain task slot before pausing; then unpublish/drain the other
+  schedules. Never reset a guard or cancel an execution to pass maintenance.
+- [x] Resume only after existing qualification/readiness checks; restore exact
+  previously published versions, including when a newer draft exists. Preserve
+  originally inactive workflows. Unknown API writes require readback, not replay.
+- [x] Real isolated n8n API probe passed version restoration and inactive-state
+  preservation. Owner created the operational API key privately; it is not in Git.
+- [x] Complete regression and review: sixteen groups / 484 passing events,
+  final 16 maintenance checks and real isolated n8n API probe passed. See
+  [source validation](../evidence/scheduling-maintenance-command.json).
+- [ ] Trial this maintenance command during the owner-authorized recovery-package
+  deployment. Record operational adoption separately from fixtures and real tasks.
+
+Affected files: `factory/setup/maintenance.py`, the host CLI wrapper/dispatcher,
+maintenance tests and owner guidance. The receipt is needed because n8n clears
+activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
+versions to restore or whether an API acknowledgement was lost.
+
 ### Then: choose the next demonstrated source of complexity
 
 The repeated settings-ledger device change is implemented in the source increment

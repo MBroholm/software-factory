@@ -181,6 +181,15 @@ modified/deleted existing tests
 or `.github/` files are flagged for your review. No hardcoded text-statistics
 acceptance suite remains. See [the test guide](../factory/tests/README.md).
 
+## Scheduling maintenance helper
+
+For a runtime-only update, the owner-invoked `manage.py maintenance pause|resume`
+commands can replace manual unpublishing/republishing. They preserve the original
+published versions and require an idle task slot, drained executions and free
+refinement guard. See [the complete maintenance procedure](operations.md#owner-invoked-scheduling-maintenance)
+for API-key setup, plan/apply commands and failure handling. Ordinary runner
+pause/resume alone still do not manage n8n publication. Graph imports remain manual.
+
 ## Updating code later
 
 Let any owned task finish normally; do not rebuild during an active task.

@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-12",
+  "base_commit": "4573055b71404cb61a4e3185e49d1ff60ecc01fc",
+  "scope": "Owner-requested scheduling-maintenance CLI; operational trial pending",
+  "owner_authorization": "Owner explicitly requested implementing API-driven unpublish/drain/restore now and trying it during deployment of the reviewed ledger recovery fix. Owner created and privately saved the operational API key.",
+  "worktree_sha256": {
+    "factory/setup/maintenance.py": "6295109d5b8b0d212036dc050cb6c006f5e493a4336d05da76b27c79dc63b63e",
+    "factory/scripts/maintenance-operational.py": "0bb4c295bdd7d0d032987af2f1dac9bd52f4bfc0a68d6d03ed7530087f92063c",
+    "factory/scripts/manage.py": "84b0fcb3bd00de51072a1e34f7fac996359bbddfc38495959f4376ccddccb1b5",
+    "factory/runner/tests/test_maintenance.py": "e6ea9d3a7c1d519c13480d04537fb82686d02a74ec6e805a464bee499d3704b0",
+    "factory/tests/integration/probe-maintenance-api.py": "497e496460f849f90be417d99ee70e8febd072c0b88170ee4d83026a141c54e9"
+  },
+  "design": [
+    "Separate maintenance pause/resume/status command; ordinary runner pause/resume unchanged.",
+    "Refine is unpublished and drained before atomic idle runner pause; other schedules are then unpublished and drained. Guard reset, task cancellation, graph import and task approval are absent.",
+    "A small synced private receipt in existing settings remembers original active versions and journals API outcomes. A filesystem lock serializes owner maintenance.",
+    "Existing qualification/resume gates precede restoring exact original versions; preexisting inactive workflows remain inactive. Reserve is restored last.",
+    "Unknown POST outcomes require exact readback, not blind retry. Auth refusals can retry explicitly; failed restoration attempts pause admission and clean up scheduling."
+  ],
+  "validation": {
+    "full_regression": {
+      "groups": 16,
+      "failed_groups": 0,
+      "events": {
+        "passed": 484
+      },
+      "environment": "Offline non-root read-only verifier container without credentials or Docker socket.",
+      "image": "software-factory-verifier@sha256:ee82584d79daab532fd24afaa07ac501762e7de464fdd861ff9d03b50efe2be4",
+      "per_group": [
+        {
+          "id": "runner",
+          "passed": true
+        },
+        {
+          "id": "executor",
+          "passed": true
+        },
+        {
+          "id": "gateway",
+          "passed": true
+        },
+        {
+          "id": "product",
+          "passed": true
+        },
+        {
+          "id": "compose.configuration",
+          "passed": true
+        },
+        {
+          "id": "generator.refine",
+          "passed": true
+        },
+        {
+          "id": "generator.reserve",
+          "passed": true
+        },
+        {
+          "id": "generator.collect",
+          "passed": true
+        },
+        {
+          "id": "generator.track",
+          "passed": true
+        },
+        {
+          "id": "factory/tests/check-refinement.cjs",
+          "passed": true
+        },
+        {
+          "id": "factory/tests/check-setup-mapping.cjs",
+          "passed": true
+        },
+        {
+          "id": "factory/tests/integration/check-mapping.cjs",
+          "passed": true
+        },
+        {
+          "id": "factory/tests/integration/check-workflows.cjs",
+          "passed": true
+        },
+        {
+          "id": "factory/tests/integration/check-isolated-boundary.cjs",
+          "passed": true
+        },
+        {
+          "id": "factory/tests/integration/check-publication.cjs",
+          "passed": true
+        },
+        {
+          "id": "factory/tests/integration/check-collector-journey.cjs",
+          "passed": true
+        }
+      ]
+    },
+    "final_focused_checks": {
+      "tests": 16,
+      "passed": 16,
+      "note": "After full regression, bounded API response limit changed from 4 MiB to 16 MiB for actual 6.9 MB operational workflow responses; all 16 maintenance checks reran offline. Wrapper also received a concise subprocess-failure message. The live read-only pause plan passed afterward."
+    },
+    "real_n8n_api_probe": {
+      "passed": true,
+      "container": "factory-maintenance-test",
+      "image": "sha256:e0df076a41076127d5f765e05acb8ba746bddff86442a92269c0f5a7219a7e4b",
+      "workflow_ids": {
+        "refine": "DJvbOmnmHr3sWud4",
+        "reserve": "aa42q0yYRJOGABIx",
+        "collect": "74oOphhzaWyNHLdX",
+        "track": "IdmHcAzluo6gRhIN"
+      },
+      "original": {
+        "refine": {
+          "id": "DJvbOmnmHr3sWud4",
+          "name": "Factory Refine",
+          "versionId": "1c339e53-b76e-4b22-99cc-11be5f95bd7a",
+          "activeVersionId": "2c797cc3-6d75-467a-af77-aa1c17674085",
+          "graph_hash": "5bfa0be1797bd248a7be2f066e44f979da787516060ae057427d45e7a42f68e2"
+        },
+        "reserve": {
+          "id": "aa42q0yYRJOGABIx",
+          "name": "Factory Reserve",
+          "versionId": "39e2278b-ebc5-4706-9819-971a03fe3420",
+          "activeVersionId": "39e2278b-ebc5-4706-9819-971a03fe3420",
+          "graph_hash": "37a1d59c00643f151ff76971004ccd79894212ba9fb7590072d4b7cc1892e816"
+        },
+        "collect": {
+          "id": "74oOphhzaWyNHLdX",
+          "name": "Factory Collect",
+          "versionId": "4488854c-5d59-4264-aabf-2164ad062e27",
+          "activeVersionId": "4488854c-5d59-4264-aabf-2164ad062e27",
+          "graph_hash": "2d046ddbcac3bb9cf68c83976d9635bd908788e537a586457892d35cba5ef9a5"
+        },
+        "track": {
+          "id": "IdmHcAzluo6gRhIN",
+          "name": "Factory Track",
+          "versionId": "9b128133-a569-4456-ba41-2db2fcc29db8",
+          "activeVersionId": null,
+          "graph_hash": "61f2cabc6c2712c1cf8f4e5c64514fb62c7bd7d10ad5e4a4e091310190ca0d26"
+        }
+      },
+      "restored": {
+        "refine": {
+          "id": "DJvbOmnmHr3sWud4",
+          "name": "Factory Refine",
+          "versionId": "1c339e53-b76e-4b22-99cc-11be5f95bd7a",
+          "activeVersionId": "2c797cc3-6d75-467a-af77-aa1c17674085",
+          "graph_hash": "5bfa0be1797bd248a7be2f066e44f979da787516060ae057427d45e7a42f68e2"
+        },
+        "reserve": {
+          "id": "aa42q0yYRJOGABIx",
+          "name": "Factory Reserve",
+          "versionId": "39e2278b-ebc5-4706-9819-971a03fe3420",
+          "activeVersionId": "39e2278b-ebc5-4706-9819-971a03fe3420",
+          "graph_hash": "37a1d59c00643f151ff76971004ccd79894212ba9fb7590072d4b7cc1892e816"
+        },
+        "collect": {
+          "id": "74oOphhzaWyNHLdX",
+          "name": "Factory Collect",
+          "versionId": "4488854c-5d59-4264-aabf-2164ad062e27",
+          "activeVersionId": "4488854c-5d59-4264-aabf-2164ad062e27",
+          "graph_hash": "2d046ddbcac3bb9cf68c83976d9635bd908788e537a586457892d35cba5ef9a5"
+        },
+        "track": {
+          "id": "IdmHcAzluo6gRhIN",
+          "name": "Factory Track",
+          "versionId": "9b128133-a569-4456-ba41-2db2fcc29db8",
+          "activeVersionId": null,
+          "graph_hash": "61f2cabc6c2712c1cf8f4e5c64514fb62c7bd7d10ad5e4a4e091310190ca0d26"
+        }
+      },
+      "receipt": "maintenance-286121f551f54d6da415414f340072c3.json",
+      "deltas": "Real isolated n8n API/version readback over docker-exec loopback HTTP; runner pause/qualification and free guard are synthetic. Inert test webhooks never invoked."
+    },
+    "read_only_operational_plan": {
+      "apply": false,
+      "operation": "pause",
+      "published": [
+        "refine",
+        "reserve",
+        "collect",
+        "track"
+      ]
+    }
+  },
+  "earlier_trials": [
+    {
+      "reason": "Probe local variable shadowed http module; fixed before any fixture API write."
+    },
+    {
+      "reason": "Rootless internal Docker networks did not expose host port; probe now uses docker-exec loopback HTTP while preserving network isolation."
+    },
+    {
+      "reason": "First live read-only plan refused oversized workflow JSON (>4 MiB); limit raised to bounded 16 MiB after measuring response sizes. No publication state changed."
+    },
+    {
+      "reason": "First full regression passed 483 events; final restoration-set race regression raised this to 484."
+    }
+  ],
+  "review": {
+    "blocking_findings": false,
+    "checks": [
+      "Exact bound IDs/names and source versions/graph hashes checked before restoration.",
+      "Newer drafts remain unpublished; proven with installed n8n API in isolated fixture.",
+      "Atomic idle pause tested against actual SQLite transaction rollback.",
+      "Private key is read only on host, excluded from Git/Docker context; fixed loopback origin, no redirects/proxies.",
+      "No operational workflow JSON changes or new service/database.",
+      "Deployment trial authorized explicitly; initial task approval and merge remain owner-only."
+    ]
+  },
+  "limits": [
+    "Real n8n probe uses inert isolated test webhooks. Runner/qualification/free-guard inputs are synthetic there.",
+    "Operational deployment/adoption is separate from these fixtures and will be recorded after trial.",
+    "Unknown API outcomes or a changed graph require inspection; scheduling-off cannot be guaranteed if n8n is unreachable, so admission is paused best-effort and failure is explicit."
+  ]
+}
