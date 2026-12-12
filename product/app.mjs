@@ -1,4 +1,4 @@
-import { SIZE, newGame, placeTile, undoTurn, endTurn } from './game.mjs';
+import { SIZE, newGame, placeTile, undoTurn, endTurn, turnScore } from './game.mjs';
 
 const game = newGame();
 const el = id => document.getElementById(id);
@@ -11,6 +11,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
   game.scores.forEach((score, player) => {
     el(`score-${player}`).textContent = `Player ${player + 1}: ${score} points`;
   });
+  el('turn-score').textContent = `This turn: ${turnScore(game)} points`;
   el('status').textContent = message;
   el('board').replaceChildren();
   game.board.forEach((letter, cell) => {

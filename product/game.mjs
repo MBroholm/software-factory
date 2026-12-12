@@ -46,8 +46,12 @@ export function undoTurn(game) {
   game.pending = [];
 }
 
+export function turnScore(game) {
+  return game.pending.reduce((sum, { letter }) => sum + LETTER_VALUES[letter], 0);
+}
+
 export function endTurn(game) {
-  game.scores[game.player] += game.pending.reduce((sum, { letter }) => sum + LETTER_VALUES[letter], 0);
+  game.scores[game.player] += turnScore(game);
   refill(game, game.player);
   game.pending = [];
   game.player = 1 - game.player;
