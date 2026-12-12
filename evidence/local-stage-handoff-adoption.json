@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-12",
+  "source_commit": "4bdac40",
+  "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+  "installed_source_matches_reviewed_files": true,
+  "source_sha256": {
+    "factory/runner/factory_runner/execution.py": "be7dc8f9ec0d02b76c2ca3d8fdd136303dced744f2838d23a91edb0e5bbc55f3",
+    "factory/executor/task_files.py": "40dc4a42c1894b445c5e6df23a11fd59fbcb91543ec5ad581a9f7c8cfbc46042"
+  },
+  "package_images": {
+    "agent": "software-factory-agent@sha256:2d1d2522c99c3936021483761ac367c58703e16593c96499e618fcf436051170",
+    "gateway": "software-factory-gateway@sha256:cf96fcad1abc00fc79bee77db84100d4d494ebec93f716f630d9482a9c7c011d",
+    "runner": "software-factory-runner@sha256:16f7552ac15f0cc7782da4ad4d2de9811a0955d02938f389b0766e8a7ea1787b",
+    "verifier": "software-factory-verifier@sha256:ee82584d79daab532fd24afaa07ac501762e7de464fdd861ff9d03b50efe2be4"
+  },
+  "qualification": {
+    "private_evidence": "native-bootstrap-5a8b2e34c72b48bb9f049cb983a93fb2/evidence.json",
+    "evidence_sha256": "a4282fa4dc1b6566fd6f53d5fd16d99361667ada4ddeae5a048ddc0a47706164",
+    "passed": true,
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "workspaces_returned": [
+      "bb70fc8b-294a-4d05-bc0d-25ff6e6d8535",
+      "6285323a-28e1-4d36-9cec-1a2c022f0cc3",
+      "2acda3ad-c0f0-4264-be26-f6e865b49a02"
+    ]
+  },
+  "runner": {
+    "health_http": 200,
+    "health": {
+      "alive": true,
+      "healthy": true,
+      "protocol_version": 2,
+      "execution_backend": "docker-v1",
+      "result_versions": [
+        3
+      ],
+      "schema_version": 2
+    },
+    "paused": false,
+    "slot_empty_unheld": true
+  },
+  "n8n": {
+    "workflows": [
+      {
+        "id": "8jcFVWeKV2qoqzCh",
+        "name": "Factory Collect",
+        "active": 1,
+        "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+      },
+      {
+        "id": "5XGHsvt7GPIeMx8S",
+        "name": "Factory Refine",
+        "active": 1,
+        "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+      },
+      {
+        "id": "bedFRxpAiNZpAxcu",
+        "name": "Factory Reserve",
+        "active": 1,
+        "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e"
+      },
+      {
+        "id": "GW6jFFDL9X0gkIlM",
+        "name": "Factory Track",
+        "active": 1,
+        "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+      }
+    ],
+    "guard": [
+      {
+        "key": "global",
+        "busy": 0
+      }
+    ],
+    "active": [],
+    "recent": [
+      {
+        "id": 7418,
+        "workflowId": "bedFRxpAiNZpAxcu",
+        "status": "error",
+        "startedAt": "2026-12-12 16:23:10.595"
+      },
+      {
+        "id": 7417,
+        "workflowId": "8jcFVWeKV2qoqzCh",
+        "status": "error",
+        "startedAt": "2026-12-12 16:23:06.805"
+      },
+      {
+        "id": 7416,
+        "workflowId": "GW6jFFDL9X0gkIlM",
+        "status": "error",
+        "startedAt": "2026-12-12 16:23:03.055"
+      },
+      {
+        "id": 7415,
+        "workflowId": "5XGHsvt7GPIeMx8S",
+        "status": "success",
+        "startedAt": "2026-12-12 16:23:00.649"
+      },
+      {
+        "id": 7414,
+        "workflowId": "bedFRxpAiNZpAxcu",
+        "status": "error",
+        "startedAt": "2026-12-12 16:22:10.633"
+      },
+      {
+        "id": 7413,
+        "workflowId": "8jcFVWeKV2qoqzCh",
+        "status": "error",
+        "startedAt": "2026-12-12 16:22:06.804"
+      },
+      {
+        "id": 7412,
+        "workflowId": "GW6jFFDL9X0gkIlM",
+        "status": "error",
+        "startedAt": "2026-12-12 16:22:03.060"
+      },
+      {
+        "id": 7411,
+        "workflowId": "5XGHsvt7GPIeMx8S",
+        "status": "success",
+        "startedAt": "2026-12-12 16:22:00.653"
+      }
+    ]
+  },
+  "limits": [
+    "Owner performed rebuild, qualification, resume and workflow publication. Verification was read-only.",
+    "No genuine task observation performed as part of this adoption.",
+    "Recorded scheduled polls demonstrate polling paths, not a coding/refinement workload overlap."
+  ],
+  "fresh_scheduled_polls": [
+    {
+      "id": 7419,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-12 16:37:46.228",
+      "lastNode": "Report completion",
+      "nodes": [
+        "Poll inactive",
+        "Read control",
+        "Validate entry",
+        "Already held",
+        "Prepare acquisition",
+        "Acquire control",
+        "Check acquire receipt",
+        "Read acquired control",
+        "Verify acquisition",
+        "Discover issues",
+        "Discover candidates",
+        "Have candidates",
+        "No work",
+        "Require acknowledged completion",
+        "Read before release",
+        "Verify release ownership",
+        "Release control",
+        "Check release receipt",
+        "Read released control",
+        "Confirm idle",
+        "Report completion"
+      ]
+    },
+    {
+      "id": 7420,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-12 16:38:00.250",
+      "lastNode": "Require acknowledged completion",
+      "nodes": [
+        "Poll inactive",
+        "Discover tracked issues",
+        "Select tracked issue",
+        "Have tracked issue",
+        "Read issue",
+        "Read issue gateway failure",
+        "Read issue response",
+        "Read comments",
+        "Read events",
+        "Read pulls",
+        "Read association",
+        "Read runner attempt",
+        "Read attach ledger",
+        "Read ledger snapshot",
+        "Read plan",
+        "Read has result",
+        "Read ready",
+        "Check closure cancellation",
+        "Cancel closed attempt",
+        "Check closed cancellation",
+        "Have tracking work",
+        "No tracked changes",
+        "Require acknowledged completion"
+      ]
+    },
+    {
+      "id": 7421,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-12 16:38:43.543",
+      "lastNode": "Require acknowledged completion",
+      "nodes": [
+        "Poll inactive",
+        "Read runner slot",
+        "Validate slot",
+        "Have reservation",
+        "No work",
+        "Require acknowledged completion"
+      ]
+    },
+    {
+      "id": 7422,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-12 16:38:46.960",
+      "lastNode": "Require acknowledged completion",
+      "nodes": [
+        "Poll inactive",
+        "Read runner slot",
+        "Validate slot",
+        "Slot empty",
+        "Read continuation queue",
+        "Validate continuation queue",
+        "Read retry queue",
+        "Validate retry queue",
+        "Discover all issues",
+        "Check approved queue",
+        "Approved work exists",
+        "No work",
+        "Require acknowledged completion"
+      ]
+    }
+  ],
+  "earlier_observations": {
+    "executions": [
+      7416,
+      7417,
+      7418
+    ],
+    "error": "ENOTFOUND for runner hostname in earlier pre-publication traces. Current DNS resolves runner; HTTP connectivity confirmed; later fresh polls passed.",
+    "refine_7415": "Success ended at Report existing hold; excluded from fresh passing polling evidence."
+  }
+}

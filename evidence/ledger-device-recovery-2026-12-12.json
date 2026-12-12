@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+  "scope": "Repeat inspected device-only ledger recovery before the planned stage-handoff rebuild",
+  "observations": [
+    "Runner and gateway both exited 255 at 2026-12-11T15:23:28Z; workspace mount absent at inspection. Cause of shutdown not established.",
+    "Owner ran recover --apply: original workspace mount and initializer succeeded; runner refused changed ledger device identity.",
+    "Read-only verification: exact full history hash, ledger inode and ownership inode/contents matched; no pending history, live tasks, active executions or held slot.",
+    "Used the existing installed accept_deployment path with private before-state audit under prior owner authorization. No history reset or image rebuild."
+  ],
+  "repair": {
+    "reaccepted": true,
+    "before_identity": {
+      "device": 39,
+      "inode": 5474327
+    },
+    "after_identity": {
+      "device": 56,
+      "inode": 5474327
+    },
+    "history_unchanged": true,
+    "paused": true,
+    "audit": ".device-reaccept-988d17da6e5c418190f1abfd9aa91916.json",
+    "audit_sha256": "f1d99f8791791b8391add7d6d7ccb2d4cef4909628c724138acab630bb69b231"
+  },
+  "final": {
+    "paused": true,
+    "slot_attempt_id": null,
+    "slot_hold_reason": null,
+    "workflows_unpublished": true,
+    "guard_free": true,
+    "no_active_tasks_or_executions": true,
+    "container_healthy": true
+  },
+  "limits": [
+    "Qualification deliberately deferred until after planned image rebuild.",
+    "No admission resume or workflow publication performed.",
+    "Stage-handoff source increment is still not deployed."
+  ]
+}

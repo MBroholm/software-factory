@@ -1,3 +1,38 @@
+# Stage-handoff adoption verified — 2026-12-12
+
+Owner rebuilt commit `4bdac40`, ran native qualification, reviewed/applied resume
+and manually published all four workflows. Installed `execution.py` and
+`task_files.py` hashes match the reviewed local runtime source. All three native
+qualification probes passed and returned their workspaces. Readback verified
+health HTTP 200, admission resumed, empty/unheld slot and all four published.
+
+Fresh scheduled traces passed: Refine `7419`, Track `7420`, Collect `7421` and
+Reserve `7422`. Refine acquired and released its row normally; the other three
+completed runner-based polling without table nodes. Earlier `7416`–`7418` had
+runner DNS errors and Refine `7415` ended at an existing-hold report; those were
+excluded from successful polling evidence. Current DNS/connectivity and the fresh
+traces passed. No issue-driven task or live build/refinement overlap is claimed.
+This adopts the stage-handoff increment; the overall simplification plan and its
+relevant genuine-task observation remain open. See
+[adoption evidence](local-stage-handoff-adoption.json).
+
+# Repeat restart recovery — paused before rebuild, 2026-12-12
+
+The workspace mount was absent again. Owner ran `recover --apply`; mount and
+initializer succeeded, but runner startup refused settings-ledger device change
+39 → 56. Exact full ledger history, inode `5474327`, ownership inode/contents
+and empty/quiescent state matched. Under the earlier owner authorization, the
+existing installed `accept_deployment` path reaccepted only that device identity,
+with private audit `.device-reaccept-988d17da6e5c418190f1abfd9aa91916.json`.
+No history reset, image rebuild, qualification or admission resume occurred.
+
+Runner now starts healthy and is paused with an empty/unheld slot; all workflows
+are unpublished, guard free and no active tasks/executions remain. Owner can
+proceed to the planned `docker --context factory-isolated compose up -d --build`,
+then qualify, review the resume plan, apply resume and manually republish. Stop
+on any failure. The stage-handoff source commit `4bdac40` is not yet adopted.
+See [recovery evidence](ledger-device-recovery-2026-12-12.json).
+
 # Owner resumed and republished — 2026-12-11
 
 Owner ran `manage.py resume --apply` successfully and manually published all four

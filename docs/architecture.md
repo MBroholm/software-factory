@@ -55,7 +55,7 @@ See [the source walkthrough](simplification-plan.md) for workflow entry points.
 
 ## Local stage handoff
 
-**Source increment, 2026-12-11; not yet deployed.** A task reaches the agent as
+**Implemented 2026-12-11; owner rebuilt, qualified and resumed 2026-12-12.** A task reaches the agent as
 follows: the worker exports approved source, `StageExecution` validates those
 entries and wraps them with trusted context in memory, and `LocalExecution`
 passes the bytes to the durable job registry. Storage verifies the job and
@@ -78,7 +78,9 @@ remaining output-side extraction/capture steps and input registration are curren
 implementation, not declared redundant by this change. Existing database formats,
 container mounts and isolation controls are unchanged. All sixteen offline regression
 groups passed (450 events); see [the dated source evidence](../evidence/local-stage-handoff.json).
-This does not establish operational adoption or a genuine task observation.
+Installed source hashes match commit `4bdac40`; all four workflows are owner-published
+and runner health is HTTP 200. See [adoption evidence](../evidence/local-stage-handoff-adoption.json).
+A genuine task observation remains open.
 
 ## Refinement guard versus runner coordination
 

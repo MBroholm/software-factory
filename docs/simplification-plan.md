@@ -69,8 +69,9 @@ Purpose/files/checks/adoption details are in
 ### Current source increment: simplify the local stage handoff — 2026-12-11
 
 **Purpose:** remove the temporary filesystem round trip used only to add trusted
-stage context. Local source is changed; deployment and genuine task observation
-remain pending. The previous workflow increment's genuine-task check remains open.
+stage context. Owner rebuilt, qualified, resumed and republished on 2026-12-12;
+installed source hashes match commit `4bdac40`. Genuine task observation remains
+open, including the previous workflow increment's genuine-task check.
 
 - [x] Trace `StageExecution._stage`, `LocalExecution`, `Registry`, and
   `Storage.prepare`/`snapshot`. See the responsibility table in
@@ -91,19 +92,21 @@ remain pending. The previous workflow increment's genuine-task check remains ope
   exact bytes with the old path and cover implicit parents, empty tasks and
   envelope limits. Retain dependency/sandbox failures and interrupted attempts in
   [the evidence](../evidence/local-stage-handoff.json).
-- [ ] Owner adoption: review the changed runner package, then follow the existing
-  [paused rebuild procedure](operations.md#rebuild-or-update): unpublish all four
-  workflows, drain executions, confirm a free refinement row and empty/unheld slot,
-  inspect, pause, rebuild, qualify, run the resume plan and apply, then manually
-  republish.
-  Confirm old work stopped before admission. Workflow JSON is unchanged and needs
-  no reimport. No operational action was performed in this increment.
+- [x] Owner reviewed and saved commit `4bdac40`, rebuilt, qualified, reviewed the
+  resume plan, applied resume and manually republished all four workflows.
+  Installed runtime source hashes match; health HTTP 200, admission resumed and
+  empty/unheld slot verified. All three native qualification probes passed and
+  returned their workspaces. Fresh scheduled polls `7419`–`7422` passed on normal
+  paths. No workflow reimport was needed. See
+  [adoption evidence](../evidence/local-stage-handoff-adoption.json).
+- [ ] Observe one relevant genuine issue-driven task on the updated package.
 
 Changed files: `factory/executor/task_files.py`,
 `factory/runner/factory_runner/execution.py`, snapshot regressions and current docs.
 This removes a host extraction/reinventory step, not the snapshot format or job
 registry. Container launch, mounts, capture and isolation are unchanged; this
-increment uses offline checks and does not claim a new native isolation run.
+source validation used offline checks. The later owner rebuild passed the
+existing native qualification probes; it is not a genuine issue-driven task.
 
 ### Then: choose the next demonstrated source of complexity
 
