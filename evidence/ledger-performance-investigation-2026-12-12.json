@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "method": "Read-only operational metrics; consistent SQLite backup benchmarked locally. No operational workflow, admission, guard or ledger writes.",
+  "snapshot": {
+    "bytes": 253231104,
+    "advanced_events": 20585
+  },
+  "measurements": {
+    "full_history_hash_seconds": [
+      1.172,
+      1.154
+    ],
+    "unresolved_broker_current_seconds": 1.041,
+    "unresolved_broker_targeted_sql_seconds": 0.0151,
+    "write_requests": 86,
+    "all_request_identities": 6741,
+    "unresolved_writes_both_queries": 0,
+    "operational_runner_cpu_percent": 101.27
+  },
+  "source_findings": [
+    "Ledger.tx hashes all retained history before and after each transaction, even routine broker polls and no-op transactions.",
+    "preflight calls accepted_deployment directly and again through accepted_executor, causing repeated history validation.",
+    "unresolved_broker parses all broker_request bodies although only requests registered as write effects need reconciliation.",
+    "The async health endpoint executes synchronous full preflight on the HTTP event loop."
+  ],
+  "proposed_solution": {
+    "status": "Design identified; not implemented or deployed.",
+    "history": "Preserve current digest and fence format. Explore bounded in-process reuse of SHA state for the append-only event prefix while the mutable-table prefix remains identical. Publish cache only for committed trusted writes; invalidate on external writes, file identity changes, rollback/uncertain completion and restart. Full scan remains the fallback and startup validation.",
+    "write_reconciliation": "Select write-effect request IDs and only their latest receipts; preserve missing/intent/unknown and excluding-current-request semantics. Targeted query prototype measured on copy; no production implementation yet.",
+    "health": "Remove duplicate acceptance verification within a single preflight and move blocking validation out of async event-loop execution. Keep readiness fail-closed and distinguish any new liveness check from admission readiness.",
+    "checks": [
+      "Exact digest equivalence against full history_hash after trusted appends and mutable task changes.",
+      "Restart, replacement/rewind, external SQL append, rollback, lost commit confirmation and concurrent writers invalidate or block correctly.",
+      "Missing/unknown write receipts still block; read failures do not become write effects.",
+      "Exercise realistic retained-history size and concurrent polling/health on isolated runtime before adoption."
+    ]
+  },
+  "limits": [
+    "Host-copy timings are diagnostic, not operational-container latency guarantees.",
+    "Targeted query result equivalence was checked for this all-confirmed snapshot; failure cases require regression tests.",
+    "No automatic queue cancellation or guard reset; no history removed."
+  ]
+}

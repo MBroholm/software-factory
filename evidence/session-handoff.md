@@ -1,3 +1,127 @@
+# Poll-retention transition — deployed, historical Track cleanup pending, 2026-12-12
+
+Owner explicitly authorized clearing runtime history and old n8n executions after
+private archive. Full 16-group offline regression passed as non-root. A 10,000-GET
+synthetic probe took 3.848 seconds, added zero durable events, retained the same
+history digest and left a 98,304-byte ledger; cache was bounded to 256 entries /
+5.25 MB encoded data. Reads now use a five-minute / 8 MiB / 256-entry in-process
+cache; write/task evidence and the full history fence remain unchanged. Write
+reconciliation selects only registered write receipts; health and broker admission
+checks run outside the HTTP event loop. Compose execution pruning is 72 hours /
+500 finished records, asynchronous; imported workflows still save successes.
+
+Private archive: `factory/local/operational/archives/history-reset-20261212T211856Z`.
+Settings and full stopped n8n storage were archived and checksummed. An offline
+clone rehearsal verified all non-history tables unchanged and database integrity.
+The same offline purge removed 4,755 old execution records (including 171 never
+started), related execution data/ledger/statistics, and vacuumed SQLite, preserving
+ID sequences and every non-history table. Old runner/job/ownership/capability/audit
+stores were moved into the archive, not overwritten. Original owner identity,
+credentials, workflow definitions, quota mount/slots and GitHub/Git history remain.
+
+Initial qualification correctly refused 45 old exited containers as orphans of
+the fresh registry. Exact archived registration/container/stopped-descendant proofs
+were verified, inspections/logs archived, and only those stopped containers removed.
+The unused failed registry is archived. An operator-created directory permission
+was corrected to 0700 after startup refusal; no ownership check was bypassed.
+Subsequent native boundary/agent/agent-boundary qualification passed and returned
+workspaces `9fa14b4a-33be-40cf-b2dd-4dd90e40097a`,
+`f1c7a7ca-ae3e-475d-99ef-bce3d0a7e418`,
+`d86a7d6c-cdfb-4b3d-95a9-833c2ac53802`. Installed runtime source hashes match.
+A distinct new history lineage was verified. Resume passed and all four exact
+original workflow versions were restored; no import or task approval occurred.
+
+Four readback samples over approximately 135 seconds kept HTTP health at 200,
+roughly 25–32 ms, an empty/unheld task slot, zero durable broker requests and a
+98,304-byte ledger. A CPU snapshot was 1.48%, versus about 101% before. Refine,
+Collect and Reserve scheduled polls succeeded. Track selected historical closed
+issue #26 (closed 2026-12-07, still Stuck) and correctly refused its missing retired
+attempt. Track was unpublished again; the other three remain published. Owner was
+asked whether to change only that closed issue's Stuck label to Done, which is
+outside the runtime-history reset. No issue label change has yet been performed.
+Restore the exact saved Track version after owner reconciliation, then observe
+fresh successful polls. Initial observation is not long-term reliability proof.
+
+See [transition evidence](poll-retention-transition.json) and
+[the simplification plan](../docs/simplification-plan.md).
+
+# Maintenance deployment completed; later health degradation observed — 2026-12-12
+
+Maintenance resumed successfully during the usage-limit interruption: original
+versions of all four workflows were restored, with no task approval. Before that,
+the separate owner-authorized queue recovery left all 422 inventoried rows
+terminal and retained (82 canceled, 104 success, 236 error). The admitted-race poll
+`9302` had no executed nodes. Guard owner `7805` lacked a retained execution
+record; owner separately approved restarting unpublished n8n and releasing only
+its busy flag. Changed process identity was verified, an API dry-run preceded
+conditional update, and other row fields were retained. No automatic guard reset
+was added to maintenance. Private audit
+`.guard-recovery-0756d3e7a5c742db939d8f169a1ea13e.json` is retained.
+
+The standard maintenance pause then passed. Package `bf29c73` (including ledger
+recovery `4573055`) was rebuilt; all three native qualification probes passed and
+returned workspaces. Maintenance resume plan/apply succeeded, receipt
+`a1b2295bb48b4526b7e3936a8c2bd5d6` reached complete, and installed runtime hashes
+match source. No workflow reimport occurred. Latest successful post-deployment
+polls include Refine `9471`, Collect `9453`, Reserve `9454` and Track `9468`.
+
+After an approximately two-hour usage-limit interruption, readback found the
+runner unhealthy from repeated 2-second CLI/3-second Docker health timeouts,
+103 new/unstarted polls, all four original versions published, a free refinement
+guard and empty/unheld runner slot. No new cleanup/reset was performed. Read-only
+inspection found a 251 MB ledger, about 240 MB in 13,393 broker-request bodies and
+a CPU-saturated runner. Health invokes full preflight, which repeatedly hashes
+retained history. This is a concrete next performance investigation; stable
+operation is not established by the successful maintenance receipt.
+
+See [adoption evidence](scheduling-maintenance-adoption.json),
+[queue recovery](queued-poll-recovery-2026-12-12.json) and the open
+[simplification plan](../docs/simplification-plan.md).
+
+# Queued-poll recovery — guard recovery approval pending, 2026-12-12
+
+Owner approved stopping confirmed queued polls separately from the maintenance
+helper's wait-only behavior. Remaining workflows were unpublished through the
+journaled API path and the empty runner was atomically paused. API cancellation
+and natural/native queue draining left all 422 inventoried execution rows terminal
+and retained. One API target (`9302`) crossed into admission between precheck and
+stop; the saved node trace is empty, and recovery stopped on the changed readback.
+No runner task was cancelled, no SQL execution-state edits or history deletion
+were performed. Private before/action audits are retained. Current legacy active
+execution count is zero; retained runner state is paused/empty with no uncertain
+external effects or jobs.
+
+The refinement row is busy under execution `7805`, issue_number=null, acquired at
+18:39:06 UTC. No corresponding retained execution/data record or API result exists,
+so stopped ownership cannot be inferred merely from the empty queue. Maintenance
+correctly refused it; no guard field was reset. A separate owner authorization was
+requested to restart unpublished n8n (definitively stopping old process work), then
+clear only that row's busy flag with all context retained. Deployment has not run.
+See [queue recovery evidence](queued-poll-recovery-2026-12-12.json).
+
+# Scheduling maintenance trial — queue drain blocked, 2026-12-12
+
+Owner requested the API-driven maintenance helper and a trial during deployment
+of ledger recovery commit `4573055`. Reviewed helper commit `bf29c73` is saved
+locally. Sixteen regression groups passed (484 events), final 16 maintenance
+checks passed, and the isolated real-n8n probe restored exact versions while
+preserving a newer draft and an originally inactive workflow. Owner created its
+API key privately; it is not in Git or the Docker context.
+
+The operational read-only plan passed after increasing the bounded API response
+limit from 4 to 16 MiB for generated graph responses up to 6.9 MB. Apply confirmed
+Refine unpublished, then refused to continue when existing n8n `new` executions
+did not drain. Inspection found hundreds of never-started trigger/poll rows dating
+back to 17:11, with scheduler timeout/lost-lease logs. No running/waiting execution
+or owned runner task was observed. No queue cancellation, guard reset, rebuild,
+qualification or runner resume occurred. Runner state is idle/unpaused; a follow-up health request timed out, so current
+HTTP health is not claimed. Refine is unpublished and the other three schedules
+remain published.
+Do not rebuild from this incomplete state. The private maintenance receipt is
+`a1b2295bb48b4526b7e3936a8c2bd5d6` in entering phase. A separate supported-API
+recovery of confirmed queued polls was proposed to the owner; authorization is
+pending. See [the failed trial evidence](scheduling-maintenance-trial.json).
+
 # Ledger-device recovery command — tested source, adoption pending, 2026-12-12
 
 The existing `manage.py recover` plan/apply flow now includes a ledger-device

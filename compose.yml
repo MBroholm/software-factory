@@ -115,8 +115,8 @@ services:
       EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
       EXECUTIONS_DATA_SAVE_ON_PROGRESS: 'false'
       EXECUTIONS_DATA_PRUNE: 'true'
-      EXECUTIONS_DATA_MAX_AGE: '336'
-      EXECUTIONS_DATA_PRUNE_MAX_COUNT: '10000'
+      EXECUTIONS_DATA_MAX_AGE: '72'
+      EXECUTIONS_DATA_PRUNE_MAX_COUNT: '500'
       GENERIC_TIMEZONE: Europe/Copenhagen
       TZ: Europe/Copenhagen
     volumes: [n8n_data:/home/node/.n8n]

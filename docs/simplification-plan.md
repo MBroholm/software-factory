@@ -130,10 +130,11 @@ path; no database format, workflow, service or startup-admission change.
   simulated in fixture receipts. See [the source validation](../evidence/ledger-device-recovery-command.json).
 - [x] Review the tested source and evidence at owner request; no blocking findings.
   Runtime/test hashes match the final 468-event regression run.
-- [ ] Owner adopts the saved package through the ordinary paused rebuild,
-  qualification, resume and manual publishing procedure. No workflow reimport
-  is needed. No remount, live repair, qualification or resume was performed
-  as part of source implementation/review.
+- [x] Package `4573055` adopted with maintenance commit `bf29c73`: rebuilt,
+  native-qualified, resumed and original workflow versions restored. Installed
+  source hashes match. No actual reboot/remount was manufactured after adoption.
+  The assisted maintenance trial and later health degradation are recorded in
+  [adoption evidence](../evidence/scheduling-maintenance-adoption.json).
 
 Affected files: `factory/setup/recovery.py`, `factory/setup/ledger_recovery.py`,
 `factory/runner/factory_runner/ownership.py`, affected tests and current docs.
@@ -163,18 +164,76 @@ initial task approval and owner merge remain unchanged.
 - [x] Complete regression and review: sixteen groups / 484 passing events,
   final 16 maintenance checks and real isolated n8n API probe passed. See
   [source validation](../evidence/scheduling-maintenance-command.json).
-- [ ] Trial this maintenance command during the owner-authorized recovery-package
-  deployment. Record operational adoption separately from fixtures and real tasks.
+- [x] Complete the owner-authorized operational trial: API pause, rebuild,
+  qualification, resume and exact-version restore succeeded. The trial required
+  separately approved queued-poll recovery and n8n restart/one-field guard release;
+  it is not unattended reliability evidence. See [adoption](../evidence/scheduling-maintenance-adoption.json).
+- [ ] Stabilize subsequent polling. After a two-hour usage-limit interruption,
+  the runner was unhealthy on timed-out health checks and 103 unstarted polls
+  had accumulated again. No second cleanup/reset was performed.
+
 
 Affected files: `factory/setup/maintenance.py`, the host CLI wrapper/dispatcher,
 maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
+### Poll retention and fresh-history transition — owner authorized 2026-12-12
+
+Purpose: routine reads account for roughly 240 MB of ledger history and repeated
+full-history scans delay health/polling. Owner explicitly permits clearing runtime
+and old n8n execution history after private archive.
+
+- [x] Keep fresh GET observations only in a process-local cache: 5 minutes,
+  256 entries and 8 MiB encoded data. Expiry/eviction/restart permits a fresh GET;
+  its old receipt becomes unavailable. No read intent or result is appended.
+- [x] Retain durable write intents, authorization, exact outcomes, task evidence,
+  and existing history-fence digest/format. Read receipts never authorize writes.
+- [x] Reconcile only registered write-request receipts, preserving missing and
+  unknown outcome blocking and the current-request exclusion.
+- [x] Move blocking health and broker admission checks off the HTTP event loop.
+- [x] Bound n8n automatic execution pruning to 500 records / 72 hours (pruning
+  is asynchronous and active executions are excluded). Saved workflow settings
+  retain successful data, overriding the global default; definitions stay intact.
+- [x] Complete full offline regression and retained-history/reset probes.
+- [x] Stop old work, archive, reset runtime state and old n8n executions; verify
+  workflow/credential preservation and database integrity.
+- [ ] Rebuild, qualify, resume and observe fresh scheduled polls with ledger size
+  and health latency measured. Record actual deployment separately from source.
+
+Affected source: `github_broker.py`, `ownership.py`, `api.py`, broker/lifecycle
+regressions and Compose retention settings. One-time reset is an owner-supervised
+operation, not a new maintained reset service/command. The reset preserves the
+workspace quota mount/slots and private owner inputs. A new history lineage is
+created only after old writers are stopped; the old lineage remains archived.
+
+The simpler option now selected is to stop durably recording routine reads, then
+use the owner-authorized fresh history. An incremental hash cache would introduce
+cross-connection invalidation and commit-recovery complexity. It is deferred unless
+retained task/write history demonstrates another performance problem. Full fence
+checks remain in place; no database schema or digest migration is introduced.
+
 ### Then: choose the next demonstrated source of complexity
 
-The repeated settings-ledger device change is implemented in the source increment
-above, but not deployed. Further recovery/inspection review remains open.
+The ledger-device recovery and scheduling-maintenance packages are deployed.
+The next observed bottleneck is repeated full-history hashing during readiness
+and broker polling. Read-only inspection found a 251 MB ledger, with about
+240 MB of broker-request bodies, a CPU-saturated runner and repeated health
+check timeouts. Health invokes full preflight, which checks the history fence
+more than once. Compare a cheaper liveness/readiness path and reduced repeated
+scans while preserving unknown-write blocking and anti-rewind checks. Do not
+claim operational stability from the successful maintenance receipt alone.
+
+Read-only follow-up on 2026-12-12 measured full-history hashes at 1.15–1.17
+seconds on a consistent copy. Every transaction does two hashes. Write-effect
+reconciliation parsed all polling bodies in 1.04 seconds; a targeted SQL prototype
+read only the 86 write-request receipts in 0.015 seconds with the same result.
+The initial candidate was verified append-only hash reuse with strict
+invalidation and full-scan fallback. After the owner authorized fresh history,
+the smaller change above was selected: stop persisting read observations, target
+write receipts and move health checks off the event loop. Hash caching and
+duplicate-preflight consolidation remain unimplemented; existing digest/fence
+formats and full validation remain. See [investigation evidence](../evidence/ledger-performance-investigation-2026-12-12.json).
 
 Review recovery/inspection first: operators currently need to connect an n8n
 execution/guard, runner attempt, broker receipt and container job. Compare a

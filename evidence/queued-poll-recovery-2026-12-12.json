@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-12",
+  "owner_authorized_queue_recovery": true,
+  "inventoried_polls": 422,
+  "terminal_status_counts": {
+    "canceled": 82,
+    "success": 104,
+    "error": 236
+  },
+  "all_inventory_history_retained": true,
+  "legacy_active_executions": 0,
+  "runner_paused": true,
+  "slot_empty_unheld": true,
+  "no_uncertain_task_effects_or_jobs": true,
+  "guard": [
+    {
+      "key": "global",
+      "busy": 1,
+      "execution_id": "7805",
+      "issue_number": null,
+      "started_at": "2026-12-12T18:39:06.782Z"
+    }
+  ],
+  "private_audits": [
+    {
+      "path": "factory/local/operational/queued-poll-recovery-7bdaee763d9e4abe85c5728bb0a354bd.json",
+      "sha256": "675f7de9078ea59540d13ae04851d7cc2de5578374bd0140f06d6857270efc6c"
+    },
+    {
+      "path": "factory/local/operational/queued-poll-recovery-3b3f7f8c69d749bb8769d12a66bd9713.json",
+      "sha256": "4a3dcb05fa22848b0ef72cb21666729591d0e52bada8e5e3b4e00151460d8cbc"
+    }
+  ],
+  "cancellation_race": {
+    "execution": 9302,
+    "status": "canceled",
+    "started_at_recorded": true,
+    "executed_nodes": [],
+    "note": "Admitted after precheck, before API stop; script halted on mismatch rather than replaying."
+  },
+  "limits": [
+    "Some queued polls started/drained during API cancellation and n8n cancelled additional pending rows. Aggregate terminal states are verified; individual script stop counts are not claimed for all rows.",
+    "Refinement guard owner 7805 has no retained execution/data record; no guard reset performed.",
+    "Separate explicit n8n restart and one-field guard recovery approval requested.",
+    "No rebuild or qualification performed; maintenance remains entering."
+  ],
+  "guard_followup": {
+    "n8n_restarted": true,
+    "old_process_stopped": true,
+    "guard_busy": false,
+    "guard_context_preserved": true,
+    "guard_owner_retained": "7805",
+    "workflows_unpublished": true,
+    "audit_name": ".guard-recovery-0756d3e7a5c742db939d8f169a1ea13e.json",
+    "owner_authorized": true,
+    "mechanism": "Restart unpublished n8n and verify changed process identity, then conditionally PATCH only busy=false for global/id=1/execution_id=7805 with dry-run and exact before/after context readback.",
+    "audit_preserved": true
+  }
+}

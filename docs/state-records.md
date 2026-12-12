@@ -33,7 +33,7 @@ the runner, not another running service.
 | `runner-state/ledger.sqlite3`: `control`, `reservation` | Admission pause and one durable task slot, generation, hold and release evidence. | Release requires the original terminal result and stopped/effect evidence. |
 | Ledger `tasks`, `authorizations`, `attempts`, `questions` | Issue/branch association, frozen approved input, attempts, stage references, result and owner questions. | Retry is a new attempt retaining the original baseline and partial-work provenance. |
 | Ledger `effects`, `push_recovery`, `rejected_pr_recovery` | Task publication intents/receipts and narrowly scoped recovery evidence. | Unknown writes block progress until exact readback. A timeout does not authorize another write. |
-| Ledger `advanced_events` | Candidate, verification, baseline, stage references, broker intents/receipts/effect identities, ownership lifecycle and retention acknowledgements. | Append-only evidence. Some task summaries refer to these records rather than carrying their full bodies. |
+| Ledger `advanced_events` | Candidate, verification, baseline, stage references, broker write intents/receipts/effect identities, ownership lifecycle and retention acknowledgements. | Append-only evidence. Some task summaries refer to these records rather than carrying their full bodies. |
 | Ledger `schema_migrations` | Accepted schema version history. | Existing history is preserved; no automatic migration from retired installations is provided. |
 | Private Git candidates/checkout configured in `paths` | Original bases and candidate commits, including partial work associated with questions/failures. | Exact verified candidate is pushed. This is outside the untrusted task workspace. |
 | `executor-state/registry.sqlite3`: `identity`, `jobs`, `events` | Deployment identity, immutable job registration, container/deadline state, launch/stop evidence, quota leases and cleanup events. | Reconcile against Docker. A worker claim and a container launch are different events. |
@@ -87,3 +87,13 @@ A future record consolidation must specify how old completed attempts, unknown
 writes, stopped proofs and the history fence survive, and show what code or
 operator decisions it actually removes. This inventory is not permission to
 rewrite databases or delete records.
+
+
+Routine GitHub read observations are retained only in the broker's bounded
+process-local cache (five minutes / 256 entries / 8 MiB encoded data). They are
+not appended to `advanced_events`. Expired or evicted read receipts can return
+404, and a repeated GET safely refreshes the observation. External writes and
+task evidence retain their durable reconciliation/anti-rewind behavior. The
+owner-authorized 2026-12-12 fresh-history transition keeps the previous live
+stores and n8n executions in a private archive; dated genuine-run evidence and
+GitHub issue/PR links remain historical evidence, not entries in the fresh store.

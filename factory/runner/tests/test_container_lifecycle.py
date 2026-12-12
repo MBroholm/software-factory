@@ -66,6 +66,19 @@ class ContainerLifecycle(unittest.TestCase):
         self.assertEqual(submitted,[])
         self.assertEqual(self.ledger.slot()['attempt_id'],id)
 
+    def test_health_validation_runs_off_the_http_event_loop(self):
+        from support import ASGIClient
+        from factory_runner.api import create_app
+        event_thread = threading.get_ident(); checked = []
+        def ready():
+            checked.append(threading.get_ident())
+            return True
+        app = create_app(self.ledger, 'x'*32, 'test/fixture', 7, {'test'}, ready=ready)
+        result = ASGIClient(app).request('GET', '/v2/health', headers={'Authorization': 'Bearer '+'x'*32})
+        self.assertEqual(result.status_code, 200)
+        self.assertTrue(checked)
+        self.assertTrue(all(id != event_thread for id in checked))
+
     def test_clean_shutdown_order_is_pause_cancel_stop_reconcile_then_dispatch_drain(self):
         from factory_runner.contracts import attempt_uuid
         p=payload();p['contract_version']=2;id=attempt_uuid(p);self.ledger.reserve(id,p)

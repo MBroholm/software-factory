@@ -172,7 +172,8 @@ A future remount may need the same inspected ledger reacceptance. The guarded
 `manage.py recover` command handles workspace quota device receipts, but the
 settings-ledger identity needed a separate inspected repair again on
 2026-12-11 and 2026-12-12. A source update now integrates that repair into the
-existing recovery command; its operational adoption remains pending. See [the current reboot procedure](operations.md#workspace-storage-after-a-reboot).
+existing recovery command; it was rebuilt, qualified and resumed on 2026-12-12.
+No post-adoption remount was manufactured. See [the current reboot procedure](operations.md#workspace-storage-after-a-reboot).
 
 Installed-package native qualification passed verifier boundaries, a real model
 edit and agent network denial. All three qualification workspaces were returned.

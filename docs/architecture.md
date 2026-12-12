@@ -157,3 +157,21 @@ The [standalone SVG](architecture.svg) shows the same service boundaries. The
 remaining design questions concern the local stage handoff, recovery/inspection,
 record responsibilities and startup procedure. Their current implementations are
 not permanent requirements; see [the next increments](simplification-plan.md#next-simplification-increments).
+
+
+Routine GitHub polling responses are observations, not permanent factory history.
+The broker keeps them in an in-process cache for at most five minutes, 256 entries
+and 8 MiB encoded data. An exact retry can read that observation while retained;
+after eviction or restart it can safely perform a fresh GET. Permanent ledger
+records cover write intents/outcomes and task decisions/evidence. This prevents
+idle polls from growing the history fence's input without adding a persistent
+cache store. Write reconciliation reads only registered write-request receipts;
+missing/unknown results still block admission. Full history-fence validation is
+retained, and blocking health validation runs in the HTTP worker pool.
+
+For example, an idle Refine poll asks the broker for issue lists. The broker
+validates the typed repository/read request, fetches and sanitizes GitHub data,
+and caches the observation without a ledger transaction. If an issue needs a
+label or comment, that separate write still records its intent before dispatch,
+checks owner/source/effect authorization, and retains the exact outcome. A lost
+write acknowledgement remains unknown and cannot be replayed as a fresh read.

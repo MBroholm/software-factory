@@ -49,12 +49,25 @@ def ledger_identity(ledger):
 
 def unresolved_broker(connection,*,excluding=None):
     """Unknown write effects fence admission; failed reads are not write effects."""
-    effects=set();latest={}
-    for row in connection.execute("SELECT kind,identity,body FROM advanced_events WHERE kind IN ('broker_effect','broker_request') ORDER BY sequence"):
-        value=json.loads(row[2])
-        if row[0]=='broker_effect':effects.add(value['request_id'])
-        else:latest[row[1]]=value.get('state')
-    return any(latest.get(id) not in ('confirmed','definitive_failure') and not (id==excluding and latest.get(id)=='intent') for id in effects)
+    # Do not parse every historical polling response to reconcile a few writes.
+    rows = connection.execute("""
+        WITH effects AS (
+            SELECT DISTINCT json_extract(body, '$.request_id') AS request_id
+            FROM advanced_events WHERE kind='broker_effect'
+        ), latest AS (
+            SELECT identity, max(sequence) AS seq FROM advanced_events
+            WHERE kind='broker_request' AND identity IN (SELECT request_id FROM effects)
+            GROUP BY identity
+        )
+        SELECT e.request_id, r.body FROM effects e
+        LEFT JOIN latest l ON l.identity=e.request_id
+        LEFT JOIN advanced_events r ON r.sequence=l.seq
+    """)
+    for id, body in rows:
+        state = json.loads(body).get('state') if body is not None else None
+        if state not in ('confirmed', 'definitive_failure') and not (id == excluding and state == 'intent'):
+            return True
+    return False
 
 
 

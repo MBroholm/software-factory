@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-12",
+  "status": "deployed-healthy-track-paused-for-historical-issue",
+  "source_sha256": {
+    "factory/runner/factory_runner/github_broker.py": "7c02e4c71d58b1562d1362b05933abefc60ca163546fa58d095e5c4d65da2ae6",
+    "factory/runner/factory_runner/ownership.py": "4637dc2b7e451c8ff35d477b61d1959919c798e0a2f21b366ebee623bd749c88",
+    "factory/runner/factory_runner/api.py": "90c67784814a35b45eed1d056fbc4b6f832a21b36cedddfc6de42ca3db77a00a"
+  },
+  "design": "Temporary bounded GET observations; durable write/task evidence and unchanged full history fence. No persistent hash cache or schema migration.",
+  "read_cache": {
+    "ttl_seconds": 300,
+    "entries": 256,
+    "encoded_bytes": 8388608,
+    "expiry_eviction_restart": "Receipt can return 404; repeated GET observes fresh data. Durable write receipts never expire through this mechanism."
+  },
+  "offline_regression": {
+    "groups": 16,
+    "failed": 0,
+    "network": "none",
+    "credentials": "none",
+    "container_user": "1000:1000",
+    "image": "pre-transition software-factory-verifier:local with reviewed source mounted read-only",
+    "initial_failures": "Initial root-user full run failed owner-only recovery fixtures and the prior durable-read restart expectation. Reran complete suite as non-root after updating that intentionally changed read contract; all groups passed."
+  },
+  "poll_probe": {
+    "polls": 10000,
+    "response_body_bytes": 20000,
+    "elapsed_seconds": 3.848,
+    "ledger_bytes": 98304,
+    "durable_events": 0,
+    "history_digest_unchanged": true,
+    "cached_entries": 256,
+    "cached_encoded_bytes": 5251584,
+    "environment": "Offline non-root verifier, synthetic GitHub transport, real SQLite, source mount read-only; not actual GitHub or production latency."
+  },
+  "n8n_reset_rehearsal": {
+    "old_execution_counts": [
+      {
+        "status": "canceled",
+        "count": 417
+      },
+      {
+        "status": "crashed",
+        "count": 10
+      },
+      {
+        "status": "error",
+        "count": 697
+      },
+      {
+        "status": "new",
+        "count": 171
+      },
+      {
+        "status": "success",
+        "count": 3460
+      }
+    ],
+    "executions_after": 0,
+    "non_history_digest": "d07a3606ef02a72f87fb88ef9217d3f427b99a4cfb14f2e92bbd493b1797c514",
+    "non_history_unchanged": true,
+    "integrity": "ok",
+    "retained_execution_id_sequence": true
+  },
+  "rehearsal_limit": "Offline clone only. First attempt failed and a rollback error obscured the original SQLite error; guarded rollback and writable private SQLite temp storage were added before the successful clone rerun. Operational reset used the same verified script with old services stopped.",
+  "n8n_retention": {
+    "max_age_hours": 72,
+    "max_count": 500,
+    "automatic_pruning": "Asynchronous, finished records only; imported workflow save-success setting still all."
+  },
+  "deployment": "Source installed and qualified; runner resumed. Refine/Collect/Reserve polls pass, Track temporarily unpublished after missing historical attempt for closed Stuck issue #26. Owner asked about GitHub label cleanup; no issue state changed yet.",
+  "private_archive": {
+    "path": "/home/broholm/EK-projects/AI-agents/software-factory/factory/local/operational/archives/history-reset-20261212T211856Z",
+    "artifacts": {
+      "settings.tar.gz": {
+        "bytes": 127342905,
+        "sha256": "c9b89046f2daec43cb3b525b7b91d42025922bfac580f3a4d3aedf4270580e20"
+      },
+      "n8n.tar": {
+        "bytes": 10883189248,
+        "sha256": "5198c76fb05b453a6c77ca934dedb754dc1cb8e4f589fe8ff8b62714d9c0541a"
+      }
+    },
+    "old_runtime_directories": [
+      "runner-state",
+      "executor-state",
+      "ownership",
+      "capabilities",
+      "gateway-audit"
+    ],
+    "stop_proof_verified_containers_removed": 45
+  },
+  "n8n_reset": {
+    "executions_after": 0,
+    "integrity": "ok",
+    "non_history_digest": "d07a3606ef02a72f87fb88ef9217d3f427b99a4cfb14f2e92bbd493b1797c514",
+    "non_history_unchanged": true,
+    "old_execution_counts": [
+      {
+        "count": 417,
+        "status": "canceled"
+      },
+      {
+        "count": 10,
+        "status": "crashed"
+      },
+      {
+        "count": 697,
+        "status": "error"
+      },
+      {
+        "count": 171,
+        "status": "new"
+      },
+      {
+        "count": 3460,
+        "status": "success"
+      }
+    ],
+    "retained_execution_id_sequence": true
+  },
+  "qualification_initial_observations": [
+    "Fresh registry correctly refused 45 archived-history stopped task containers as orphans. Exact archived job/container/stop proofs were verified and inspections/logs archived before non-forced removal. The unused failed registry is archived.",
+    "The first retry was invoked while runner remained stopped and failed its inspect prerequisite without launching probes; runner restarted paused before subsequent retry.",
+    "An operator-created executor-state directory had mode 0755 and startup correctly refused it. Corrected to owner-only 0700 before continuing; no ownership check bypassed."
+  ],
+  "installed_source_sha256": {
+    "github_broker.py": "7c02e4c71d58b1562d1362b05933abefc60ca163546fa58d095e5c4d65da2ae6",
+    "ownership.py": "4637dc2b7e451c8ff35d477b61d1959919c798e0a2f21b366ebee623bd749c88",
+    "api.py": "90c67784814a35b45eed1d056fbc4b6f832a21b36cedddfc6de42ca3db77a00a"
+  },
+  "installed_source_matches": true,
+  "package_images": {
+    "agent": "software-factory-agent@sha256:b31f5e7f4be867786f27074ff41e6ec8ab3eb1e30725ce642966e2a918040ea6",
+    "gateway": "software-factory-gateway@sha256:0ec804ce03fa42f80c7ee47a18166f9b751aaa7e1384e33df2d3eb6a9f009419",
+    "runner": "software-factory-runner@sha256:ff88b62c309d09a7346f4b3a94f78a1425c030627742a3ea74d7c4797186757b",
+    "verifier": "software-factory-verifier@sha256:2a9d001e00147b144059912f0229c253d414770c959f324750c3d77b238f023e"
+  },
+  "native_qualification": {
+    "passed": true,
+    "private_evidence": "native-bootstrap-d8e08317a6dd404ba46c6457a3f6f9c4/evidence.json",
+    "evidence_sha256": "4e90b20d7d031024954646b3324e65328511d15e9aa56292cf0b19751031a048",
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "workspaces_returned": [
+      "9fa14b4a-33be-40cf-b2dd-4dd90e40097a",
+      "f1c7a7ca-ae3e-475d-99ef-bce3d0a7e418",
+      "d86a7d6c-cdfb-4b3d-95a9-833c2ac53802"
+    ]
+  },
+  "n8n_deployment": {
+    "database_bytes": 32473088,
+    "max_age": "72",
+    "max_count": "500"
+  },
+  "new_history_lineage_distinct_from_archive": true,
+  "workflow_restore": {
+    "exact_original_versions": {
+      "collect": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+      "refine": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+      "reserve": "96e1c68d-960f-402d-be61-d5777e252f9e",
+      "track": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+    },
+    "completed": true,
+    "graph_import_performed": false,
+    "task_approval_granted": false
+  },
+  "post_reset_observations": [
+    {
+      "at": 1797111066.406132,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.0312,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0251,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0251,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "9574"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    },
+    {
+      "at": 1797111111.8586326,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.0291,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0248,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0252,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [
+          {
+            "count": 1,
+            "latest_id": 10075,
+            "status": "success",
+            "workflowId": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "count": 1,
+            "latest_id": 10077,
+            "status": "success",
+            "workflowId": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "count": 1,
+            "latest_id": 10076,
+            "status": "error",
+            "workflowId": "GW6jFFDL9X0gkIlM"
+          },
+          {
+            "count": 1,
+            "latest_id": 10078,
+            "status": "success",
+            "workflowId": "bedFRxpAiNZpAxcu"
+          }
+        ],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "10075"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    },
+    {
+      "at": 1797111157.3206563,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.0318,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0258,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.026,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [
+          {
+            "count": 2,
+            "latest_id": 10079,
+            "status": "success",
+            "workflowId": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "count": 2,
+            "latest_id": 10081,
+            "status": "success",
+            "workflowId": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "count": 2,
+            "latest_id": 10080,
+            "status": "error",
+            "workflowId": "GW6jFFDL9X0gkIlM"
+          },
+          {
+            "count": 2,
+            "latest_id": 10082,
+            "status": "success",
+            "workflowId": "bedFRxpAiNZpAxcu"
+          }
+        ],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "10079"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    },
+    {
+      "at": 1797111202.7685876,
+      "health": [
+        {
+          "healthy": true,
+          "seconds": 0.0294,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0248,
+          "status": 200
+        },
+        {
+          "healthy": true,
+          "seconds": 0.0251,
+          "status": 200
+        }
+      ],
+      "ledger_bytes": 98304,
+      "ledger_events_by_kind": {
+        "lifecycle": 2
+      },
+      "n8n": {
+        "executions": [
+          {
+            "count": 2,
+            "latest_id": 10079,
+            "status": "success",
+            "workflowId": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "count": 2,
+            "latest_id": 10081,
+            "status": "success",
+            "workflowId": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "count": 2,
+            "latest_id": 10080,
+            "status": "error",
+            "workflowId": "GW6jFFDL9X0gkIlM"
+          },
+          {
+            "count": 2,
+            "latest_id": 10082,
+            "status": "success",
+            "workflowId": "bedFRxpAiNZpAxcu"
+          }
+        ],
+        "guard": [
+          {
+            "busy": 0,
+            "execution_id": "10079"
+          }
+        ],
+        "workflows": [
+          {
+            "active": 1,
+            "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+            "id": "8jcFVWeKV2qoqzCh"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+            "id": "5XGHsvt7GPIeMx8S"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+            "id": "bedFRxpAiNZpAxcu"
+          },
+          {
+            "active": 1,
+            "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+            "id": "GW6jFFDL9X0gkIlM"
+          }
+        ]
+      },
+      "paused": false,
+      "slot_empty_unheld": true
+    }
+  ],
+  "observed_runner_cpu_percent": 1.48,
+  "remaining_adoption": "Restore original Track version and verify successful fresh polls after owner-authorized historical issue #26 cleanup."
+}

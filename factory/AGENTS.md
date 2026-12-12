@@ -127,3 +127,10 @@ versions of the four bound workflows, including its deployment trial. It does
 not import graphs, publish changed/unreviewed versions or grant task approval.
 Ordinary runner resume still leaves publishing separate. Keep isolated test resources separate from the
 operational instance; this is an environment boundary, not a software mode.
+
+Owner direction on 2026-12-12 additionally authorizes a one-time archived reset
+of factory runtime history and old n8n executions for the polling-retention
+transition. Stop all old work first, verify no unresolved effects, preserve a
+private archive, credentials, workflow definitions, GitHub issues/PRs and Git
+history. This exception does not add an automatic reset or authorize future
+history deletion. Record the reset and distinguish archived from live evidence.

@@ -43,3 +43,10 @@ trial during the recovery-package deployment. This does not authorize graph
 imports, task approval or merging. Report remaining manual adoption actions.
 Do not delete deployment volumes, completed history or evidence as part of source
 simplification. An uncertain old run must be confirmed stopped before new admission.
+
+Owner direction on 2026-12-12 additionally authorizes a one-time archived reset
+of factory runtime history and old n8n executions for the polling-retention
+transition. Stop all old work first, verify no unresolved effects, preserve a
+private archive, credentials, workflow definitions, GitHub issues/PRs and Git
+history. This exception does not add an automatic reset or authorize future
+history deletion. Record the reset and distinguish archived from live evidence.

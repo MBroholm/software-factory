@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "source_commit": "bf29c73",
+  "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+  "result": "Blocked before rebuild: queued n8n polls did not drain within timeout.",
+  "maintenance_receipt_id": "a1b2295bb48b4526b7e3936a8c2bd5d6",
+  "phase": "entering",
+  "publication_actions": {
+    "pause:refine": {
+      "rejections": [],
+      "state": "confirmed",
+      "version": null
+    }
+  },
+  "runner": {
+    "paused": false,
+    "slot_empty_unheld": true,
+    "health_observation": "Earlier read-only plan health was available; latest follow-up authenticated health request timed out after five seconds. No current HTTP 200 claimed."
+  },
+  "queued_observation": {
+    "inventory_count": 408,
+    "running_at_inventory": [],
+    "private_inventory": "factory/local/maintenance-test/operational-queue-before.json",
+    "inventory_sha256": "96c60d540f345aac9e75df54b22f42cd54e2299b6563f5bee4c29305204ba8a6",
+    "modes": [
+      "trigger"
+    ],
+    "all_never_started": true,
+    "first_created": "2026-12-12 17:11:50.172",
+    "logs": "Scheduler task timeout and lost-lease messages; no queue rows removed or canceled."
+  },
+  "adoption": {
+    "rebuild_performed": false,
+    "qualification_performed": false,
+    "runner_resume_performed": false,
+    "restoration_performed": false,
+    "refine_published": false,
+    "other_three_schedules_published": true
+  },
+  "next": "Owner authorization requested for separate supported-API recovery of confirmed queued polls. Wait-only maintenance does not cancel them.",
+  "limits": [
+    "Failed operational trial, not successful adoption or a genuine task run.",
+    "Scheduling is partially changed: Refine unpublished, others remain published. Do not rebuild until maintenance is confirmed paused."
+  ],
+  "followup": {
+    "queue_recovery_owner_authorized": true,
+    "guard_recovery_separately_owner_authorized": true,
+    "deployment_completed": true,
+    "adoption_evidence": "scheduling-maintenance-adoption.json",
+    "later_health_degraded": true,
+    "note": "Earlier blocked snapshot retained; do not infer continued health from completed deployment."
+  }
+}

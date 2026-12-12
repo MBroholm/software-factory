@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-12",
+  "source_commit": "bf29c73",
+  "included_recovery_commit": "4573055",
+  "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+  "installed_source_sha256": {
+    "factory/setup/recovery.py": "0265c550faccd8933bd69a0cd155e9f5d6cb711ebf7619983ce4fcb262af463e",
+    "factory/setup/ledger_recovery.py": "a9e602a256bfbcca07daa27fca97df8d45b7e4c2bb826cf783e600ff091d9f46",
+    "factory/setup/maintenance.py": "6295109d5b8b0d212036dc050cb6c006f5e493a4336d05da76b27c79dc63b63e",
+    "factory_runner/ownership.py": "7ca8b5684e8a9b7bc17cbac2a74d7152e2bd86d61fb17b1c284fefddec598dba"
+  },
+  "installed_source_matches_reviewed_files": true,
+  "maintenance": {
+    "phase": "complete",
+    "receipt_id": "a1b2295bb48b4526b7e3936a8c2bd5d6",
+    "original_versions": {
+      "collect": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+      "refine": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+      "reserve": "96e1c68d-960f-402d-be61-d5777e252f9e",
+      "track": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+    },
+    "actions": {
+      "pause:collect": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": null
+      },
+      "pause:refine": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": null
+      },
+      "pause:reserve": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": null
+      },
+      "pause:track": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": null
+      },
+      "resume1:collect": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+      },
+      "resume1:refine": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+      },
+      "resume1:reserve": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": "96e1c68d-960f-402d-be61-d5777e252f9e"
+      },
+      "resume1:track": {
+        "rejections": [],
+        "state": "confirmed",
+        "version": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+      }
+    },
+    "api_unpublish_and_exact_version_restore_succeeded": true
+  },
+  "qualification": {
+    "passed": true,
+    "private_evidence": "native-bootstrap-bc5fbab608594649884c62139af7f2a0/evidence.json",
+    "evidence_sha256": "7682ba90693801e6a6fc56012d12b013e845ac2cb70ff823fa3d07406fc3a828",
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "workspaces_returned": [
+      "4b216164-a3f0-42d8-8b69-e498a2137a15",
+      "10a2c62b-1171-4fab-a817-e366aed36811",
+      "5ce48d91-974d-4450-8301-85f8bab2f8f3"
+    ]
+  },
+  "manual_recovery": {
+    "queued_polls": "Separate owner-authorized recovery; see queued-poll-recovery-2026-12-12.json",
+    "guard": {
+      "n8n_restarted": true,
+      "old_process_stopped": true,
+      "guard_busy": false,
+      "guard_context_preserved": true,
+      "guard_owner_retained": "7805",
+      "workflows_unpublished": true,
+      "audit_name": ".guard-recovery-0756d3e7a5c742db939d8f169a1ea13e.json"
+    }
+  },
+  "latest_readback": {
+    "paused": false,
+    "slot_empty_unheld": true,
+    "n8n": {
+      "workflows": [
+        {
+          "id": "8jcFVWeKV2qoqzCh",
+          "name": "Factory Collect",
+          "active": 1,
+          "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+        },
+        {
+          "id": "5XGHsvt7GPIeMx8S",
+          "name": "Factory Refine",
+          "active": 1,
+          "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+        },
+        {
+          "id": "bedFRxpAiNZpAxcu",
+          "name": "Factory Reserve",
+          "active": 1,
+          "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e"
+        },
+        {
+          "id": "GW6jFFDL9X0gkIlM",
+          "name": "Factory Track",
+          "active": 1,
+          "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+        }
+      ],
+      "guard": [
+        {
+          "key": "global",
+          "busy": 0,
+          "execution_id": "9532"
+        }
+      ],
+      "active": [
+        {
+          "status": "new",
+          "count": 107
+        }
+      ],
+      "latest_successful_polls": [
+        {
+          "id": 9471,
+          "workflowId": "5XGHsvt7GPIeMx8S",
+          "status": "success",
+          "startedAt": "2026-12-12 19:32:08.740",
+          "stoppedAt": "2026-12-12 19:32:20.993"
+        },
+        {
+          "id": 9453,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "success",
+          "startedAt": "2026-12-12 19:26:59.207",
+          "stoppedAt": "2026-12-12 19:26:59.347"
+        },
+        {
+          "id": 9468,
+          "workflowId": "GW6jFFDL9X0gkIlM",
+          "status": "success",
+          "startedAt": "2026-12-12 19:31:06.450",
+          "stoppedAt": "2026-12-12 19:32:00.620"
+        },
+        {
+          "id": 9454,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "success",
+          "startedAt": "2026-12-12 19:26:59.423",
+          "stoppedAt": "2026-12-12 19:27:10.758"
+        }
+      ]
+    },
+    "runner_container_health": "unhealthy",
+    "health_failure_streak": 161,
+    "health_failure": "Repeated 2-second CLI/3-second Docker timeouts after initially successful maintenance resume.",
+    "broker_request_events": 13401,
+    "broker_request_body_bytes": 240381687
+  },
+  "limits": [
+    "Maintenance completed and exact original versions were restored, but the operational trial needed separate queue/guard recovery; it is not evidence of unattended reliability.",
+    "After an approximately two-hour usage-limit interruption, health had degraded and unstarted polls accumulated again. No second cleanup/reset was performed.",
+    "Read-only diagnosis: full retained-history hashing is on the health/readiness path, broker_request history occupies about 240 MB and runner is CPU-saturated. A separate bounded performance fix is needed.",
+    "No real host reboot/remount was manufactured to test the ledger-device repair."
+  ]
+}

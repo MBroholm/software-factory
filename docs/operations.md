@@ -53,14 +53,15 @@ formats storage or changes quota limits. It does not repair copied/rewound ledge
 history: if resume reports an ownership/history mismatch, preserve it for explicit
 inspection. First-time provisioning is not a reboot recovery command.
 
-### Ledger device recovery: source update, adoption pending
+### Ledger device recovery: deployed 2026-12-12
 
 The installed package required a separate manual ledger reacceptance on
-2026-12-11 and 2026-12-12. The new source extends the same `recover` plan/apply
-command to include that check. It is not deployed merely by editing these files.
-The reviewed runner image must be rebuilt, qualified and resumed through the
-ordinary update procedure before using the extended recovery command. There are
-no workflow JSON, database format or host dependency changes.
+2026-12-11 and 2026-12-12. The updated package was rebuilt, qualified and resumed
+on 2026-12-12; installed source hashes match the reviewed files. The same
+`recover` plan/apply command now includes the ledger check. No real reboot/remount
+was manufactured after adoption, so the device-only path still relies on the
+recorded fixture checks until the next genuine recovery. There are no workflow
+JSON, database format or host dependency changes.
 
 The plan uses a short-lived instance of the existing runner image to read the
 protected config, ledger and history fence without starting the serving runner.
@@ -163,6 +164,13 @@ assume scheduling is off if the API was unreachable. An uncertain request remain
 blocked; inspect its actual outcome. Qualification failure leaves workflows
 unpublished. `maintenance.json` and archived `maintenance-<id>.json` files are
 private owner records, not task-run evidence or a new database.
+
+The first operational trial completed with separately approved queue/guard
+recovery. During a later two-hour observation gap, health timeouts and unstarted
+poll accumulation recurred. The maintenance receipt proves exact-version
+restoration, not ongoing service health. Full-history scans remain an observed
+performance problem; see [the dated adoption record](../evidence/scheduling-maintenance-adoption.json).
+Do not repeat queue cancellation or guard release automatically.
 
 ## Rebuild or update
 
@@ -289,8 +297,9 @@ complete event history before ordering or accepting a task.
 
 For fresh broker GETs, one transient network failure or HTTP 500/502/503/504 may
 be retried once within the existing per-call deadline. Permission errors, rate
-limits, redirects and malformed responses are not retried. Stored request
-receipts stay immutable, and POST/DELETE writes are never automatically retried.
+limits, redirects and malformed responses are not retried. Durable write
+receipts stay immutable; read observations are cached temporarily as described
+below. POST/DELETE writes are never automatically retried.
 Two failed reads still stop the workflow with its guard retained for inspection.
 
 Runner SQLite connections wait up to ten seconds for a lock. Generated workflow
@@ -368,3 +377,25 @@ Restart with `docker compose up -d`, run `manage.py resume` then
 `manage.py resume --apply`, and manually publish workflows. If the restart adopts
 rebuilt images, qualify before resume. Normal automatic cleanup requires none of
 these manual maintenance steps.
+
+
+### Poll response and execution retention
+
+Routine GitHub GET responses use a process-local broker cache bounded to five
+minutes, 256 entries and 8 MiB encoded data. Within that window, an exact request ID
+returns the same observation. On eviction, expiry or restart, readback can return
+404 and a repeated GET observes GitHub again. Reads have no external effect;
+write intents, outcomes and task evidence remain durable and are never served
+from this cache. Existing durable receipts from older packages still read back.
+
+The Compose defaults prune finished n8n execution history after 72 hours and keep
+at most 500 records, subject to n8n's asynchronous pruning. Active executions are
+not cleared by this policy. The imported workflows explicitly save successful
+execution data; this overrides the global save-none default and is unchanged.
+These settings bound retained debugging history by count/age, not byte size.
+
+The owner authorized one archived fresh-history transition on 2026-12-12. This is
+not a general recovery shortcut. Source implementation, reset completion and
+post-deployment observation are recorded separately in the simplification plan
+and session handoff. Historical task evidence remains valid in GitHub and dated
+repository records even when it is no longer present in the new live ledger.

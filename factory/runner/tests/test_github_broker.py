@@ -206,4 +206,67 @@ class BrokerContracts(unittest.TestCase):
         self.assertNotIn('never return',str(result));self.assertNotIn('not needed for queue ordering',str(result))
 
 
+    def test_idle_read_polling_never_writes_ledger_and_cache_is_bounded(self):
+        from unittest.mock import patch
+        with patch.object(self.ledger, 'tx', side_effect=AssertionError('read must not transact')):
+            with patch('factory_runner.github_broker.READ_CACHE_ENTRIES', 3):
+                requests = [self.request() for _ in range(5)]
+                for request in requests:
+                    self.broker.execute(request, role='orchestrator')
+                self.assertEqual(len(self.broker._reads), 3)
+                self.assertLessEqual(self.broker._read_bytes, 8 * 1024 * 1024)
+                with self.assertRaises(Exception) as missing:
+                    self.broker.receipt(requests[0]['request_id'], role='orchestrator')
+                from factory_runner.ledger import Missing
+                self.assertIsInstance(missing.exception, Missing)
+        with self.ledger.connect() as c:
+            self.assertEqual(c.execute('SELECT count(*) FROM advanced_events').fetchone()[0], 0)
+
+    def test_read_receipts_expire_and_restart_can_observe_fresh_data(self):
+        from unittest.mock import patch
+        from factory_runner.ledger import Missing
+        request = self.request()
+        with patch('factory_runner.github_broker.time.monotonic', return_value=100):
+            first = self.broker.execute(request, role='orchestrator')
+            self.assertEqual(self.broker.receipt(request['request_id'], role='orchestrator'), first)
+        with patch('factory_runner.github_broker.time.monotonic', return_value=401):
+            with self.assertRaises(Missing): self.broker.receipt(request['request_id'], role='orchestrator')
+            self.remote.data = [{'id': 12, 'body': 'fresh'}]
+            self.assertNotEqual(self.broker.execute(request, role='orchestrator')['data'], first['data'])
+        reopened = Broker(self.ledger, 'test/fixture', 7, self.remote)
+        with self.assertRaises(Missing): reopened.receipt(request['request_id'], role='orchestrator')
+        self.assertEqual(reopened.execute(request, role='orchestrator')['data'], self.remote.data)
+
+    def test_read_size_bound_and_return_values_cannot_mutate_cached_observation(self):
+        from unittest.mock import patch
+        self.remote.data = [{'id': 12, 'body': 'x' * 1000}]
+        with patch('factory_runner.github_broker.READ_CACHE_BYTES', 2500):
+            for _ in range(5): self.broker.execute(self.request(), role='orchestrator')
+            self.assertLessEqual(self.broker._read_bytes, 2500)
+        request = self.request()
+        result = self.broker.execute(request, role='orchestrator')
+        result['data'][0]['body'] = 'tampered'
+        self.assertEqual(self.broker.receipt(request['request_id'], role='orchestrator')['data'][0]['body'], 'x' * 1000)
+        changed = copy.deepcopy(request); changed['arguments']['issue_number'] = 2
+        with self.assertRaises(Conflict): self.broker.execute(changed, role='orchestrator')
+        write = self.write(); write['request_id'] = request['request_id']
+        with self.assertRaises(Conflict): self.broker.execute(write, role='orchestrator')
+        self.assertEqual(len(self.ledger.evidence_history('broker_request', request['request_id'])), 0)
+
+    def test_write_reconciliation_ignores_reads_but_retains_missing_unknown_and_exclusion(self):
+        from factory_runner.contracts import canonical
+        from factory_runner.ownership import unresolved_broker
+        id = str(uuid.uuid4())
+        with self.ledger.tx() as c:
+            # Unrelated read bodies need not even be decoded by write reconciliation.
+            c.execute("INSERT INTO advanced_events(kind,identity,body,recorded_at) VALUES('broker_request',?,'not-json',0)", (str(uuid.uuid4()),))
+            c.execute("INSERT INTO advanced_events(kind,identity,body,recorded_at) VALUES('broker_effect',?,?,0)", ('effect', canonical({'request_id': id})))
+            self.assertTrue(unresolved_broker(c))
+            self.assertTrue(unresolved_broker(c, excluding=id))
+            for state, blocked, excluded in [('intent', True, False), ('unknown', True, True), ('confirmed', False, False), ('definitive_failure', False, False)]:
+                c.execute("INSERT INTO advanced_events(kind,identity,body,recorded_at) VALUES('broker_request',?,?,0)", (id, canonical({'state': state})))
+                self.assertEqual(unresolved_broker(c), blocked)
+                self.assertEqual(unresolved_broker(c, excluding=id), excluded)
+
+
 if __name__=='__main__':unittest.main()

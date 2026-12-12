@@ -141,8 +141,8 @@ def create_app(
             if (
                 isinstance(value, dict)
                 and value.get("operation") in WRITES
-                and (ready is None or not ready())
-                and not broker.terminal_tracking_available(value)
+                and (ready is None or not await run_in_threadpool(ready))
+                and not await run_in_threadpool(broker.terminal_tracking_available, value)
             ):
                 return response(503, {"error": "broker writes paused"})
             return await run_in_threadpool(broker.execute, value, role="orchestrator")
@@ -196,7 +196,7 @@ def create_app(
         }
 
     @app.get("/v2/health")
-    async def factory_health():
+    def factory_health():
         s = ledger.slot()
         ok = ready is not None and ready() and not s["hold_reason"]
         return response(

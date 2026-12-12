@@ -1,4 +1,4 @@
-"""Fresh GET retry is bounded; cached unknown receipts and writes never replay."""
+"""Fresh GET retry is bounded; cached unknown reads expire; durable writes never replay."""
 import unittest
 from unittest.mock import Mock
 import test_github_broker as fixtures
@@ -21,16 +21,19 @@ class ReadRetry(unittest.TestCase):
                 self.assertEqual(self.broker.execute(request,role='orchestrator'),result)
                 self.assertEqual(self.remote.request.call_count,2)
 
-    def test_exhaustion_remains_unknown_without_partial_data_or_replay_after_restart(self):
+    def test_exhaustion_is_cached_locally_but_restart_can_retry_a_fresh_read(self):
         for failure in (TimeoutError('private detail'),(503,None)):
             with self.subTest(failure=type(failure).__name__):
                 request=self.request();self.remote.request=Mock(side_effect=[failure,failure])
                 result=self.broker.execute(request,role='orchestrator')
                 self.assertEqual(result['state'],'unknown');self.assertIsNone(result['data']);self.assertIsNone(result['pagination'])
                 self.assertNotIn('private detail',str(result));self.assertEqual(self.remote.request.call_count,2)
-                restarted=Broker(self.ledger,'test/fixture',7,self.remote)
-                self.assertEqual(restarted.execute(request,role='orchestrator'),result)
+                self.assertEqual(self.broker.execute(request,role='orchestrator'),result)
                 self.assertEqual(self.remote.request.call_count,2)
+                restarted=Broker(self.ledger,'test/fixture',7,self.remote)
+                self.remote.request=Mock(return_value=(200, []))
+                self.assertEqual(restarted.execute(request,role='orchestrator')['state'],'confirmed')
+                self.assertEqual(self.remote.request.call_count,1)
 
     def test_auth_rate_limit_redirect_and_malformed_response_are_not_retried(self):
         for failure in ((401,None),(403,None),(404,None),(429,None),(302,None),ValueError('bad response')):

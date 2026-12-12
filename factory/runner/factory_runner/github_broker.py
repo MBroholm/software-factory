@@ -5,6 +5,9 @@ API is enabled by importing this module; writes default to denied until the
 complete factory controller supplies its independently checked policy.
 """
 import json
+import threading
+import time
+from collections import OrderedDict
 from contextlib import contextmanager
 import re
 import uuid
@@ -65,12 +68,68 @@ def sanitize(value,depth=0):
     raise ValueError('invalid upstream value')
 
 
+# Routine observations are not durable effects. Bound both age and encoded size;
+# retries can use the same observation briefly, then safely perform a fresh GET.
+READ_TTL_SECONDS = 300
+READ_CACHE_BYTES = 8 * 1024 * 1024
+READ_CACHE_ENTRIES = 256
+
+
 class Broker:
     def __init__(self,ledger,repository,owner_id,transport,*,authorize=None,write_ready=None,github=None,terminal_ready=None):
         if not isinstance(repository,str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repository):raise ValueError('fixed repository required')
         positive(owner_id)
         self.ledger=ledger;self.repository=repository;self.owner_id=owner_id;self.transport=transport
         self.authorize=authorize;self.write_ready=write_ready;self.github=github;self.terminal_ready=terminal_ready
+        self._reads = OrderedDict()
+        self._read_bytes = 0
+        self._read_lock = threading.RLock()
+
+    def _cached_read(self, id):
+        now = time.monotonic()
+        while self._reads and next(iter(self._reads.values()))[0] <= now:
+            _, (_, encoded) = self._reads.popitem(last=False)
+            self._read_bytes -= len(encoded)
+        entry = self._reads.get(id)
+        return json.loads(entry[1]) if entry else None
+
+    def _read(self, request, method, path, body, page):
+        # Serializing reads also gives concurrent duplicate GETs one observation.
+        # No write authorization or external effect is ever served by this cache.
+        with self._read_lock:
+            id = request['request_id']
+            previous = self._cached_read(id)
+            if previous is None:
+                # Preserve exact receipts from packages deployed before read
+                # retention changed, and reject collisions with durable writes.
+                with self.ledger.connect() as c:
+                    row = c.execute("SELECT body FROM advanced_events WHERE kind='broker_request' AND identity=? ORDER BY sequence DESC LIMIT 1", (id,)).fetchone()
+                previous = json.loads(row[0]) if row else None
+            if previous is not None:
+                if previous['request_hash'] != digest(request):
+                    raise Conflict('immutable broker request conflict')
+                return {**previous, 'state': 'unknown'} if previous['state'] == 'intent' else previous
+            receipt = {'request_id': id, 'request_hash': digest(request),
+                'operation': request['operation'], 'role': 'orchestrator',
+                'repository': self.repository, 'effect': None,
+                'intended_effect_hash': digest({'method': method, 'path': path, 'body': body}),
+                'state': 'intent', 'upstream_status': None, 'data': None,
+                'pagination': None, 'recorded_at': self.ledger.clock()}
+            try:
+                status, data = self._request(method, path, body)
+            except Exception:
+                result = {**receipt, 'state': 'unknown'}
+            else:
+                result = self._outcome(request, receipt, status, data, page)
+            result['completed_at'] = self.ledger.clock()
+            encoded = canonical(result).encode()
+            while self._reads and (self._read_bytes + len(encoded) > READ_CACHE_BYTES or len(self._reads) >= READ_CACHE_ENTRIES):
+                _, (_, old) = self._reads.popitem(last=False)
+                self._read_bytes -= len(old)
+            if len(encoded) <= READ_CACHE_BYTES:
+                self._reads[id] = (time.monotonic() + READ_TTL_SECONDS, encoded)
+                self._read_bytes += len(encoded)
+            return result
 
     def terminal_tracking_available(self,request):
         """Only a merged QA label transition may bypass task admission readiness.
@@ -231,6 +290,9 @@ class Broker:
     def receipt(self,id,*,role):
         if role!='orchestrator':raise Forbidden('orchestrator role required')
         identity(id)
+        with self._read_lock:
+            cached = self._cached_read(id)
+            if cached is not None: return cached
         with self.ledger.connect() as c:
             row=c.execute("SELECT body FROM advanced_events WHERE kind='broker_request' AND identity=? ORDER BY sequence DESC LIMIT 1",(id,)).fetchone()
         if not row:raise Missing(id)
@@ -256,7 +318,11 @@ class Broker:
     def execute(self,request,*,role):
         method,path,body,page=self.plan(request,role)
         id=request['request_id'];hash=digest(request);write=request['operation'] in WRITES
-        with self.ledger.tx() as c:
+        if not write:
+            return self._read(request, method, path, body, page)
+        with self._read_lock, self.ledger.tx() as c:
+            if self._cached_read(id) is not None:
+                raise Conflict('immutable broker request conflict')
             old=c.execute("SELECT body FROM advanced_events WHERE kind='broker_request' AND identity=? ORDER BY sequence DESC LIMIT 1",(id,)).fetchone()
             if old:
                 value=json.loads(old[0])
