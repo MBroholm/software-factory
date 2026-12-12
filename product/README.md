@@ -5,7 +5,9 @@ No dependencies, word checking, or placement rules.
 
 Both players' running scores remain visible, including during handoff. Ending a
 turn adds the English Scrabble values of that turn's placed letters to its
-player's total. Undo and passing earn no points. Only newly placed tiles score;
+player's total. **This turn** previews those points after each placement without
+changing either total. Undo clears the preview; ending or passing a turn resets
+it to zero, including during handoff. Undo and passing earn no points. Only newly placed tiles score;
 there are no word, square, or seven-tile bonuses. Refresh resets both scores.
 Letter values: A/E/I/L/N/O/R/S/T/U = 1; D/G = 2; B/C/M/P = 3;
 F/H/V/W/Y = 4; K = 5; J/X = 8; Q/Z = 10.
@@ -32,10 +34,14 @@ no automatic winner or game-over rule. Refresh starts over; nothing is saved.
 
 `game.mjs` holds the board, racks, bag, and turn actions. `app.mjs` connects these
 to native buttons: selecting a rack tile and a board square calls `placeTile`;
+rendering reads `turnScore` from the pending tiles, using the same calculation
+as `endTurn` to keep the preview and awarded points consistent;
 ending the turn calls `endTurn` and hides the next rack until the handoff is done.
 `style.css` provides the layout; narrow screens can scroll the board horizontally.
 
-Run the logic checks with `node --test product/game.test.mjs`.
+Run the logic checks with `node --test product/*.test.mjs`.
 For browser review, check two consecutive turns, hidden racks during handoff,
 keyboard selection, undo, and horizontal board scrolling on a narrow screen.
+Check that the turn preview changes after each placement, clears on undo and
+handoff, and leaves both players' totals visible.
 Owner review is required before merge; no deployment or service changes are needed.
