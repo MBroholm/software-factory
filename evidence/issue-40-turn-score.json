@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-12",
+  "issue": "https://github.com/MBroholm/software-factory/issues/40",
+  "pr": "https://github.com/MBroholm/software-factory/pull/41",
+  "goal": "Show the points for the current turn in Letter Table",
+  "refinement_comment": "https://github.com/MBroholm/software-factory/issues/40#issuecomment-7655824298",
+  "initial_owner_approval_event": 39135505358,
+  "attempt_id": "5a01667c-2a1e-5740-9d8d-4a35d2e9cf87",
+  "attempt_status": "released",
+  "outcome": "done",
+  "branch": "issue-40",
+  "candidate_and_pushed_sha": "8b485f51ed64365e900ae731d4ad85f30651bf4d",
+  "verification_id": "cf137f0a-652a-41db-b097-30bed78f1d31",
+  "verification": {
+    "verdict": "passed",
+    "policy_hash": "bc90588dd355e0d77358be8d3fb47668e0e188a779f866f6f937f2ddc18998c8",
+    "suite": "repository-regression",
+    "image": "software-factory-verifier@sha256:ee82584d79daab532fd24afaa07ac501762e7de464fdd861ff9d03b50efe2be4",
+    "counts": {
+      "discovered": 449,
+      "errored": 0,
+      "executed": 449,
+      "failed": 0,
+      "passed": 449,
+      "skipped": 0
+    },
+    "product_test_ids": [
+      "product.node.0.all English letters have their standard tile values",
+      "product.node.1.scores accumulate for each player only when new tiles are committed",
+      "product.node.2.starts with an empty 15\u00d715 board and two seven-letter racks",
+      "product.node.3.placement consumes the selected tile and rejects overwrites or invalid input",
+      "product.node.4.two players alternate; committed tiles survive undo on a later turn",
+      "product.node.5.passing preserves tiles and empty bag permits turns without undefined draws",
+      "product.node.6.turn preview follows placements and undo without changing player totals",
+      "product.node.7.ending awards the preview and resets it for each player, including passes"
+    ],
+    "flagged_paths": []
+  },
+  "timestamps_utc": {
+    "accepted_at": "2026-12-12T16:51:34.087081+00:00",
+    "started_at": "2026-12-12T16:51:40.295088+00:00",
+    "stopped_at": "2026-12-12T16:56:52.595535+00:00",
+    "deadline": "2026-12-12T17:21:40.295088+00:00"
+  },
+  "review": {
+    "blocking_findings": false,
+    "independent_product_tests": {
+      "passed": 8,
+      "failed": 0,
+      "environment": "Offline, read-only verifier container without credentials or Docker socket; exact PR head product files."
+    },
+    "factory_unchecked_criteria": [
+      "Interactive browser verification was not run."
+    ],
+    "owner_browser_check": "Owner said done following browser QA/merge recommendation; browser actions were not independently observed."
+  },
+  "owner_merge": {
+    "verified": true,
+    "merged_at": "2026-12-12T17:16:41Z",
+    "merge_commit": "1d624ed82a7e3f93e02398f234a7c77c7ee24a0d"
+  },
+  "tracking": {
+    "earlier_observed_label": "Your QA",
+    "last_observed_label": "Done",
+    "done_verified": true,
+    "label_event_id": 39137374122,
+    "label_event_created_at": "2026-12-12T17:19:11Z",
+    "github_issue_state": "open",
+    "note": "Done is the factory state label; GitHub issue closure is not required for this merged-PR path."
+  },
+  "limits": [
+    "Task exercises the adopted stage-handoff runtime; its candidate source was based on remote main 20a35dc, not the unpushed local 4bdac40 factory maintenance commit.",
+    "No live refinement/build overlap inferred.",
+    "Restart recovery and manual guard/ledger interventions preceded this task; this run is not proof of unsupervised reliability."
+  ]
+}

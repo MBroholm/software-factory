@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-12",
+  "scope": "Local source increment integrating device-only ledger recovery into the existing owner recover plan/apply command; not operationally adopted",
+  "base_commit": "1d624ed82a7e3f93e02398f234a7c77c7ee24a0d",
+  "worktree_sha256": {
+    "factory/setup/recovery.py": "0265c550faccd8933bd69a0cd155e9f5d6cb711ebf7619983ce4fcb262af463e",
+    "factory/setup/ledger_recovery.py": "a9e602a256bfbcca07daa27fca97df8d45b7e4c2bb826cf783e600ff091d9f46",
+    "factory/runner/factory_runner/ownership.py": "7ca8b5684e8a9b7bc17cbac2a74d7152e2bd86d61fb17b1c284fefddec598dba",
+    "factory/runner/tests/test_ledger_device_recovery.py": "f991c584b635e12511fbc958990943046a64d8d6947165b0835360e64f971794",
+    "factory/executor/tests/test_recovery.py": "1883c166af61ba20b2dfd6cd47739f6f0cc86a4a169620b2bf0e924e408a9a4f"
+  },
+  "problem": "After a legitimate reboot/remount, settings-ledger st_dev changed although inode and complete retained history matched. Startup refused; prior recovery handled only quota receipts, requiring a separate manual reacceptance.",
+  "implementation": [
+    "Read-only inspect_ledger uses existing history_hash/schema validation and latest owner acceptance. It permits device-only differences, not changed inode, package, ownership timestamps/content, lineage or history.",
+    "Host recover invokes the helper in a short-lived existing runner-image maintenance container with --no-deps, without host dependency installation or a new service.",
+    "Explicit apply stops runner/gateway, rechecks workflows/jobs and the plan under DeploymentOwnership, pauses an empty ledger, fsyncs a private before-state audit, and reuses accept_deployment under the held lease.",
+    "Unchanged repeat recovery adds no new acceptance or audit. Failed or partial acceptance never deletes a fence, rewinds history, releases a job or resumes admission."
+  ],
+  "validation": {
+    "environment": "Offline non-root verifier container; read-only credential-free source copy, no Docker socket, network none, all capabilities dropped. Temporary SQLite databases and actual OS file locks.",
+    "image": "software-factory-verifier@sha256:ee82584d79daab532fd24afaa07ac501762e7de464fdd861ff9d03b50efe2be4",
+    "command": "python factory/tests/run.py --report /output/final-regression.json --summary /output/final-summary.json",
+    "groups": 16,
+    "failed_groups": 0,
+    "events": {
+      "passed": 468
+    },
+    "per_group": [
+      {
+        "id": "runner",
+        "passed": true,
+        "events": {
+          "passed": 209
+        }
+      },
+      {
+        "id": "executor",
+        "passed": true,
+        "events": {
+          "passed": 214
+        }
+      },
+      {
+        "id": "gateway",
+        "passed": true,
+        "events": {
+          "passed": 25
+        }
+      },
+      {
+        "id": "product",
+        "passed": true,
+        "events": {
+          "passed": 8
+        }
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.refine",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.collect",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "generator.track",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true,
+        "events": {
+          "passed": 1
+        }
+      }
+    ],
+    "recovery_cases": [
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_acceptance_rejects_a_closed_or_foreign_supplied_lease",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_active_deployment_lease_and_changed_plan_block_apply",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_audit_failure_never_changes_fence_or_acceptance",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_changed_history_after_audit_is_refused_and_audit_retained",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_cli_plans_and_applies_using_protected_config_without_starting_runner",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_device_only_plan_is_readonly_apply_audited_and_repeat_is_noop",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_exact_copied_database_is_refused_even_when_history_matches",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_held_slot_and_uncertain_effects_block_before_audit_or_pause",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_interrupted_acceptance_keeps_audit_and_refuses_unexplained_partial_state",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_plan_reports_unpaused_empty_state_and_apply_pauses_without_changing_history",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_replaced_ownership_file_with_same_contents_is_refused",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_rewound_history_missing_fence_and_changed_package_refused_without_writes",
+        "outcome": "passed"
+      },
+      {
+        "id": "runner.test_ledger_device_recovery.LedgerDeviceRecovery.test_unchanged_identity_plan_and_apply_do_not_add_acceptance_or_audit",
+        "outcome": "passed"
+      },
+      {
+        "id": "executor.test_recovery.LedgerMaintenanceCommand.test_maintenance_container_is_no_deps_and_plan_has_no_apply",
+        "outcome": "passed"
+      },
+      {
+        "id": "executor.test_recovery.RecoveryCommand.test_bad_ledger_plan_never_stops_services_or_changes_storage",
+        "outcome": "passed"
+      },
+      {
+        "id": "executor.test_recovery.RecoveryCommand.test_default_is_readonly_and_apply_restarts_paused_without_publishing",
+        "outcome": "passed"
+      },
+      {
+        "id": "executor.test_recovery.RecoveryCommand.test_failed_ledger_apply_never_restarts_services",
+        "outcome": "passed"
+      },
+      {
+        "id": "executor.test_recovery.RecoveryCommand.test_failed_storage_proof_leaves_controller_stopped_and_never_restarts",
+        "outcome": "passed"
+      },
+      {
+        "id": "executor.test_recovery.RecoveryCommand.test_missing_mount_uses_only_fixed_sudo_mount_before_paused_restart",
+        "outcome": "passed"
+      },
+      {
+        "id": "executor.test_recovery.RecoveryCommand.test_refused_precheck_never_stops_mounts_or_refreshes_anything",
+        "outcome": "passed"
+      }
+    ]
+  },
+  "earlier_trials": [
+    {
+      "tests": 36,
+      "failures": 1,
+      "errors": 12,
+      "reason": "Initial test setup ran host-command cases as root and mocked current device stats inconsistently with real file-lock fstat; copy fixture also lacked private mode."
+    },
+    {
+      "tests": 36,
+      "failures": 1,
+      "errors": 0,
+      "reason": "Copy refusal occurred at the changed-config package binding rather than the intended inode check. Fixture corrected to replace the same path."
+    },
+    {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "reason": "Focused corrected fixtures and protected-config CLI passed."
+    },
+    {
+      "groups": 16,
+      "passed_events": 466,
+      "reason": "First complete regression passed before final supplied-lease checks were added."
+    }
+  ],
+  "limits": [
+    "Previous-boot device numbers are simulated in fixture receipts. No operational reboot, remount, volume change, repair, qualification, resume or workflow publication was performed.",
+    "Existing native quota recovery evidence is retained; quota provisioning, mount options and independent task/container isolation code are unchanged.",
+    "Recovery must be rebuilt into the runner image, qualified and owner-resumed before using the extended command. No workflow reimport is needed.",
+    "An interrupted fence transfer without matching acceptance remains explicitly blocked for inspection; the audit is retained."
+  ],
+  "adoption": "Owner reviews/saves source, unpublishes all workflows, drains and confirms free guard plus empty slot, pauses, rebuilds, qualifies, reviews/applies resume and manually republishes. Later real recovery remains separate evidence.",
+  "review": {
+    "date": "2026-12-12",
+    "result": "No blocking findings; ready for local commit, operational adoption pending.",
+    "checks": [
+      "Reviewed plan/apply ordering, read-only inspection, history/inode/ownership checks, held-lease acceptance, audit durability and interruption refusal.",
+      "All five runtime/test hashes match the final 16-group, 468-passing-event regression evidence.",
+      "Reviewed JSON evidence and source packaging wildcard inclusion of the new maintenance helper.",
+      "Corrected a stale plan sentence about the already-completed issue #40 genuine task observation.",
+      "git diff --check passed."
+    ],
+    "operational_actions": "None during review."
+  }
+}

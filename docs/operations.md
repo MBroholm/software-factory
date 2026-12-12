@@ -53,16 +53,41 @@ formats storage or changes quota limits. It does not repair copied/rewound ledge
 history: if resume reports an ownership/history mismatch, preserve it for explicit
 inspection. First-time provisioning is not a reboot recovery command.
 
-Known recovery gap, confirmed again 2026-12-11: `recover` refreshes workspace
-quota device receipts, but does not reaccept a changed **settings-ledger** device
-number. The mount/initializer can succeed while the runner exits with
-`copied state requires explicit stopped owner migration`. Keep workflows
-unpublished and inspect the retained fence, ledger inode/full history hash,
-ownership record and stopped state. A device-only match can use the existing
-owner-authorized `accept_deployment` path with a private before-state audit;
-this is an explicit inspected repair, not an automatic reset. Do not delete the
-history fence or retry qualification/resume while the runner is stopped.
-See [the dated recovery evidence](../evidence/ledger-device-recovery-2026-12-11.json).
+### Ledger device recovery: source update, adoption pending
+
+The installed package required a separate manual ledger reacceptance on
+2026-12-11 and 2026-12-12. The new source extends the same `recover` plan/apply
+command to include that check. It is not deployed merely by editing these files.
+The reviewed runner image must be rebuilt, qualified and resumed through the
+ordinary update procedure before using the extended recovery command. There are
+no workflow JSON, database format or host dependency changes.
+
+The plan uses a short-lived instance of the existing runner image to read the
+protected config, ledger and history fence without starting the serving runner.
+It reports `ledger.device_reacceptance_required`, old/current identity, paused
+state and a snapshot digest. The helper is `factory/setup/ledger_recovery.py`;
+this is owner maintenance, not another service or a startup reset. The container
+is removed afterward; the plan does not write retained state or call the model.
+
+On `--apply`, recovery stops runner/gateway, restores the original workspace
+mount and quota receipts, rechecks idle workflows/jobs, then acquires the shared
+deployment lease. It requires the same planned snapshot, unchanged ledger inode,
+complete committed history, lineage, accepted package and ownership record
+(including inode/content/timestamps); only device numbers may differ. No pending
+history or uncertain external write is accepted. An empty stopped ledger is
+paused before repair. The helper saves and syncs a private `.device-reaccept-*.json`
+audit before calling the existing ownership-acceptance function under that lease.
+A repeat with unchanged identity adds no acceptance or audit. Restart remains
+paused; qualification, owner resume and manual publishing are still separate.
+
+A different inode, copied/rewound database, missing acceptance/fence, changed
+package or owner record, active task/lease, uncertain write, or changed snapshot
+stops recovery. Failure never removes the fence or rolls back history. If apply
+is interrupted after fence transfer but before acceptance, preserve its audit and
+inspect explicitly; the next plan refuses that partial state rather than silently
+blessing it. Earlier manual repairs remain recorded in
+[December 11](../evidence/ledger-device-recovery-2026-12-11.json) and
+[December 12](../evidence/ledger-device-recovery-2026-12-12.json).
 
 ## Routine controls
 

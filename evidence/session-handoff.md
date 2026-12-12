@@ -1,3 +1,42 @@
+# Ledger-device recovery command — tested source, adoption pending, 2026-12-12
+
+The existing `manage.py recover` plan/apply flow now includes a ledger-device
+inspection through the reviewed runner package. Apply rechecks the planned
+snapshot under the deployment lease, pauses empty state, saves a private synced
+audit and calls the existing ownership acceptance with that held lease. History,
+inode, lineage, package and ownership record must match; only device fields may
+differ. Copied/rewound state, pending writes, active work/leases and unexplained
+partial transfers remain blocked. No startup reset or database migration added.
+
+All sixteen regression groups passed with 468 passing events in an offline,
+credential-free verifier container. Tests exercised the protected-config CLI,
+real SQLite/file locks and failure paths, with simulated prior-boot receipts.
+No live remount, repair, rebuild, qualification or admission change was performed.
+The helper must be rebuilt into the runner image through owner-controlled update
+before operational use; workflows need no reimport. Earlier manual repair audits
+and task evidence remain intact. See
+[source validation](ledger-device-recovery-command.json) and
+[operations](../docs/operations.md#ledger-device-recovery-source-update-adoption-pending).
+
+# Genuine task #40 merged and Done verified — 2026-12-12
+
+Owner approved the turn-score preview and the factory produced
+[PR #41](https://github.com/MBroholm/software-factory/pull/41) from
+[issue #40](https://github.com/MBroholm/software-factory/issues/40).
+Attempt `5a01667c-2a1e-5740-9d8d-4a35d2e9cf87` is released; pushed candidate
+`8b485f51ed64365e900ae731d4ad85f30651bf4d` passed 449 independent verifier checks,
+including eight product tests. No Flagged paths. Independent review reran the
+eight product tests offline and found no blockers. The factory left interactive
+browser checking unverified; owner browser actions were not independently observed.
+
+Owner merged at 17:16:41 UTC, merge `1d624ed82a7e3f93e02398f234a7c77c7ee24a0d`.
+An earlier readback still showed Your QA. Subsequent readback verifies Done label
+event `39137374122` at 17:19:11 UTC. The GitHub issue remains open; Done is its
+factory state label.
+This supplies the genuine-task observation for the stage-handoff increment and
+runner coordination; it does not close the overall simplification plan or prove
+unsupervised reliability. See [the task evidence](issue-40-turn-score.json).
+
 # Stage-handoff adoption verified — 2026-12-12
 
 Owner rebuilt commit `4bdac40`, ran native qualification, reviewed/applied resume

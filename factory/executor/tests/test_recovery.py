@@ -123,6 +123,7 @@ class RecoveryCommand(unittest.TestCase):
             patch.object(r,'workflow_check'),patch.object(r,'quiescent'),patch.object(r,'mount_state',return_value={'mounted':True}),
             patch.object(r,'validate_slots',return_value=({},['slot-0001'])),patch.object(r,'run'),
             patch.object(r,'rebind_slots',return_value={'changed_slots':1,'audit':'retained-audit'}),
+            patch.object(r,'ledger_recovery',return_value={'snapshot_sha256':'a'*64,'device_reacceptance_required':True}),
             patch.object(r.subprocess,'run')]
         self.mocks=[p.start() for p in self.patches]
         for p in self.patches:self.addCleanup(p.stop)
@@ -137,7 +138,10 @@ class RecoveryCommand(unittest.TestCase):
     def test_default_is_readonly_and_apply_restarts_paused_without_publishing(self):
         planned=self.invoke();self.assertFalse(planned['apply'])
         r.run.assert_not_called();r.rebind_slots.assert_not_called();r.subprocess.run.assert_not_called()
+        self.assertTrue(planned['ledger']['device_reacceptance_required'])
         applied=self.invoke('--apply');self.assertTrue(applied['recovered'])
+        self.assertEqual(r.ledger_recovery.call_args.kwargs['expected'], 'a'*64)
+        self.assertTrue(r.ledger_recovery.call_args.kwargs['apply'])
         self.assertIn('stop',r.run.call_args.args[0])
         calls=[c.args[0] for c in r.subprocess.run.call_args_list]
         self.assertIn('up',calls[0]);self.assertEqual(calls[1][-1],'pause')
@@ -161,3 +165,29 @@ class RecoveryCommand(unittest.TestCase):
         r.rebind_slots.side_effect=ValueError('changed subvolume')
         with self.assertRaisesRegex(ValueError,'changed subvolume'):self.invoke('--apply')
         self.assertIn('stop',r.run.call_args.args[0]);r.subprocess.run.assert_not_called()
+
+    def test_bad_ledger_plan_never_stops_services_or_changes_storage(self):
+        r.ledger_recovery.side_effect=ValueError('retained history mismatch')
+        with self.assertRaisesRegex(ValueError,'history mismatch'):self.invoke('--apply')
+        r.run.assert_not_called();r.rebind_slots.assert_not_called();r.subprocess.run.assert_not_called()
+
+    def test_failed_ledger_apply_never_restarts_services(self):
+        r.ledger_recovery.side_effect=[{'snapshot_sha256':'a'*64},ValueError('device plan changed')]
+        with self.assertRaisesRegex(ValueError,'plan changed'):self.invoke('--apply')
+        self.assertIn('stop',r.run.call_args.args[0]);r.subprocess.run.assert_not_called()
+
+
+class LedgerMaintenanceCommand(unittest.TestCase):
+    def test_maintenance_container_is_no_deps_and_plan_has_no_apply(self):
+        calls=[]
+        def command(argv,**kwargs):
+            calls.append(argv)
+            return '{"snapshot_sha256":"planned"}'
+        compose=['docker','compose']
+        r.ledger_recovery(compose,'deployment',command=command)
+        self.assertIn('--no-deps',calls[0]);self.assertNotIn('--apply',calls[0])
+        self.assertIn('factory.setup.ledger_recovery',calls[0])
+        r.ledger_recovery(compose,'deployment',apply=True,expected='planned',
+                          owner_record='explicit owner apply',command=command)
+        self.assertIn('--apply',calls[1]);self.assertIn('planned',calls[1])
+        self.assertIn('explicit owner apply',calls[1])

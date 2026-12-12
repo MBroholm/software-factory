@@ -172,6 +172,22 @@ def rebind_slots(root, deployment, owner_record, command=run):
     finally: os.close(fd)
 
 
+def ledger_recovery(compose, deployment, *, apply=False, expected=None,
+                    owner_record='', command=run):
+    """Use the reviewed runner package's Python dependencies, not host installs.
+
+    This short-lived maintenance process never starts the runner or task jobs.
+    Only --apply can write retained state, after the serving runner is stopped.
+    """
+    argv = [*compose, 'run', '--rm', '--no-deps', '-T', '--entrypoint', 'python',
+            'runner', '-m', 'factory.setup.ledger_recovery',
+            '--deployment-id', deployment]
+    if apply:
+        argv += ['--apply', '--expected-snapshot', expected,
+                 '--owner-record', owner_record]
+    return json.loads(command(argv, timeout=90))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply', action='store_true')
@@ -184,12 +200,13 @@ def main():
     if v['project'] != 'software-factory' or v['repository'] != 'MBroholm/software-factory' or Path(v['storage_root']) != ROOT:
         raise ValueError('Original operational factory required')
     workflow_check(v); quiescent(Path(v['root']))
+    C = ['docker', '--context', 'factory-isolated', 'compose', '--env-file', v['compose_env'], '-p', v['project'], '-f', REPO / 'compose.yml']
+    ledger_plan = ledger_recovery(C, v['deployment_id'])
     mounted = mount_state(ROOT, IMAGE)
     slots = validate_slots(ROOT, v['deployment_id'])[1] if mounted['mounted'] else None
     if not args.apply:
         print(json.dumps({'apply': False, 'deployment_id': v['deployment_id'], **mounted,
-                          'device_receipts_to_refresh': slots, 'next': 'Review, then run manage.py recover --apply; stack will restart paused.'})); return
-    C = ['docker', '--context', 'factory-isolated', 'compose', '--env-file', v['compose_env'], '-p', v['project'], '-f', REPO / 'compose.yml']
+                          'device_receipts_to_refresh': slots, 'ledger': ledger_plan, 'next': 'Review, then run manage.py recover --apply; stack will restart paused.'})); return
     # No task is active; stopping the trusted controller closes its launch path.
     run([*C, 'stop', '--timeout', '40', 'runner', 'model-gateway'])
     workflow_check(v); quiescent(Path(v['root']))
@@ -199,9 +216,15 @@ def main():
         subprocess.run(['sudo', '--', 'mount', '-o', 'loop,nosuid,nodev,compress=no', str(IMAGE), str(ROOT)], check=True)
     mount_state(ROOT, IMAGE)
     result = rebind_slots(ROOT, v['deployment_id'], args.owner_record)
+    workflow_check(v); quiescent(Path(v['root']))
+    ledger_result = ledger_recovery(
+        C, v['deployment_id'], apply=True,
+        expected=ledger_plan['snapshot_sha256'], owner_record=args.owner_record)
+    workflow_check(v); quiescent(Path(v['root']))
     subprocess.run(list(map(str, [*C, 'up', '-d', '--wait', '--wait-timeout', '90'])), cwd=REPO, check=True)
     subprocess.run([sys.executable, str(REPO / 'factory/scripts/manage.py'), 'pause'], cwd=REPO, check=True)
     print(json.dumps({'recovered': True, 'deployment_id': v['deployment_id'], **result,
+                      'ledger': ledger_result,
                       'workflows_published': False, 'next': 'manage.py qualify; manage.py resume; manage.py resume --apply. Owner publishes only after success.'}))
 
 

@@ -45,8 +45,9 @@ verifier and JavaScript Flagged paths are adopted separately; see
 The 2026-12-09 workflow source keeps the existing table row for Refine alone;
 Reserve/Collect/Track coordinate through runner records. The owner imported and saved readback verified all four graphs. Runner resume,
 health, owner publishing and fresh scheduled polls passed. Traces `3838`–`3841`
-confirmed that only Refine accessed the table. No genuine task or live
-refinement/build overlap is claimed on these graphs yet.
+confirmed that only Refine accessed the table. Issue #40 / PR #41 later reached
+owner merge and Done on these graphs and the adopted stage-handoff package.
+No live refinement/build overlap is claimed.
 See the current plan and operations guide before adoption.
 Automatic released-job retention and runtime policy discovery are adopted;
 `../evidence/session-handoff.md` records the latest observed state and limits.

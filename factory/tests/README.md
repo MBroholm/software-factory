@@ -78,6 +78,22 @@ product test suite fails verification. Changing/deleting existing tests or
 of the product tests. Passing regression checks is not proof that every task
 acceptance criterion is satisfied; owner QA remains required.
 
+## Ledger device recovery checks
+
+`runner/tests/test_ledger_device_recovery.py` uses real temporary SQLite stores,
+file locks and a protected-config CLI subprocess. Prior-boot device numbers are
+simulated in fixture receipts, not by remounting operational storage. It checks
+read-only planning, audited device-only acceptance, repeat/no-op behavior,
+paused restart prerequisites, copy/rewind and ownership refusals, active leases,
+plan/audit races and interrupted acceptance. Existing state-fence/ownership tests
+still cover ordinary history transfer and anti-rewind behavior.
+
+`executor/tests/test_recovery.py` checks orchestration with fake Docker/mount
+commands: a rejected plan never stops services; rejected apply never restarts
+services; the original mount/quota checks remain. No test approves a task,
+publishes a workflow or operates against the live deployment. The real container
+run validates Python/CLI execution and OS locks, not a manufactured reboot.
+
 ## Files that are not independent test commands
 
 Fixtures (`task-fixture.cjs`, `broker-fixtures.cjs`, `fixtures/`), API bridges,

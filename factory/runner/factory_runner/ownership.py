@@ -58,27 +58,34 @@ def unresolved_broker(connection,*,excluding=None):
 
 
 
-def assert_quiescent(connection):
+def assert_quiescent(connection, *, require_paused=True):
     paused=connection.execute('SELECT paused FROM control WHERE id=1').fetchone()[0]
     slot=connection.execute('SELECT attempt_id,hold_reason FROM reservation WHERE id=1').fetchone()
-    if not paused or any(slot) or connection.execute("SELECT 1 FROM attempts WHERE status!='released' LIMIT 1").fetchone():
+    if (require_paused and not paused) or any(slot) or connection.execute("SELECT 1 FROM attempts WHERE status!='released' LIMIT 1").fetchone():
         raise Conflict('paused, fully reconciled stopped ownership required')
     if connection.execute("SELECT 1 FROM effects WHERE status!='confirmed' LIMIT 1").fetchone() or unresolved_broker(connection):
         raise Conflict('unresolved external effects require forward recovery')
 
 
-def accept_deployment(ledger,config,proof,owner_record):
+def accept_deployment(ledger,config,proof,owner_record, *, ownership=None):
     if not isinstance(owner_record,str) or not 1<=len(owner_record.strip())<=512:raise ValueError('explicit bounded owner record required')
     fields={'source_manifest_sha256','workers_stopped','launch_path_disabled','owner_reference'}
     if (not isinstance(proof,dict) or set(proof)!=fields or proof['workers_stopped'] is not True or proof['launch_path_disabled'] is not True or
         not isinstance(proof['source_manifest_sha256'],str) or not re.fullmatch('[a-f0-9]{64}',proof['source_manifest_sha256']) or
         not isinstance(proof['owner_reference'],str) or not 1<=len(proof['owner_reference'].strip())<=512):
         raise ValueError('explicit owner proof of stopped deployment and disabled launch path required')
+    if ownership is not None and (ownership.config is not config or not ownership.valid()):
+        raise Conflict('current held deployment lease required')
     with ledger.connect() as c:assert_quiescent(c)
     from .state_fence import StateFence
     fence=StateFence(ledger,config);lineage=fence._read()
+    if ownership is not None and fence.lock != ownership.identity:
+        raise Conflict('deployment ownership changed during acceptance')
     if lineage is None or lineage['ledger_identity']!=ledger_identity(ledger):
-        with DeploymentOwnership(config):lineage=fence.transfer()
+        if ownership is None:
+            with DeploymentOwnership(config):lineage=fence.transfer()
+        else:
+            lineage=fence.transfer()
     elif not fence.valid():raise Conflict('retained history requires forward recovery')
     ledger.fence=fence
     lock=lock_identity(config);identity=ledger_identity(ledger);package=package_identity(config)

@@ -58,8 +58,10 @@ This supersedes the earlier Collect-only polling/layout adoption candidate.
   succeeded; their saved traces show table access only in Refine. Later Refine
   `3842` succeeded and released its row. No real build/refinement overlap is
   inferred from these polls. Further simplification and task evaluation remain open.
-- [ ] Verify adoption and one relevant genuine task observation separately from
-  fixtures. Further structural workflow simplification remains open.
+- [x] Verify adoption and a relevant genuine task separately from fixtures:
+  issue #40 / PR #41 reached owner merge on 2026-12-12. Its released attempt
+  passed 449 verifier checks, including eight product tests. Done label
+  verified at 17:19:11 UTC; further structural simplification stays open.
 
 Purpose/files/checks/adoption details are in
 [architecture](architecture.md#refinement-guard-versus-runner-coordination),
@@ -70,8 +72,8 @@ Purpose/files/checks/adoption details are in
 
 **Purpose:** remove the temporary filesystem round trip used only to add trusted
 stage context. Owner rebuilt, qualified, resumed and republished on 2026-12-12;
-installed source hashes match commit `4bdac40`. Genuine task observation remains
-open, including the previous workflow increment's genuine-task check.
+installed source hashes match commit `4bdac40`. Issue #40 / PR #41 subsequently
+reached owner merge and Done, supplying the relevant genuine-task observation.
 
 - [x] Trace `StageExecution._stage`, `LocalExecution`, `Registry`, and
   `Storage.prepare`/`snapshot`. See the responsibility table in
@@ -99,7 +101,10 @@ open, including the previous workflow increment's genuine-task check.
   returned their workspaces. Fresh scheduled polls `7419`–`7422` passed on normal
   paths. No workflow reimport was needed. See
   [adoption evidence](../evidence/local-stage-handoff-adoption.json).
-- [ ] Observe one relevant genuine issue-driven task on the updated package.
+- [x] Observe a relevant genuine issue-driven task: [issue #40 / PR #41](../evidence/issue-40-turn-score.json)
+  reached owner merge on the updated runtime. All 449 verifier checks passed;
+  all eight product tests also passed during independent review. GitHub Done label
+  event `39137374122` was verified at 17:19:11 UTC.
 
 Changed files: `factory/executor/task_files.py`,
 `factory/runner/factory_runner/execution.py`, snapshot regressions and current docs.
@@ -108,16 +113,36 @@ registry. Container launch, mounts, capture and isolation are unchanged; this
 source validation used offline checks. The later owner rebuild passed the
 existing native qualification probes; it is not a genuine issue-driven task.
 
+### Current source work: ledger device recovery — 2026-12-12
+
+Purpose: eliminate the separate inspected ledger-device repair after a legitimate
+restart. Changes stay in the existing recovery command and ownership acceptance
+path; no database format, workflow, service or startup-admission change.
+
+- [x] Add read-only ledger identity/history inspection to the recovery plan.
+- [x] On explicit apply, stop services and recheck the planned identity under the
+  deployment lease, audit device-only reacceptance, and restart paused.
+- [x] Test no-op and device-only recovery, changed/copied/rewound history,
+  ownership replacement, pending writes, active work, races and interrupted apply.
+- [x] Update recovery docs and evidence. All sixteen regression groups passed
+  with 468 passing events in an offline verifier container; protected-config CLI,
+  SQLite and OS lease behavior were exercised. Prior-boot device numbers were
+  simulated in fixture receipts. See [the source validation](../evidence/ledger-device-recovery-command.json).
+- [x] Review the tested source and evidence at owner request; no blocking findings.
+  Runtime/test hashes match the final 468-event regression run.
+- [ ] Owner adopts the saved package through the ordinary paused rebuild,
+  qualification, resume and manual publishing procedure. No workflow reimport
+  is needed. No remount, live repair, qualification or resume was performed
+  as part of source implementation/review.
+
+Affected files: `factory/setup/recovery.py`, `factory/setup/ledger_recovery.py`,
+`factory/runner/factory_runner/ownership.py`, affected tests and current docs.
+One task still follows the same build path; only stopped owner maintenance changes.
+
 ### Then: choose the next demonstrated source of complexity
 
-Concrete recurrence, 2026-12-11: after the original workspace remount, runner
-startup again refused a changed settings-ledger device number despite an unchanged
-inode and full retained history hash. Owner-authorized stopped reacceptance was
-needed separately from `manage.py recover`. Compare bringing that narrowly checked
-repair into the existing recovery plan/apply command with retaining the manual
-path. Preserve the before-state audit, exact-history comparison, ownership lease,
-paused/quiescent checks and refusal of copied/rewound history. This extension is
-not implemented; see [the recovery evidence](../evidence/ledger-device-recovery-2026-12-11.json).
+The repeated settings-ledger device change is implemented in the source increment
+above, but not deployed. Further recovery/inspection review remains open.
 
 Review recovery/inspection first: operators currently need to connect an n8n
 execution/guard, runner attempt, broker receipt and container job. Compare a
