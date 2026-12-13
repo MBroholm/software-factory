@@ -70,4 +70,6 @@ with its original validator in `refinement_recovery.py`. It validates retained
 history, reads GitHub source and retires only an old unpublished ledger lease;
 it never clears the n8n busy row. It does not construct an executor or require
 coding native readiness. The host checks both exact failed executions belong to
-Refine. This third case is source-ready; operational adoption remains pending.
+Refine. This third case was adopted on 2026-12-13 with installed-source readback;
+see [adoption evidence](../../evidence/packaged-refinement-recovery-adoption.json).
+No live lease recovery was exercised.

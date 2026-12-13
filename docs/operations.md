@@ -391,10 +391,13 @@ source refactor is not authorization to apply a helper to a live task.
 
 ### Refinement lease retirement
 
-The source now packages the third case in the same installed entry. Its adoption
-is pending; rebuild and qualify the reviewed runner with the normal idle
-pause/build/qualify/resume sequence before using it. The two failed-task cases
-above were already adopted. No workflow import or database migration is needed.
+The third case uses the same installed entry. The owner adopted it on
+2026-12-13 with regular pause/build/qualify/resume. Read-only follow-up confirmed
+matching installed source/help, passed private qualification evidence, exact
+workflow version/graph restoration and fresh successful polls for all four
+workflows. See [adoption evidence](../evidence/packaged-refinement-recovery-adoption.json).
+No live lease recovery was exercised. Older deployments must rebuild and qualify
+this reviewed package first; no workflow import or database migration is needed.
 
 ```sh
 python3 factory/scripts/manage.py recover-task refinement-lease --issue ISSUE_NUMBER --previous-execution PREVIOUS_FAILED_REFINE_ID --failed-execution CURRENT_FAILED_REFINE_ID --owner-record 'Owner reviewed the original unpublished refinement and confirmed entry effects'

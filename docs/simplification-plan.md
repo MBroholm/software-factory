@@ -183,7 +183,7 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
-### Current: packaged refinement lease retirement — 2026-12-13
+### Packaged refinement lease retirement — adopted 2026-12-13
 
 Purpose: remove the last recovery helper's Python source upload and reuse the
 installed recovery launcher. This case only retires one unpublished old lease;
@@ -202,12 +202,14 @@ it must not acquire coding readiness or clear n8n's busy row.
 Affected files: shared owner launcher/reader, runner recovery entry and refinement
 validator, old helper alias, regression/docs. No new store, service or credential.
 This shares transport and packaging, not the proof rules for unrelated recovery
-cases. Source availability is not operational adoption; the runner image must be
-rebuilt/qualified before the new kind is usable.
+cases. Source validation and operational adoption are recorded separately.
 
-- [ ] Owner adoption: idle regular pause, rebuild, qualify and resume preview/apply.
-  No workflow import or live lease recovery is required for adoption. See
-  [source validation](../evidence/packaged-refinement-recovery.json).
+- [x] Owner adoption: idle regular pause, rebuild, qualify and resume preview/apply.
+  Readback confirmed matching installed source/help, qualification evidence,
+  completed exact-version/graph restoration and fresh successful polls for all
+  four workflows. No workflow import, migration or live lease recovery occurred.
+  See [source validation](../evidence/packaged-refinement-recovery.json) and
+  [adoption evidence](../evidence/packaged-refinement-recovery-adoption.json).
 
 ### Packaged failed-task recovery — adopted 2026-12-13
 
@@ -238,7 +240,7 @@ Affected files: two owner aliases/new dispatcher, shared setup launcher/n8n read
 projection, installed runner recovery modules and regression/docs. The two
 recovery cases remain separate validators because their acceptable job/result
 proofs differ. Refinement lease retirement now shares transport with its own
-validator; that third case awaits adoption as recorded above. The common path adds no service, state store or
+validator; all three cases are adopted as recorded above. The common path adds no service, state store or
 credential; a smaller source-injection wrapper would retain the host/runtime code
 mismatch that this change removes. The updated runner image is now installed;
 missing packaged support on another/older installation still fails closed.
@@ -359,8 +361,9 @@ formats and full validation remain. See [investigation evidence](../evidence/led
 
 The owner inspection view now connects retained task/write/job, n8n guard/poll
 and maintenance state with next actions. Actual recovery still uses separate
-publication/not-started/guard procedures. Review those next for shared checks or
-obsolete control code; the new report does not reconcile or authorize any repair.
+publication/not-started/guard validators. All three targeted helpers now share
+installed transport; they retain distinct proofs. The inspection report does
+not reconcile or authorize any repair.
 History hashing remains linear in retained task/write history, although routine
 polls no longer append to it. Any further change there must
 preserve unknown-write blocking and the anti-rewind behavior; deleting the fence
@@ -525,19 +528,23 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   formats until a specific history strategy preserves completed attempts,
   unknown writes, job stopped proofs and ownership records. Inventory is complete;
   consolidation is neither implemented nor permanently ruled out.
-- [ ] Simplify recovery paths around owner inspect/stop/retry where that reduces
-  code. The reboot command is implemented, but targeted publication/not-started
-  helpers still need review. The read-only owner inspection view now explains
-  recorded holds/guards and unavailable sources, but does not perform repairs. Preserve uncertain-write blocking,
-  exact readback and stopped evidence; do not replace them with automatic replay.
+- [x] Review and simplify the targeted recovery helpers. Publication/not-started
+  and refinement lease retirement now share installed data-only transport with
+  their distinct original validators. Reboot recovery and read-only inspection
+  remain separate because their purposes differ. No automatic replay, busy reset
+  or generic repair was introduced. Further recovery work needs a concrete problem.
 - [ ] Separate necessary native isolation checks from deployment ceremony.
   The current `qualify-test.py` checks verifier boundaries, a real model edit and
   agent network denial. Keep them until a reviewed smaller startup/update path
   provides equivalent evidence. No qualification procedure has been removed.
-- [ ] Review startup services, wrappers and helper scripts for shared or obsolete
-  control code. Their current purposes are documented, not proof that every layer
-  must remain. Remove a helper only after tracing its callers and replacing any
-  necessary responsibility; remove obsolete tests with deleted protocols.
+- [x] Review startup services, wrappers and helper scripts. The
+  [startup/qualification review](startup-qualification-review.md) traces callers,
+  necessary responsibilities, image coupling and the probe source rewriting.
+- [ ] Simplify the demonstrated verifier-image coupling and native probe adapter
+  in bounded increments, starting with explicit verifier/gateway image inputs,
+  with isolated checks and native adoption evidence. The
+  review proposes these changes; no Dockerfile, controller or qualification gate
+  has changed yet. Preserve equivalent isolation and stopped-workspace proofs.
 
 ### 4. Validate and adopt each increment
 

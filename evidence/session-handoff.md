@@ -1,3 +1,21 @@
+# Refinement recovery adopted; startup review completed — 2026-12-13
+
+Owner performed regular pause, Compose rebuild, all three native stages, immutable
+workspace returns, resume preview and apply at source `42d196b`. Read-only follow-up
+confirmed all four installed module hashes, help exposing `refinement-lease`,
+passed private native evidence, complete maintenance receipt and exact saved/
+published workflow versions and graph hashes. All four fresh polls `10623`–`10626`
+succeeded after this owner resume. Inspection found no blockers. No live lease
+recovery, guard release, graph import, service restart or GitHub mutation was
+performed by the readback. This is a short observation, not multi-hour stability
+or a genuine product task. See [adoption evidence](packaged-refinement-recovery-adoption.json).
+
+The [startup/qualification review](../docs/startup-qualification-review.md) traces
+the current path and identifies two bounded candidates: stop unrelated trusted
+source changes from rebuilding verifier/gateway images, then replace native controller
+source rewriting with an explicit reviewed adapter. These are proposals; current
+images and qualification gates remain unchanged. Reporting stays parked.
+
 # Refinement recovery packaged — source ready; adoption pending, 2026-12-13
 
 The final recovery helper now uses the installed data-only recovery entry as

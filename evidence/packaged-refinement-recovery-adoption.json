@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-13",
+  "source_commit": "42d196b",
+  "installed_source_hashes": {
+    "/opt/factory/app/factory_runner/refinement_recovery.py": "2ebe6238f92cecd10ca6583e970787a6afe76379ab62bf947bda821fce5e125e",
+    "/opt/factory/app/factory_runner/task_recovery.py": "2bfd02b0c1fde0f26841b98e08ec9603b343fb0fb0adfe1999beac3bef030092",
+    "/opt/factory/app/factory/setup/task_recovery.py": "bdc7defe6b5f090f54861d2e9ecdd0fabe4a956190fb4d320f6a48a84f5dc255",
+    "/opt/factory/app/factory/setup/maintenance.py": "e2517f1c9ac28731c9875d9cfc13bbce2e8879b3c91b2f17796e37d4fe298554"
+  },
+  "installed_source_matches": true,
+  "installed_help_includes_refinement_lease": true,
+  "maintenance_phase": "complete",
+  "exact_versions_and_graphs_restored": true,
+  "package_images": {
+    "agent": "software-factory-agent@sha256:1d21289a6bfd08e477ab4e62b1f584196d756f192ba73422bf933b677e984e0b",
+    "gateway": "software-factory-gateway@sha256:34c9bd20c7da002c607c8aabf42376ae2296c9fad3ed313d1d85fde14a2bcd80",
+    "runner": "software-factory-runner@sha256:88e61b5047357449ff4df10ddf1f4d5f74691c67942aa79fa6ee70941ee28373",
+    "verifier": "software-factory-verifier@sha256:92a88da4f5e085400f49bd3d87f244591c4a3c9498ab2a9b153662a103bf81c3"
+  },
+  "owner_resumed_at": 1797168292.843065,
+  "owner_reported_qualification": {
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "all_passed": true,
+    "workspace_returns": [
+      "9c5397c7-1827-4406-a352-c786ec0ca109",
+      "7bd5b558-7f56-4e28-879e-6bafdf5386f1",
+      "54f56cff-c620-4a5e-b2fb-c5c2abfe5f9b"
+    ]
+  },
+  "private_qualification_evidence": {
+    "path": "native-bootstrap-485291def6324252a03ec74986cf3a1e/evidence.json",
+    "sha256": "ef9593b419a1d956696c7999bcccb36c4b817dfb0a0ce4a6f38a716a858ab759",
+    "passed": true
+  },
+  "inspection": {
+    "observed_at": "2026-12-13T13:29:34.472825+00:00",
+    "readiness": "not_checked",
+    "snapshot_note": "Sources sampled separately. History/ownership, native readiness and actual stop/write proofs are not validated; use normal resume/recovery checks.",
+    "sources": {
+      "services": {
+        "available": true,
+        "data": {
+          "runner": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "n8n": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "model-gateway": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          }
+        }
+      },
+      "ledger": {
+        "available": true,
+        "data": {
+          "paused": false,
+          "schema_version": 2,
+          "slot": {
+            "attempt_id": null,
+            "generation": 0,
+            "hold_reason": null
+          },
+          "unreleased_attempts": [],
+          "unreleased_count": 0,
+          "unresolved_effects": [],
+          "unresolved_effect_count": 0,
+          "unresolved_writes": [],
+          "unresolved_write_count": 0,
+          "active_issue_leases": [],
+          "active_issue_lease_count": 0
+        }
+      },
+      "jobs": {
+        "available": true,
+        "data": {
+          "states": {
+            "stopped": 12
+          },
+          "pending_jobs": [],
+          "pending_count": 0,
+          "inventory_recorded": true,
+          "inventory_uncertain": false,
+          "orphan_count": 0,
+          "orphan_fingerprints": []
+        }
+      },
+      "maintenance": {
+        "available": true,
+        "data": {
+          "phase": "complete",
+          "unresolved_publications": [],
+          "original": {
+            "collect": {
+              "published": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "saved": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            "refine": {
+              "published": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "saved": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            "reserve": {
+              "published": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "saved": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            "track": {
+              "published": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "saved": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          }
+        }
+      },
+      "live_tasks": {
+        "available": true,
+        "data": {
+          "count": 0,
+          "container_ids": []
+        }
+      },
+      "n8n": {
+        "available": true,
+        "data": {
+          "workflows": [
+            {
+              "id": "8jcFVWeKV2qoqzCh",
+              "active": 1,
+              "versionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            {
+              "id": "5XGHsvt7GPIeMx8S",
+              "active": 1,
+              "versionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            {
+              "id": "bedFRxpAiNZpAxcu",
+              "active": 1,
+              "versionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            {
+              "id": "GW6jFFDL9X0gkIlM",
+              "active": 1,
+              "versionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          ],
+          "guard": [
+            {
+              "key": "global",
+              "busy": 0,
+              "execution_id": "10623",
+              "issue_number": null,
+              "started_at": "2026-12-13T13:28:53.814Z"
+            }
+          ],
+          "active": [],
+          "latest_finished": [
+            {
+              "id": 10623,
+              "workflowId": "5XGHsvt7GPIeMx8S",
+              "status": "success"
+            },
+            {
+              "id": 10624,
+              "workflowId": "GW6jFFDL9X0gkIlM",
+              "status": "success"
+            },
+            {
+              "id": 10625,
+              "workflowId": "8jcFVWeKV2qoqzCh",
+              "status": "success"
+            },
+            {
+              "id": 10626,
+              "workflowId": "bedFRxpAiNZpAxcu",
+              "status": "success"
+            }
+          ],
+          "active_count": 0,
+          "active_counts": {},
+          "guard_owner_active": false
+        }
+      }
+    },
+    "workflow_ids": {
+      "collect": "8jcFVWeKV2qoqzCh",
+      "refine": "5XGHsvt7GPIeMx8S",
+      "reserve": "bedFRxpAiNZpAxcu",
+      "track": "GW6jFFDL9X0gkIlM"
+    },
+    "findings": [],
+    "summary": "No blockers observed in these snapshots; admission readiness was not checked."
+  },
+  "latest_finished_with_times": [
+    {
+      "id": 10623,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-13 13:28:53.737",
+      "stoppedAt": "2026-12-13 13:28:54.664"
+    },
+    {
+      "id": 10624,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-13 13:28:54.696",
+      "stoppedAt": "2026-12-13 13:28:55.680"
+    },
+    {
+      "id": 10625,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-13 13:28:55.728",
+      "stoppedAt": "2026-12-13 13:28:55.849"
+    },
+    {
+      "id": 10626,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-13 13:28:55.904",
+      "stoppedAt": "2026-12-13 13:28:56.906"
+    }
+  ],
+  "limits": [
+    "Owner performed deployment and native qualification; this follow-up only reads installed source, evidence, retained state and publication.",
+    "No live refinement lease recovery, n8n guard release, task approval, graph import, service restart or GitHub mutation performed.",
+    "Diagnostic snapshots are separate observations, not proof of admission readiness or multi-hour stability."
+  ],
+  "all_four_successful_polls_after_owner_resume": true
+}
