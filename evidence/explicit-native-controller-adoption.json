@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-13",
+  "source_commit": "56edfd7",
+  "installed_image_checks": {
+    "controller": {
+      "hashes": {
+        "/opt/factory/app/factory/executor/native_controller.py": "785755c0d2289d4c8b29cd54031a2d4cbdf4f0e9792c49529abd96daaebc8e6f"
+      },
+      "absent": {}
+    }
+  },
+  "package_images": {
+    "agent": "software-factory-agent@sha256:1fdb98aeb21783003414eea324fe7036404200a3aead6e7e724ac227df91d20d",
+    "gateway": "software-factory-gateway@sha256:60294b1c99e5149e3f32e3f7770e56ac363786a09e0174e63cb9e971dd667ec6",
+    "runner": "software-factory-runner@sha256:75465db5f0b7a6dbfccaa2f12be7ae722d7e4569fe860d8195c7037b3d30a3da",
+    "verifier": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef"
+  },
+  "maintenance_phase": "complete",
+  "exact_versions_and_graphs_restored": true,
+  "owner_reported_qualification": {
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "all_passed": true,
+    "workspace_returns": [
+      "d92959ec-32bd-42e2-98a9-95aa3347f70a",
+      "64879304-ce27-41ca-af5f-5ecade5e9a89",
+      "a6cebad3-b256-4e4d-bf34-d6c4cdaa6b72"
+    ]
+  },
+  "private_qualification_evidence": {
+    "path": "native-bootstrap-f2fc1fd145434bf68eaf61ac63079863/evidence.json",
+    "sha256": "12f1950f2379c272edbf3cfd0c85154280f0f68bd98f37ac43c47332d0e0def4",
+    "passed": true
+  },
+  "owner_resumed_at": 1797170479.0389862,
+  "latest_finished_with_times": [
+    {
+      "id": 10735,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-13 19:31:19.820",
+      "stoppedAt": "2026-12-13 19:31:19.899"
+    },
+    {
+      "id": 10736,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-13 19:31:20.126",
+      "stoppedAt": "2026-12-13 19:31:21.182"
+    },
+    {
+      "id": 10737,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-13 19:31:21.214",
+      "stoppedAt": "2026-12-13 19:31:21.351"
+    },
+    {
+      "id": 10738,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-13 19:31:21.618",
+      "stoppedAt": "2026-12-13 19:31:22.787"
+    }
+  ],
+  "all_four_successful_polls_after_owner_resume": true,
+  "inspection": {
+    "observed_at": "2026-12-13T19:31:48.232744+00:00",
+    "readiness": "not_checked",
+    "snapshot_note": "Sources sampled separately. History/ownership, native readiness and actual stop/write proofs are not validated; use normal resume/recovery checks.",
+    "sources": {
+      "services": {
+        "available": true,
+        "data": {
+          "runner": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "n8n": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "model-gateway": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          }
+        }
+      },
+      "ledger": {
+        "available": true,
+        "data": {
+          "paused": false,
+          "schema_version": 2,
+          "slot": {
+            "attempt_id": null,
+            "generation": 0,
+            "hold_reason": null
+          },
+          "unreleased_attempts": [],
+          "unreleased_count": 0,
+          "unresolved_effects": [],
+          "unresolved_effect_count": 0,
+          "unresolved_writes": [],
+          "unresolved_write_count": 0,
+          "active_issue_leases": [],
+          "active_issue_lease_count": 0
+        }
+      },
+      "jobs": {
+        "available": true,
+        "data": {
+          "states": {
+            "stopped": 18
+          },
+          "pending_jobs": [],
+          "pending_count": 0,
+          "inventory_recorded": true,
+          "inventory_uncertain": false,
+          "orphan_count": 0,
+          "orphan_fingerprints": []
+        }
+      },
+      "maintenance": {
+        "available": true,
+        "data": {
+          "phase": "complete",
+          "unresolved_publications": [],
+          "original": {
+            "collect": {
+              "published": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "saved": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            "refine": {
+              "published": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "saved": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            "reserve": {
+              "published": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "saved": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            "track": {
+              "published": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "saved": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          }
+        }
+      },
+      "live_tasks": {
+        "available": true,
+        "data": {
+          "count": 0,
+          "container_ids": []
+        }
+      },
+      "n8n": {
+        "available": true,
+        "data": {
+          "workflows": [
+            {
+              "id": "8jcFVWeKV2qoqzCh",
+              "active": 1,
+              "versionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            {
+              "id": "5XGHsvt7GPIeMx8S",
+              "active": 1,
+              "versionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            {
+              "id": "bedFRxpAiNZpAxcu",
+              "active": 1,
+              "versionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            {
+              "id": "GW6jFFDL9X0gkIlM",
+              "active": 1,
+              "versionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          ],
+          "guard": [
+            {
+              "key": "global",
+              "busy": 1,
+              "execution_id": "10727",
+              "issue_number": null,
+              "started_at": "2026-12-13T14:02:19.928Z"
+            }
+          ],
+          "active": [],
+          "latest_finished": [
+            {
+              "id": 10735,
+              "workflowId": "5XGHsvt7GPIeMx8S",
+              "status": "success"
+            },
+            {
+              "id": 10736,
+              "workflowId": "GW6jFFDL9X0gkIlM",
+              "status": "success"
+            },
+            {
+              "id": 10737,
+              "workflowId": "8jcFVWeKV2qoqzCh",
+              "status": "success"
+            },
+            {
+              "id": 10738,
+              "workflowId": "bedFRxpAiNZpAxcu",
+              "status": "success"
+            }
+          ],
+          "active_count": 0,
+          "active_counts": {},
+          "guard_owner_active": false
+        }
+      }
+    },
+    "workflow_ids": {
+      "collect": "8jcFVWeKV2qoqzCh",
+      "refine": "5XGHsvt7GPIeMx8S",
+      "reserve": "bedFRxpAiNZpAxcu",
+      "track": "GW6jFFDL9X0gkIlM"
+    },
+    "findings": [
+      {
+        "code": "refinement_busy",
+        "message": "Refinement guard owner 10727 is not listed active; its stopped state is unproven.",
+        "next_action": "Inspect that n8n execution and its effects. Wait for normal completion if progressing; never reset busy automatically."
+      }
+    ],
+    "summary": "Inspection found conditions to review."
+  },
+  "limits": [
+    "Owner performed deployment and native qualification. Readback only checked installed artifacts, retained evidence, publication and diagnostic state.",
+    "Short polling readback is not multi-hour stability or another genuine task.",
+    "Installed controller read directly inside the running runner; no service restart or live probe was performed by readback."
+  ],
+  "followup": {
+    "baseline_found_held_guard": "10727",
+    "record": "stability-window-2026-12-13.json",
+    "successful_polls_alone_do_not_prove_refinement_progress": true
+  }
+}

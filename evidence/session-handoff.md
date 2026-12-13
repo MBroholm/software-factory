@@ -1,3 +1,30 @@
+# Controller adopted; guard recovery and stability window — 2026-12-13
+
+Owner deployed `56edfd7`; all native stages and immutable workspace returns
+passed, then regular resume restored all four workflow versions. Installed
+controller and recorded native-controller hash match source. Read-only adoption
+checks are in [the evidence](explicit-native-controller-adoption.json).
+
+The stability baseline found Refine `10727` in terminal error at Discover
+candidates: its preceding read-only issue-discovery dispatch returned 409 typed
+operation unconfirmed. It failed before issue selection, with no retained guard
+plan/write event; the precise upstream exception is not retained. Busy remained
+held while later polls skipped work and reported success. Owner explicitly
+authorized release of this specific guard after the concrete proof review.
+Atomic checks refused active writers/changed identity; only busy changed 1→0.
+Fresh Refine `10755` then succeeded and released normally; polls `10756`–`10758`
+succeeded too. No replay, GitHub write or standing reset authority was added.
+
+The temporary observer started at 2026-12-13T19:36:13Z for three hours, sampling
+once per minute. First sample: HTTP 200 / healthy at about 44 ms, no queued
+executions, resumed empty slot, ledger 110592 bytes / 14 advanced events. Private
+status and JSONL samples: `factory/local/stability-20261213/`; transient user unit
+`factory-stability-20261213.service` stops automatically. It can be stopped without
+affecting the factory. Keep the machine awake and package unchanged; gaps or
+interruption must be recorded. No multi-hour result is available yet. Review
+all samples and finish [window evidence](stability-window-2026-12-13.json) before
+resuming qualification simplification. Reporting remains parked.
+
 # Image inputs adopted; explicit controller source ready — 2026-12-13
 
 Owner deployed `79fe856`, passed all three native stages, returned workspaces

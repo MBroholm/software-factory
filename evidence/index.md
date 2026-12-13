@@ -1,10 +1,13 @@
 # Software Factory evidence index
 
-**Explicit native controller — source ready, adoption pending, 2026-12-13:**
+**Explicit native controller — adopted, 2026-12-13:**
 [Validation evidence](explicit-native-controller.json) records the installed shared
 controller, eight new adapter tests, 16 passing offline groups / 535 events and
-exact old/new registration comparisons. Full owner native qualification remains
-required; no live probe, service restart or publication was performed.
+exact old/new registration comparisons. [Adoption evidence](explicit-native-controller-adoption.json)
+records owner native stages, installed/native source hashes and exact publication
+restoration. [Stability window](stability-window-2026-12-13.json) records a later
+held guard, explicit one-field recovery and the still-running observation; no
+multi-hour passing result is claimed.
 
 **Independent image inputs — adopted, 2026-12-13:**
 [Validation evidence](independent-image-inputs.json) records 16 passing offline

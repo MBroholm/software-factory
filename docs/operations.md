@@ -571,8 +571,33 @@ selection and the fixed verifier command after normal production context checks.
 Deadlines, native receipt checks, canary cleanup and verified workspace returns
 remain in the existing qualification sequence. No task API selects this adapter.
 
-This source increment awaits the normal idle pause/build/qualify/resume adoption.
-Run all native stages as before; offline equivalence tests cannot replace them.
+The owner adopted this controller on 2026-12-13 through the normal idle
+pause/build/qualify/resume sequence, with installed/native hash readback. See
+[adoption evidence](../evidence/explicit-native-controller-adoption.json).
+Run all native stages for changed packages as before; offline equivalence tests
+cannot replace them.
 No workflow import, credential change, state migration or manual publication is
 needed. Older images without the controller must be rebuilt first; no uploaded
 controller fallback is provided.
+
+## Polling stability observation — 2026-12-13
+
+A successful scheduled execution can take the already-held branch without doing
+new refinement. Inspect the guard owner as well as health and latest poll status.
+Execution `10727` failed during read-only discovery before selecting an issue,
+leaving busy held. Later polls succeeded but skipped discovery. After terminal
+execution/no-writer/no-write checks and explicit owner authorization, only that
+row's busy field was released. Fresh Refine cycle `10755` completed and released
+normally. This case does not authorize future resets; reconcile each exact case.
+
+A temporary private three-hour observation now samples health, queue/failure and
+guard state, slot occupancy and ledger growth once per minute. Its result remains
+pending; [window evidence](../evidence/stability-window-2026-12-13.json) records the
+baseline, intervention and private result location. It changes no factory controls
+and stops automatically. Leave the machine awake and deployment unchanged for a
+useful window; sleep, missing sources and changes invalidate continuous coverage.
+The diagnostic can be stopped with
+`systemctl --user stop factory-stability-20261213.service`; this stops observation
+only, not the factory. Raw status/samples are private under
+`factory/local/stability-20261213/`. Do not describe the window as passed until its
+completed samples and any gaps/failures have been reviewed.

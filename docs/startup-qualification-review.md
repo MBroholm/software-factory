@@ -2,8 +2,7 @@
 
 The original review describes the baseline at `42d196b`, with the owner's deployment
 independently read back in [the adoption evidence](../evidence/packaged-refinement-recovery-adoption.json).
-Its image-input proposal is adopted. The explicit controller is source-ready and
-awaits native adoption as recorded below. Qualification requirements remain. Longer post-fix stability observation remains open.
+Its image-input proposal and explicit controller are adopted as recorded below. Qualification requirements remain. Longer post-fix stability observation remains open.
 
 ## Follow-up: independent image inputs — adopted
 
@@ -18,7 +17,7 @@ remain. The [image validation](../evidence/independent-image-inputs.json) and
 [adoption evidence](../evidence/independent-image-inputs-adoption.json) distinguish
 isolated probes from owner-performed native qualification and installed readback.
 
-## Follow-up: explicit installed controller — source ready
+## Follow-up: explicit installed controller — adopted
 
 Qualification now invokes the installed `factory.executor.native_controller`
 instead of rewriting fixture Python. Its qualification-only adapter acquires the
@@ -31,8 +30,10 @@ for evidence, not uploaded for execution.
 [Controller validation](../evidence/explicit-native-controller.json) records eight
 new refusal/lock/context tests, exact registration comparisons against the old
 rewritten controller and 16 offline groups / 535 events. Actual native execution
-of the new controller remains an owner adoption check; no qualification stage,
-receipt, stopped-proof or workspace-return requirement has been removed. The
+of the new controller passed during owner adoption, with installed/native hash
+readback in [adoption evidence](../evidence/explicit-native-controller-adoption.json).
+No qualification stage, receipt, stopped-proof or workspace-return requirement
+has been removed. The
 original review below describes the pre-change baseline and its reasoning.
 
 ## Follow one task through maintenance
@@ -124,7 +125,7 @@ receipt collection, canary cleanup, stopped proofs and workspace acknowledgement
   pause/build/qualify/resume sequence and record exact outcomes.
 - [x] Replace native-controller text rewriting with explicit installed shared code
   and focused refusal/equivalence tests.
-- [ ] Complete owner native adoption of the explicit controller; record actual
+- [x] Complete owner native adoption of the explicit controller; record actual
   kernel/model/network stages and stopped-workspace returns.
 - [ ] Only after those changes, review whether a routine control-code update can
   reuse unchanged qualified isolation evidence. Preserve package/boot/session and

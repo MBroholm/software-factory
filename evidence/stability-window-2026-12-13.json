@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-13",
+  "status": "observation-running-assessment-pending",
+  "deployed_source": "56edfd7",
+  "controller_adoption": "explicit-native-controller-adoption.json",
+  "incident": {
+    "execution_id": "10727",
+    "workflow": "refine",
+    "execution_status": "error",
+    "started_at": "2026-12-13T14:02:19.824Z",
+    "stopped_at": "2026-12-13T14:02:20.219Z",
+    "failed_node": "Discover candidates",
+    "error": "Invalid paginated response",
+    "preceding_read_response_status": 409,
+    "preceding_read_error": {
+      "error": "typed operation unconfirmed",
+      "request_id": "af882989-d9db-5ca9-ae4f-093b6dc87d1d"
+    },
+    "reached_issue_selection": false,
+    "retained_guard_plan_or_write_events_for_execution": 0,
+    "underlying_transport_exception": "not retained; precise cause unknown",
+    "impact": "Held busy guard caused later Refine polls to skip discovery while still reporting success."
+  },
+  "owner_authorized_recovery": {
+    "authorization": "Owner explicitly selected Authorize this specific guard release in this session. No standing reset authority granted.",
+    "preconditions_rechecked": [
+      "Exact Refine execution 10727 terminal error",
+      "No active/new/waiting executions",
+      "Exact sole global row busy=1, execution_id=10727, issue_number=null",
+      "No retained guard plan or write event for execution and empty unheld coding slot"
+    ],
+    "result": {
+      "released": true,
+      "execution_id": "10727",
+      "changed_fields": [
+        "busy"
+      ],
+      "before_busy": 1,
+      "after_busy": 0,
+      "failed_status": "error"
+    },
+    "other_row_fields_preserved": true,
+    "workflow_replay": false,
+    "github_write": false,
+    "private_execution_archive_sha256": "ab9861cdb0abc746994fff17148c5608f2469456385de5a7a481f8a692683bc5"
+  },
+  "post_release_readback": {
+    "refine_execution": "10755",
+    "refine_status": "success",
+    "guard_busy": false,
+    "other_fresh_successful_polls": [
+      "10756",
+      "10757",
+      "10758"
+    ],
+    "active_executions": 0
+  },
+  "observation": {
+    "started_at": "2026-12-13T19:36:13.067297+00:00",
+    "planned_duration_seconds": 10800,
+    "interval_seconds": 60,
+    "transient_user_unit": "factory-stability-20261213.service",
+    "raw_private_directory": "factory/local/stability-20261213",
+    "collector_sha256": "e142e3afc04e9c8a904162f288027ba05ad1a4c5bc80795cfab4fab4170db50f",
+    "first_snapshot": {
+      "observed_at": "2026-12-13T19:36:13.067532+00:00",
+      "health": {
+        "available": true,
+        "data": {
+          "status": 200,
+          "seconds": 0.0441914219991304,
+          "healthy": true
+        }
+      },
+      "ledger": {
+        "available": true,
+        "data": {
+          "database_bytes": 110592,
+          "wal_bytes": 0,
+          "advanced_events": 14,
+          "paused": false,
+          "slot_occupied": false
+        }
+      },
+      "n8n": {
+        "available": true,
+        "data": {
+          "guard": [
+            {
+              "key": "global",
+              "busy": 0,
+              "execution_id": "10751",
+              "issue_number": null,
+              "started_at": "2026-12-13T19:35:19.889Z"
+            }
+          ],
+          "active_counts": [],
+          "latest_finished": [
+            {
+              "id": 10751,
+              "workflowId": "5XGHsvt7GPIeMx8S",
+              "status": "success",
+              "startedAt": "2026-12-13 19:35:19.811",
+              "stoppedAt": "2026-12-13 19:35:20.824"
+            },
+            {
+              "id": 10752,
+              "workflowId": "GW6jFFDL9X0gkIlM",
+              "status": "success",
+              "startedAt": "2026-12-13 19:35:20.869",
+              "stoppedAt": "2026-12-13 19:35:21.860"
+            },
+            {
+              "id": 10753,
+              "workflowId": "8jcFVWeKV2qoqzCh",
+              "status": "success",
+              "startedAt": "2026-12-13 19:35:21.892",
+              "stoppedAt": "2026-12-13 19:35:22.005"
+            },
+            {
+              "id": 10754,
+              "workflowId": "bedFRxpAiNZpAxcu",
+              "status": "success",
+              "startedAt": "2026-12-13 19:35:22.080",
+              "stoppedAt": "2026-12-13 19:35:22.987"
+            }
+          ],
+          "errors_in_window": []
+        }
+      },
+      "same_deployment_and_package": true
+    },
+    "stops_on_deployment_or_package_or_owner_resume_change": true,
+    "bounded_runtime_seconds": 11000,
+    "assessment": "Not yet complete; review every sample, gaps, unavailable sources, new failures, guard owners, queue depth, latency and ledger growth at end."
+  },
+  "limits": [
+    "Owner-qualified controller adoption passed, but the subsequent held guard means this interval cannot be represented as unattended stable operation.",
+    "The release is a single explicit owner-authorized recovery, not an automatic reset, lease retirement or permission for future releases.",
+    "Only the guard busy field was modified. No workflow graph/publication, task approval, GitHub state or history was changed.",
+    "Collector is a temporary private diagnostic process, not a new factory service or deployed feature. It issues bounded reads and no control operations.",
+    "Sampling does not prove absence of short failures between samples; health and poll success alone do not prove useful task progress.",
+    "Window is still running. Machine sleep, Engine unavailability or package changes must be reported as gaps/interruption, not a passing multi-hour observation."
+  ]
+}

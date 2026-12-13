@@ -266,7 +266,7 @@ Only fixed qualification selections are accepted; ordinary task contexts cannot
 select the adapter. Normal fixture defaults and resource/recovery cases still
 use the fixture entry without the qualification adapter.
 
-This controller increment awaits owner full native qualification/adoption. Rebuild
+The controller was adopted with all native stages on 2026-12-13. Rebuild
 a selected isolated runner image before using the updated fixture alias; an old
 image missing the module fails rather than receiving a host-code fallback. Offline
 adapter/lock/equivalence tests are not proof that model, quota and isolation stages

@@ -174,7 +174,10 @@ initial task approval and owner merge remain unchanged.
   authorized archive/reset and poll-retention fix passed short scheduled cycles,
   with 25–32 ms health and unchanged 98,304-byte ledger; regular pause/resume and
   the owner-reported restart passed too. A comparable multi-hour observation of
-  health, queue depth and ledger growth has not yet been recorded. No further
+  health, queue depth and ledger growth has not yet completed. A three-hour
+  once-per-minute window started after the separately authorized guard 10727
+  release; [window evidence](../evidence/stability-window-2026-12-13.json) records
+  the intervention and pending baseline. No passing outcome is claimed. No further
   history clearing or guard reset is authorized by this checklist.
 
 
@@ -183,7 +186,7 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
-### Current source: explicit installed native controller — 2026-12-13
+### Explicit installed native controller — adopted 2026-12-13
 
 Purpose: remove qualification's brittle string rewriting/upload of a test fixture.
 Share one installed controller between isolated fixtures and owner qualification;
@@ -202,9 +205,12 @@ keep fixed synthetic jobs and the current qualification/admission requirements.
   refusal and service locks; old patched/new installed registrations match for
   two verifier policies and agent. Four probe functions retain identical ASTs.
   See [source validation](../evidence/explicit-native-controller.json).
-- [ ] Owner adoption: idle pause/build/full qualify/resume preview/apply. No graph
-  import, migration or qualification skip. Full native stage equivalence remains
-  an adoption check; no operational probe/restart is authorized by source work.
+- [x] Owner adoption: idle pause/build/full qualify/resume preview/apply passed.
+  Installed controller hash matched the source and recorded native controller hash;
+  all stages and workspace returns passed, exact workflow restoration completed.
+  See [adoption evidence](../evidence/explicit-native-controller-adoption.json).
+  A subsequent read-only discovery failure held Refine's guard despite successful
+  later polls; its separately authorized release and observation are recorded below.
 
 Affected files: installed controller, fixture alias, qualification launcher,
 focused tests, current docs and evidence. No new service, store or credential.
@@ -598,9 +604,13 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
 - [x] Implement explicit verifier/gateway image inputs and stable artifact builds
   with isolated validation; source checks and adoption status are recorded above.
 - [x] Complete owner native adoption of the image-input changes.
-- [ ] Adopt the explicit installed native controller after isolated validation;
-  its source change is recorded above. Qualification gates remain; preserve
-  equivalent isolation and stopped-workspace proofs.
+- [x] Adopt the explicit installed native controller after isolated validation;
+  native stages passed as recorded above. Qualification gates remain.
+- [ ] Assess the three-hour stability window before changing qualification rules.
+  A failed discovery read left guard 10727 held; only explicit owner authorization
+  permitted its one-field release. Fresh cycle 10755 then completed and released
+  normally. The temporary once-per-minute observer is running; no passing outcome
+  is claimed. See [window evidence](../evidence/stability-window-2026-12-13.json).
 
 ### 4. Validate and adopt each increment
 

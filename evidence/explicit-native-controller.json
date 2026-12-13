@@ -166,5 +166,12 @@
     "The isolated fixture alias now requires a rebuilt selected runner image containing the module. No source-upload fallback or ordinary task/API adapter flag exists.",
     "Missing/ambiguous/mismatched protected policy selection now explicitly refuses instead of relying on first-match or indirect downstream failure.",
     "All stopped-proof, receipt sealing/qualification, canary cleanup and workspace acknowledgement rules remain; no evidence reuse or qualification skip was added."
-  ]
+  ],
+  "adoption_followup": {
+    "date": "2026-12-13",
+    "operational_adopted": true,
+    "record": "explicit-native-controller-adoption.json",
+    "stability_incident_and_observation": "stability-window-2026-12-13.json",
+    "source_validation_above_is_the_pre_adoption_snapshot": true
+  }
 }
