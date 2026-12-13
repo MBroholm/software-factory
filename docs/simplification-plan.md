@@ -140,7 +140,7 @@ Affected files: `factory/setup/recovery.py`, `factory/setup/ledger_recovery.py`,
 `factory/runner/factory_runner/ownership.py`, affected tests and current docs.
 One task still follows the same build path; only stopped owner maintenance changes.
 
-### Current source work: owner-invoked scheduling maintenance — 2026-12-12
+### Owner-invoked scheduling maintenance — original increment, 2026-12-12
 
 Owner requested trying an API-driven maintenance pause/resume during adoption of
 commit `4573055`. This is explicit authorization to unpublish and restore only
@@ -148,8 +148,9 @@ previously published versions of the four bound workflows. Manual graph import,
 initial task approval and owner merge remain unchanged.
 
 - [x] Add `manage.py maintenance pause|resume|status`; default is a plan and
-  `--apply` performs the owner-requested actions. Ordinary runner pause/resume
-  retain their existing scope.
+  `--apply` performs the owner-requested actions. Initially regular pause/resume
+  retained their runner-only scope; the 2026-12-13 increment below replaces that
+  distinction.
 - [x] Keep a private synced maintenance receipt in the existing settings volume,
   remembering original published versions and journaling publication requests.
   A shared lock serializes maintenance commands. No new service or database.
@@ -177,6 +178,31 @@ Affected files: `factory/setup/maintenance.py`, the host CLI wrapper/dispatcher,
 maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
+
+### Regular owner pause/resume — 2026-12-13
+
+Purpose: remove the extra maintenance command choice that confused normal
+shutdown/rebuild usage. Owner requested regular pause/resume manage schedules.
+
+- [x] Route regular `pause` through the existing exact-version maintenance engine;
+  apply by default, with `pause --plan` for a read-only preview.
+- [x] Route regular `resume` / `resume --apply` through that same restoration path.
+  Keep legacy `maintenance` calls as compatibility aliases.
+- [x] Call the internal runner resume validator directly, avoiding dispatcher
+  recursion. Retain initial adoption without a receipt/API key: validate and
+  resume the runner only, with initial workflow publication still manual.
+- [x] Update affected command, recursion and initial-adoption regression checks.
+- [x] Verify a regular-command pause/resume cycle and record exact publication
+  readback. Twenty affected tests passed; the live plan/pause/plan/resume cycle
+  restored all original versions and graphs with healthy resumed readback.
+  This is a host-side CLI change; no runtime image rebuild is required.
+  See [regular-command evidence](../evidence/regular-pause-resume.json).
+
+Affected files: `factory/scripts/manage.py`, `factory/setup/maintenance.py`,
+maintenance regressions and owner docs. A poll/task still follows the same code;
+only owner maintenance routing changes. The existing receipt/lock/API client,
+drain/free-guard checks, unresolved-write blocking and native resume checks stay
+in use. No new store, service, workflow import or task approval is added.
 
 ### Poll retention and fresh-history transition — owner authorized 2026-12-12
 

@@ -245,3 +245,54 @@ class ApiBoundary(unittest.TestCase):
             with self.assertRaises(ValueError): RealApi(key, 'http://example.invalid')
             key.chmod(0o644)
             with self.assertRaises(ValueError): RealApi(key)
+
+
+class OwnerCommandRouting(unittest.TestCase):
+    def invoke(self, *args):
+        import runpy
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        script = Path(__file__).resolve().parents[2] / 'scripts/manage.py'
+        with patch('sys.argv', [str(script), *args]), patch('subprocess.run', return_value=SimpleNamespace(returncode=0)) as run:
+            with self.assertRaises(SystemExit) as result: runpy.run_path(str(script), run_name='__main__')
+            self.assertEqual(result.exception.code, 0)
+        return run.call_args.args[0]
+
+    def test_regular_pause_applies_scheduling_maintenance_and_plan_is_readonly(self):
+        command = self.invoke('pause')
+        self.assertEqual(Path(command[1]).name, 'maintenance-operational.py')
+        self.assertEqual(command[2:], ['pause', '--apply'])
+        self.assertEqual(self.invoke('pause', '--plan')[2:], ['pause'])
+        self.assertEqual(self.invoke('pause', '--apply').count('--apply'), 1)
+
+    def test_resume_uses_same_restore_path_and_legacy_alias_remains_compatible(self):
+        self.assertEqual(self.invoke('resume')[2:], ['resume'])
+        self.assertEqual(self.invoke('resume', '--apply')[2:], ['resume', '--apply'])
+        self.assertEqual(self.invoke('maintenance', 'pause', '--apply')[2:], ['pause', '--apply'])
+
+    def test_internal_resume_cannot_reenter_regular_dispatcher(self):
+        from factory.setup.maintenance import Runtime as RealRuntime
+        from unittest.mock import Mock
+        runtime = RealRuntime({'compose_env':'fixture','project':'fixture'}, owner_record='explicit fixture owner')
+        runtime.run = Mock(return_value='{"owner_resumed":true}')
+        self.assertEqual(runtime.resume(True), {'owner_resumed': True})
+        args = runtime.run.call_args.args[0]
+        self.assertEqual(Path(args[1]).name, 'resume-operational.py')
+        self.assertNotIn('manage.py', ' '.join(args))
+        self.assertEqual(args[-2:], ['--owner-record', 'explicit fixture owner'])
+
+    def test_initial_resume_without_receipt_needs_no_api_key_and_never_publishes(self):
+        from contextlib import redirect_stdout
+        import io
+        from unittest.mock import patch, Mock
+        from factory.setup import maintenance as module
+        with tempfile.TemporaryDirectory() as folder:
+            metadata = Path(folder) / 'current.json'
+            metadata.write_text(json.dumps({'root':folder,'repository':'MBroholm/software-factory','project':'software-factory'})); metadata.chmod(0o600)
+            runtime = Mock(); runtime.resume.return_value = {'owner_resumed':True,'workflow_activation_performed':False}
+            output = io.StringIO()
+            with patch('sys.argv', ['maintenance', 'resume', '--apply']), patch.object(module, 'metadata_path', return_value=metadata), patch.object(module, 'Runtime', return_value=runtime), patch.object(module, 'Api', side_effect=AssertionError('initial resume must not access API')):
+                with redirect_stdout(output): module.main()
+            runtime.resume.assert_called_once_with(True)
+            self.assertFalse(json.loads(output.getvalue())['workflow_activation_performed'])
+            self.assertFalse((Path(folder) / 'maintenance.json').exists())

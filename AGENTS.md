@@ -40,7 +40,9 @@ owner's behalf without explicit session authorization. On 2026-12-12 the owner
 authorized the explicit maintenance pause/resume command to unpublish and restore
 only previously published versions of the four bound workflows, including its
 trial during the recovery-package deployment. This does not authorize graph
-imports, task approval or merging. Report remaining manual adoption actions.
+imports, task approval or merging. On 2026-12-13 the owner requested folding
+this behavior into regular pause/resume; the same publication boundary applies.
+Report remaining manual adoption actions.
 Do not delete deployment volumes, completed history or evidence as part of source
 simplification. An uncertain old run must be confirmed stopped before new admission.
 

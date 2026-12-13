@@ -125,7 +125,9 @@ actions. Owner direction on 2026-12-12 permits the explicitly invoked maintenanc
 pause/resume command to unpublish and restore the exact previously published
 versions of the four bound workflows, including its deployment trial. It does
 not import graphs, publish changed/unreviewed versions or grant task approval.
-Ordinary runner resume still leaves publishing separate. Keep isolated test resources separate from the
+Owner direction on 2026-12-13 folds this exact-version maintenance behavior into
+regular `manage.py pause` and `resume`; initial adoption without a pause receipt
+still leaves publishing manual. Keep isolated test resources separate from the
 operational instance; this is an environment boundary, not a software mode.
 
 Owner direction on 2026-12-12 additionally authorizes a one-time archived reset

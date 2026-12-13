@@ -26,8 +26,10 @@ python3 factory/scripts/manage.py pause
 python3 factory/scripts/manage.py stop
 ```
 
-Mapping/import/publishing, native qualification/resume, task approval and merge
-remain explicit owner actions. Startup alone does not grant ordinary task admission.
+Regular pause unpublishes/drains the workflows and pauses the idle runner. Use
+`pause --plan` to preview. `resume` previews, and `resume --apply` restores the
+previously published versions after validation. Initial workflow import/publishing,
+native qualification, task approval and merge remain explicit owner actions. Startup alone does not grant ordinary task admission.
 Do not use `down -v` to update or troubleshoot the factory.
 
 ## Development checks

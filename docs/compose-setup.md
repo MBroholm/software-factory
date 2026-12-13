@@ -183,19 +183,19 @@ acceptance suite remains. See [the test guide](../factory/tests/README.md).
 
 ## Scheduling maintenance helper
 
-For a runtime-only update, the owner-invoked `manage.py maintenance pause|resume`
-commands can replace manual unpublishing/republishing. They preserve the original
+For a runtime-only update, regular `manage.py pause` and `manage.py resume`
+replace manual unpublishing/republishing. They preserve the original
 published versions and require an idle task slot, drained executions and free
 refinement guard. See [the complete maintenance procedure](operations.md#owner-invoked-scheduling-maintenance)
-for API-key setup, plan/apply commands and failure handling. Ordinary runner
-pause/resume alone still do not manage n8n publication. Graph imports remain manual.
+for API-key setup, `pause --plan`, `resume --apply` and failure handling. The old
+`maintenance` prefix remains a compatibility alias. Graph imports remain manual.
 
 ## Updating code later
 
 Let any owned task finish normally; do not rebuild during an active task.
-Unpublish all four workflows, wait for running executions to finish and verify
-the global guard is free. Then confirm an empty unheld runner slot and pause it
-for maintenance, so schedules cannot acquire a guard during the rebuild.
+Regular pause unpublishes the bound workflows, drains executions and checks the
+free guard and empty unheld runner slot before reporting success. Stop if it
+fails; never rebuild while a task or uncertain guard is held.
 
 ```sh
 python3 factory/scripts/manage.py inspect
@@ -213,7 +213,9 @@ After a package or gateway replacement, run `manage.py qualify`,
 need no remapping/reimport: Reserve discovers the current policy automatically.
 If workflow behavior or saved-reference mappings changed, remap and manually
 replace the existing workflows, keeping them unpublished until resume succeeds.
-Publish all four again only after success. `--force-recreate` is not normally needed.
+After intentional workflow edits, the old pause receipt refuses restoration;
+review/import and publish manually rather than using it to publish changed graphs.
+`--force-recreate` is not normally needed.
 
 The target repository must contain the test suite/source changes before an
 ordinary task can run them. A local image rebuild does not merge code into GitHub.
@@ -221,13 +223,16 @@ ordinary task can run them. A local image rebuild does not merge code into GitHu
 ## Stopping and restarting
 
 ```sh
+python3 factory/scripts/manage.py pause
 python3 factory/scripts/manage.py stop
-docker compose up -d
+docker --context factory-isolated compose up -d
+python3 factory/scripts/manage.py resume
+python3 factory/scripts/manage.py resume --apply
 ```
 
-A restarted runner starts paused. With workflows unpublished and the guard free,
-run `manage.py resume` then `manage.py resume --apply` before publishing again.
-Requalify only if the package, gateway identity or host boot changed.
+A restarted runner starts paused. Resume validates and restores the exact versions
+recorded by pause. Requalify before resume if package, gateway identity or host
+boot changed; the resume checks refuse stale qualification.
 
 Stopping retains both named volumes and host workspaces. Do not repeat host setup
 or provisioning. Never remove volumes as part of an ordinary update.

@@ -96,8 +96,9 @@ def workflow(value):
 
 
 class Runtime:
-    def __init__(self, deployment):
+    def __init__(self, deployment, *, owner_record=None):
         self.v = deployment
+        self.owner_record = owner_record
         self.compose = ['docker', '--context', 'factory-isolated', 'compose', '--env-file', deployment['compose_env'],
                         '-p', deployment['project'], '-f', str(REPO / 'compose.yml')]
         self.cli = [*self.compose, 'exec', '-T', 'runner', 'python', '-m', 'factory_runner']
@@ -141,9 +142,9 @@ with l.tx() as db:
         self.run([*self.cli, 'pause', '--config', '/run/factory/runner.toml'])
 
     def resume(self, apply):
-        args = ['python3', str(REPO / 'factory/scripts/manage.py'), 'resume']
-        if apply: args += ['--apply', '--owner-record', 'Owner requested maintenance resume and restoration of recorded published versions']
-        self.run(args, timeout=180)
+        args = ['python3', str(REPO / 'factory/scripts/resume-operational.py')]
+        if apply: args += ['--apply', '--owner-record', self.owner_record or 'Owner requested resume and restoration of recorded published versions']
+        return json.loads(self.run(args, timeout=180))
 
     def health(self):
         code = """import http.client,json
@@ -308,10 +309,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('pause', 'resume', 'status'))
     parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--owner-record')
     parser.add_argument('--timeout', type=int, default=120)
     parser.add_argument('--api-key-file', type=Path, default=REPO / 'factory/local/operational/n8n-api-key')
     args = parser.parse_args()
     if not 1 <= args.timeout <= 300: parser.error('Timeout must be 1..300 seconds')
+    if args.owner_record is not None and not 1 <= len(args.owner_record.strip()) <= 512: parser.error('Bounded nonempty owner record required')
     v = private_json(metadata_path())
     if v['repository'] != 'MBroholm/software-factory' or v['project'] != 'software-factory':
         raise ValueError('Exact operational deployment required')
@@ -322,8 +325,15 @@ def main():
         st = os.fstat(fd)
         if not stat.S_ISREG(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o077: raise ValueError('Private maintenance lock required')
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        runtime = Runtime(v, owner_record=args.owner_record)
+        # Initial adoption has no saved publication set. The existing validator
+        # requires all workflows unpublished and never activates them itself.
+        # Keep this path usable before the owner configures the n8n API key.
+        if args.action == 'resume' and not path.exists():
+            print(json.dumps(runtime.resume(args.apply)))
+            return
         api = Api(args.api_key_file) if args.action != 'status' else None
-        maintenance = Maintenance(v, path, api, Runtime(v))
+        maintenance = Maintenance(v, path, api, runtime)
         if args.action == 'status': result = {'phase': maintenance.state['phase'] if maintenance.state else None}
         elif args.action == 'pause':
             quiescent(Path(v['root']))

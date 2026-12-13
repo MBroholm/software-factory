@@ -35,7 +35,8 @@ that an old editor URL, fixture directory or credential still identifies one.
    because time has passed. Runtime-only updates do not need workflow reimport.
 7. Pause with `manage.py pause`; stop with `manage.py stop`; restart with
    `docker --context factory-isolated compose up -d`. A restarted runner starts
-   paused. Follow [operations](operations.md) for resume and owner publishing.
+   paused. `manage.py resume` previews; `manage.py resume --apply` resumes and
+   restores the versions saved by pause. Follow [operations](operations.md).
    Keep volumes and credentials; host provisioning is a one-time setup step.
 
 Use [Compose setup](compose-setup.md) for a fresh installation and

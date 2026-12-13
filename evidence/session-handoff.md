@@ -1,3 +1,30 @@
+# Regular pause/resume now manage workflows — 2026-12-13
+
+Owner requested removing the maintenance-prefix distinction. `manage.py pause`
+now invokes the existing scheduling-maintenance engine and applies by default;
+`pause --plan` previews. `resume` previews, and `resume --apply` resumes the runner
+and restores only the originally published exact workflow versions. Legacy
+`maintenance` commands remain compatibility aliases. Internal runner validation
+calls `resume-operational.py` directly, preventing dispatcher recursion. Initial
+adoption without a receipt still validates/resumes the runner only and leaves
+initial publishing manual; it does not require the n8n API key for that path.
+
+Twenty affected tests passed offline as non-root, including command routing,
+initial adoption and the existing publication/drain/refusal cases. A live regular
+command cycle passed: preview left publications and receipt unchanged; pause
+unpublished all four workflows and paused an empty runner; resume preview left
+it paused; apply restored exact saved/published versions and graph hashes. HTTP
+health 200 and unpaused readback passed. No graph import, new task approval or
+merge occurred. This host-side change is active immediately; runtime images were
+not rebuilt. Current factory state is resumed with all four original versions.
+
+The owner's preceding terminal transcript separately showed successful Compose
+down/up without rebuild or recovery, all three native qualification probes,
+workspace returns and maintenance resume. That restart is owner-reported evidence;
+the regular-command cycle above was independently exercised here. Preserve the
+distinction. See [regular-command evidence](regular-pause-resume.json) and the
+updated [operations guide](../docs/operations.md).
+
 # Poll-retention transition — deployed and fresh polls verified, 2026-12-12
 
 Owner explicitly authorized clearing runtime history and old n8n executions after

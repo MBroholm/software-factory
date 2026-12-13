@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-13",
+  "purpose": "Regular pause/resume use existing scheduling maintenance; no new runtime mechanism.",
+  "source_sha256": {
+    "factory/scripts/manage.py": "919e279a1464d65488aa98a8bd665a702e4b382ab1dfe51bed030526fac99582",
+    "factory/setup/maintenance.py": "5960d7861e575a6d7f87a22c3de7a2f26549c930c5a686239873ad61df681191"
+  },
+  "affected_tests": {
+    "passed": 20,
+    "environment": "Offline non-root verifier, reviewed source read-only, no operational mounts or credentials.",
+    "initial_fixture_failure": "New initial-adoption fixture was not private (0644); production correctly refused. Corrected fixture to 0600; final affected tests all passed."
+  },
+  "operational_cycle": {
+    "commands": [
+      {
+        "args": [
+          "pause",
+          "--plan"
+        ],
+        "result": {
+          "apply": false,
+          "operation": "pause",
+          "published": [
+            "refine",
+            "reserve",
+            "collect",
+            "track"
+          ]
+        }
+      },
+      {
+        "args": [
+          "pause"
+        ],
+        "result": {
+          "maintenance_paused": true,
+          "workflows_published": false,
+          "receipt": "/home/broholm/.local/share/docker/volumes/software-factory-settings/_data/maintenance.json"
+        }
+      },
+      {
+        "args": [
+          "resume"
+        ],
+        "result": {
+          "apply": false,
+          "operation": "resume",
+          "phase": "paused"
+        }
+      },
+      {
+        "args": [
+          "resume",
+          "--apply"
+        ],
+        "result": {
+          "maintenance_resumed": true,
+          "restored": [
+            "refine",
+            "reserve",
+            "collect",
+            "track"
+          ],
+          "task_approval_granted": false
+        }
+      }
+    ],
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "receipt_id": "814dabead4584013bfea06912a9e6abd",
+    "phase": "complete",
+    "preview_left_receipt_and_publications_unchanged": true,
+    "pause_confirmed_runner_paused_and_all_workflows_unpublished": true,
+    "resume_preview_left_runner_paused": true,
+    "original_versions_and_graphs": {
+      "collect": {
+        "id": "8jcFVWeKV2qoqzCh",
+        "name": "Factory Collect",
+        "versionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+        "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+        "graph_hash": "9fd5da2f9b1e650f50da08a9341c6a1d6f7d7ab170495aa4acec73ebd000359c"
+      },
+      "refine": {
+        "id": "5XGHsvt7GPIeMx8S",
+        "name": "Factory Refine",
+        "versionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+        "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+        "graph_hash": "4bb9af023215682893e1612896c975c42190dc0a9272d24f216336e46357a6ed"
+      },
+      "reserve": {
+        "id": "bedFRxpAiNZpAxcu",
+        "name": "Factory Reserve",
+        "versionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+        "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+        "graph_hash": "5c632648e28014cf0f0e6c3ab8f493a30a1eaf211b6793e257728b0cbec365b7"
+      },
+      "track": {
+        "id": "GW6jFFDL9X0gkIlM",
+        "name": "Factory Track",
+        "versionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+        "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+        "graph_hash": "de41c10917ddd727dcb4d97aa140e6342f1776c402ceb35627064687ea06d43d"
+      }
+    },
+    "restored_exact_versions_and_graphs": true,
+    "resumed_health_http_200": true,
+    "task_approval_granted": false
+  },
+  "owner_reported_restart_test": {
+    "date": "2026-12-13",
+    "source": "Owner terminal transcript; Compose down/up, all three native probes, immutable output/workspace returns and old maintenance resume passed.",
+    "returned_jobs": [
+      "07d7cfe8-30aa-47c5-a34f-671ad6a04cc8",
+      "fd233850-06bd-46fd-9e77-5bba0cdcea50",
+      "2f22a4c7-b255-46a0-a5ae-44ef1ba401e2"
+    ]
+  },
+  "qualification_current_at_cycle": {
+    "private_evidence": "native-bootstrap-76438952b3da4a1991b3064e7a83ae1a/evidence.json",
+    "passed": true
+  },
+  "limits": [
+    "Host-side CLI routing tested; runtime images unchanged, no rebuild or new native probes needed for this change.",
+    "Scheduling restoration reuses existing publication/drain/ownership and readiness checks. No workflow graph edit/import, task approval or merge.",
+    "Initial adoption without a receipt/API key is covered by isolated dispatch regression and existing runner validator; not replayed against a fresh live deployment."
+  ]
+}

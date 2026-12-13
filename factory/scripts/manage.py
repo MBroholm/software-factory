@@ -4,20 +4,24 @@ from pathlib import Path
 import subprocess
 import sys
 
-ACTIONS={'status':'compose-operational.py','inspect':'compose-operational.py','pause':'compose-operational.py','stop':'compose-operational.py',
-         'maintenance':'maintenance-operational.py','recover':'recover-operational.py','bind':'bind-n8n.py','qualify':'qualify-operational.py','resume':'resume-operational.py','cleanup':'cleanup.py'}
+ACTIONS={'status':'compose-operational.py','inspect':'compose-operational.py','pause':'maintenance-operational.py','stop':'compose-operational.py',
+         'maintenance':'maintenance-operational.py','recover':'recover-operational.py','bind':'bind-n8n.py','qualify':'qualify-operational.py','resume':'maintenance-operational.py','cleanup':'cleanup.py'}
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=__doc__, epilog="pause unpublishes/drains workflows and pauses the runner; pause --plan previews. resume previews; resume --apply restores saved versions. maintenance is a compatibility alias.")
     parser.add_argument('action',choices=ACTIONS)
     if len(sys.argv)>1 and sys.argv[1] in ACTIONS:
         args=parser.parse_args(sys.argv[1:2]);remaining=sys.argv[2:]
     else:args,remaining=parser.parse_known_args()
     command=[sys.executable,str(Path(__file__).with_name(ACTIONS[args.action]))]
-    if args.action in ('status','inspect','pause','stop'):command.append(args.action)
-    if args.action=='resume' and '--apply' in remaining and '--owner-record' not in remaining:
-        command+=['--owner-record','Owner requested resume of this Compose deployment']
+    if args.action in ('status','inspect','pause','resume','stop'):command.append(args.action)
+    if args.action == 'pause':
+        if '--plan' in remaining:
+            if '--apply' in remaining: parser.error('Choose --plan or --apply')
+            remaining = [arg for arg in remaining if arg != '--plan']
+        elif '--apply' not in remaining:
+            remaining.append('--apply')
     raise SystemExit(subprocess.run(command+remaining).returncode)
 
 

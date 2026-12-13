@@ -100,7 +100,8 @@ python3 factory/scripts/manage.py stop
 ```
 
 Metadata is discovered from the named settings volume, not a local pointer file.
-Pause stops new admission; it does not discard an owned task. Stop retains volumes,
+Pause unpublishes and drains the bound workflows, then pauses the idle runner.
+It refuses owned or uncertain work; it does not cancel a task. Stop retains volumes,
 history and host quota storage. Startup alone never imports/publishes workflows,
 approves tasks, clears a guard or merges a PR.
 
@@ -109,7 +110,8 @@ approves tasks, clears a guard or merges a PR.
 Owner authorization, 2026-12-12: the maintenance command may unpublish the four
 bound workflows and restore only the exact versions that were published when
 maintenance began. It does not import workflow JSON, publish edited drafts,
-approve tasks or merge PRs. Ordinary runner `pause` and `resume` remain unchanged.
+approve tasks or merge PRs. Owner direction on 2026-12-13 folds this behavior into
+regular `pause` and `resume`; the `maintenance` prefix remains a compatibility alias.
 
 Create an owner n8n API key through Settings → n8n API, with workflow read,
 publish/activate and unpublish/deactivate permissions. Save it privately to
@@ -120,11 +122,12 @@ runner, agent or verifier images. No proxy or HTTP redirect is followed.
 For an idle factory, run one command at a time and stop on failure:
 
 ```sh
-python3 factory/scripts/manage.py maintenance pause
-python3 factory/scripts/manage.py maintenance pause --apply
+python3 factory/scripts/manage.py pause --plan
+python3 factory/scripts/manage.py pause
 ```
 
-The first command plans without changing publication/admission state. Apply saves
+The first command plans without changing publication/admission state. Regular
+`pause` applies immediately, as the previous runner-only pause did. It saves
 a private receipt in the existing settings volume. It unpublishes Refine, lets
 its existing execution finish and requires its guard to be free. It then pauses
 the runner in the same SQLite transaction that checks the task slot and unresolved
@@ -140,21 +143,22 @@ intents are saved before POST; lost acknowledgements require exact readback.
 Unknown writes are not blindly repeated. Authentication/authorization refusals
 may be explicitly retried after correcting the key.
 
-After a successful pause, rebuild and qualify as below. Then use **maintenance
-resume**, rather than ordinary runner resume plus manual publication:
+After a successful pause, rebuild and qualify as below, then resume:
 
 ```sh
 docker --context factory-isolated compose up -d --build
 python3 factory/scripts/manage.py qualify
-python3 factory/scripts/manage.py maintenance resume
-python3 factory/scripts/manage.py maintenance resume --apply
+python3 factory/scripts/manage.py resume
+python3 factory/scripts/manage.py resume --apply
 ```
 
 The plan runs the existing resume checks. Apply runs the existing explicit runner
 resume, requires health HTTP 200, then restores the recorded published versions,
 with Reserve last. It preserves any workflow that was already unpublished and
 refuses saved-graph/version changes. A newer draft is not published by maintenance.
-This command is for runtime updates; use the manual import/publication procedure
+Without a saved pause receipt (initial adoption), resume uses the existing runner
+validation and never publishes workflows; no n8n API key is needed for that initial
+resume. This command is for runtime updates; use the manual import/publication procedure
 when intentionally changing workflows. Completed receipts are retained when a
 new cycle begins. Repeating a completed resume verifies rather than republishes.
 
@@ -174,10 +178,9 @@ Do not repeat queue cancellation or guard release automatically.
 
 ## Rebuild or update
 
-Let owned tasks finish normally. Unpublish all four workflows, wait for running
-n8n executions to finish and confirm the existing refinement row is free. Check that the
-runner slot is empty/unheld before updating; never clear a guard just to proceed.
-Then run from the checkout on the dedicated context:
+Let owned tasks finish normally. Regular pause handles workflow unpublishing,
+draining and the free-guard/empty-slot checks. Never clear a guard just to proceed.
+Run one command at a time from the checkout and stop on failure:
 
 ```sh
 python3 factory/scripts/manage.py inspect
@@ -188,10 +191,10 @@ python3 factory/scripts/manage.py resume
 python3 factory/scripts/manage.py resume --apply
 ```
 
-Run apply only after the plan succeeds, then manually publish all four workflows.
-Unpublish even when idle: a schedule can otherwise start a poll during the
-rebuild. No `bind`, host provisioning or workflow import is needed for an ordinary
-runtime-only update with unchanged saved n8n references.
+Run apply only after the resume plan succeeds. It restores only the originally
+published versions; no manual republishing is needed for this runtime-only cycle.
+No `bind`, host provisioning or workflow import is needed with unchanged saved
+n8n references.
 
 Runtime settings are regenerated for the built images while stable identity,
 service keys and histories are retained. The initializer refuses package changes
@@ -358,8 +361,8 @@ removed. Add `--verbose` for full job IDs, paths and file identities.
 ### Optional early manual cleanup
 
 Use this only to discard retained diagnostics before their automatic expiry.
-Wait for the current task to finish, unpublish all four workflows, let running
-executions finish and confirm the existing refinement row is free. Then:
+Wait for the current task to finish, then let regular pause drain the workflows
+and confirm the refinement row is free:
 
 ```sh
 python3 factory/scripts/manage.py pause
@@ -374,7 +377,7 @@ and file identities. Interrupted cleanup can be repeated. Expired raw bundles/lo
 cannot be downloaded again. Do not reset an uncertain guard to permit maintenance.
 
 Restart with `docker compose up -d`, run `manage.py resume` then
-`manage.py resume --apply`, and manually publish workflows. If the restart adopts
+`manage.py resume --apply` to restore the saved publication set. If the restart adopts
 rebuilt images, qualify before resume. Normal automatic cleanup requires none of
 these manual maintenance steps.
 
