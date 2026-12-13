@@ -190,6 +190,25 @@ refinement guard. See [the complete maintenance procedure](operations.md#owner-i
 for API-key setup, `pause --plan`, `resume --apply` and failure handling. The old
 `maintenance` prefix remains a compatibility alias. Graph imports remain manual.
 
+## Image build inputs
+
+The source now builds verifier and gateway from a cleaned, dependency-checked
+base rather than the full runner source layer. Verifier adds its immutable
+supervisor, harness and regression entry, plus Docker CLI/Compose for offline
+configuration rendering. Test source comes from the mounted checkout. Gateway
+adds only its own Python modules. Initializer and runner retain the full trusted
+source and Docker tooling; agent inputs are unchanged.
+
+A runner-only source edit therefore leaves verifier/gateway image artifacts
+unchanged. Compose disables automatic build attestations: their timestamps changed
+otherwise identical image references, and the factory never used them as admission
+proof. Immutable artifact digests and native evidence checks remain required. This does not yet shorten the qualification procedure: initializer
+package changes, gateway identity, executor code and execution policy still have
+their existing admission checks. This increment is source-ready; operational
+adoption is pending. Use the existing idle pause/build/qualify/resume sequence;
+no workflow import, credential change or storage migration is needed. See
+[validation evidence](../evidence/independent-image-inputs.json).
+
 ## Updating code later
 
 Let any owned task finish normally; do not rebuild during an active task.

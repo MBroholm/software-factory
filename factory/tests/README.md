@@ -24,6 +24,11 @@ discovers no tests. It continues through remaining groups so the summary records
 all failures. Python suites run in separate processes to avoid module-name
 collisions. Its implementation is `factory/verification/regression.py`, also
 installed in the verifier image; the public entry point is this folder's `run.py`.
+The verifier's source build now installs just its supervisor, harness and regression
+entry rather than the trusted runner/setup code. It retains Git, Node, locked
+Python dependencies and Docker CLI/Compose; test code is read from the mounted
+checkout. Installed-entry regression and supervised-container probes validate this
+image before the normal native qualification/adoption step.
 
 ## What runs every time
 

@@ -1,5 +1,13 @@
 # Software Factory evidence index
 
+**Independent image inputs — source ready, adoption pending, 2026-12-13:**
+[Validation evidence](independent-image-inputs.json) records 16 passing offline
+groups / 527 events, final offline Compose rendering, unchanged verifier/gateway
+references across actual runner-only Compose builds, own-input invalidation and
+real supervised verifier/gateway probes. Automatic timestamped attestations are
+disabled; existing digest/native gates remain. Full owner native qualification
+is still required before adoption; no operational service was changed.
+
 **Refinement recovery packaging — adopted 2026-12-13:**
 [Validation evidence](packaged-refinement-recovery.json) records the unchanged
 validator, shared installed entry, 16 passing offline groups / 527 events and

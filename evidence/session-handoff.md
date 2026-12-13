@@ -1,3 +1,31 @@
+# Independent image inputs — source ready, adoption pending, 2026-12-13
+
+Verifier and gateway now inherit a cleaned/checked dependency base rather than
+all trusted source. Verifier keeps the immutable supervisor/harness/regression
+entry and Docker/Compose for offline config rendering; gateway adds its own
+modules only. Initializer/runner retain full source and tooling; agent inputs are
+unchanged. Actual isolated Compose builds confirmed a runner-only comment edit
+changes runner references but preserves exact verifier/gateway references. Own
+harness/gateway edits invalidate their respective artifacts.
+
+Default attestations changed references even with identical filesystem/config,
+so Compose disables automatic provenance. It was not admission proof; immutable
+digests and every native gate remain. The first review run caught missing offline
+Docker tooling (15 groups passed, configuration failed); that was restored. The
+corrected 16-group installed-entry regression passed 527 events. The final Compose
+setting/assertion then passed affected rendering and actual build comparisons.
+Real isolated supervised verifier probes passed UID/capability/network/authority
+checks; synthetic gateway startup/denial passed without provider access. Kernel
+quota/full model checks are not claimed: the old isolated quota pool was
+inaccessible and was not repaired or replaced. No operational storage was used.
+
+Adopt with the existing idle pause/build/qualify/resume preview/apply sequence;
+full native qualification is required. No workflow import, credential change or
+migration is needed. No operational service/publication, GitHub write or history
+was changed. Controller source rewriting, qualification simplification, longer
+stability observation and record review remain open; reporting stays parked.
+See [validation evidence](independent-image-inputs.json).
+
 # Refinement recovery adopted; startup review completed — 2026-12-13
 
 Owner performed regular pause, Compose rebuild, all three native stages, immutable

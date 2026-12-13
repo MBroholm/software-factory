@@ -183,6 +183,32 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
+### Current source: independent verifier/gateway image inputs — 2026-12-13
+
+Purpose: stop runner/setup/workflow edits from rebuilding verifier and gateway
+artifacts. Keep the existing dependency release and all qualification gates.
+
+- [x] Give verifier and gateway explicit source inputs after the cleaned, checked
+  dependency layer; retain full trusted source and Docker tooling for initializer/runner.
+- [x] Keep runtime image references stable by disabling timestamped automatic
+  build attestations in Compose. These were never admission proof; retain immutable
+  artifact digests, source evidence and all native checks.
+- [x] Build installed targets and run the offline suite from the mounted checkout.
+- [x] Prove a synthetic runner-only edit changes runner image identity while
+  leaving verifier/gateway identities unchanged; probe their own input changes too.
+- [x] Check real isolated verifier execution and installed gateway behavior.
+- [x] Record source validation, limitations and the owner's normal native adoption
+  sequence. No live service changes, proof reuse or skipped qualification.
+
+Affected files: Compose Dockerfile, validation evidence and current docs. No new
+service, dependency release, state format, workflow graph or credential.
+
+- [ ] Owner adoption with the existing idle pause/build/qualify/resume sequence.
+  Full native qualification remains required. Source validation passed all 16
+  groups / 527 events, final Compose rendering, actual image-reference comparisons
+  and real supervised verifier/gateway probes. These do not replace quota/model
+  native checks. See [validation evidence](../evidence/independent-image-inputs.json).
+
 ### Packaged refinement lease retirement — adopted 2026-12-13
 
 Purpose: remove the last recovery helper's Python source upload and reuse the
@@ -540,11 +566,12 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
 - [x] Review startup services, wrappers and helper scripts. The
   [startup/qualification review](startup-qualification-review.md) traces callers,
   necessary responsibilities, image coupling and the probe source rewriting.
-- [ ] Simplify the demonstrated verifier-image coupling and native probe adapter
-  in bounded increments, starting with explicit verifier/gateway image inputs,
-  with isolated checks and native adoption evidence. The
-  review proposes these changes; no Dockerfile, controller or qualification gate
-  has changed yet. Preserve equivalent isolation and stopped-workspace proofs.
+- [x] Implement explicit verifier/gateway image inputs and stable artifact builds
+  with isolated validation; source checks and adoption status are recorded above.
+- [ ] Complete owner native adoption of those image changes, then replace the
+  native controller's source rewriting with an explicit adapter/shared code.
+  Controller and qualification gates have not changed. Preserve equivalent
+  isolation and stopped-workspace proofs.
 
 ### 4. Validate and adopt each increment
 

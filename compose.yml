@@ -1,6 +1,8 @@
 # Run from the checkout: docker --context factory-isolated compose up -d --build
 name: ${COMPOSE_PROJECT_NAME:-software-factory}
 x-build: &build
+  # Admission pins image artifacts; timestamped build attestations are not inputs.
+  provenance: false
   context: .
   dockerfile: factory/containers/compose.Dockerfile
 x-private: &private

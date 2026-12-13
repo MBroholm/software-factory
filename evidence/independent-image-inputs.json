@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-13",
+  "status": "source-and-isolated-images-validated-operational-adoption-pending",
+  "previous_source_commit": "796ae60f9d638611ee7083f7f73766fdb8ddd9aa",
+  "purpose": "Decouple verifier/gateway build inputs from runner/setup/workflow source while preserving all qualification and admission rules.",
+  "source_sha256": {
+    "compose.yml": "302a12416d7da3af78e89b067fb30e2baa45cad009e2c7882678c5b01b908b6e",
+    "factory/containers/compose.Dockerfile": "8b4c723a1e2a76623a53fa073c1177d487156ed8185ac42dff2a199a010d5ad0",
+    "factory/tests/integration/check-compose.py": "522f577ee9256aae3c727a4f942f11540ebc92f39a80bf1ee12836f0fd224623"
+  },
+  "build_comparisons": {
+    "method": "Clean tracked-source snapshot; unique review tags only. No operational services, volumes or tags changed. Controlled builds explicitly disable provenance; actual Compose builds validate the same final setting. Synthetic edits are comments in a temporary checkout and are restored.",
+    "images": {
+      "verifier": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-verifier:local",
+        "id": "sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+        "digest": "factory-test-image-inputs-8b7c6fd3-verifier@sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+        "size": 933990441
+      },
+      "gateway": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-gateway:local",
+        "id": "sha256:77ca6dfb5f7f6643d5daacd3c60f6bd9c027e49a654a6f0b2ade5508ffffad3a",
+        "digest": "factory-test-image-inputs-8b7c6fd3-gateway@sha256:77ca6dfb5f7f6643d5daacd3c60f6bd9c027e49a654a6f0b2ade5508ffffad3a",
+        "size": 775757620
+      },
+      "runner": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-runner:local",
+        "id": "sha256:e2cfd21d0dd33e62732fc876ff92d90b46ce4faeb1fc7456c936f78ff2d285fb",
+        "digest": "factory-test-image-inputs-8b7c6fd3-runner@sha256:e2cfd21d0dd33e62732fc876ff92d90b46ce4faeb1fc7456c936f78ff2d285fb",
+        "size": 958455460
+      },
+      "verifier:runner-edit": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-verifier:runner-edit",
+        "id": "sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+        "digest": "factory-test-image-inputs-8b7c6fd3-verifier@sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+        "size": 933990441
+      },
+      "gateway:runner-edit": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-gateway:runner-edit",
+        "id": "sha256:77ca6dfb5f7f6643d5daacd3c60f6bd9c027e49a654a6f0b2ade5508ffffad3a",
+        "digest": "factory-test-image-inputs-8b7c6fd3-gateway@sha256:77ca6dfb5f7f6643d5daacd3c60f6bd9c027e49a654a6f0b2ade5508ffffad3a",
+        "size": 775757620
+      },
+      "runner:runner-edit": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-runner:runner-edit",
+        "id": "sha256:70a6cc2a059b69613479c16328b180cf6397d9fad2dca49fbac4a77411ef7b61",
+        "digest": "factory-test-image-inputs-8b7c6fd3-runner@sha256:70a6cc2a059b69613479c16328b180cf6397d9fad2dca49fbac4a77411ef7b61",
+        "size": 958455627
+      },
+      "verifier:own-edit": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-verifier:own-edit",
+        "id": "sha256:0ca845aa72634e0e8a048f12db2672d8d0949c9bc46152542b92b04b87fac476",
+        "digest": "factory-test-image-inputs-8b7c6fd3-verifier@sha256:0ca845aa72634e0e8a048f12db2672d8d0949c9bc46152542b92b04b87fac476",
+        "size": 933990509
+      },
+      "gateway:own-edit": {
+        "tag": "factory-test-image-inputs-8b7c6fd3-gateway:own-edit",
+        "id": "sha256:b9afdf5f2d4dcf5df199c33b14b7ea35dce716071fb998574443d35d57838463",
+        "digest": "factory-test-image-inputs-8b7c6fd3-gateway@sha256:b9afdf5f2d4dcf5df199c33b14b7ea35dce716071fb998574443d35d57838463",
+        "size": 775757688
+      }
+    },
+    "runner_only_edit_changes_runner": true,
+    "runner_only_edit_leaves_verifier_and_gateway_unchanged": true,
+    "own_source_edit_changes_each_target": true
+  },
+  "default_attestation_investigation": {
+    "verifier": {
+      "images": [
+        {
+          "id": "sha256:d95306fa6ff9c4ccc39eb2f068ac0a927234f01acd3e728ec4499a023700ef13",
+          "digest": "factory-test-image-inputs-8b7c6fd3-verifier@sha256:d95306fa6ff9c4ccc39eb2f068ac0a927234f01acd3e728ec4499a023700ef13",
+          "filesystem_and_config_hash": "304ca4cb61291fe40d65dd655d554b6938e46cbc9978145e7529033274125a2b"
+        },
+        {
+          "id": "sha256:530a791a08f71ea7a7ae7b4a2a0fba52ef287716e5cee7f0db3679c03875cb60",
+          "digest": "factory-test-image-inputs-8b7c6fd3-verifier@sha256:530a791a08f71ea7a7ae7b4a2a0fba52ef287716e5cee7f0db3679c03875cb60",
+          "filesystem_and_config_hash": "304ca4cb61291fe40d65dd655d554b6938e46cbc9978145e7529033274125a2b"
+        }
+      ],
+      "same_filesystem_and_config": true,
+      "same_attested_reference": false
+    },
+    "gateway": {
+      "images": [
+        {
+          "id": "sha256:3d2adda4d65637d0d7cf67d3f7fa052d5b80c45b5b6b5b16260bc362672b0712",
+          "digest": "factory-test-image-inputs-8b7c6fd3-gateway@sha256:3d2adda4d65637d0d7cf67d3f7fa052d5b80c45b5b6b5b16260bc362672b0712",
+          "filesystem_and_config_hash": "a707d01878ea8bb6b6fb1834d65c68e1bb9ab50e17566cc576e32d87f9108556"
+        },
+        {
+          "id": "sha256:688d13ab7437d8f678e850a5f0acba49b2a86f18b7c0501fbc28a812826326b8",
+          "digest": "factory-test-image-inputs-8b7c6fd3-gateway@sha256:688d13ab7437d8f678e850a5f0acba49b2a86f18b7c0501fbc28a812826326b8",
+          "filesystem_and_config_hash": "a707d01878ea8bb6b6fb1834d65c68e1bb9ab50e17566cc576e32d87f9108556"
+        }
+      ],
+      "same_filesystem_and_config": true,
+      "same_attested_reference": false
+    }
+  },
+  "actual_compose_comparison": {
+    "project": "factory-test-image-inputs-8b7c6fd3-compose",
+    "rendered_provenance_false": true,
+    "images": {
+      "runner:baseline": {
+        "id": "sha256:d6669d26e1d3183ab62e8a090ec7a3f01f4fc9705de0d7d62f86dd03d6111213",
+        "digest": "factory-test-image-inputs-8b7c6fd3-compose-runner@sha256:d6669d26e1d3183ab62e8a090ec7a3f01f4fc9705de0d7d62f86dd03d6111213"
+      },
+      "gateway:baseline": {
+        "id": "sha256:91829234e74949927c9add64571d6717fa8189f8d3109998c5569128856a0e6d",
+        "digest": "factory-test-image-inputs-8b7c6fd3-compose-gateway@sha256:91829234e74949927c9add64571d6717fa8189f8d3109998c5569128856a0e6d"
+      },
+      "verifier:baseline": {
+        "id": "sha256:46540311772c8c738bbb6b9bd3d807dd6c3a74bc45c1715c08f43b693e40c969",
+        "digest": "factory-test-image-inputs-8b7c6fd3-compose-verifier@sha256:46540311772c8c738bbb6b9bd3d807dd6c3a74bc45c1715c08f43b693e40c969"
+      },
+      "runner:runner-edit": {
+        "id": "sha256:35552a770d142de52247fa8c74b2c68b51340014f26d29ea3f1752857b02b92c",
+        "digest": "factory-test-image-inputs-8b7c6fd3-compose-runner@sha256:35552a770d142de52247fa8c74b2c68b51340014f26d29ea3f1752857b02b92c"
+      },
+      "gateway:runner-edit": {
+        "id": "sha256:91829234e74949927c9add64571d6717fa8189f8d3109998c5569128856a0e6d",
+        "digest": "factory-test-image-inputs-8b7c6fd3-compose-gateway@sha256:91829234e74949927c9add64571d6717fa8189f8d3109998c5569128856a0e6d"
+      },
+      "verifier:runner-edit": {
+        "id": "sha256:46540311772c8c738bbb6b9bd3d807dd6c3a74bc45c1715c08f43b693e40c969",
+        "digest": "factory-test-image-inputs-8b7c6fd3-compose-verifier@sha256:46540311772c8c738bbb6b9bd3d807dd6c3a74bc45c1715c08f43b693e40c969"
+      }
+    },
+    "runner_changed": true,
+    "gateway_and_verifier_stable": true,
+    "no_services_started": true
+  },
+  "offline_checks": {
+    "groups": [
+      {
+        "id": "runner",
+        "passed": true
+      },
+      {
+        "id": "executor",
+        "passed": true
+      },
+      {
+        "id": "gateway",
+        "passed": true
+      },
+      {
+        "id": "product",
+        "passed": true
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true
+      },
+      {
+        "id": "generator.refine",
+        "passed": true
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true
+      },
+      {
+        "id": "generator.collect",
+        "passed": true
+      },
+      {
+        "id": "generator.track",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true
+      }
+    ],
+    "events": {
+      "passed": 527
+    },
+    "regression_report_sha256": "025f4ae0f7d971a86dba79dee5d773eddcc8e18fd40dedd3521f6c8bad2a6b9e",
+    "environment": "Installed immutable /opt/factory/regression.py in isolated verifier, mounted clean checkout, UID 1000, read-only root, no network/Engine socket/credentials/deployment state.",
+    "final_compose_check": {
+      "passed": true,
+      "environment": "Final Compose and updated provenance assertion in isolated installed verifier; no network or Engine socket."
+    },
+    "validation_sequence": "Full suite passed after restoring offline Docker/Compose tooling. Final Compose provenance setting and its new assertion were checked afterward with affected offline renderer and actual isolated Compose builds; the whole suite was not redundantly rerun for that configuration-only addition."
+  },
+  "real_container_probes": {
+    "supervised_verifier": {
+      "passed": true,
+      "tests": 2,
+      "payload_uid": 2000,
+      "empty_capabilities": true,
+      "no_new_privileges": true,
+      "network_none": true,
+      "protected_context_and_receipts": true,
+      "immutable_harness": true,
+      "no_control_source": true,
+      "normal_supervisor_receipt": true,
+      "quota_not_tested": true,
+      "report_sha256": "ec4aaff877b768ad83ee2bd5c96ba1b46fd7daba3a35fb204e3e70e77a28ebdc"
+    },
+    "installed_gateway": {
+      "health_passed": true,
+      "invalid_capability_denied": true,
+      "synthetic_auth_only": true,
+      "network_none": true,
+      "status": 403,
+      "no_runner_source": true,
+      "no_executor_source": true
+    }
+  },
+  "installed_entries": {
+    "runner_recovery_help_passed": true,
+    "immutable_verifier_source_hashes": {
+      "/opt/factory/supervisor.py": "f184958aff9a954d09c9880cbbeef57101777fa3b67151bc7b0f0b655e7e73e8",
+      "/opt/factory/harness.py": "ba6dcc09fb77c38fdc78a06541d32553f9be1023e7cef9c1835a37d72650e0b3",
+      "/opt/factory/regression.py": "7d34e710670096d0998b1a7ee994c2d4c49651101aeba8081b7101cbfc311bfd"
+    }
+  },
+  "review_corrections": [
+    {
+      "finding": "Removing Docker CLI/Compose from verifier broke the offline configuration-rendering group; the other 15 groups passed.",
+      "resolution": "Explicitly retain those fixed tools in verifier only, with no Engine socket. Corrected full suite and final renderer passed."
+    },
+    {
+      "finding": "Default build attestations changed image references despite identical root filesystems and runtime configurations.",
+      "resolution": "Disable automatic provenance in shared Compose build settings; admission never consumed attestations. Actual Compose artifact comparison passed. Immutable digest and native proof checks remain unchanged."
+    },
+    {
+      "finding": "Installed Compose renders provenance false as the string false.",
+      "resolution": "The configuration check accepts the renderer string and boolean representation; actual build behavior was verified."
+    }
+  ],
+  "adoption": {
+    "required": true,
+    "sequence": [
+      "manage.py pause",
+      "docker --context factory-isolated compose up -d --build",
+      "manage.py qualify",
+      "manage.py resume",
+      "manage.py resume --apply"
+    ],
+    "idle_reconciled_slot_required": true,
+    "full_native_qualification_required": true,
+    "workflow_import_required": false,
+    "credential_change_required": false,
+    "database_migration_required": false
+  },
+  "limits": [
+    "No operational service restart, workflow publication, task approval, history deletion, GitHub write or live issue task was performed.",
+    "Real container probes exercised UID/GID/capability drop, no-new-privileges, offline networking, protected channels, immutable harness, normal supervision and gateway startup/invalid-capability denial. They do not prove kernel disk quota or full model compatibility.",
+    "The previously provisioned isolated quota workspace was inaccessible. It was not mounted, repaired or replaced, and operational storage was not used for tests. Owner adoption must retain full native qualification.",
+    "No qualification skip, evidence reuse, package-identity relaxation or controller adapter change was introduced.",
+    "Dependency image releases are unchanged; this removes inherited application/tooling inputs, not all general-purpose packages or bytes in base image history.",
+    "These synthetic builds/probes are not genuine issue-driven run evidence or multi-hour stability evidence."
+  ],
+  "installed_initializer": {
+    "build_passed": true,
+    "installed_import_passed": true,
+    "initialization_invoked": false,
+    "tag": "factory-test-image-inputs-8b7c6fd3-initialize:local"
+  }
+}

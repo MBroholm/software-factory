@@ -19,6 +19,7 @@ def main():
         for name,target in [('runner','runner'),('model-gateway','gateway'),('initialize','initialize'),('agent-image','agent'),('verifier-image','verifier')]:
             assert services[name]['build']['target']==target
             assert services[name]['build']['dockerfile']=='factory/containers/compose.Dockerfile'
+            assert services[name]['build']['provenance'] in (False, 'false')
         assert not services['n8n'].get('build') and not services['n8n'].get('depends_on')
         assert 'N8N_ENCRYPTION_KEY' not in services['n8n']['environment']
         assert model['volumes']['settings']['name']=='factory-test-config-settings'

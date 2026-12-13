@@ -1,9 +1,24 @@
 # Startup and qualification review — 2026-12-13
 
-This review describes current source at `42d196b`, with the owner's deployment
+The original review describes the baseline at `42d196b`, with the owner's deployment
 independently read back in [the adoption evidence](../evidence/packaged-refinement-recovery-adoption.json).
-It proposes the next changes; it does not change startup, image contents or
-qualification requirements. Longer post-fix stability observation remains open.
+Its image-input proposal is now source-ready as recorded below; operational
+adoption is pending. Qualification requirements and the native controller remain
+unchanged. Longer post-fix stability observation remains open.
+
+## Follow-up: independent image inputs — source ready
+
+The first bounded source change now gives verifier and gateway explicit inputs
+from a cleaned dependency base. The verifier retains Docker CLI/Compose because
+the offline suite renders configuration; removing them caused the first review
+run to fail and was corrected. Full trusted source remains in initializer/runner.
+Default build attestations also changed image references despite identical
+filesystem/configuration; Compose now disables those automatic attestations,
+which were not consumed as admission proof. Artifact digest and native checks
+remain. The [image validation](../evidence/independent-image-inputs.json) distinguishes
+isolated container probes from the owner's pending full native adoption. The
+controller source rewriting and admission/qualification rules remain unchanged.
+The original review below describes the pre-change baseline and its reasoning.
 
 ## Follow one task through maintenance
 
@@ -85,9 +100,9 @@ receipt collection, canary cleanup, stopped proofs and workspace acknowledgement
 
 ## Concrete next change checklist
 
-- [ ] Give verifier and gateway only their required immutable source artifacts;
+- [x] Give verifier and gateway only their required immutable source artifacts;
   trace launcher/import requirements before deleting inherited files.
-- [ ] Build isolated image targets; exercise installed verifier regression entry
+- [x] Build isolated image targets; exercise installed verifier regression entry
   and gateway entry, and compare artifacts across a synthetic runner-only edit.
 - [ ] Run affected configuration/dependency/full regression checks. Before adopting
   altered isolation images, run the real native probes under the existing owner
