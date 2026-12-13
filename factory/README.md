@@ -22,6 +22,10 @@ runner source. The verifier retains offline Docker/Compose tools and tests the
 mounted checkout. The owner adopted these image inputs on 2026-12-13;
 see [image inputs](../docs/compose-setup.md#image-build-inputs).
 
+For ordinary work, read [one task and its owner decisions](../docs/architecture.md#follow-one-task):
+review refinement, grant task approval, answer questions if needed, then review
+the verified PR and decide on merge. Runtime pause/resume does not approve a task.
+
 Owner commands (`inspect` now explains observed blockers; add `--json` for data):
 
 ```sh

@@ -460,11 +460,13 @@ The runner's local records tell the program whether work is still running and
 whether a result has already been published. Labels alone cannot prove that a
 container stopped or prevent a repeated poll from opening duplicate PRs.
 
-Issue #29 / PR #30 is the recorded example in
-[the dated session handoff](../evidence/session-handoff.md). That record reports
-refinement, approval, coding, verification, owner merge and Done. It also reports
-Flagged after existing product tests were deleted. This walkthrough maps those
-stages to today's source; it is not a replay or fresh live-service inspection.
+Issue #40 / PR #41 is the later recorded example: the current-turn score change
+passed independent verification including eight Node product tests, then reached
+owner merge and Done. See [the dated task evidence](../evidence/issue-40-turn-score.json).
+Earlier issue #29 / PR #30 remains evidence from the separate-executor deployment,
+including Flagged after existing product tests were deleted. This walkthrough maps
+the stages to today's source; it is not a replay or fresh live-service inspection.
+For the compact owner-facing path, see [owner decisions](architecture.md#owner-decisions-along-that-path).
 
 | Stage | What happens | Start reading here |
 | --- | --- | --- |
@@ -476,7 +478,7 @@ stages to today's source; it is not a replay or fresh live-service inspection.
 | Capture | After the agent stops, the runner imports its output and creates a candidate commit. A question retains partial work; a done claim proceeds to verification. | `worker.py`: `Worker.run`; `git.py`: `candidate` |
 | Verify | The runner checks for a qualifying change, runs its configured checks in an offline verifier container, checks outcomes and detects existing-test or automation changes. | `factory_runner/verification.py`: `VerificationService.verify`; `factory/verification/regression.py` |
 | Push | Only a passing candidate is eligible. The runner pushes that verified commit to the issue branch. | `worker.py`: `_push_guard`; `git.py`: `ScopedGitTransport.push_candidate` |
-| Collect | n8n polls the runner. Done creates a PR with verification results; question posts a comment; failure becomes Stuck. Flagged accompanies relevant changes. | `factory/scripts/build-collect.cjs`, `collection-runtime.cjs`, `publication-runtime.cjs` |
+| Collect | n8n polls the runner. A verified `done` result creates a PR in Your QA with check results; a question posts a comment; failure becomes Stuck. Flagged accompanies relevant changes. | `factory/scripts/build-collect.cjs`, `collection-runtime.cjs`, `publication-runtime.cjs` |
 | Review | The owner reviews and merges or sends work back. Track observes the outcome and updates the task. | `factory/scripts/build-track.cjs`, `tracking-runtime.cjs` |
 
 Paths abbreviated as `factory_runner/` above are under `factory/runner/`.
@@ -533,6 +535,11 @@ require those trusted responsibilities to be separate services.
 - [x] Trace a recorded real task against the source, as above.
 - [x] Record target responsibilities and retain/merge/remove decisions.
 - [x] Record baseline regression results before changing runtime behavior.
+- [x] Review the ordinary task documentation against approval, question, worker,
+  verification and tracking source on 2026-12-13. Clarify runner `done` versus issue
+  Done, task approval versus runtime resume, exact question replies, Flagged/QA
+  and failed-read guard behavior. This is a documentation review, not owner
+  acceptance of overall understandability or new live-task evidence.
 
 ### 2. Consolidate execution into the runner
 

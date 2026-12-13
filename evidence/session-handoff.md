@@ -1,3 +1,23 @@
+# Owner task-path documentation reviewed — 2026-12-13
+
+Documentation-only review against reservation/question/publication runtimes,
+Worker.run, verification classification and the original attempt deadline.
+Architecture now puts owner state decisions and the three kinds of verification
+alongside the normal flow. Operations opens with ordinary task work before reboot
+and repair procedures; README/setup link there. The plan's example now uses
+issue #40 / PR #41 while preserving #29 / PR #30 as earlier deployment evidence.
+
+Corrected two misleading descriptions: runner `done` opens a verified PR in Your QA,
+not the final Done issue label; a failed Refine read can leave its guard held,
+so a successful later poll may skip discovery. Existing approval, unchanged-scope
+answer continuation, fresh retry approval, original baseline/deadline, independent
+verification, exact-candidate push, Flagged and owner QA/merge rules remain.
+
+No runtime/workflow/code, scheduling, approval, guard or live-service operation
+was changed or invoked by this pass. The three-hour observation remains pending
+as previously recorded; no new observation outcome is claimed. This does not
+unpark reporting or close the larger simplification/owner-understanding review.
+
 # Controller adopted; guard recovery and stability window — 2026-12-13
 
 Owner deployed `56edfd7`; all native stages and immutable workspace returns

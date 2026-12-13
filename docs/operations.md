@@ -10,6 +10,22 @@ Use the dedicated rootless `factory-isolated` Docker context. See [Compose setup
 for the clean installation. The retired server and earlier host-configured laptop
 deployments are not initialization inputs; there is no state-migration procedure.
 
+## Ordinary task work
+
+For the normal idea → approval → build → PR → owner merge path, start with
+[the task walkthrough and owner decisions](architecture.md#follow-one-task).
+Review the latest refinement before replacing Ready for approval with Approved;
+runtime resume is not task approval. A verified runner result opens a PR in
+Your QA, while the issue's Done label follows the associated owner merge.
+
+When a task asks a question, use the exact answer identifier/template from its
+comment and state whether scope changed. When it fails, read the reported cause
+and use [inspection](#read-only-inspection) before choosing
+[observed-state recovery](#held-workflows-or-uncertain-submissions). Rebuild and
+resume do not retry an uncertain task or authorize a guard release. Check guard
+ownership as well as successful polls: an already-held Refine poll can report
+success while skipping discovery.
+
 ## Workspace storage after a reboot
 
 The loop-backed workspace filesystem is not mounted through fstab. Recovery now

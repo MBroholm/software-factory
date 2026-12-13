@@ -57,6 +57,58 @@ The main implementation is `factory/runner/factory_runner/worker.py`. Its
 That directory name is retained for now; it no longer means another service.
 See [the source walkthrough](simplification-plan.md) for workflow entry points.
 
+## Owner decisions along that path
+
+Keep one managed state label on the issue; retain unrelated labels such as
+`Flagged`. The runner's records independently establish approval, job ownership,
+stopped work and publication. A label alone cannot establish those facts.
+
+| Issue state | What the owner does | What the factory checks or does next |
+| --- | --- | --- |
+| Ideas → Refining | Describe the desired change and acceptance criteria. | Refine captures the source and produces a task proposal. Its separate guard prevents overlapping refinement. |
+| Ready for approval | Read the latest refinement. If it is acceptable, replace the state label with Approved. | Reserve requires an actual owner approval event after the refinement, with unchanged captured issue/comments. Arbitrary or stale labels are refused. |
+| Approved → Building | Let the queued task run; do not edit the approved source to expand scope. | Reserve claims the single task slot, captures the approved baseline and starts background work. Paused admission can leave approved work queued. |
+| Waiting for you | Read the question and use its exact reply template. Declare whether scope changed. | An unchanged-scope answer can authorize continuation of the already approved task and retained partial work. Changed scope requires refinement and renewed explicit owner approval. |
+| Your QA | Review the PR diff, actual verification results, Flagged warnings and acceptance criteria before deciding whether to merge. | Collect publishes the verified candidate; Track checks the exact associated result and owner merge. Passing checks do not merge the PR. |
+| Done | Confirm the intended outcome was delivered. | Track records the associated verified merge. Done does not itself close an issue or remove Flagged. |
+| Stuck | Read the failure and inspect stopped/released state before deciding on a retry. | A retry needs fresh owner approval and retains the original base commit. Use a newly refined/approved issue if a fix on current main must be included. A held slot or unknown effect requires reconciliation first. |
+
+For a coding question, copy the identifier from the published question. The reply
+has this form; replace `QUESTION_ID` and the answer text:
+
+```text
+answer QUESTION_ID: Your answer
+scope: unchanged
+```
+
+Use `scope: changed` when expanding scope. An answer is not permission for unrelated
+work. Editing an already claimed answer or the approved source can invalidate the
+handoff; inspect the reported refusal instead of trying additional label changes.
+
+The 30-minute limit applies to a started attempt, including its stages. Restarting
+a service does not renew that attempt's budget. A valid answer continuation is a
+new recorded attempt linked to its predecessor and partial-work manifest; it does
+not rewrite the old attempt or its deadline.
+
+## What the checks mean
+
+| Check | What it establishes | What still needs owner judgment |
+| --- | --- | --- |
+| Native qualification | Fixed synthetic jobs establish evidence about the installed execution package, model route, container boundaries and stopped-workspace handling. | It does not approve an issue or test the requested product change. |
+| Task verification | An independent offline container runs the configured suite against the captured candidate. The runner requires passing outcomes and exact candidate identity before pushing. | Supported test discovery is finite. Passing tests do not establish every acceptance criterion or browser behavior. |
+| Flagged warning | An existing protected test path or `.github/` path changed. | Review why the tests/automation changed and whether the results remain credible. A warning is retained for review; it is not automatic rejection or permission to merge. |
+| Owner QA and merge | The owner accepts the product behavior and reviewed diff. | A merge decision remains with the owner even when every automated check passes. |
+
+The agent's self-reported `done` is a claim requiring verification. The runner's
+successful `done` result becomes a PR in Your QA; the issue reaches Done only
+after the associated owner merge is observed. No stage can substitute a new commit
+for the candidate that actually passed verification.
+
+For failures, start with [read-only inspection](operations.md#read-only-inspection)
+and [the recovery decision table](operations.md#held-workflows-or-uncertain-submissions).
+Task approval, runtime resume and a specific recovery authorization are separate
+owner decisions: none grants the others.
+
 ## Local stage handoff
 
 **Implemented 2026-12-11; owner rebuilt, qualified and resumed 2026-12-12.** A task reaches the agent as
@@ -107,15 +159,20 @@ or uncertain result. Refine can process a different Ideas issue during that buil
 Production n8n still executes one workflow at a time; the background build is
 outside its execution queue. This change does not add parallel builds.
 
-A failed read ends its poll; a later scheduled read can try again. A possibly
-issued write remains recorded and must not be blindly repeated. Removal of the
-table guard is not removal of runner publication safety. Operator startup/rebuild
+A failed read ends its poll. For Refine, failure after guard acquisition can leave
+that guard held: later polls may take the already-held branch and report success
+without discovering new work. Execution `10727` demonstrated this; its specific
+owner-authorized release is recorded in [the stability evidence](../evidence/stability-window-2026-12-13.json).
+Reserve/Collect/Track do not own that row; inspect their attempt/effect records.
+A possibly issued write remains recorded and must not be blindly repeated.
+Removing the shared table guard from those workflows did not remove runner
+publication safety. Operator startup/rebuild
 checks still require all workflows unpublished, stopped work and a free refinement
 row before maintenance.
 
 All four saved workflows now match this package after normalization of installed
 node defaults and credential display names. IDs, credential IDs and execution
-behavior match; only Refine has table nodes. The runner is healthy and resumed,
+behavior match; only Refine has table nodes. The dated adoption readback found the runner healthy and resumed,
 and owner publishing plus fresh scheduled polls passed for all four. Traces
 `3838`–`3841` show table access only in Refine; this is normal polling evidence,
 not a real-task/build-overlap demonstration. The earlier

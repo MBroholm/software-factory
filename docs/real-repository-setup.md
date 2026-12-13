@@ -50,6 +50,8 @@ pauses the idle runner. Resume previews; `resume --apply` validates and restores
 only the recorded published versions. This owner-invoked operation does not
 replace manual adoption of new workflow graphs.
 
+For the ordinary path and question replies, see [owner decisions](architecture.md#owner-decisions-along-that-path).
+
 Review the refinement before moving Ready for approval to Approved. An arbitrary
 Approved label without the recorded source handoff is refused. Observe coding,
 independent verification and the exact-SHA PR. The owner reviews/merges; Track
