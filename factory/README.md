@@ -10,7 +10,7 @@ Start with [the setup walkthrough](../docs/compose-setup.md). After the one-time
 rootless Docker/dependency/storage prerequisites and owner `.env` inputs:
 
 ```sh
-docker compose up -d --build
+docker --context factory-isolated compose up -d --build
 ```
 
 n8n keeps its own settings/credentials/history volume; factory keys, configuration,

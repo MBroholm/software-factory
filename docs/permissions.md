@@ -8,6 +8,7 @@ complete as recorded in [the adoption checklist](adopt-combined-runner.md). GitH
 | n8n reserve/collect/track | Runner bearer only; no control table in current source | Typed orchestration requests. No GitHub/provider token or Engine socket. |
 | Trusted runner, orchestration role | Repository-scoped Issues read/write, Pull requests read/write, Contents read and Metadata read | Independently validate owner/source/effects and publish issue/PR outcomes. No merge or initial task approval. |
 | Trusted runner, Git role | Separate repository-scoped Contents read/write and Issues read | Fetch and push the verified issue branch without force. No merge. |
+| Owner maintenance CLI | Private owner n8n API key on the host; owner Docker context | Explicit regular pause unpublishes/drains bound workflows; resume validates and restores only recorded published versions. No graph import, new task approval, merge or automatic guard reset. The key stays out of runtime/task images. |
 | Owner initializer | Input token/auth files, settings volume, read-only host process evidence, dedicated Engine socket | One-time settings and build-image discovery using read-only Engine requests; preserve identity/history. No task launch, model/GitHub request or workflow publication. Runs only during owner startup/update. |
 | Trusted runner, Docker job module | Dedicated rootless Engine socket, private registry/storage, read-only host process/cgroup evidence | Launch/stop only registered fixed profiles; enforce quotas/isolation; preserve immutable stopped output; return acknowledged quota slots; retire exact released stopped containers and expire acknowledged payloads after seven days. Shares the runner process and its GitHub custody; no ChatGPT sign-in. |
 | Trusted model gateway | Owner-provisioned ChatGPT sign-in; fixed GPT-6.1-Sol low model | Serve only job-bound approved model requests. No GitHub or Engine authority. |
@@ -32,7 +33,9 @@ A lost or rewound history is not permission to rerun published work.
 Paused task admission permits only independently verified merged Your QA → Done
 tracking for a released verified result, with current package acceptance, valid
 exclusive ownership, an empty unheld slot and reconciled effects. Other writes
-remain blocked. Guard recovery still requires owner review; no automatic reset
+remain blocked. This API permission does not keep Track scheduled during owner
+maintenance: regular pause also unpublishes/drains the workflows. Guard recovery
+still requires owner review; no automatic reset
 or failed-write replay is permitted.
 
 ## Isolated testing and operational adoption
@@ -42,3 +45,10 @@ explicit test destinations. Verify these before executing native tests. The owne
 versioned JSON, manually imports the matching workflow package into operational n8n, verifies
 the mappings and published revision, and controls activation. See the [workflow mapping guide](workflow-mapping.md)
 and [constitution](../.specify/memory/constitution.md).
+
+The maintenance API key is created by the owner in n8n Settings → n8n API and saved
+to ignored `factory/local/operational/n8n-api-key` with mode 0600. It needs workflow
+read and publish/activate/unpublish/deactivate scopes. The CLI uses loopback only,
+with no redirects or environment proxy. It journals publication intent and exact
+readback in the existing settings volume. Initial adoption without a pause receipt
+still leaves first publication manual; there is no automatic new-version approval.

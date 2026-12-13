@@ -1,3 +1,21 @@
+# Current documentation aligned with regular controls — 2026-12-13
+
+Audited current owner/developer guides and front-page evidence summaries after
+commit `3b31b54`. Routine instructions now use regular pause/resume; low-level
+runner-only pause is explicitly diagnostic/internal. Initial setup, unavailable
+runner/reboot recovery and reviewed graph adoption are distinguished from exact
+restoration of an existing pause receipt. Key scopes/privacy, receipt ownership,
+read-cache/n8n retention, current #40/PR #41 product evidence and the latest dated
+controls observation are reflected in the maintained pages. Older increment,
+retirement and genuine-run records remain historical; the December 8 report/PDF
+remain parked, not rewritten as current deployment evidence.
+
+This was documentation-only: no service, workflow publication, task approval,
+merge or new runtime inspection occurred. Checked local Markdown link targets,
+whitespace and the current CLI help against source; no runtime regression rerun
+was needed. Current recorded deployment state remains the live regular-command
+cycle documented below, not a new health observation from this audit.
+
 # Regular pause/resume now manage workflows — 2026-12-13
 
 Owner requested removing the maintenance-prefix distinction. `manage.py pause`
@@ -171,7 +189,7 @@ The helper must be rebuilt into the runner image through owner-controlled update
 before operational use; workflows need no reimport. Earlier manual repair audits
 and task evidence remain intact. See
 [source validation](ledger-device-recovery-command.json) and
-[operations](../docs/operations.md#ledger-device-recovery-source-update-adoption-pending).
+[operations](../docs/operations.md#ledger-device-recovery-deployed-2026-12-12).
 
 # Genuine task #40 merged and Done verified — 2026-12-12
 

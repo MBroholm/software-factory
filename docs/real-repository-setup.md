@@ -45,6 +45,10 @@ bind their saved IDs, qualify the exact runtime/boot, then resume and publish in
 the order specified by [setup](compose-setup.md). New settings use persistent
 named volumes and host quota-backed workspaces; old deployments are not migrated.
 Startup never approves a task, imports/publishes workflows or clears a guard.
+For later runtime maintenance, regular pause unpublishes/drains schedules and
+pauses the idle runner. Resume previews; `resume --apply` validates and restores
+only the recorded published versions. This owner-invoked operation does not
+replace manual adoption of new workflow graphs.
 
 Review the refinement before moving Ready for approval to Approved. An arbitrary
 Approved label without the recorded source handoff is refused. Observe coding,

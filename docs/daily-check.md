@@ -9,9 +9,8 @@ that an old editor URL, fixture directory or credential still identifies one.
    `python3 factory/scripts/manage.py inspect`. An occupied slot must match its
    issue/attempt. Healthy services do not imply admission is enabled.
 2. Check recent Refine/Reserve/Collect/Track executions and the global control
-   row. In the refinement-only package, that row belongs only to Refine; use
-   runner attempt/effect receipts for other workflow failures. Before adoption
-   the old shared guard still applies. For errors or a retained guard, use [observed-state recovery](operations.md#held-workflows-or-uncertain-submissions).
+   row. That row belongs only to Refine; use runner attempt/effect receipts for
+   other workflow failures. Shared-guard instructions describe retired graphs. For errors or a retained guard, use [observed-state recovery](operations.md#held-workflows-or-uncertain-submissions).
    Do not replay an uncertain write or reset `busy` automatically.
 3. Review Ready for approval, Waiting for you, Stuck, Building and Your QA issues.
    Approve scope/retries explicitly, inspect PR diffs and runner verification,
@@ -24,7 +23,11 @@ that an old editor URL, fixture directory or credential still identifies one.
    There is no per-task acceptance-image or baseline rebuild. Missing product
    tests are reported; changed existing tests/automation remain flagged for QA.
    Reserve reads the current runner policy and pins it into the new attempt.
-5. Quota workspaces normally return after validated output acknowledgement.
+5. Routine GitHub reads are cached for five minutes, at most 256 entries / 8 MiB;
+   they do not grow the durable ledger. n8n prunes finished execution history
+   asynchronously to 72 hours / 500 records. Inspect active/queued executions
+   separately; pruning never proves old work stopped.
+   Quota workspaces normally return after validated output acknowledgement.
    Released task containers are cleaned automatically; bundles/logs expire after
    seven days. `python3 factory/scripts/manage.py cleanup` is a read-only summary.
    See [retention](operations.md#automatic-job-cleanup) for exclusions and optional

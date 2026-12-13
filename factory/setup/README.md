@@ -51,3 +51,14 @@ Use [operations](../../docs/operations.md) for later maintenance and recovery.
 
 Copy the resulting table ID to `FACTORY_CONTROL_TABLE_ID` in `.env`, then regenerate the local workflow JSON using
 [the mapping guide](../../docs/workflow-mapping.md). Table creation does not activate workflows.
+
+
+For later runtime maintenance, use regular `manage.py pause` (unpublish/drain and
+pause the idle runner), `manage.py resume` (preview) and `resume --apply` (validate
+and restore the recorded versions). `pause --plan` previews without applying.
+That API-driven path needs the private owner n8n API key described in
+[operations](../../docs/operations.md#owner-invoked-scheduling-maintenance). First
+setup without a saved pause receipt still leaves initial publishing manual and
+needs no maintenance API key just to validate/resume the runner. A normal runtime
+update needs no workflow import; intentional graph edits retain owner review and
+manual adoption.

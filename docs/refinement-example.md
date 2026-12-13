@@ -1,12 +1,14 @@
 # Refinement output example
 
-## Recent product example — issue #38
+## Dated product example — issue #38 (2026-12-08)
 
 The runtime v3 prompt/template v1 posted
 [this scoring refinement](https://github.com/MBroholm/software-factory/issues/38#issuecomment-7512163797)
 on 2026-12-08 at 09:19:02 UTC using Gemini 3.5 Flash Lite. The following excerpt
 decodes HTML entities and omits the workflow-supplied Source/usage fields; it is
-not a newly generated example.
+not a newly generated example. Issue #40 is the later completed product task;
+see [its evidence](../evidence/issue-40-turn-score.json) for the current-turn score
+refinement, verification and outcome.
 
 > **Goal:** Show a running score for each player using letter values.
 >

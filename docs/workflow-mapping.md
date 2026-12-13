@@ -13,7 +13,9 @@ Use the [Compose mapper](compose-setup.md#5-map-and-import) with the saved n8n
 IDs in the private `.env`. Initialization stores the runner origin in its mapping
 subvolume; no generated `.env` block is needed. Reserve discovers the current
 policy from `GET /v2/policy` on the authenticated runner and freezes that value
-into each new attempt. Runtime-only rebuilds do not change mapped workflow JSON.
+into each new attempt. Runtime-only rebuilds do not change mapped workflow JSON. Regular pause/resume
+unpublishes and restores the recorded versions without remapping or reimport.
+Intentional graph or reference changes still need owner review and manual adoption.
 Existing attempts and continuations retain their pinned policy; stale reservations
 are rejected rather than silently moved to another policy.
 

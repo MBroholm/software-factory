@@ -7,7 +7,13 @@ for orchestration and Git transport. Task code runs in separate agent/verifier c
 
 The supported deployment is root `compose.yml`. See
 [single-file setup](../../docs/compose-setup.md), [owner setup](../../docs/real-repository-setup.md)
-and [operations](../../docs/operations.md). There is one container CLI:
+and [operations](../../docs/operations.md). For routine owner maintenance use the
+host commands `python3 factory/scripts/manage.py pause`, `resume` and
+`resume --apply`. Pause manages both workflow scheduling and runner admission;
+resume restores only the versions saved by pause. `pause --plan` previews.
+
+The following container CLI is for internal diagnostics/recovery. Its low-level
+pause affects runner admission only; it is not the regular owner pause:
 
 ```sh
 python -m factory_runner inspect --config /run/factory/runner.toml

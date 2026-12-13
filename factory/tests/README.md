@@ -99,7 +99,12 @@ run validates Python/CLI execution and OS locks, not a manufactured reboot.
 `runner/tests/test_maintenance.py` covers plans, atomic idle pause/rollback,
 original version/inactive-set restoration, drain timeouts, held guards, API
 refusals, lost acknowledgements, unknown-write refusal, graph changes and partial
-restoration cleanup. The loopback HTTP test verifies private-key handling, no
+restoration cleanup. It also checks regular pause's applying default and read-only
+preview, regular/legacy resume routing, direct internal validation without
+recursive dispatch, and initial adoption without a receipt/API key. Twenty
+checks passed for the 2026-12-13 increment; the independently exercised regular
+command cycle is recorded in [its evidence](../../evidence/regular-pause-resume.json).
+The loopback HTTP test verifies private-key handling, no
 proxy forwarding and no redirect credential forwarding.
 
 `integration/probe-maintenance-api.py` is an explicit isolated n8n probe, not an
@@ -152,7 +157,9 @@ separate source-image release build script anymore. See [the setup guide](../../
 The volume-based design is a clean-install change. It does not migrate the old
 host-configured deployment. Current n8n settings, keys and ledger history are
 preserved on future `docker compose up -d --build` operations. Exact-package
-native qualification and manual workflow import/publishing remain separate gates.
+native qualification remains required. Initial workflow import/publication stays
+manual; routine pause/resume restores only previously published versions without
+reimport. Intentional graph changes still need owner review and manual adoption.
 The target repository must contain the test suite/source changes before an
 ordinary task can run them; local image builds do not merge source into GitHub.
 

@@ -43,6 +43,7 @@ the runner, not another running service.
 | `gateway-audit` | Gateway-owned bounded evidence of completed/denied model requests. | Contains identities and hashes, not prompt text or provider credentials. |
 | Workspace `.deployment.json`, `.provisioning.json`, quota slots and remount audits | Original bounded storage, quota/subvolume identities and owner-authorized device receipt refreshes. | No formatting or new quotas during reboot recovery. Occupied or changed subvolumes are refused. |
 | `ownership/*.json`, history fence and deployment proof | Deployment ownership and protection against replacing retained state with older/copied history. | Recovery must not clear the fence to bless missing history. Device-only quota repair is a different operation. |
+| `maintenance.json` and archived `maintenance-<id>.json` in settings | Original published versions/graph hashes, pause/restoration phase and API publication intents/readbacks. | Regular pause/resume share this receipt and lock. Preserve unknown publication outcomes; restore only the recorded set, retaining originally inactive workflows. |
 | Private runtime configuration, policy, workflow binding and native readiness evidence | Which package, profiles, credentials and workflows belong to this deployment; whether required native checks match the current package/boot. | Readiness must match what is installed. No automatic workflow publishing follows startup. |
 
 ## One concrete example

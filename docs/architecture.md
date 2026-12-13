@@ -5,13 +5,17 @@ The executor is a Python module inside the runner, rather than a separate servic
 Agent and verifier containers are created for each task. Initialization and image
 preparation are short-lived setup jobs.
 
-**Last recorded adoption state, 2026-12-08:** the combined runner and corrected
-Node verifier are installed and qualified. The owner resumed admission and
-published all four workflows; subsequent polling succeeded. Issues #36/PR #37
-and #38/PR #39 reached owner merge and Done with supervised recovery before the
-Node discovery correction. Issue #29/PR #30 is earlier separate-executor evidence.
-These are dated observations, not a live health dashboard. See
-[the session handoff](../evidence/session-handoff.md) and
+**Last recorded controls check, 2026-12-13:** regular owner pause/resume passed
+an operational cycle with exact workflow-version restoration and healthy resumed
+readback. The owner separately reported a successful Compose down/up and native
+qualification. Routine read responses are now bounded in memory; the previous
+runtime history and n8n executions were privately archived/reset with owner
+authorization on 2026-12-12. Task/write evidence remains durable in the fresh store.
+Issue #40/PR #41 reached owner merge and Done with eight independently discovered
+Node product tests before that reset. Earlier #36/PR #37 and #38/PR #39 predate the
+Node discovery correction; #29/PR #30 is separate-executor evidence. These dated
+observations are not a live health dashboard or proof of unattended reliability.
+See [the session handoff](../evidence/session-handoff.md) and
 [the adoption history](adopt-combined-runner.md).
 
 This describes the current implementation. Further simplification is open in
@@ -175,3 +179,11 @@ and caches the observation without a ledger transaction. If an issue needs a
 label or comment, that separate write still records its intent before dispatch,
 checks owner/source/effect authorization, and retains the exact outcome. A lost
 write acknowledgement remains unknown and cannot be replayed as a fresh read.
+
+Owner controls use the existing scheduling-maintenance engine. Regular `pause`
+records the published versions, unpublishes/drains Refine, atomically pauses an
+idle reconciled runner, then unpublishes/drains the remaining workflows. `resume`
+previews; `resume --apply` validates current qualification/readiness and restores
+only those recorded versions, with Reserve last. Initial adoption without a
+receipt resumes only the runner and leaves first publication manual. Low-level
+runner pause and automatic shutdown do not themselves call the n8n API.

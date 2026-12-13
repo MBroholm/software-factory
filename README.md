@@ -5,7 +5,7 @@ Four n8n workflows refine tasks, reserve approved work, collect runner results,
 and track review and closure. A private single-slot runner supervises Codex.
 The owner approves scope and decides what merges.
 
-The clean-install design uses `docker compose up -d --build` with persistent
+The clean-install design uses `docker --context factory-isolated compose up -d --build` with persistent
 settings volumes. Follow [the setup guide](docs/compose-setup.md) for one-time host
 prerequisites and owner n8n setup; existing deployments are not migrated.
 
@@ -17,7 +17,7 @@ the coding agent receives task files and model-only access.
 
 **Workflow update, deployed and polling — 2026-12-09:** Refine retains its existing guard
 row; Reserve, Collect and Track now coordinate through runner records without
-Data Table nodes. Owner publishing and fresh scheduled polls passed for all four. The runner is
+Data Table nodes. Owner publishing and fresh scheduled polls passed for all four. At that check the runner was
 healthy and idle; only Refine accessed the table in those traces. See
 [the package and manual steps](docs/operations.md#runner-coordination-update--2026-12-09).
 
@@ -27,12 +27,32 @@ and Node product-test discovery are implemented. State, recovery and startup
 complexity still need review. Report writing is paused; optional advanced features
 will be considered when the core is easier to explain and operate.
 
-**Last recorded deployment check, 2026-12-08:** all four workflows published,
-recent scheduled polls successful, runner unpaused with an empty unheld slot.
-Issues #36/PR #37 and #38/PR #39 reached owner merge and Done after supervised
-recovery. Their then-current verifier did not independently discover the game's
-Node tests. The corrected verifier was separately checked and adopted; no newer
-ordinary task is claimed here. See [the dated handoff](evidence/session-handoff.md).
+**Last recorded controls check, 2026-12-13:** regular `pause` unpublishes/drains
+the workflows and pauses the idle runner; `resume` previews, and `resume --apply`
+restores their recorded versions after validation. The live cycle passed with
+all four original versions restored and healthy resumed readback. No rebuild or
+workflow reimport is needed for this host-side command change. See
+[the command evidence](evidence/regular-pause-resume.json).
+
+**Latest product task, 2026-12-12:** issue #40 / PR #41 added current-turn scoring
+and reached owner merge and Done. Its independent verifier included all eight
+Node product tests. Earlier #36/PR #37 and #38/PR #39 predate Node test discovery;
+their limits remain recorded. Runtime history was separately archived/reset with
+owner authorization for the poll-retention transition. That maintenance is not
+another genuine task. See [the dated handoff](evidence/session-handoff.md).
+
+For routine maintenance, run one command at a time and stop on failure:
+
+```sh
+python3 factory/scripts/manage.py pause
+# Stop/start or rebuild as needed; qualify if package, gateway or host boot changed.
+python3 factory/scripts/manage.py resume
+python3 factory/scripts/manage.py resume --apply
+```
+
+`pause --plan` previews without applying. Initial setup still requires owner
+manual import/publication; routine resume only restores versions recorded by
+pause. See [operations](docs/operations.md) for API-key setup and failure handling.
 
 - [Fresh setup — start here](docs/compose-setup.md)
 - [Repository policy and adoption reference](docs/real-repository-setup.md)

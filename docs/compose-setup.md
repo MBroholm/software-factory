@@ -5,7 +5,7 @@ For the combined runner refactor, first read [adoption status](adopt-combined-ru
 The factory now builds and starts with:
 
 ```sh
-docker compose up -d --build
+docker --context factory-isolated compose up -d --build
 ```
 
 Run commands from this checkout. This is the new **clean-install** design; do not
@@ -72,8 +72,8 @@ configuration and service keys are managed inside the settings volume.
 ## 3. Build and start
 
 ```sh
-docker compose up -d --build
-docker compose ps -a
+docker --context factory-isolated compose up -d --build
+docker --context factory-isolated compose ps -a
 ```
 
 Expect `agent-image`, `verifier-image` and `initialize` to exit successfully.
@@ -89,10 +89,10 @@ Rebuilds reuse those volumes; they do not generate replacement keys or erase his
 If startup fails, retain the volumes and inspect:
 
 ```sh
-docker compose logs --tail 60 initialize runner model-gateway
+docker --context factory-isolated compose logs --tail 60 initialize runner model-gateway
 ```
 
-Do not use `docker compose down -v`, delete storage or rerun provisioning as a fix.
+Do not use `docker --context factory-isolated compose down -v`, delete storage or rerun provisioning as a fix.
 
 ## 4. Create n8n credentials and control table
 
@@ -111,7 +111,7 @@ Create the new n8n owner account. Create two **Header Auth** credentials:
 Read the generated runner bearer locally with:
 
 ```sh
-docker compose exec runner cat /run/factory/orchestrator_bearer
+docker --context factory-isolated compose exec runner cat /run/factory/orchestrator_bearer
 ```
 
 Copy it directly into n8n; do not send it in chat. Follow [the control-table
@@ -129,8 +129,8 @@ FACTORY_GEMINI_CREDENTIAL_ID=your_saved_gemini_credential_id
 ## 5. Map and import
 
 ```sh
-docker compose run --rm map-workflows
-docker compose run --rm map-workflows --check
+docker --context factory-isolated compose run --rm map-workflows
+docker --context factory-isolated compose run --rm map-workflows --check
 ```
 
 The mapper reads the saved IDs and runner origin. It has no network or Engine
@@ -214,7 +214,8 @@ need no remapping/reimport: Reserve discovers the current policy automatically.
 If workflow behavior or saved-reference mappings changed, remap and manually
 replace the existing workflows, keeping them unpublished until resume succeeds.
 After intentional workflow edits, the old pause receipt refuses restoration;
-review/import and publish manually rather than using it to publish changed graphs.
+follow [manual adoption of reviewed graph changes](operations.md#intentional-workflow-changes)
+rather than using it to publish changed graphs.
 `--force-recreate` is not normally needed.
 
 The target repository must contain the test suite/source changes before an
@@ -274,7 +275,11 @@ That is evidence of this installation, not portability to an arbitrary host.
 The runner/executor consolidation and later Node verifier were adopted on that
 installation with separate regression and native checks. Issues #36/PR #37 and
 #38/PR #39 predate independent Node game-test discovery; historical results stay
-unchanged. Other historical lifecycle/isolation acceptance items are not closed
+unchanged. Issue #40/PR #41 later reached owner merge and Done with eight Node
+product checks in its independent verifier; see [the task evidence](../evidence/issue-40-turn-score.json).
+The 2026-12-13 regular pause/resume cycle restored all four versions and passed
+healthy readback; see [controls evidence](../evidence/regular-pause-resume.json).
+Other historical lifecycle/isolation acceptance items are not closed
 by the clean trial. Current source updates preserve existing named volumes; they
 do not migrate or replace a retired deployment. Follow
 [the working plan](simplification-plan.md) for further simplification.

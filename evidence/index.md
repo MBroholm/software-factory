@@ -1,5 +1,17 @@
 # Software Factory evidence index
 
+**Latest owner controls — 2026-12-13:**
+[Regular pause/resume evidence](regular-pause-resume.json) records 20 affected
+checks and a live regular-command cycle: preview unchanged state, unpublish/drain,
+runner pause, resume preview and exact-version restoration with healthy readback.
+The preceding Compose down/up/native-qualification cycle is owner-reported.
+[Poll-retention transition](poll-retention-transition.json) separately records
+16 offline groups, 10,000 synthetic reads without ledger growth, native
+qualification, an owner-authorized private archive/reset and two successful
+scheduled polls per workflow after closed issue #26 cleanup. These maintenance
+checks are not genuine product tasks or long-term reliability proof.
+
+
 **Owner-published workflow coordination — 2026-12-09:**
 [Runner-owned coordination evidence](runner-owned-workflow-coordination.json)
 keeps the existing refinement row and removes table coordination from
@@ -13,10 +25,19 @@ polls are not another genuine task or live build/refinement-overlap test.
 [Collect polling/layout checks](workflow-polling-simplification.json) reduce
 executable nodes from 196 to 185, keep the short guard separate from the task slot
 and exercise refinement with another Building issue. Native strict If/VM checks
-passed. Owner import/publishing remains pending; this is not a genuine task run.
+passed for that candidate. It was superseded before owner import/publishing;
+it is not a genuine task run.
 
 
-**Latest product runs on the combined runner:**
+**Latest product run — 2026-12-12:**
+[Issue #40 / PR #41](https://github.com/MBroholm/software-factory/pull/41)
+added current-turn scoring and reached owner merge and Done. The independent
+verifier passed 449 checks, including eight Node product tests. See
+[the task record](issue-40-turn-score.json) for exact candidate, policy, verification,
+merge/Done evidence and the browser-QA limitation. This is a genuine task;
+it does not retroactively strengthen the earlier game-task verifiers.
+
+**Earlier product runs on the combined runner:**
 [issue #36 / PR #37](https://github.com/MBroholm/software-factory/pull/37)
 created the browser game, and
 [issue #38 / PR #39](https://github.com/MBroholm/software-factory/pull/39)
@@ -30,8 +51,8 @@ on the current volume-based deployment.
 **Verification limitation found 2026-12-08:** the earlier generic verifier ran
 factory regression and discovered Python product tests under `product/tests`. It
 did not discover Scrabble's `product/game.test.mjs`, and its default existing-test
-warning paths omitted that file. Issue #38 changed it. Six current Node game
-tests pass when explicitly invoked locally, but that is not retrospective proof
+warning paths omitted that file. Issue #38 changed it. Six Node game
+tests passed when explicitly invoked locally at that time, but that is not retrospective proof
 that the factory independently ran them. Native qualification is separate evidence,
 not an additional genuine task. There is no per-task trusted acceptance image.
 The [Node product verification fix](node-product-verification.json) passed local

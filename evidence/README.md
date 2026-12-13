@@ -1,13 +1,14 @@
 # Evidence
 
 Commit only sanitized observations and links; distinguish planned, passed, failed and unrun checks.
-Synthetic fixture exercises do not count as real issue/PR-linked task runs. The full project
-still requires at least five real runs; none is claimed by setup work.
+Synthetic fixture exercises do not count as real issue/PR-linked task runs. The assignment minimum is five real runs. The evidence index records the
+historical Basic A/B tally and later combined-runner tasks separately; setup,
+maintenance and synthetic probes do not count as additional genuine runs.
 
 Keep raw model responses, memory samples and server-local secrets under ignored `factory/local/`.
 Review them before publishing any excerpts. Never commit database/volume backups or credentials.
 
-[The evidence index](index.md) traces the two genuine tasks and separates native fixtures, actual
+[The evidence index](index.md) traces the dated genuine tasks and separates native fixtures, actual
 checks, failures/interventions and remaining project obligations.
 
 T004's model decision and owner acceptance are complete; see [Gemini evaluation](gemini-evaluation.md)

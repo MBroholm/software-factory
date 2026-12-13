@@ -506,7 +506,18 @@ retroactively change earlier verification results or establish complete coverage
   retroactively reverified. See
   [the verification evidence](../evidence/node-product-verification.json).
 
-## Last recorded deployment observation
+## Latest recorded controls observation — 2026-12-13
+
+Regular pause/resume passed 20 affected offline tests and an operational cycle:
+preview left state unchanged, pause unpublished/drained workflows and paused the
+idle runner, resume preview kept it paused, and apply restored all four original
+versions/graphs with healthy resumed readback. The owner separately reported a
+successful Compose down/up and native qualification. See
+[regular-command evidence](../evidence/regular-pause-resume.json). These are dated
+observations, not a new inspection by this documentation update or proof of
+long-term stability.
+
+## Earlier deployment observation — 2026-12-08
 
 Read-only post-publication inspection at source `83f34ae` found all four workflows
 active, executions `3360`–`3367` successful, the global guard free at `3367`,
@@ -518,8 +529,10 @@ Documentation edits in this pass do not change the deployed runtime.
 
 No owner action is needed for local guidance edits, code inspection or isolated
 offline checks. Before operational changes, the agent must present the exact
-package, validation results and manual steps. Workflow import/publishing, initial
-task approval and PR merge remain owner actions. This checklist does not authorize
+package, validation results and manual steps. Initial/manual graph import and
+publication, task approval and PR merge remain owner actions. Explicit regular
+pause/resume may unpublish and restore only the recorded workflow versions under
+the owner's 2026-12-13 authorization; this grants no new graph or task approval. This checklist does not authorize
 volume deletion, evidence removal, ordinary task approval or an operational cutover.
 
 ## Baseline checks — 2026-12-07

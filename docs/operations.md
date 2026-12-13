@@ -14,10 +14,12 @@ deployments are not initialization inputs; there is no state-migration procedure
 
 The loop-backed workspace filesystem is not mounted through fstab. Recovery now
 has a supported owner command; it uses the existing backing file, never the
-first-time provisioning tool. Leave n8n running, manually unpublish all four
-workflows, and let current work finish and collect before recovery. If n8n is
-stopped, start only that existing container to inspect/unpublish its workflows.
-The rootless Docker service must be available.
+first-time provisioning tool. A planned shutdown should begin with regular
+`pause`, preserving the publication receipt for later resume. After an unplanned
+outage, the runner may be unavailable, so that command cannot finish: leave n8n
+running, manually unpublish all four workflows, and reconcile any old work before
+recovery. If n8n is stopped, start only that existing container to inspect/unpublish
+its workflows. The rootless Docker service must be available.
 
 ```sh
 python3 factory/scripts/manage.py recover
@@ -32,6 +34,7 @@ After reviewing the plan:
 
 ```sh
 python3 factory/scripts/manage.py recover --apply
+# Check the saved pause receipt as described below before continuing.
 python3 factory/scripts/manage.py qualify
 python3 factory/scripts/manage.py resume
 python3 factory/scripts/manage.py resume --apply
@@ -46,9 +49,16 @@ EDQUOT, retains the previous receipts in `.remount-rebind-*.json`, and atomicall
 refreshes the device receipts. Unchanged receipts require no rewrite. A failed
 check leaves admission stopped; partial mounts/audits remain for inspection.
 
-The stack restarts paused. Qualification/resume are the existing runtime checks,
-not replacements inside the recovery command. Publish workflows manually only
-after they pass. Recovery never approves tasks, releases held jobs, resets guards,
+The stack restarts paused. Qualification/resume are separate runtime checks,
+not replacements inside recovery. Inspect `manage.py maintenance status` after
+recovery. A `paused` receipt from the planned shutdown supports ordinary resume
+and exact-version restoration. If there is no receipt, or only a `complete` receipt
+from an earlier cycle, run regular `pause` once after recovery and before qualify:
+it records the currently unpublished set. Resume will then leave those workflows
+unpublished; the owner must manually publish the reviewed versions after success.
+An `entering`, `restoring` or `restore_failed` receipt needs inspection rather than
+replacement. Never discard an uncertain publication intent to force recovery.
+Recovery never approves tasks, releases held jobs, resets guards,
 formats storage or changes quota limits. It does not repair copied/rewound ledger
 history: if resume reports an ownership/history mismatch, preserve it for explicit
 inspection. First-time provisioning is not a reboot recovery command.
@@ -79,7 +89,9 @@ history or uncertain external write is accepted. An empty stopped ledger is
 paused before repair. The helper saves and syncs a private `.device-reaccept-*.json`
 audit before calling the existing ownership-acceptance function under that lease.
 A repeat with unchanged identity adds no acceptance or audit. Restart remains
-paused; qualification, owner resume and manual publishing are still separate.
+paused. Qualification and resume remain separate; exact-version restoration uses
+a successful `paused` receipt, while a manually unpublished baseline requires owner
+publication as described above.
 
 A different inode, copied/rewound database, missing acceptance/fence, changed
 package or owner record, active task/lease, uncertain write, or changed snapshot
@@ -217,6 +229,30 @@ manually replace the existing unpublished Reserve workflow once with
 one-time import introduces the discovery nodes; later runtime-only rebuilds use
 the updated runner policy automatically.
 
+### Intentional workflow changes
+
+Automatic resume deliberately refuses a saved graph/version edit. For a reviewed
+workflow change, use manual adoption rather than restoring the old pause set:
+
+1. Complete regular pause with idle/reconciled work. Rebuild, map and manually
+   import the reviewed workflows under their existing IDs, keeping them unpublished.
+2. Retain the old `maintenance.json` as a private archive at the receipt location
+   reported by pause, with no maintenance command running. Retire that receipt
+   from the active name only after the owner
+   has reviewed the new graphs, its phase is `paused`, and every recorded publication
+   outcome is confirmed. Never retire an entering/restoring/failed or uncertain
+   receipt to bypass its refusal; inspect and reconcile it first.
+3. Run qualification for the changed package, then regular `resume` and
+   `resume --apply`. With no active pause receipt this uses the existing initial
+   adoption validator and resumes only the runner; all four workflows must still
+   be unpublished, with a free guard and valid current qualification.
+4. Manually publish the reviewed new versions. The next regular pause records
+   that publication set for later automatic restoration. Preserve the old receipt
+   archive as evidence of the preceding versions.
+
+This exception is for owner-reviewed graph adoption. Routine runtime-only updates
+use the regular pair without touching the receipt or manually publishing.
+
 ## Runner coordination update — 2026-12-09
 
 Current recorded status: owner imported all four existing workflows; saved
@@ -285,7 +321,7 @@ Owner task approval, scope changes, PR review and merge remain manual decisions.
 
 | Observation | Next step |
 |---|---|
-| Reserve reports admission not ready; runner paused | Unpublish schedules, inspect any retained guard, verify qualification and run the resume plan/apply before publishing. |
+| Reserve reports admission not ready; runner paused | Inspect the slot, guard and pause receipt. A `paused` receipt supports resume plan/apply with automatic exact-version restoration. An incomplete receipt or uncertain work requires reconciliation first. Initial/manual adoption still requires owner publishing. |
 | Stuck with released slot and stopped jobs | Read the issue's latest failure; repair the cause before fresh owner approval. Retries preserve the original baseline; use a new issue when a fix on current main must be included. |
 | Held slot, unknown write or busy guard after an error | Preserve execution/job IDs and reconcile exact effects/stopped proof. Do not retry the execution or clear the guard blindly. |
 | Done label but GitHub issue still open or Flagged | Done tracks the verified merge; it does not automatically close the issue or erase review warnings. |
@@ -376,7 +412,7 @@ locks, empty paused ownership and resolved writes, as well as exact job/containe
 and file identities. Interrupted cleanup can be repeated. Expired raw bundles/logs
 cannot be downloaded again. Do not reset an uncertain guard to permit maintenance.
 
-Restart with `docker compose up -d`, run `manage.py resume` then
+Restart with `docker --context factory-isolated compose up -d`, run `manage.py resume` then
 `manage.py resume --apply` to restore the saved publication set. If the restart adopts
 rebuilt images, qualify before resume. Normal automatic cleanup requires none of
 these manual maintenance steps.

@@ -3,13 +3,13 @@
 **How to read this record:** the sections below are dated increment snapshots;
 "unpublished", "uncommitted" and "no ordinary task" refer to those snapshots,
 not today's deployment. For maintained commands use [operations](operations.md).
-The [session handoff](../evidence/session-handoff.md) records later #36/PR #37
-and #38/PR #39 completion, shared snapshots, supported reboot recovery and the
-Node verification correction. Latest recorded post-publication inspection at
-`83f34ae` found all four workflows active and successful polls. No fresh live
-inspection is claimed by this documentation update. Simplification remains open
-in [the working plan](simplification-plan.md); report writing is paused.
-
+The [session handoff](../evidence/session-handoff.md) records later #36/PR #37,
+#38/PR #39 and #40/PR #41 completion, the Node verification correction, archived
+fresh-history transition and the 2026-12-13 regular pause/resume cycle. All four
+recorded versions were restored and resumed health passed in that latest cycle.
+That is dated evidence, not a fresh inspection performed by this documentation
+update. Simplification remains open in [the working plan](simplification-plan.md);
+report writing is paused.
 
 This source change merges Docker job management into the runner. It removes the
 executor service, HTTP API/client, private service bearer and control network.
