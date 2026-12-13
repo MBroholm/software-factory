@@ -169,9 +169,13 @@ initial task approval and owner merge remain unchanged.
   qualification, resume and exact-version restore succeeded. The trial required
   separately approved queued-poll recovery and n8n restart/one-field guard release;
   it is not unattended reliability evidence. See [adoption](../evidence/scheduling-maintenance-adoption.json).
-- [ ] Stabilize subsequent polling. After a two-hour usage-limit interruption,
-  the runner was unhealthy on timed-out health checks and 103 unstarted polls
-  had accumulated again. No second cleanup/reset was performed.
+- [ ] Complete a longer post-fix stability observation. The earlier two-hour
+  interruption exposed health timeouts and 103 queued polls. The later owner-
+  authorized archive/reset and poll-retention fix passed short scheduled cycles,
+  with 25–32 ms health and unchanged 98,304-byte ledger; regular pause/resume and
+  the owner-reported restart passed too. A comparable multi-hour observation of
+  health, queue depth and ledger growth has not yet been recorded. No further
+  history clearing or guard reset is authorized by this checklist.
 
 
 Affected files: `factory/setup/maintenance.py`, the host CLI wrapper/dispatcher,
@@ -459,10 +463,13 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   stopped and scheduling is paused; preserve stores. Resume only after checks pass.
 - [x] Run a small product task through refinement, approval, build, verification,
   PR and owner review. Record failures and interventions.
-- [ ] Demonstrate a fresh owner-approved product task through the updated Node
-  verifier when useful for the next increment. Retain the issue/PR, named game
-  test results, Flagged behavior when applicable and owner QA. Do not start a task
-  merely to inflate the existing task count.
+- [x] Demonstrate an owner-approved product task through the updated Node
+  verifier: issue #40 / PR #41 reached owner merge and Done with eight Node product
+  checks included in the independent verifier. Exact head, test results and QA
+  limits are recorded in [the task evidence](../evidence/issue-40-turn-score.json).
+  Another task is useful only to exercise a later meaningful change, including
+  the fresh-history runtime when genuine product work is needed; do not create
+  tasks merely to inflate the existing task count.
 - [ ] Revisit reporting after the simplification/understanding checkpoints above.
   A five-page draft and diagram exist, but report writing and submission readiness
   are not the current work.
