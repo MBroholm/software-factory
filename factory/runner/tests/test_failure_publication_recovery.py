@@ -1,14 +1,12 @@
 """Recover only a pending failure journal that never acquired broker write intent."""
 import copy
-import runpy
 import unittest
 import uuid
 import test_not_started_recovery as fixture
 import test_worker as execution_fixture
 from factory_runner.ledger import Conflict
 
-MODULE=runpy.run_path('factory/scripts/recover-failure-publication.py')
-recover=MODULE['recover']
+from factory_runner.failure_recovery import recover_failure_publication as recover, failure_plan
 
 
 class PendingFailure(unittest.TestCase):
@@ -25,7 +23,7 @@ class PendingFailure(unittest.TestCase):
         self.job={'execution':f.ref,'state':'stopped','stopped_proof':proof,'result':{'output_artifact_id':str(uuid.uuid4())}}
         f.client.status=lambda ref,deadline:copy.deepcopy(self.job)
         a=f.ledger.get(f.id)
-        plan=MODULE['failure_plan'](f.policy,f.policy._snapshot(23),a)
+        plan=failure_plan(f.policy,f.policy._snapshot(23),a)
         f.ledger.effect(f.id,'comment',{'phase':'intent','content':{'body':plan['body']},'external':None})
         self.meta={'workflows':[{'active':False,'activeVersionId':None} for _ in range(4)],'writers':[],
                    'failed':{'id':239,'status':'error','workflowId':'collect-fixture'},'collect_workflow_id':'collect-fixture',

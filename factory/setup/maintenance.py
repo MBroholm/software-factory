@@ -109,17 +109,22 @@ class Runtime:
     def runner(self):
         return json.loads(self.run([*self.cli, 'inspect', '--config', '/run/factory/runner.toml']))
 
-    def n8n(self):
+    def n8n(self, *, execution_id=None):
         table = self.v['control_table_id']
         if not table.isalnum(): raise ValueError('Typed control table required')
+        if execution_id is not None and (not isinstance(execution_id, str) or not execution_id.isascii() or not execution_id.isdigit()):
+            raise ValueError('Exact numeric execution identity required')
         code = """const {DatabaseSync}=require('node:sqlite');
 const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});
-console.log(JSON.stringify({
+const snapshot={
  workflows:d.prepare('SELECT id,active,versionId,activeVersionId FROM workflow_entity').all(),
  guard:d.prepare('SELECT key,busy,execution_id,issue_number,started_at FROM data_table_user_TABLE').all(),
  active:d.prepare("SELECT id,workflowId,status FROM execution_entity WHERE status IN ('new','running','waiting')").all(),
  latest_finished:d.prepare("SELECT id,workflowId,status FROM execution_entity WHERE id IN (SELECT max(id) FROM execution_entity WHERE status NOT IN ('new','running','waiting') GROUP BY workflowId)").all()
-}));""".replace('TABLE', table)
+};
+const selected=EXECUTION_ID;
+if(selected!==null)snapshot.failed=d.prepare('SELECT id,status,workflowId FROM execution_entity WHERE id=?').get(selected)||null;
+console.log(JSON.stringify(snapshot));""".replace('TABLE', table).replace('EXECUTION_ID', json.dumps(execution_id))
         result = json.loads(self.run([*self.compose, 'exec', '-T', 'n8n', 'node', '-e', code]))
         if {w['id'] for w in result['workflows']} != set(self.v['workflow_ids'].values()):
             raise ValueError('Exact four bound workflows required')

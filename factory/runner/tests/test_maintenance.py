@@ -270,6 +270,11 @@ class OwnerCommandRouting(unittest.TestCase):
         self.assertEqual(self.invoke('resume', '--apply')[2:], ['resume', '--apply'])
         self.assertEqual(self.invoke('maintenance', 'pause', '--apply')[2:], ['pause', '--apply'])
 
+    def test_owner_task_recovery_routes_explicit_kind_to_shared_launcher(self):
+        args = self.invoke('recover-task', 'not-started', '--attempt', 'fixture')
+        self.assertEqual(Path(args[1]).name, 'recover-task.py')
+        self.assertEqual(args[2:], ['not-started', '--attempt', 'fixture'])
+
     def test_owner_inspect_uses_host_diagnostics_with_optional_json(self):
         args = self.invoke('inspect', '--json')
         self.assertEqual(Path(args[1]).name, 'inspect-operational.py')

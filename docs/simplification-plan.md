@@ -183,6 +183,37 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
+### Packaged failed-task recovery — source ready; adoption pending, 2026-12-13
+
+Purpose: remove copied Python source and script-to-script `runpy` coupling from
+not-started and unissued-failure publication recovery. Their callers are the two
+owner scripts and affected regression suites; no workflow calls these helpers.
+
+- [x] Move both existing validators, failure planner and shared failure publisher
+  into trusted runner modules, retaining every proof/ownership/effect check.
+- [x] Share owner parsing, n8n snapshots and runner invocation; send JSON data to
+  the installed module, never Python source. Keep old script paths as aliases.
+- [x] Expose `manage.py recover-task not-started|failure-publication`; verify by
+  default, apply only with explicit owner record/flag. No auto-case selection.
+- [x] Re-run existing no-create/stopped-publication/lost-ack tests and exercise
+  transport, parser, protected-config/preflight and installed-image packaging.
+- [x] Record source/test-image validation and the owner runtime adoption step.
+  All 16 offline groups passed with 521 events. Installed review-image entry
+  and source hashes match. No live task recovery, issue write or guard change
+  occurred. See [packaging evidence](../evidence/packaged-task-recovery.json).
+- [ ] Owner adopts the reviewed image with an idle reconciled slot: regular
+  pause, Compose rebuild, qualify, resume plan/apply. The operational image was
+  checked and does not yet contain the module. No reimport or store migration.
+
+Affected files: two owner aliases/new dispatcher, shared setup launcher/n8n read
+projection, installed runner recovery modules and regression/docs. The two
+recovery cases remain separate validators because their acceptable job/result
+proofs differ. Refinement lease retirement has different prerequisites and stays
+separate for a later review. The common path adds no service, state store or
+credential; a smaller source-injection wrapper would retain the host/runtime code
+mismatch that this change removes. The updated runner image must be adopted
+before these recovery commands work; missing packaged support fails closed.
+
 ### Owner-facing inspection — implemented 2026-12-13
 
 Purpose: make `manage.py inspect` useful when the runner is stopped and explain

@@ -1,3 +1,39 @@
+# Failed-task recovery packaged — source ready; operational adoption pending, 2026-12-13
+
+Traced both failed-task helpers and their test/operator callers. Previously one
+loaded the other with runpy, and both copied Python function source into runner
+exec. The two existing validators, trusted failure planner and publisher now live
+in `factory_runner/failure_recovery.py`; `factory_runner.task_recovery` loads only
+protected config and current package readiness. The host shares parsing and n8n
+reads, then sends bounded JSON data through stdin to that installed entry. It
+never uploads recovery Python or falls back when packaged support is missing.
+
+`manage.py recover-task not-started|failure-publication` selects the case explicitly;
+verify is the default, with owner record and explicit --apply for mutation. Both
+old script paths remain aliases. The four moved functions are AST-identical to
+the previous implementation except names; existing no-create/stopped-output,
+source/body, ownership, prior-intent and unknown-write checks remain. Refinement
+lease retirement stays separate because its held-guard/source proofs differ.
+
+Thirty-eight focused recovery tests passed. All sixteen offline regression groups
+passed (521 events) from a clean source snapshot in an isolated rebuilt verifier,
+without network, credentials, operational mounts or Engine socket. The review
+image's installed module/help and three packaged source hashes matched. With no
+protected config mounted, its real entry stopped at FileNotFoundError without a
+traceback. No live failed-task recovery or GitHub mutation was performed; apply
+behavior is fixture evidence, not another genuine product task.
+
+The shared read-only n8n projection selected existing Collect execution `10457`
+with status success and four bound workflows/free guard. A separate read-only
+module lookup confirmed the operational runner does not yet have packaged recovery.
+Operational tags, containers, scheduling, history, approvals and merges remain
+unchanged. Source availability is not deployment. Before using these helpers,
+owner adoption needs the normal idle pause/build/qualify/resume sequence; no
+workflow import or database migration is needed. Never rebuild a held/uncertain
+task to force adoption. This refactor does not authorize applying a recovery to
+any live task. See [packaging evidence](packaged-task-recovery.json) and
+[the targeted recovery guide](../docs/operations.md#targeted-failed-task-recovery).
+
 # Owner inspect explains retained state without a running runner — 2026-12-13
 
 Regular `manage.py inspect` now uses a host-side read-only projection of the

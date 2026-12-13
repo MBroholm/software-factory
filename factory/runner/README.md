@@ -53,3 +53,13 @@ all offline factory and product checks, regardless of changed paths. See
 [the test guide](../tests/README.md) for included suites, prerequisites, report
 options and the separate native/deployment probes. The runner dispatches this
 same suite in the isolated verifier; task tests never run in the runner itself.
+
+
+Owner failed-task recovery is packaged in `failure_recovery.py` with the protected
+`python -m factory_runner.task_recovery` entry. The host launcher reads n8n metadata
+and sends JSON through stdin; it cannot select a config path or upload recovery
+code. The two existing proof validators share the existing failure planner and
+publisher. Use the [targeted recovery guide](../../docs/operations.md#targeted-failed-task-recovery),
+not this internal module as a general retry API. New module adoption requires the
+normal runner rebuild/qualification; no workflow import or store migration is
+needed. Source availability alone does not mean the operational image has it.

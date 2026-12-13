@@ -94,6 +94,24 @@ services; the original mount/quota checks remain. No test approves a task,
 publishes a workflow or operates against the live deployment. The real container
 run validates Python/CLI execution and OS locks, not a manufactured reboot.
 
+## Packaged failed-task recovery checks
+
+`runner/tests/test_not_started_recovery.py` and
+`runner/tests/test_failure_publication_recovery.py` now import the packaged
+validators directly. Their existing real SQLite/source-verifier/broker-policy
+fixtures retain no-create proof, stopped-output, prior-intent, changed-source,
+lost-ack and single-publication/refusal checks. The four moved functions were
+compared against their previous script ASTs; only validator names changed.
+
+`runner/tests/test_task_recovery_cli.py` checks explicit kinds, canonical IDs,
+owner records, data-only JSON stdin, no `python -c`/source fallback, exact failed
+Collect selection, bounded metadata, missing package/missing ledger refusal,
+protected config, readiness-before-dispatch and client cleanup. No live GitHub
+writes are made by these fixtures. An isolated review image verifies the actual
+installed module/help and source fingerprints; full offline regression results
+are recorded separately from operational adoption in
+[recovery packaging evidence](../../evidence/packaged-task-recovery.json).
+
 ## Owner inspection checks
 
 `runner/tests/test_inspection.py` uses real temporary ledger/registry databases

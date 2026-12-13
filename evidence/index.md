@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Failed-task recovery packaging — source ready, 2026-12-13:**
+[Packaging evidence](packaged-task-recovery.json) records unchanged moved checks,
+38 focused recovery tests, 16 offline groups / 521 passing events and an isolated
+installed-entry/hash check. Operational image adoption is pending. No live
+recovery or GitHub mutation was performed; these fixtures are not a product task.
+
 **Owner inspection — 2026-12-13:**
 [Read-only inspection evidence](owner-inspection.json) records the host view,
 253 passing runner tests, final 18 diagnostic checks and a live read without

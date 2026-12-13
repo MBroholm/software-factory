@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-13",
+  "status": "source-and-review-image-validated-operational-adoption-pending",
+  "purpose": "Replace script-to-script runpy and uploaded recovery Python with shared owner launcher and fixed installed runner entry.",
+  "previous_source_commit": "6dc5fb4c9c9da92fd4f74a8fd2deb05ea0cb170b",
+  "source_sha256": {
+    "factory/setup/task_recovery.py": "97f2bd54d7c13a684bd9b6d0b4589683610c2a5648f5cc36b0f9c3b0fe3e9631",
+    "factory/runner/factory_runner/task_recovery.py": "cf56e2296bb23ab639e962467d5d02f1a2a777ab886101b0ee9ddd1168febc35",
+    "factory/runner/factory_runner/failure_recovery.py": "b16fd9d13e8e23c650fe7c2220d1fa5b626f37b7ea62d146a447e2fd8d4ee587",
+    "factory/setup/maintenance.py": "c8de70e069554863ce2db3b26bab9c565eae734c8992105f7174059300da2482",
+    "factory/scripts/manage.py": "b9b7d2b9049c0cc897e7b6ad93fcf8d66ac6f61af98f6daf8e522a39bfc7def7",
+    "factory/scripts/recover-task.py": "30e701d239379cbeb408a7517d2e8cbc2feee6a004c4b86095ceb3910a560912",
+    "factory/scripts/recover-not-started.py": "d810d73d1f3df7f759bf89d4c8c7a4f8d15c9d18b5cbc48f4551fb987e84653b",
+    "factory/scripts/recover-failure-publication.py": "0294ee4dbacf126be925476ed05d8012b6059d99487330512ab4613ef1770bd3"
+  },
+  "moved_checks": [
+    {
+      "old": "recover-not-started.py:failure_plan",
+      "new": "factory_runner.failure_recovery:failure_plan",
+      "ast_identical_except_name": true
+    },
+    {
+      "old": "recover-not-started.py:publish_failure",
+      "new": "factory_runner.failure_recovery:publish_failure",
+      "ast_identical_except_name": true
+    },
+    {
+      "old": "recover-not-started.py:recover",
+      "new": "factory_runner.failure_recovery:recover_not_started",
+      "ast_identical_except_name": true
+    },
+    {
+      "old": "recover-failure-publication.py:recover",
+      "new": "factory_runner.failure_recovery:recover_failure_publication",
+      "ast_identical_except_name": true
+    }
+  ],
+  "offline_checks": {
+    "focused_recovery_tests_passed": 38,
+    "regression_groups": 16,
+    "failed_groups": 0,
+    "events": {
+      "passed": 521
+    },
+    "environment": "Clean tracked-source snapshot plus new files; isolated rebuilt verifier image, non-root UID 1000, no network/Engine socket/credentials/operational volumes. Synthetic GitHub/client worlds with real SQLite and trusted planners.",
+    "regression_report_sha256": "96bef3fa00fba2ece5125c92bfae89ee3fd51cc84448f336fba16279ed67acec",
+    "group_results": [
+      {
+        "id": "runner",
+        "passed": true
+      },
+      {
+        "id": "executor",
+        "passed": true
+      },
+      {
+        "id": "gateway",
+        "passed": true
+      },
+      {
+        "id": "product",
+        "passed": true
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true
+      },
+      {
+        "id": "generator.refine",
+        "passed": true
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true
+      },
+      {
+        "id": "generator.collect",
+        "passed": true
+      },
+      {
+        "id": "generator.track",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true
+      }
+    ]
+  },
+  "installed_image": {
+    "tag": "factory-recovery-review:102f704d622e",
+    "image_id": "sha256:4bd33ff69faf8ba187e1f64a247d729e1c9d18c0d2d5268416eec1409dba4581",
+    "help_entry_passed": true,
+    "source_hashes_match": {
+      "factory_runner/failure_recovery.py": "b16fd9d13e8e23c650fe7c2220d1fa5b626f37b7ea62d146a447e2fd8d4ee587",
+      "factory_runner/task_recovery.py": "cf56e2296bb23ab639e962467d5d02f1a2a777ab886101b0ee9ddd1168febc35",
+      "factory/setup/task_recovery.py": "97f2bd54d7c13a684bd9b6d0b4589683610c2a5648f5cc36b0f9c3b0fe3e9631"
+    },
+    "protected_config_missing_refused": true,
+    "no_traceback_on_refusal": true,
+    "not_an_operational_tag": true
+  },
+  "read_only_operational_checks": {
+    "shared_n8n_projection_selected_exact_existing_collect_execution": 10457,
+    "selected_status": "success",
+    "workflows": 4,
+    "guard_busy": false,
+    "recovery_module_installed": false,
+    "no_live_recovery_invoked": true
+  },
+  "adoption": {
+    "required": true,
+    "sequence": [
+      "manage.py pause",
+      "docker --context factory-isolated compose up -d --build",
+      "manage.py qualify",
+      "manage.py resume",
+      "manage.py resume --apply"
+    ],
+    "idle_reconciled_task_slot_required": true,
+    "workflow_import_required": false,
+    "database_migration_required": false,
+    "no_live_issue_write_or_task_approval_authorized_by_source_change": true
+  },
+  "limits": [
+    "No live failed-task recovery or GitHub write was performed. Apply behavior is isolated fixture evidence; it is not another genuine product task.",
+    "Current operational runner lacks the module; new commands/compatibility aliases require adoption before use and refuse without packaged support. No uploaded-source fallback.",
+    "Refinement lease retirement still uses its separate reviewed helper; no busy reset or automatic repair was introduced.",
+    "Recovery verification may record fresh job-inventory evidence as before; it does not retry coding or publish GitHub changes without --apply.",
+    "Operational workflows, services, volumes, history, approvals and merges were unchanged during implementation/validation."
+  ]
+}

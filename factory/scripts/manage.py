@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ACTIONS={'status':'compose-operational.py','inspect':'inspect-operational.py','pause':'maintenance-operational.py','stop':'compose-operational.py',
-         'maintenance':'maintenance-operational.py','recover':'recover-operational.py','bind':'bind-n8n.py','qualify':'qualify-operational.py','resume':'maintenance-operational.py','cleanup':'cleanup.py'}
+         'maintenance':'maintenance-operational.py','recover':'recover-operational.py','recover-task':'recover-task.py','bind':'bind-n8n.py','qualify':'qualify-operational.py','resume':'maintenance-operational.py','cleanup':'cleanup.py'}
 
 
 def main():

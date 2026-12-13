@@ -2,7 +2,6 @@
 import copy
 import json
 from pathlib import Path
-import runpy
 import shutil
 import subprocess
 import tempfile
@@ -17,8 +16,7 @@ from factory_runner.contracts import attempt_uuid
 from factory_runner.questions import metadata
 from factory_runner.results import build_result, stuck
 
-MODULE = runpy.run_path('factory/scripts/recover-not-started.py')
-recover = MODULE['recover']
+from factory_runner.failure_recovery import recover_not_started as recover
 
 
 class Client:

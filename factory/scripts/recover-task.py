@@ -1,0 +1,8 @@
+"""Verify or explicitly apply one of the packaged owner failed-task recoveries."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from factory.setup.task_recovery import main
+
+if __name__ == '__main__':
+    main()

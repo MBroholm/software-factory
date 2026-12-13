@@ -336,6 +336,60 @@ failed Collect workflow identity rather than a Collect table hold; it remains an
 explicit owner maintenance tool, not automatic retry. A later source-image rebuild
 uses the normal runtime update procedure. No old task approval or retry is granted.
 
+## Targeted failed-task recovery
+
+Source ready, operational image adoption pending for the 2026-12-13 packaging
+increment: recovery code now lives in the reviewed runner image. Adopt it through
+the normal idle pause/build/qualify/resume sequence before using these commands.
+The host refuses a runner missing the module; it never uploads Python source or
+falls back to the previous implementation. Existing automatic task processing is
+unchanged until image adoption. No live task recovery was performed to test this.
+
+Use `manage.py inspect` first and retain the original attempt, job, request and
+n8n execution IDs. These are narrow owner procedures, not general repair/retry:
+
+| Kind | Required case | Preserved checks |
+| --- | --- | --- |
+| `not-started` | One held agent registration with a current-daemon immutable proof that container create was never issued | Paused runner, free refinement guard, unpublished/drained workflows, no uncertain effects, exact held generation, no candidate/push/partial work, current source/approval and quiescent inventory. |
+| `failure-publication` | A terminal Stuck result with exactly one pending failure comment, before any failure broker intent existed | Exact failed Collect execution, free refinement guard, no writers, exact pending body/source/result, complete stopped-job proofs and retained output, no prior failure intent or uncertain effects. Apply also requires unpublished workflows. |
+
+A held task makes normal maintenance pause refuse. For an actual targeted task
+recovery, manually unpublish the four workflows in n8n, let executions drain and
+inspect the existing guard. Do not stop/rebuild an owned or uncertain task to make
+this pass. The no-create case additionally needs runner admission paused; its
+existing lower-level control can preserve the held slot:
+
+```sh
+docker --context factory-isolated compose exec -T runner python -m factory_runner pause --config /run/factory/runner.toml
+```
+
+This does not unpublish workflows or release/cancel the task. A held refinement
+guard or unknown write requires its own observed-state reconciliation first;
+neither task helper clears it.
+
+Replace `ATTEMPT_UUID` and `FAILED_COLLECT_ID` with the original identities, choose
+the applicable kind explicitly, and verify without `--apply`:
+
+```sh
+python3 factory/scripts/manage.py recover-task not-started --attempt ATTEMPT_UUID --owner-record 'Owner reviewed the original no-create evidence'
+python3 factory/scripts/manage.py recover-task failure-publication --attempt ATTEMPT_UUID --execution FAILED_COLLECT_ID --owner-record 'Owner reviewed the original unissued failure publication'
+```
+
+Run only the applicable command. Review the verified Stuck plan before repeating
+it with `--apply`. Apply uses the same durable failure publisher and releases the
+reservation only after confirmed comment/state receipts. Lost acknowledgements
+retain original intents; do not generate a fresh request or replay a workflow.
+Verification can refresh ordinary job-inventory evidence; it does not publish to
+GitHub, retry coding, grant approval or silently reset history. The runtime entry
+uses only protected config and existing current-package readiness checks.
+
+The original `recover-not-started.py` and `recover-failure-publication.py` paths
+remain aliases with their existing flags, using the same installed implementation.
+Refinement lease retirement remains separate: `recover-refinement.py` records a
+narrow owner-verified lease retirement, not an n8n busy reset or failed-write replay.
+Actual recovery needs explicit owner review of its concrete observed state; the
+source refactor is not authorization to apply either helper to a live task.
+
 ## Held workflows or uncertain submissions
 
 After the runner-coordination package is adopted, `busy` holds refinement only.
