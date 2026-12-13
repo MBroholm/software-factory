@@ -1,5 +1,12 @@
 # Software Factory evidence index
 
+**Refinement recovery packaging — source ready, adoption pending, 2026-12-13:**
+[Validation evidence](packaged-refinement-recovery.json) records the unchanged
+validator, shared installed entry, 16 passing offline groups / 527 events and
+installed-image checks. No live lease recovery, n8n busy reset or GitHub write
+was performed. The new kind needs the next normal deployment; these fixtures
+are not a genuine product task.
+
 **Failed-task recovery packaging — adopted 2026-12-13:**
 [Packaging evidence](packaged-task-recovery.json) records unchanged moved checks,
 38 focused recovery tests, 16 offline groups / 521 passing events and an isolated

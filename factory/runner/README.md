@@ -64,3 +64,10 @@ not this internal module as a general retry API. The module was adopted and its
 installed source hashes checked on 2026-12-13; no live task recovery was exercised.
 Future adoption on an older deployment requires the normal rebuild/qualification,
 not workflow import or store migration. See [adoption evidence](../../evidence/packaged-task-recovery-adoption.json).
+
+Refinement lease retirement now shares that installed entry as `refinement-lease`,
+with its original validator in `refinement_recovery.py`. It validates retained
+history, reads GitHub source and retires only an old unpublished ledger lease;
+it never clears the n8n busy row. It does not construct an executor or require
+coding native readiness. The host checks both exact failed executions belong to
+Refine. This third case is source-ready; operational adoption remains pending.

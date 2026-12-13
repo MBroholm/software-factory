@@ -386,10 +386,37 @@ uses only protected config and existing current-package readiness checks.
 
 The original `recover-not-started.py` and `recover-failure-publication.py` paths
 remain aliases with their existing flags, using the same installed implementation.
-Refinement lease retirement remains separate: `recover-refinement.py` records a
-narrow owner-verified lease retirement, not an n8n busy reset or failed-write replay.
 Actual recovery needs explicit owner review of its concrete observed state; the
-source refactor is not authorization to apply either helper to a live task.
+source refactor is not authorization to apply a helper to a live task.
+
+### Refinement lease retirement
+
+The source now packages the third case in the same installed entry. Its adoption
+is pending; rebuild and qualify the reviewed runner with the normal idle
+pause/build/qualify/resume sequence before using it. The two failed-task cases
+above were already adopted. No workflow import or database migration is needed.
+
+```sh
+python3 factory/scripts/manage.py recover-task refinement-lease --issue ISSUE_NUMBER --previous-execution PREVIOUS_FAILED_REFINE_ID --failed-execution CURRENT_FAILED_REFINE_ID --owner-record 'Owner reviewed the original unpublished refinement and confirmed entry effects'
+```
+
+This verifies one unresolved old refinement lease against two exact failed Refine
+executions. Manually unpublish all four workflows and let executions drain first;
+regular pause refuses a busy guard. The coding slot must be empty/unheld. The
+current busy row must still identify the current failed execution and issue;
+only the old execution may own the active lease/plan. Fresh GitHub reads and the
+trusted planner must confirm unchanged Ideas source with no published factory
+comments. Exactly the old confirmed entry label pair and its original intents
+are permitted; pending or unknown effects block retirement.
+
+After reviewing the concrete verified result, explicit `--apply` records the
+retirement audit and abandons that old ledger lease. It leaves n8n's busy row
+unchanged, makes no GitHub write, replays no workflow and grants no task approval.
+Any subsequent busy-row release needs separate stopped-work/effect reconciliation
+and owner authorization. This case does not create an executor or require coding
+native readiness; it still validates retained history and attaches its history
+fence. The original `recover-refinement.py` path remains an alias with the same
+flags. Missing installed support refuses without uploading Python source.
 
 ## Held workflows or uncertain submissions
 

@@ -112,3 +112,72 @@ class TaskRecoveryCLI(unittest.TestCase):
                 with patch('factory_runner.failure_recovery.recover_failure_publication',return_value={'verified':True}) as publication:
                     self.assertEqual(runner.run(self.args('failure-publication'),{'fixture':'metadata'}),{'verified':True})
                     self.assertEqual(publication.call_args.args[-5:],({'fixture':'metadata'},self.id,'42',self.owner,False))
+
+
+class RefinementLeaseCLI(unittest.TestCase):
+    def setUp(self):
+        TaskRecoveryCLI.setUp(self)
+        self.snapshot['guard']=[{'key':'global','busy':1,'execution_id':'24','issue_number':1}]
+        self.snapshot['selected_executions']=[{'id':21,'status':'error','workflowId':'refine'},
+                                              {'id':24,'status':'error','workflowId':'refine'}]
+    def args(self,apply=False):
+        argv=['refinement-lease','--issue','1','--previous-execution','21','--failed-execution','24','--owner-record',self.owner]
+        if apply:argv+=['--apply']
+        return host.arguments(argv)
+    def launch(self,args,**kwargs): return TaskRecoveryCLI.launch(self,args,**kwargs)
+
+    def test_exact_refinement_pair_uses_data_only_transport_without_attempt_flags(self):
+        _,calls=self.launch(self.args(True));command=calls.call_args_list[-1].args[0]
+        self.assertIn('refinement-lease',command);self.assertNotIn('--attempt',command);self.assertNotIn('--execution',command)
+        self.assertEqual(command[command.index('--issue')+1],'1');self.assertIn('--apply',command)
+        self.assertEqual(calls.call_args_list[-1].kwargs['timeout'],30)
+        self.runtime.n8n.assert_called_once_with(execution_ids=['21','24'])
+        metadata=json.loads(calls.call_args_list[-1].kwargs['input'])
+        self.assertEqual(metadata['failed'],self.snapshot['selected_executions'])
+        self.assertEqual(metadata['rows'][0]['busy'],1)
+
+    def test_wrong_workflow_status_or_missing_execution_is_refused_before_runner(self):
+        for change in ('workflow','status','id','missing'):
+            with self.subTest(change=change):
+                snapshot=copy.deepcopy(self.snapshot)
+                if change=='workflow':snapshot['selected_executions'][0]['workflowId']='collect'
+                if change=='status':snapshot['selected_executions'][0]['status']='success'
+                if change=='id':snapshot['selected_executions'][0]['id']=99
+                if change=='missing':snapshot['selected_executions'].pop()
+                self.runtime.n8n.return_value=snapshot
+                with self.assertRaisesRegex(ValueError,'Both exact failed Refine'):self.launch(self.args(True))
+        self.runtime.n8n.return_value=self.snapshot
+
+    def test_refinement_flags_cannot_be_mixed_into_failed_task_cases(self):
+        valid=['refinement-lease','--issue','1','--previous-execution','21','--failed-execution','24','--owner-record','review']
+        invalid=[valid+['--attempt',self.id],valid+['--execution','42'],
+                 ['not-started','--attempt',self.id,'--issue','1','--owner-record','review'],
+                 ['refinement-lease','--issue','1','--previous-execution','21','--failed-execution','21','--owner-record','review'],
+                 ['refinement-lease','--issue','0','--previous-execution','21','--failed-execution','24','--owner-record','review']]
+        for argv in invalid:
+            with self.subTest(argv=argv),patch('sys.stderr',io.StringIO()),self.assertRaises(SystemExit):host.arguments(argv)
+
+    def test_older_runner_rejecting_new_kind_requires_package_adoption_not_fallback(self):
+        with self.assertRaisesRegex(ValueError,'does not support this recovery kind'):
+            self.launch(self.args(),returncode=2,stderr="task_recovery.py: error: argument kind: invalid choice: 'refinement-lease'")
+
+    def test_lease_retirement_never_constructs_executor_or_broker_or_requires_native_ready(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'ledger';p.touch()
+            config=SimpleNamespace(paths={'ledger':p},repository='test/fixture',owner_id=7,credentials={'github_orchestrator':'private-token-path'})
+            policy=Mock();report={'verified':True,'lease_retired':True,'n8n_guard_changed':False,'github_write_attempted':False}
+            with patch('factory_runner.config.Config.load',return_value=config),patch('factory_runner.state_validation.validate_database'),patch('factory_runner.ledger.Ledger'),patch('factory_runner.state_fence.attach'),patch('factory_runner.broker_policy.BrokerPolicy',return_value=policy),patch('factory_runner.execution.LocalExecution.from_config',side_effect=AssertionError('no executor')),patch('factory_runner.config.preflight',side_effect=AssertionError('no coding readiness')),patch('factory_runner.github_broker.Broker',side_effect=AssertionError('no write broker')),patch('factory_runner.refinement_recovery.recover_refinement_lease',return_value=report) as retire:
+                self.assertEqual(runner.run(self.args(True),{'fixture':'metadata'}),report)
+                self.assertEqual(retire.call_args.args,(policy,{'fixture':'metadata'},1,'21','24',self.owner,True))
+
+    def test_shared_reader_binds_pair_as_data_and_preserves_old_single_projection(self):
+        from factory.setup.maintenance import Runtime as RealRuntime
+        runtime=RealRuntime({**self.v,'control_table_id':'fixture'})
+        runtime.run=Mock(return_value=json.dumps({'workflows':self.snapshot['workflows'],'guard':self.snapshot['guard'],'active':[]}))
+        runtime.n8n(execution_ids=['21','24'])
+        code=runtime.run.call_args.args[0][-1]
+        self.assertIn('const selected=["21", "24"]',code);self.assertIn('if(false)snapshot.failed',code)
+        self.assertIn('readOnly:true',code)
+        runtime.n8n(execution_id='42');self.assertIn('if(true)snapshot.failed',runtime.run.call_args.args[0][-1])
+        for values in (['21','21'],['1; DELETE'],[{}],('21','24')):
+            with self.subTest(values=values),self.assertRaises(ValueError):runtime.n8n(execution_ids=values)

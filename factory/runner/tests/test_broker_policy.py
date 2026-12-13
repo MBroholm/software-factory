@@ -81,8 +81,7 @@ class LivePolicy(unittest.TestCase):
         self.assertEqual(len(self.world.writes),1)
 
     def _failed_refinement_recovery(self):
-        import runpy
-        recover = runpy.run_path('factory/scripts/recover-refinement.py')['recover']
+        from factory_runner.refinement_recovery import recover_refinement_lease as recover
         self.broker.execute(self.req(guard='refine:21'), role='orchestrator')
         self.broker.execute(self.req('remove_state', guard='refine:21'), role='orchestrator')
         # Owner has returned the unpublished task to Ideas after inspecting failure.

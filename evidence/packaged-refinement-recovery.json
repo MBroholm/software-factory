@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-13",
+  "status": "source-and-isolated-image-validated-operational-adoption-pending",
+  "previous_source_commit": "ad93c45e3f4b34f5a7783d04d613dd2bcd9c479c",
+  "purpose": "Replace refinement recovery source upload with the shared installed data-only entry while retaining its distinct ledger-only proof validator.",
+  "source_sha256": {
+    "factory/runner/factory_runner/refinement_recovery.py": "2ebe6238f92cecd10ca6583e970787a6afe76379ab62bf947bda821fce5e125e",
+    "factory/runner/factory_runner/task_recovery.py": "2bfd02b0c1fde0f26841b98e08ec9603b343fb0fb0adfe1999beac3bef030092",
+    "factory/setup/task_recovery.py": "bdc7defe6b5f090f54861d2e9ecdd0fabe4a956190fb4d320f6a48a84f5dc255",
+    "factory/setup/maintenance.py": "e2517f1c9ac28731c9875d9cfc13bbce2e8879b3c91b2f17796e37d4fe298554",
+    "factory/scripts/recover-refinement.py": "a9f31ea6bf99e94fb7f95291d46bf02e641c6827a0960bd87690771562eb56c2"
+  },
+  "validator_ast_identical_except_name": true,
+  "offline_checks": {
+    "runner_tests_passed": 268,
+    "new_transport_and_dispatch_tests": 6,
+    "groups": [
+      {
+        "id": "runner",
+        "passed": true
+      },
+      {
+        "id": "executor",
+        "passed": true
+      },
+      {
+        "id": "gateway",
+        "passed": true
+      },
+      {
+        "id": "product",
+        "passed": true
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true
+      },
+      {
+        "id": "generator.refine",
+        "passed": true
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true
+      },
+      {
+        "id": "generator.collect",
+        "passed": true
+      },
+      {
+        "id": "generator.track",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true
+      }
+    ],
+    "events": {
+      "passed": 527
+    },
+    "regression_report_sha256": "025f4ae0f7d971a86dba79dee5d773eddcc8e18fd40dedd3521f6c8bad2a6b9e",
+    "environment": "Clean source snapshot; isolated rebuilt verifier image, non-root UID 1000, no network/Engine socket/credentials/operational volumes. Synthetic GitHub/client worlds with real SQLite and trusted planners.",
+    "covered_behavior": [
+      "Original lease/source/confirmed-intent/unknown-effect checks preserved",
+      "Both exact failed executions must belong to Refine",
+      "Cross-case flags and missing installed support refused",
+      "No executor or write broker construction and no coding preflight for lease retirement",
+      "Apply is explicit; original validator changes only lease/guard audit records, not n8n or GitHub"
+    ]
+  },
+  "installed_review_image": {
+    "image_id": "sha256:e77c7f40b3802a006e73e191bbc7f40f99092d56ef33f141cacbff910c01cd8e",
+    "hashes_match": {
+      "/opt/factory/app/factory_runner/refinement_recovery.py": "2ebe6238f92cecd10ca6583e970787a6afe76379ab62bf947bda821fce5e125e",
+      "/opt/factory/app/factory_runner/task_recovery.py": "2bfd02b0c1fde0f26841b98e08ec9603b343fb0fb0adfe1999beac3bef030092",
+      "/opt/factory/app/factory/setup/task_recovery.py": "bdc7defe6b5f090f54861d2e9ecdd0fabe4a956190fb4d320f6a48a84f5dc255"
+    },
+    "help_passed": true,
+    "missing_protected_config_refused_without_traceback": true
+  },
+  "read_only_operational_reader_check": {
+    "exact_selected_refine_ids": [
+      "10595",
+      "10591"
+    ],
+    "statuses": [
+      "success",
+      "success"
+    ],
+    "read_only": true,
+    "live_recovery_invoked": false
+  },
+  "adoption": {
+    "required": true,
+    "sequence": [
+      "manage.py pause",
+      "docker --context factory-isolated compose up -d --build",
+      "manage.py qualify",
+      "manage.py resume",
+      "manage.py resume --apply"
+    ],
+    "idle_reconciled_slot_required": true,
+    "workflow_import_required": false,
+    "database_migration_required": false,
+    "live_lease_recovery_required": false
+  },
+  "limits": [
+    "No operational image replacement, live recovery invocation, GitHub write, n8n guard release, task approval or merge was performed.",
+    "Read-only operational lookup used successful existing Refine records; it verifies selection only and cannot authorize recovery.",
+    "Existing two failed-task cases were already adopted; the new refinement-lease kind remains pending deployment. An older runner refuses it without source-upload fallback.",
+    "Actual lease retirement still needs owner review of exact failed executions, unpublished/drained workflows, retained held row, empty coding slot, unchanged unpublished source and resolved exact entry effects.",
+    "The n8n busy row remains unchanged even on apply; any later release requires separate reconciliation and owner authorization.",
+    "Synthetic checks are not another genuine issue-driven task or long-term stability evidence."
+  ]
+}

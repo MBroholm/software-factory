@@ -109,11 +109,15 @@ class Runtime:
     def runner(self):
         return json.loads(self.run([*self.cli, 'inspect', '--config', '/run/factory/runner.toml']))
 
-    def n8n(self, *, execution_id=None):
+    def n8n(self, *, execution_id=None, execution_ids=None):
         table = self.v['control_table_id']
         if not table.isalnum(): raise ValueError('Typed control table required')
-        if execution_id is not None and (not isinstance(execution_id, str) or not execution_id.isascii() or not execution_id.isdigit()):
-            raise ValueError('Exact numeric execution identity required')
+        if execution_id is not None and execution_ids is not None:
+            raise ValueError('Choose a single execution or an exact execution pair')
+        selected = [execution_id] if execution_id is not None else ([] if execution_ids is None else execution_ids)
+        if (not isinstance(selected, list) or len(selected) > 2 or
+                any(not isinstance(id, str) or not id.isascii() or not id.isdigit() for id in selected) or len(set(selected)) != len(selected)):
+            raise ValueError('Exact distinct numeric execution identities required')
         code = """const {DatabaseSync}=require('node:sqlite');
 const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});
 const snapshot={
@@ -122,9 +126,13 @@ const snapshot={
  active:d.prepare("SELECT id,workflowId,status FROM execution_entity WHERE status IN ('new','running','waiting')").all(),
  latest_finished:d.prepare("SELECT id,workflowId,status FROM execution_entity WHERE id IN (SELECT max(id) FROM execution_entity WHERE status NOT IN ('new','running','waiting') GROUP BY workflowId)").all()
 };
-const selected=EXECUTION_ID;
-if(selected!==null)snapshot.failed=d.prepare('SELECT id,status,workflowId FROM execution_entity WHERE id=?').get(selected)||null;
-console.log(JSON.stringify(snapshot));""".replace('TABLE', table).replace('EXECUTION_ID', json.dumps(execution_id))
+const selected=EXECUTION_IDS;
+if(selected.length){
+ const rows=d.prepare('SELECT id,status,workflowId FROM execution_entity WHERE id IN ('+selected.map(()=>'?').join(',')+')').all(...selected);
+ snapshot.selected_executions=rows;
+ if(SINGLE_EXECUTION)snapshot.failed=rows[0]||null;
+}
+console.log(JSON.stringify(snapshot));""".replace('TABLE', table).replace('EXECUTION_IDS', json.dumps(selected)).replace('SINGLE_EXECUTION', json.dumps(execution_id is not None))
         result = json.loads(self.run([*self.compose, 'exec', '-T', 'n8n', 'node', '-e', code]))
         if {w['id'] for w in result['workflows']} != set(self.v['workflow_ids'].values()):
             raise ValueError('Exact four bound workflows required')

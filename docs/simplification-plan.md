@@ -183,6 +183,32 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
+### Current: packaged refinement lease retirement — 2026-12-13
+
+Purpose: remove the last recovery helper's Python source upload and reuse the
+installed recovery launcher. This case only retires one unpublished old lease;
+it must not acquire coding readiness or clear n8n's busy row.
+
+- [x] Move the existing refinement validator without changing its proof checks.
+- [x] Reuse bounded owner parsing, paired n8n execution reads and installed entry;
+  require both exact failed records to belong to Refine before handing them over.
+- [x] Add explicit `refinement-lease` kind and preserve the original helper alias.
+  Keep this branch independent of executor construction/native readiness and the
+  failure publisher; --apply changes only the existing lease/audit records.
+- [x] Test cross-case argument refusal, wrong workflow/ID/status, preserved
+  stale-source/unknown-effect refusals, no GitHub write/busy reset and installed
+  packaging. Record adoption separately; no live lease recovery is authorized.
+
+Affected files: shared owner launcher/reader, runner recovery entry and refinement
+validator, old helper alias, regression/docs. No new store, service or credential.
+This shares transport and packaging, not the proof rules for unrelated recovery
+cases. Source availability is not operational adoption; the runner image must be
+rebuilt/qualified before the new kind is usable.
+
+- [ ] Owner adoption: idle regular pause, rebuild, qualify and resume preview/apply.
+  No workflow import or live lease recovery is required for adoption. See
+  [source validation](../evidence/packaged-refinement-recovery.json).
+
 ### Packaged failed-task recovery — adopted 2026-12-13
 
 Purpose: remove copied Python source and script-to-script `runpy` coupling from
@@ -211,8 +237,8 @@ owner scripts and affected regression suites; no workflow calls these helpers.
 Affected files: two owner aliases/new dispatcher, shared setup launcher/n8n read
 projection, installed runner recovery modules and regression/docs. The two
 recovery cases remain separate validators because their acceptable job/result
-proofs differ. Refinement lease retirement has different prerequisites and stays
-separate for a later review. The common path adds no service, state store or
+proofs differ. Refinement lease retirement now shares transport with its own
+validator; that third case awaits adoption as recorded above. The common path adds no service, state store or
 credential; a smaller source-injection wrapper would retain the host/runtime code
 mismatch that this change removes. The updated runner image is now installed;
 missing packaged support on another/older installation still fails closed.

@@ -1,4 +1,4 @@
-"""Protected owner CLI for two existing failed-task recovery cases, not a task API."""
+"""Protected owner CLI for explicit existing recovery cases, not a task API."""
 import json
 import sys
 
@@ -22,10 +22,18 @@ def run(args, metadata):
         raise Conflict('Retained ledger required; recovery never initializes missing history')
     validate_database(path)
     ledger = Ledger(path); attach(ledger, config)
+    policy = BrokerPolicy(ledger, config.repository, config.owner_id,
+                          GitHubTransport(config.repository, config.credentials['github_orchestrator']))
+    if args.kind == 'refinement-lease':
+        # Lease retirement neither launches code nor publishes GitHub effects.
+        # Preserve its original gates without creating an executor or requiring
+        # coding readiness that is unrelated to these ledger-only writes.
+        from .refinement_recovery import recover_refinement_lease
+        return recover_refinement_lease(policy, metadata, args.issue,
+                                        args.previous_execution, args.failed_execution,
+                                        args.owner_record, args.apply)
     client = LocalExecution.from_config(config.execution_config)
     try:
-        policy = BrokerPolicy(ledger, config.repository, config.owner_id,
-                              GitHubTransport(config.repository, config.credentials['github_orchestrator']))
         def ready(): return preflight(config, ledger, client, allow_occupied=True)['ok']
         if not ready():
             from .ledger import Conflict

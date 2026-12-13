@@ -1,3 +1,23 @@
+# Refinement recovery packaged — source ready; adoption pending, 2026-12-13
+
+The final recovery helper now uses the installed data-only recovery entry as
+`manage.py recover-task refinement-lease`; `recover-refinement.py` remains an
+alias. Its moved validator is AST-identical except its name. Both exact failed
+records must belong to Refine. The original source/lease/confirmed-effect checks
+remain, with no executor construction or coding-native preflight for this case.
+Explicit apply retires only the old ledger lease/audit records; n8n busy remains
+held and no GitHub write or workflow replay occurs.
+
+All 16 offline regression groups passed (527 events), including 268 runner tests.
+The isolated rebuilt image passed help, installed source hashes and missing
+protected-config refusal. A read-only operational query selected two exact
+successful Refine records; that proves reader selection, not recovery eligibility.
+No live recovery, guard release, operational rebuild, publication or GitHub change
+was performed. Adopt with the normal idle pause/build/qualify/resume sequence;
+no graph import or database migration is needed. Actual recovery still requires
+concrete owner review. Longer stability observation and the remaining core/startup
+review remain open. See [source evidence](packaged-refinement-recovery.json).
+
 # Packaged task recovery adopted and read back — 2026-12-13
 
 Owner performed regular pause, Compose rebuild, native qualification, resume
