@@ -117,6 +117,44 @@ It refuses owned or uncertain work; it does not cancel a task. Stop retains volu
 history and host quota storage. Startup alone never imports/publishes workflows,
 approves tasks, clears a guard or merges a PR.
 
+## Read-only inspection
+
+```sh
+python3 factory/scripts/manage.py inspect
+python3 factory/scripts/manage.py inspect --json
+```
+
+The default is a plain-language report with identities and next actions; `--json`
+returns structured snapshots under `sources` plus findings. This host-side command
+can read retained ledger/job state when the runner is stopped. It does not construct
+writable runner objects, initialize missing stores, run recovery or call GitHub/the
+model. It needs the existing dedicated Docker Engine to locate the settings volume,
+but no n8n API key. The shared n8n readback also uses the existing private
+Compose configuration; a configuration failure leaves that source unknown.
+A stopped n8n leaves its guard/execution state explicitly
+unknown; inspect does not start a helper container or change service state.
+
+The report combines service/container health, task slot and unreleased attempts,
+unconfirmed task/GitHub effects, active broker issue leases, recorded job/stop/output
+state, retained orphan inventory, pause/restore receipt, and available n8n guard,
+queue and latest finished poll results. Latest successful polls supersede older
+failed polls in this view. A single queued snapshot does not prove a stalled queue.
+The report shows at most ten records per category, with full counts in JSON;
+guard ownership and queue counts use the complete n8n snapshot before truncation.
+
+Unavailable, busy, private-path/identity or unsupported-schema sources are unknown,
+not empty or safe. Other readable sources remain visible. Missing deployment
+metadata/Engine access produces a concise error rather than a runner traceback.
+The internal `python -m factory_runner inspect` JSON remains unchanged for existing
+maintenance callers; the owner JSON report is a different diagnostic shape.
+
+Inspection does not verify history/ownership integrity, native readiness freshness,
+GitHub approval/effect readback or actual kernel-level stopped proofs. Sources are
+sampled separately, not as one atomic cross-service transaction. A successful
+command exit means a report was produced, not that admission or maintenance is
+safe. Use the existing pause/resume/recovery checks; never use this report to clear
+a guard, release a slot, discard a receipt or replay a write automatically.
+
 ## Owner-invoked scheduling maintenance
 
 Owner authorization, 2026-12-12: the maintenance command may unpublish the four

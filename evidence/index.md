@@ -1,5 +1,12 @@
 # Software Factory evidence index
 
+**Owner inspection — 2026-12-13:**
+[Read-only inspection evidence](owner-inspection.json) records the host view,
+253 passing runner tests, final 18 diagnostic checks and a live read without
+findings. Retained databases/receipts were unchanged in isolated tests. A stopped
+runner no longer prevents retained-state inspection; unavailable sources stay
+unknown. This is diagnostic evidence, not admission authority or a new task.
+
 **Latest owner controls — 2026-12-13:**
 [Regular pause/resume evidence](regular-pause-resume.json) records 20 affected
 checks and a live regular-command cycle: preview unchanged state, unpublish/drain,

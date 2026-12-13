@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-13",
+  "purpose": "Read-only owner inspect explains retained state and next actions without requiring a running runner.",
+  "source_sha256": {
+    "factory/scripts/manage.py": "68f6ff1f65386d08ddcf3e3f7f2732837bf18c45a32d76a93744f84915b3454d",
+    "factory/scripts/inspect-operational.py": "e82e40f91ccbbef6833fb6c0551d0e104309c387903c28330751088adeb3cf53",
+    "factory/setup/inspection.py": "857050c958ec502b47cb63ce422a4f7ffaa277be694522b4dac2c55e513d5b61",
+    "factory/setup/maintenance.py": "131fb10e38bea5ccc647633d42205ac9893cec94f413537cbd3524ab683c7a2e"
+  },
+  "tests": {
+    "full_runner_suite_passed": 253,
+    "final_inspection_tests_passed": 18,
+    "environment": "Final complete suite used a clean tracked-source snapshot plus new inspection files, excluding factory/local, operational inputs and Git metadata; offline non-root verifier, source read-only, real temporary SQLite/receipts, no Engine socket or credentials. Docker/n8n projections are fakes in unit tests.",
+    "checks": [
+      "Unchanged retained database/receipt bytes and mtimes; query-only SQLite rejects writes.",
+      "Stopped runner retained reads; stopped n8n stays unknown without container startup.",
+      "Owned/held task, missing/unknown write receipt, task effects, active issue leases and original identities.",
+      "Absent/foreign/uncertain job inventory, orphan disappearance, descendant stop claim and unconfirmed output.",
+      "Guard owner associated only with Refine; complete queue counts/ownership checked before bounded details.",
+      "Latest finished failed poll vs subsequent success; incomplete publication receipt and changed saved/published versions.",
+      "Missing/busy/symlink/unsupported/foreign sources, unbound initial setup and malformed receipts remain unknown.",
+      "Metadata/subprocess errors redacted; task payloads/response bodies not displayed; Docker adapter only ps/inspect."
+    ],
+    "initial_failures": "Initial tests caught an incorrect task-branch column selection and a fixture specification-digest mismatch. Later, an empty-list retained inventory was not treated as malformed; explicit inventory-shape validation fixed it. The final clean-source complete runner suite passed 253 tests, including all 18 inspection cases."
+  },
+  "live_read_only_check": {
+    "observed_at": "2026-12-13T12:25:44.943858+00:00",
+    "duration_seconds": 0.361,
+    "sources_available": {
+      "services": true,
+      "ledger": true,
+      "jobs": true,
+      "maintenance": true,
+      "live_tasks": true,
+      "n8n": true
+    },
+    "finding_codes": [],
+    "services": {
+      "runner": {
+        "state": "running",
+        "running": true,
+        "container_health": "healthy"
+      },
+      "n8n": {
+        "state": "running",
+        "running": true,
+        "container_health": "healthy"
+      },
+      "model-gateway": {
+        "state": "running",
+        "running": true,
+        "container_health": "healthy"
+      }
+    },
+    "runner_paused": false,
+    "slot": {
+      "attempt_id": null,
+      "generation": 0,
+      "hold_reason": null
+    },
+    "unreleased_attempts": 0,
+    "unresolved_task_effects": 0,
+    "unresolved_github_writes": 0,
+    "active_issue_leases": 0,
+    "jobs": {
+      "states": {
+        "stopped": 6
+      },
+      "pending_jobs": [],
+      "pending_count": 0,
+      "inventory_recorded": true,
+      "inventory_uncertain": false,
+      "orphan_count": 0,
+      "orphan_fingerprints": []
+    },
+    "live_task_containers": 0,
+    "workflows_published": 4,
+    "active_executions": 0,
+    "guard_busy": false,
+    "latest_finished_polls": [
+      {
+        "id": 10399,
+        "workflowId": "5XGHsvt7GPIeMx8S",
+        "status": "success"
+      },
+      {
+        "id": 10400,
+        "workflowId": "GW6jFFDL9X0gkIlM",
+        "status": "success"
+      },
+      {
+        "id": 10401,
+        "workflowId": "8jcFVWeKV2qoqzCh",
+        "status": "success"
+      },
+      {
+        "id": 10402,
+        "workflowId": "bedFRxpAiNZpAxcu",
+        "status": "success"
+      }
+    ],
+    "maintenance_phase": "complete",
+    "readiness": "not_checked"
+  },
+  "adoption": {
+    "host_cli_active_immediately": true,
+    "runtime_images_unchanged": true,
+    "rebuild_required": false,
+    "workflow_import_required": false,
+    "workflow_publication_changed": false,
+    "task_approval_granted": false
+  },
+  "limits": [
+    "This command reports diagnostic snapshots, not admission authority. History/ownership integrity, native readiness freshness, external write readback and kernel stopped proofs are not validated.",
+    "Sources are sampled separately; a successful exit means a report was produced, not that maintenance/resume is safe.",
+    "Current operational readback exercised a running idle deployment only. Stopped-service/busy/uncertainty cases are isolated test evidence; no live service was stopped for this check.",
+    "No live database fingerprint stability is claimed because normal controllers can write concurrently. Isolated read-only tests verify retained bytes/mtimes unchanged.",
+    "Inspection itself makes no API-key/GitHub/model request and performs no service start/stop, workflow write, guard reset, cancellation, release or history clearing. Existing controllers may continue normal work independently."
+  ]
+}

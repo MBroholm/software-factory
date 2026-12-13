@@ -17,7 +17,7 @@ n8n keeps its own settings/credentials/history volume; factory keys, configurati
 ledgers and output history use another named volume. Quota-backed task workspaces
 remain on the host. An update preserves stores and never migrates retired state.
 
-Owner commands:
+Owner commands (`inspect` now explains observed blockers; add `--json` for data):
 
 ```sh
 python3 factory/scripts/manage.py status

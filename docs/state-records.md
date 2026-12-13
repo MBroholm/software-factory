@@ -11,6 +11,12 @@ change did not merge or migrate these stores. This is a source inventory, not a
 fresh inspection of live databases. Further simplification is open in
 [the working plan](simplification-plan.md).
 
+Regular `manage.py inspect` now projects these existing records into one read-only
+owner view, including retained ledger/job state when the runner is down. It adds
+no store or readiness authority. `--json` contains source availability, bounded
+details/counts and findings; missing n8n or unreadable files remain unknown.
+See [inspection](operations.md#read-only-inspection) for limits and next actions.
+
 ## Four questions to ask
 
 | Question | Authoritative records | What to read first |

@@ -183,6 +183,31 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
+### Owner-facing inspection — implemented 2026-12-13
+
+Purpose: make `manage.py inspect` useful when the runner is stopped and explain
+which task, execution, write or maintenance state needs attention. The previous
+host inspect required a running runner and otherwise printed a subprocess traceback.
+
+- [x] Read retained ledger/job snapshots in SQLite read-only mode without
+  constructing writable runtime objects or requiring a running runner.
+- [x] Combine service state, available n8n guard/execution/publication state and
+  the existing pause receipt, showing identities and plain-language next actions.
+- [x] Keep unavailable/unsupported/busy data explicitly unknown. Do not infer
+  admission readiness or stopped work from health, labels or missing records.
+- [x] Test stopped services, held work, unknown writes, stale guards, failed polls,
+  receipt mismatches and unchanged retained database/receipt bytes.
+- [x] Exercise the read-only command against the current deployment and record
+  source/observations separately. All six live sources were available without
+  findings. No rebuild or workflow import is needed. See
+  [inspection evidence](../evidence/owner-inspection.json).
+
+Affected source: host inspection script/module, owner-command dispatcher and the
+existing maintenance n8n read projection, plus focused tests and owner guidance.
+One task still follows the existing runtime path. Inspection only reads the stores
+that path already uses; it neither reconciles nor releases work. This adds no
+service, database, API credential or automatic recovery policy.
+
 ### Regular owner pause/resume — 2026-12-13
 
 Purpose: remove the extra maintenance command choice that confused normal
@@ -272,10 +297,10 @@ write receipts and move health checks off the event loop. Hash caching and
 duplicate-preflight consolidation remain unimplemented; existing digest/fence
 formats and full validation remain. See [investigation evidence](../evidence/ledger-performance-investigation-2026-12-12.json).
 
-Review recovery/inspection first: operators currently need to connect an n8n
-execution/guard, runner attempt, broker receipt and container job. Compare a
-clearer owner-facing inspection path and shared maintenance checks with the
-existing separate scripts. This is a candidate, not an implemented command.
+The owner inspection view now connects retained task/write/job, n8n guard/poll
+and maintenance state with next actions. Actual recovery still uses separate
+publication/not-started/guard procedures. Review those next for shared checks or
+obsolete control code; the new report does not reconcile or authorize any repair.
 History hashing remains linear in retained task/write history, although routine
 polls no longer append to it. Any further change there must
 preserve unknown-write blocking and the anti-rewind behavior; deleting the fence
@@ -442,7 +467,8 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   consolidation is neither implemented nor permanently ruled out.
 - [ ] Simplify recovery paths around owner inspect/stop/retry where that reduces
   code. The reboot command is implemented, but targeted publication/not-started
-  helpers and guard diagnosis still need review. Preserve uncertain-write blocking,
+  helpers still need review. The read-only owner inspection view now explains
+  recorded holds/guards and unavailable sources, but does not perform repairs. Preserve uncertain-write blocking,
   exact readback and stopped evidence; do not replace them with automatic replay.
 - [ ] Separate necessary native isolation checks from deployment ceremony.
   The current `qualify-test.py` checks verifier boundaries, a real model edit and

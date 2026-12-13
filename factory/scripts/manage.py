@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-ACTIONS={'status':'compose-operational.py','inspect':'compose-operational.py','pause':'maintenance-operational.py','stop':'compose-operational.py',
+ACTIONS={'status':'compose-operational.py','inspect':'inspect-operational.py','pause':'maintenance-operational.py','stop':'compose-operational.py',
          'maintenance':'maintenance-operational.py','recover':'recover-operational.py','bind':'bind-n8n.py','qualify':'qualify-operational.py','resume':'maintenance-operational.py','cleanup':'cleanup.py'}
 
 
@@ -15,7 +15,7 @@ def main():
         args=parser.parse_args(sys.argv[1:2]);remaining=sys.argv[2:]
     else:args,remaining=parser.parse_known_args()
     command=[sys.executable,str(Path(__file__).with_name(ACTIONS[args.action]))]
-    if args.action in ('status','inspect','pause','resume','stop'):command.append(args.action)
+    if args.action in ('status','pause','resume','stop'):command.append(args.action)
     if args.action == 'pause':
         if '--plan' in remaining:
             if '--apply' in remaining: parser.error('Choose --plan or --apply')

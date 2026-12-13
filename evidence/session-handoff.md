@@ -1,3 +1,40 @@
+# Owner inspect explains retained state without a running runner — 2026-12-13
+
+Regular `manage.py inspect` now uses a host-side read-only projection of the
+existing stores and reports plain-language findings/next actions. `--json`
+returns availability, bounded details/counts and findings. The internal runner
+CLI is unchanged. No new store, service, API key or recovery policy was added.
+The shared n8n read projection now includes guard context, publication versions
+and latest finished polls; maintenance still uses its existing drain/guard logic.
+
+The full offline non-root runner suite passed 253 tests. That includes all 18 inspection checks after malformed-receipt/inventory and
+error handling corrections. Real temporary
+SQLite/receipts verified unchanged bytes/mtimes and write refusal. Stopped service,
+held/unknown writes/jobs, orphan/output/descendant uncertainty, guard ownership,
+queue truncation, initial unbound setup and partial unavailable sources were
+isolated fixtures, not production interruptions. No native isolation behavior
+changed and no runtime image rebuild was performed.
+
+The final live read-only owner command took 0.361 seconds and read all six sources:
+services, ledger, jobs, maintenance receipt, live task inventory and n8n. It found
+no diagnostic conditions, with healthy running containers, resumed empty/unheld
+runner, four published workflows, a free refinement guard, no active/queued polls,
+no unresolved writes/effects/leases, six recorded stopped jobs and latest successful
+polls. These are dated snapshots, not readiness or long-term stability proof.
+No scheduling, guard, task, approval, history or service state was changed.
+
+The command explicitly does not validate history/ownership integrity, native
+readiness freshness, actual kernel stop proofs or external write readback.
+Sources are sampled separately. Engine/metadata access is still required; an
+unavailable n8n cannot prove a free guard. Readable sources remain visible when
+another source is missing/busy/unsupported. Do not use this diagnostic to grant
+admission, release work or replay a write. The feature is active on the host now;
+no owner adoption action beyond using the command is required. Actual repair
+helpers remain a separate open simplification review.
+
+See [inspection evidence](owner-inspection.json),
+[operations](../docs/operations.md#read-only-inspection) and the working plan.
+
 # Current documentation aligned with regular controls — 2026-12-13
 
 Audited current owner/developer guides and front-page evidence summaries after

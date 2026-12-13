@@ -50,7 +50,9 @@ python3 factory/scripts/manage.py resume
 python3 factory/scripts/manage.py resume --apply
 ```
 
-`pause --plan` previews without applying. Initial setup still requires owner
+`manage.py inspect` now explains observed blockers using retained state even when
+the runner is stopped; add `--json` for structured details. It is read-only and
+does not certify readiness. `pause --plan` previews without applying. Initial setup still requires owner
 manual import/publication; routine resume only restores versions recorded by
 pause. See [operations](docs/operations.md) for API-key setup and failure handling.
 

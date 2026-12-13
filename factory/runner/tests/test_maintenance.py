@@ -270,6 +270,11 @@ class OwnerCommandRouting(unittest.TestCase):
         self.assertEqual(self.invoke('resume', '--apply')[2:], ['resume', '--apply'])
         self.assertEqual(self.invoke('maintenance', 'pause', '--apply')[2:], ['pause', '--apply'])
 
+    def test_owner_inspect_uses_host_diagnostics_with_optional_json(self):
+        args = self.invoke('inspect', '--json')
+        self.assertEqual(Path(args[1]).name, 'inspect-operational.py')
+        self.assertEqual(args[2:], ['--json'])
+
     def test_internal_resume_cannot_reenter_regular_dispatcher(self):
         from factory.setup.maintenance import Runtime as RealRuntime
         from unittest.mock import Mock

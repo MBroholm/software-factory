@@ -7,7 +7,10 @@ that an old editor URL, fixture directory or credential still identifies one.
 
 1. Run `python3 factory/scripts/manage.py status` and
    `python3 factory/scripts/manage.py inspect`. An occupied slot must match its
-   issue/attempt. Healthy services do not imply admission is enabled.
+   issue/attempt. Inspect explains recorded holds, write/guard/receipt problems
+   and next actions, even with a stopped runner. `inspect --json` gives structured
+   details; unreadable sources stay unknown. Neither container health nor this
+   diagnostic report proves admission readiness.
 2. Check recent Refine/Reserve/Collect/Track executions and the global control
    row. That row belongs only to Refine; use runner attempt/effect receipts for
    other workflow failures. Shared-guard instructions describe retired graphs. For errors or a retained guard, use [observed-state recovery](operations.md#held-workflows-or-uncertain-submissions).

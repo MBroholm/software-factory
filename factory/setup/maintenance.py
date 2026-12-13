@@ -112,7 +112,14 @@ class Runtime:
     def n8n(self):
         table = self.v['control_table_id']
         if not table.isalnum(): raise ValueError('Typed control table required')
-        code = "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});console.log(JSON.stringify({workflows:d.prepare('SELECT id FROM workflow_entity').all(),guard:d.prepare('SELECT key,busy FROM data_table_user_TABLE').all(),active:d.prepare(\"SELECT id,workflowId FROM execution_entity WHERE status IN ('new','running','waiting')\").all()}));".replace('TABLE', table)
+        code = """const {DatabaseSync}=require('node:sqlite');
+const d=new DatabaseSync('/home/node/.n8n/database.sqlite',{readOnly:true});
+console.log(JSON.stringify({
+ workflows:d.prepare('SELECT id,active,versionId,activeVersionId FROM workflow_entity').all(),
+ guard:d.prepare('SELECT key,busy,execution_id,issue_number,started_at FROM data_table_user_TABLE').all(),
+ active:d.prepare("SELECT id,workflowId,status FROM execution_entity WHERE status IN ('new','running','waiting')").all(),
+ latest_finished:d.prepare("SELECT id,workflowId,status FROM execution_entity WHERE id IN (SELECT max(id) FROM execution_entity WHERE status NOT IN ('new','running','waiting') GROUP BY workflowId)").all()
+}));""".replace('TABLE', table)
         result = json.loads(self.run([*self.compose, 'exec', '-T', 'n8n', 'node', '-e', code]))
         if {w['id'] for w in result['workflows']} != set(self.v['workflow_ids'].values()):
             raise ValueError('Exact four bound workflows required')

@@ -94,6 +94,24 @@ services; the original mount/quota checks remain. No test approves a task,
 publishes a workflow or operates against the live deployment. The real container
 run validates Python/CLI execution and OS locks, not a manufactured reboot.
 
+## Owner inspection checks
+
+`runner/tests/test_inspection.py` uses real temporary ledger/registry databases
+and private receipts, with fake read-only Docker/n8n projections. It verifies
+unchanged retained bytes/mtimes and SQL write refusal, stopped services, unbound
+initial setup, missing/busy/symlink/unsupported/foreign sources, held tasks,
+unknown effects and issue leases, orphan/descendant/output uncertainty, stale guard
+context, queue truncation, latest poll failure/success and publication mismatch.
+Raw error payloads and private task/response contents must not appear in reports.
+The owner dispatcher test ensures `inspect --json` reaches the host diagnostic
+script, while low-level runtime inspect stays unchanged.
+
+The complete runner suite passed 253 tests during this increment. That final suite includes 18 inspection checks, with malformed-receipt/inventory
+isolation and concise metadata failure handling. The live read-only owner command separately
+read all six sources without findings. No operational service was stopped to
+manufacture a failure; stopped-service behavior is isolated fixture evidence.
+See [inspection evidence](../../evidence/owner-inspection.json).
+
 ## Scheduling maintenance checks
 
 `runner/tests/test_maintenance.py` covers plans, atomic idle pause/rollback,

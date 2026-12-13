@@ -12,6 +12,10 @@ host commands `python3 factory/scripts/manage.py pause`, `resume` and
 `resume --apply`. Pause manages both workflow scheduling and runner admission;
 resume restores only the versions saved by pause. `pause --plan` previews.
 
+Host `manage.py inspect` combines read-only retained ledger/job snapshots with
+service, n8n and pause-receipt diagnostics, including when this container is stopped.
+Use `inspect --json` for structured details; unknown sources are not readiness.
+
 The following container CLI is for internal diagnostics/recovery. Its low-level
 pause affects runner admission only; it is not the regular owner pause:
 
