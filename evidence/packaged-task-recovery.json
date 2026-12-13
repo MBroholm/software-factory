@@ -152,5 +152,11 @@
     "Refinement lease retirement still uses its separate reviewed helper; no busy reset or automatic repair was introduced.",
     "Recovery verification may record fresh job-inventory evidence as before; it does not retry coding or publish GitHub changes without --apply.",
     "Operational workflows, services, volumes, history, approvals and merges were unchanged during implementation/validation."
-  ]
+  ],
+  "adoption_followup": {
+    "date": "2026-12-13",
+    "operational_adopted": true,
+    "record": "packaged-task-recovery-adoption.json",
+    "source_validation_above_is_the_pre_adoption_snapshot": true
+  }
 }

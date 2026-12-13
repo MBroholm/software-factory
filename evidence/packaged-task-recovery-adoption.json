@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-13",
+  "source_commit": "61d16d8",
+  "installed_source_hashes": {
+    "factory_runner/failure_recovery.py": "b16fd9d13e8e23c650fe7c2220d1fa5b626f37b7ea62d146a447e2fd8d4ee587",
+    "factory_runner/task_recovery.py": "cf56e2296bb23ab639e962467d5d02f1a2a777ab886101b0ee9ddd1168febc35",
+    "factory/setup/task_recovery.py": "97f2bd54d7c13a684bd9b6d0b4589683610c2a5648f5cc36b0f9c3b0fe3e9631",
+    "factory/setup/maintenance.py": "c8de70e069554863ce2db3b26bab9c565eae734c8992105f7174059300da2482"
+  },
+  "installed_source_matches": true,
+  "installed_help_passed": true,
+  "maintenance_receipt_id": "3ad4c0dbb88942a1a0549eb51488ab6a",
+  "maintenance_phase": "complete",
+  "exact_versions_and_graphs_restored": true,
+  "package_images": {
+    "agent": "software-factory-agent@sha256:15c399b014ef27943ab2ba4affa4097c6bac97dbf33a9b81e2435bdee4583a46",
+    "gateway": "software-factory-gateway@sha256:31f712ac6719c00908c1b739190a40559c2f8cb77ea5026469f5eb2163105f5a",
+    "runner": "software-factory-runner@sha256:71e735bc90afc63902b38c110c561151d6d9b6b91521aac1bbab65e22e5764b0",
+    "verifier": "software-factory-verifier@sha256:4b16741bcaec6da4d0274ea8018f6163718812f0a51d3ccd3c51af72b47711f5"
+  },
+  "owner_reported_qualification": {
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "all_passed": true,
+    "workspace_returns": [
+      "50d53c04-2b27-4c2c-a4e8-4957185fb76d",
+      "027028b3-3da5-4efa-a743-4a04df57322c",
+      "97ef5235-bd0a-4603-9e51-a566cfb59fce"
+    ]
+  },
+  "private_qualification_evidence": {
+    "path": "native-bootstrap-e9c542430ced4f4dacd7a07073510ada/evidence.json",
+    "sha256": "425e096247754fd4fa96d44265cf3f8a99c408e3631dc3c6baee6cb8e77fcffc",
+    "passed": true
+  },
+  "owner_resumed_at": 1797166689.8912694,
+  "inspection": {
+    "observed_at": "2026-12-13T13:02:17.820513+00:00",
+    "readiness": "not_checked",
+    "snapshot_note": "Sources sampled separately. History/ownership, native readiness and actual stop/write proofs are not validated; use normal resume/recovery checks.",
+    "sources": {
+      "services": {
+        "available": true,
+        "data": {
+          "runner": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "n8n": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "model-gateway": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          }
+        }
+      },
+      "ledger": {
+        "available": true,
+        "data": {
+          "paused": false,
+          "schema_version": 2,
+          "slot": {
+            "attempt_id": null,
+            "generation": 0,
+            "hold_reason": null
+          },
+          "unreleased_attempts": [],
+          "unreleased_count": 0,
+          "unresolved_effects": [],
+          "unresolved_effect_count": 0,
+          "unresolved_writes": [],
+          "unresolved_write_count": 0,
+          "active_issue_leases": [],
+          "active_issue_lease_count": 0
+        }
+      },
+      "jobs": {
+        "available": true,
+        "data": {
+          "states": {
+            "stopped": 9
+          },
+          "pending_jobs": [],
+          "pending_count": 0,
+          "inventory_recorded": true,
+          "inventory_uncertain": false,
+          "orphan_count": 0,
+          "orphan_fingerprints": []
+        }
+      },
+      "maintenance": {
+        "available": true,
+        "data": {
+          "phase": "complete",
+          "unresolved_publications": [],
+          "original": {
+            "collect": {
+              "published": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "saved": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            "refine": {
+              "published": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "saved": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            "reserve": {
+              "published": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "saved": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            "track": {
+              "published": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "saved": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          }
+        }
+      },
+      "live_tasks": {
+        "available": true,
+        "data": {
+          "count": 0,
+          "container_ids": []
+        }
+      },
+      "n8n": {
+        "available": true,
+        "data": {
+          "workflows": [
+            {
+              "id": "8jcFVWeKV2qoqzCh",
+              "active": 1,
+              "versionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            {
+              "id": "5XGHsvt7GPIeMx8S",
+              "active": 1,
+              "versionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            {
+              "id": "bedFRxpAiNZpAxcu",
+              "active": 1,
+              "versionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            {
+              "id": "GW6jFFDL9X0gkIlM",
+              "active": 1,
+              "versionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          ],
+          "guard": [
+            {
+              "key": "global",
+              "busy": 0,
+              "execution_id": "10535",
+              "issue_number": null,
+              "started_at": "2026-12-13T13:02:10.711Z"
+            }
+          ],
+          "active": [],
+          "latest_finished": [
+            {
+              "id": 10535,
+              "workflowId": "5XGHsvt7GPIeMx8S",
+              "status": "success"
+            },
+            {
+              "id": 10536,
+              "workflowId": "GW6jFFDL9X0gkIlM",
+              "status": "success"
+            },
+            {
+              "id": 10537,
+              "workflowId": "8jcFVWeKV2qoqzCh",
+              "status": "success"
+            },
+            {
+              "id": 10538,
+              "workflowId": "bedFRxpAiNZpAxcu",
+              "status": "success"
+            }
+          ],
+          "active_count": 0,
+          "active_counts": {},
+          "guard_owner_active": false
+        }
+      }
+    },
+    "workflow_ids": {
+      "collect": "8jcFVWeKV2qoqzCh",
+      "refine": "5XGHsvt7GPIeMx8S",
+      "reserve": "bedFRxpAiNZpAxcu",
+      "track": "GW6jFFDL9X0gkIlM"
+    },
+    "findings": [],
+    "summary": "No blockers observed in these snapshots; admission readiness was not checked."
+  },
+  "limits": [
+    "Owner performed deployment/qualification; installed source/help, private evidence and exact publication/graph readback independently checked here.",
+    "No live failed-task recovery, task approval, graph import or GitHub mutation performed by this readback.",
+    "Inspection is diagnostic, not validation of admission readiness or long-term stability."
+  ],
+  "latest_finished_with_times": [
+    {
+      "id": 10535,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-13 13:02:10.642",
+      "stoppedAt": "2026-12-13 13:02:11.565"
+    },
+    {
+      "id": 10536,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-13 13:02:11.607",
+      "stoppedAt": "2026-12-13 13:02:12.428"
+    },
+    {
+      "id": 10537,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-13 13:02:12.468",
+      "stoppedAt": "2026-12-13 13:02:12.584"
+    },
+    {
+      "id": 10538,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-13 13:02:12.638",
+      "stoppedAt": "2026-12-13 13:02:13.605"
+    }
+  ],
+  "all_four_successful_polls_after_owner_resume": true
+}

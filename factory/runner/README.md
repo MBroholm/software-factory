@@ -60,6 +60,7 @@ Owner failed-task recovery is packaged in `failure_recovery.py` with the protect
 and sends JSON through stdin; it cannot select a config path or upload recovery
 code. The two existing proof validators share the existing failure planner and
 publisher. Use the [targeted recovery guide](../../docs/operations.md#targeted-failed-task-recovery),
-not this internal module as a general retry API. New module adoption requires the
-normal runner rebuild/qualification; no workflow import or store migration is
-needed. Source availability alone does not mean the operational image has it.
+not this internal module as a general retry API. The module was adopted and its
+installed source hashes checked on 2026-12-13; no live task recovery was exercised.
+Future adoption on an older deployment requires the normal rebuild/qualification,
+not workflow import or store migration. See [adoption evidence](../../evidence/packaged-task-recovery-adoption.json).

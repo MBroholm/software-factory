@@ -1,3 +1,29 @@
+# Packaged task recovery adopted and read back — 2026-12-13
+
+Owner performed regular pause, Compose rebuild, native qualification, resume
+preview/apply. All three native stages passed; immutable workspace returns were
+`50d53c04-2b27-4c2c-a4e8-4957185fb76d`,
+`027028b3-3da5-4efa-a743-4a04df57322c`,
+`97ef5235-bd0a-4603-9e51-a566cfb59fce`. Qualification is owner-reported terminal
+evidence with the current passed private native record independently read back.
+
+Read-only verification found the installed failure-recovery module, protected
+entry, shared launcher and n8n projection hashes match source `61d16d8`. The
+installed module help works. The maintenance receipt is complete; all four saved
+versions, published versions and graph hashes match its original set. Diagnostic
+inspection found no conditions: containers healthy, runner resumed/slot empty,
+refinement guard free. Subsequent completed polls `10535`–`10538` all succeeded;
+their start timestamps follow the newly recorded owner resume time, rather than
+being older retained successes. This is short adoption evidence, not long-term
+reliability proof or proof that a live task recovery was exercised.
+
+No graph import, live task recovery, task approval, merge or GitHub change was
+performed by this verification. The helpers are installed now; use only for the
+specific reviewed case and explicit owner apply. Older source-validation records
+below retain their original pending snapshot and link to this follow-up. The
+separate refinement lease helper, recovery/startup review and longer stability
+observation remain open. See [adoption evidence](packaged-task-recovery-adoption.json).
+
 # Failed-task recovery packaged — source ready; operational adoption pending, 2026-12-13
 
 Traced both failed-task helpers and their test/operator callers. Previously one

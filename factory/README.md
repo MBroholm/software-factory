@@ -31,7 +31,7 @@ Regular pause unpublishes/drains the workflows and pauses the idle runner. Use
 previously published versions after validation. Initial workflow import/publishing,
 native qualification, task approval and merge remain explicit owner actions. Startup alone does not grant ordinary task admission.
 Use `manage.py recover-task --help` for the two narrow owner failed-task
-procedures, after the packaged runner update is adopted. See
+procedures; the packaged runner update was adopted on 2026-12-13. See
 [targeted recovery](../docs/operations.md#targeted-failed-task-recovery); the command
 verifies by default and is not a general retry. Do not use `down -v` to update or
 troubleshoot the factory.

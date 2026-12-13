@@ -338,12 +338,13 @@ uses the normal runtime update procedure. No old task approval or retry is grant
 
 ## Targeted failed-task recovery
 
-Source ready, operational image adoption pending for the 2026-12-13 packaging
-increment: recovery code now lives in the reviewed runner image. Adopt it through
-the normal idle pause/build/qualify/resume sequence before using these commands.
+The packaged recovery increment was adopted on 2026-12-13 through regular
+pause/build/qualify/resume. Installed source hashes/help and the completed receipt
+were independently read back; all four exact workflow versions/graphs were
+restored and subsequent polls succeeded. See [adoption evidence](../evidence/packaged-task-recovery-adoption.json).
 The host refuses a runner missing the module; it never uploads Python source or
-falls back to the previous implementation. Existing automatic task processing is
-unchanged until image adoption. No live task recovery was performed to test this.
+falls back to the previous implementation. An older installation must adopt the
+reviewed image first. No live task recovery was performed to test this.
 
 Use `manage.py inspect` first and retain the original attempt, job, request and
 n8n execution IDs. These are narrow owner procedures, not general repair/retry:
@@ -392,11 +393,11 @@ source refactor is not authorization to apply either helper to a live task.
 
 ## Held workflows or uncertain submissions
 
-After the runner-coordination package is adopted, `busy` holds refinement only.
+The adopted runner-coordination package reserves `busy` for refinement only.
 Inspect Refine's recorded execution for that row. Reserve/Collect/Track errors
 are investigated through their failed executions and runner attempt/effect
-receipts; they must never clear the refinement row. Until adoption, the deployed
-shared-row behavior remains and the older guard may belong to any workflow.
+receipts; they must never clear the refinement row. Shared-row instructions in
+older evidence describe retired graphs, not this deployment.
 
 
 Inspect the failed execution, runner slot and durable broker receipts before

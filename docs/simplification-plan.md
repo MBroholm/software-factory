@@ -183,7 +183,7 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
-### Packaged failed-task recovery — source ready; adoption pending, 2026-12-13
+### Packaged failed-task recovery — adopted 2026-12-13
 
 Purpose: remove copied Python source and script-to-script `runpy` coupling from
 not-started and unissued-failure publication recovery. Their callers are the two
@@ -201,9 +201,12 @@ owner scripts and affected regression suites; no workflow calls these helpers.
   All 16 offline groups passed with 521 events. Installed review-image entry
   and source hashes match. No live task recovery, issue write or guard change
   occurred. See [packaging evidence](../evidence/packaged-task-recovery.json).
-- [ ] Owner adopts the reviewed image with an idle reconciled slot: regular
-  pause, Compose rebuild, qualify, resume plan/apply. The operational image was
-  checked and does not yet contain the module. No reimport or store migration.
+- [x] Owner adopted the reviewed image with an idle reconciled slot: regular
+  pause, Compose rebuild, native qualification and resume plan/apply all passed.
+  Installed module/help and four source hashes match; the pause receipt completed
+  with all original saved/published versions and graph hashes restored. All four
+  workflows then had successful polls after the new resume. No reimport, store
+  migration or live task recovery. See [adoption evidence](../evidence/packaged-task-recovery-adoption.json).
 
 Affected files: two owner aliases/new dispatcher, shared setup launcher/n8n read
 projection, installed runner recovery modules and regression/docs. The two
@@ -211,8 +214,8 @@ recovery cases remain separate validators because their acceptable job/result
 proofs differ. Refinement lease retirement has different prerequisites and stays
 separate for a later review. The common path adds no service, state store or
 credential; a smaller source-injection wrapper would retain the host/runtime code
-mismatch that this change removes. The updated runner image must be adopted
-before these recovery commands work; missing packaged support fails closed.
+mismatch that this change removes. The updated runner image is now installed;
+missing packaged support on another/older installation still fails closed.
 
 ### Owner-facing inspection — implemented 2026-12-13
 

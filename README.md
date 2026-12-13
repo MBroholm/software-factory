@@ -32,7 +32,11 @@ the workflows and pauses the idle runner; `resume` previews, and `resume --apply
 restores their recorded versions after validation. The live cycle passed with
 all four original versions restored and healthy resumed readback. No rebuild or
 workflow reimport is needed for this host-side command change. See
-[the command evidence](evidence/regular-pause-resume.json).
+[the command evidence](evidence/regular-pause-resume.json). The later same-day
+[packaged task-recovery adoption](evidence/packaged-task-recovery-adoption.json)
+also passed installed-source checks, native qualification, exact workflow
+restoration and fresh polls. The recovery operations themselves remain tested
+with isolated fixtures, not a manufactured production failure.
 
 **Latest product task, 2026-12-12:** issue #40 / PR #41 added current-turn scoring
 and reached owner merge and Done. Its independent verifier included all eight
