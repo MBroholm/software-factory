@@ -1,12 +1,20 @@
 # Software Factory evidence index
 
-**Independent image inputs — source ready, adoption pending, 2026-12-13:**
+**Explicit native controller — source ready, adoption pending, 2026-12-13:**
+[Validation evidence](explicit-native-controller.json) records the installed shared
+controller, eight new adapter tests, 16 passing offline groups / 535 events and
+exact old/new registration comparisons. Full owner native qualification remains
+required; no live probe, service restart or publication was performed.
+
+**Independent image inputs — adopted, 2026-12-13:**
 [Validation evidence](independent-image-inputs.json) records 16 passing offline
 groups / 527 events, final offline Compose rendering, unchanged verifier/gateway
 references across actual runner-only Compose builds, own-input invalidation and
 real supervised verifier/gateway probes. Automatic timestamped attestations are
-disabled; existing digest/native gates remain. Full owner native qualification
-is still required before adoption; no operational service was changed.
+disabled; existing digest/native gates remain. [Adoption readback](independent-image-inputs-adoption.json)
+confirmed installed artifacts, owner-performed native qualification, exact workflow
+restoration and fresh successful polls. This is not a genuine task or multi-hour
+stability proof.
 
 **Refinement recovery packaging — adopted 2026-12-13:**
 [Validation evidence](packaged-refinement-recovery.json) records the unchanged

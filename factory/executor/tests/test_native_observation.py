@@ -1,12 +1,9 @@
 """Transient read uncertainty must not relaunch or prematurely cancel a probe."""
-import importlib.util
-from pathlib import Path
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock,patch,call
 
-spec=importlib.util.spec_from_file_location('native_controller',Path('factory/tests/integration/fixtures/isolation/executor_driver.py'))
-controller=importlib.util.module_from_spec(spec);spec.loader.exec_module(controller)
+from factory.executor import native_controller as controller
 
 
 class NativeObservation(unittest.TestCase):

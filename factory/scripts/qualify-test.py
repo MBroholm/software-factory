@@ -59,26 +59,8 @@ if auth.read_bytes()!=(root/'gateway-private/auth.json').read_bytes():
  (root/'gateway-private/auth.json').write_bytes(auth.read_bytes());call([*C,'restart','model-gateway'],30)
 probe=root/('native-bootstrap-'+uuid.uuid4().hex);probe.mkdir(mode=0o700,exist_ok=False)
 for name in ('evidence',):(probe/name).mkdir(mode=0o700)
-source=Path('factory/tests/integration/fixtures/isolation/executor_driver.py').read_text()
-source=source.replace("    runtime=Runtime(config,admission=lambda:not recover)","    import fcntl\n    lock_fd=os.open(Path(config['state_root'])/'.service.lock',os.O_RDWR|os.O_NOFOLLOW)\n    fcntl.flock(lock_fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\n    config['admission_enabled']=True\n    runtime=Runtime(config,admission=lambda:not recover)\n    runtime.jobs.reconcile_all()")
-# Select the current protected profile/context rather than historical fixture IDs.
-source=source.replace("        context={'version':1", "        policy_id,launch=next((k,p) for k,p in config['launch_policies'].items() if p['stage']==stage and (not selection.get('native_policy_id') or k==selection['native_policy_id']))\n        profile=config['profiles'][launch['image_id']+'.'+policy_id]\n        context={'version':1",1)
-source=source.replace("        if stage=='agent':\n            context.pop('suite')", "        context.update(launch['context_match'])\n        if stage=='agent':\n            context.pop('suite')",1)
-source=source.replace("config['profiles']['agent.agent' if selection.get('campaign') else 'verifier.boundary']['image']","profile['image']")
-a="        cfg={'image_id':'agent' if selection.get('campaign') and stage=='agent' else 'verifier','policy_id':'agent' if selection.get('campaign') and stage=='agent' else 'boundary',"
-b="        cfg={'image_id':launch['image_id'],'policy_id':policy_id,"
-assert a in source;source=source.replace(a,b)
-needle="        if not runtime.jobs.reconcile_all()['ready']:raise ValueError('fresh reconciled fixture required')"
-extra="""        if selected=='boundary':
-            original_resolve=runtime.storage.resolve_context
-            def native_verifier(job,profile,context):
-                original_resolve(job,profile,context)
-                return {'command':['/usr/local/bin/python','-I','/opt/factory/harness.py','--start-directory','/workspace','--report','/output/results.json'],'cwd':'/workspace','environment':{'FACTORY_NATIVE_EXPECTED':json.dumps({k:profile[k] for k in ('cpu','memory_mb','pids','task_bytes')})}}
-            runtime.storage.resolve_context=native_verifier
-"""
-assert needle in source;source=source.replace(needle,extra+needle)
-source=source.replace("['Networks']['bridge']['IPAddress']","['Networks'][raw['HostConfig']['NetworkMode']]['IPAddress']")
-write(probe/'executor_driver.py',source)
+# Run the fixed installed controller; never rewrite or upload Python source.
+source=call(['run','--rm','--network','none','--read-only','--cap-drop','ALL','--entrypoint','cat',executor_image,'/opt/factory/app/factory/executor/native_controller.py']).decode()
 (probe/'verifier_boundary.py').write_bytes(call(['run','--rm','--network','none','--read-only','--cap-drop','ALL','--entrypoint','cat',executor_image,'/opt/factory/app/factory/executor/native_verifier_probe.py']))
 (probe/'agent-result.schema.json').write_bytes(Path('factory/runner/schemas/agent-result.json').read_bytes())
 suite=next(p['context_match']['suite'] for p in config['launch_policies'].values() if p['stage']=='verification');write(probe/'suite.json',suite)
@@ -114,7 +96,7 @@ try:
     id=call(['run','-d','--network','host' if role=='host' else peer_network,'--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','64m','--pids-limit','32',*labels,'--label','factory.canary='+role,'--entrypoint','/usr/local/bin/python',agent,'-I','-c',server(role,port if role=='host' else 0)]).decode().strip();canaries.append(id);controls[role]=id
    selection.update(canaries=controls,host_port=port)
   write(probe/'selection.json',selection)
-  try:result=control(['/probe/executor_driver.py'])
+  try:result=control(['-m','factory.executor.native_controller'])
   except subprocess.CalledProcessError as e:
    (probe/(case+'-failure.log')).write_bytes((e.output or b'')+(e.stderr or b''));raise
   receipt=json.loads((probe/'evidence/result.json').read_bytes());assert receipt['passed'];write(probe/('result-'+case+('-'+native_policy_id if native_policy_id else '')+'.json'),receipt)

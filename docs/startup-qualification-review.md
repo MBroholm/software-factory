@@ -2,11 +2,10 @@
 
 The original review describes the baseline at `42d196b`, with the owner's deployment
 independently read back in [the adoption evidence](../evidence/packaged-refinement-recovery-adoption.json).
-Its image-input proposal is now source-ready as recorded below; operational
-adoption is pending. Qualification requirements and the native controller remain
-unchanged. Longer post-fix stability observation remains open.
+Its image-input proposal is adopted. The explicit controller is source-ready and
+awaits native adoption as recorded below. Qualification requirements remain. Longer post-fix stability observation remains open.
 
-## Follow-up: independent image inputs — source ready
+## Follow-up: independent image inputs — adopted
 
 The first bounded source change now gives verifier and gateway explicit inputs
 from a cleaned dependency base. The verifier retains Docker CLI/Compose because
@@ -15,10 +14,26 @@ run to fail and was corrected. Full trusted source remains in initializer/runner
 Default build attestations also changed image references despite identical
 filesystem/configuration; Compose now disables those automatic attestations,
 which were not consumed as admission proof. Artifact digest and native checks
-remain. The [image validation](../evidence/independent-image-inputs.json) distinguishes
-isolated container probes from the owner's pending full native adoption. The
-controller source rewriting and admission/qualification rules remain unchanged.
-The original review below describes the pre-change baseline and its reasoning.
+remain. The [image validation](../evidence/independent-image-inputs.json) and
+[adoption evidence](../evidence/independent-image-inputs-adoption.json) distinguish
+isolated probes from owner-performed native qualification and installed readback.
+
+## Follow-up: explicit installed controller — source ready
+
+Qualification now invokes the installed `factory.executor.native_controller`
+instead of rewriting fixture Python. Its qualification-only adapter acquires the
+service lock, selects one exact protected policy/profile/context and supplies the
+fixed verifier command after normal production context checks. The isolated
+fixture is a thin alias to the same module without that adapter. Ordinary task
+contexts and HTTP APIs cannot select it. Installed controller source is hashed
+for evidence, not uploaded for execution.
+
+[Controller validation](../evidence/explicit-native-controller.json) records eight
+new refusal/lock/context tests, exact registration comparisons against the old
+rewritten controller and 16 offline groups / 535 events. Actual native execution
+of the new controller remains an owner adoption check; no qualification stage,
+receipt, stopped-proof or workspace-return requirement has been removed. The
+original review below describes the pre-change baseline and its reasoning.
 
 ## Follow one task through maintenance
 
@@ -104,11 +119,13 @@ receipt collection, canary cleanup, stopped proofs and workspace acknowledgement
   trace launcher/import requirements before deleting inherited files.
 - [x] Build isolated image targets; exercise installed verifier regression entry
   and gateway entry, and compare artifacts across a synthetic runner-only edit.
-- [ ] Run affected configuration/dependency/full regression checks. Before adopting
+- [x] Run affected configuration/dependency/full regression checks. Before adopting
   altered isolation images, run the real native probes under the existing owner
   pause/build/qualify/resume sequence and record exact outcomes.
-- [ ] Then replace native-controller text rewriting with explicit shared code and
-  focused refusal tests plus real native equivalence checks.
+- [x] Replace native-controller text rewriting with explicit installed shared code
+  and focused refusal/equivalence tests.
+- [ ] Complete owner native adoption of the explicit controller; record actual
+  kernel/model/network stages and stopped-workspace returns.
 - [ ] Only after those changes, review whether a routine control-code update can
   reuse unchanged qualified isolation evidence. Preserve package/boot/session and
   unknown-work invalidation; no automatic reuse is implemented by this review.

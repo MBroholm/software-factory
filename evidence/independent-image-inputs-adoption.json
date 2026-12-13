@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-13",
+  "source_commit": "79fe856",
+  "installed_image_checks": {
+    "verifier": {
+      "hashes": {
+        "/opt/factory/supervisor.py": "f184958aff9a954d09c9880cbbeef57101777fa3b67151bc7b0f0b655e7e73e8",
+        "/opt/factory/harness.py": "ba6dcc09fb77c38fdc78a06541d32553f9be1023e7cef9c1835a37d72650e0b3",
+        "/opt/factory/regression.py": "7d34e710670096d0998b1a7ee994c2d4c49651101aeba8081b7101cbfc311bfd"
+      },
+      "absent": {
+        "/opt/factory/app/factory_runner": true,
+        "/opt/factory/app/factory/setup": true
+      }
+    },
+    "gateway": {
+      "hashes": {
+        "/opt/factory/app/factory/gateway/app.py": "b01a294a9b57a6851dbea42155f5b212d9b3b0a98c480e6f30b58b9cbed4c2b8"
+      },
+      "absent": {
+        "/opt/factory/app/factory_runner": true,
+        "/opt/factory/app/factory/executor": true
+      }
+    }
+  },
+  "package_images": {
+    "agent": "software-factory-agent@sha256:1fdb98aeb21783003414eea324fe7036404200a3aead6e7e724ac227df91d20d",
+    "gateway": "software-factory-gateway@sha256:60294b1c99e5149e3f32e3f7770e56ac363786a09e0174e63cb9e971dd667ec6",
+    "runner": "software-factory-runner@sha256:e4ac09cbebf6c1d9654161c0abd06da8b9533e33d5a6538bded383c2cecbbe18",
+    "verifier": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef"
+  },
+  "maintenance_phase": "complete",
+  "exact_versions_and_graphs_restored": true,
+  "owner_reported_qualification": {
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "all_passed": true,
+    "workspace_returns": [
+      "d14b0787-2df6-4009-b7dd-dd2a1b14e2fe",
+      "cb4d0596-f84a-48ec-976d-ac4d437ef69e",
+      "2e465c24-fca2-4736-ad8f-7b650c22ef09"
+    ]
+  },
+  "private_qualification_evidence": {
+    "path": "native-bootstrap-de0de5b264a34245b691bb079cd830d8/evidence.json",
+    "sha256": "2258158828927800d22c98bd77a01a76f76bdf3c8f09e8f9ac9afe472739f4c2",
+    "passed": true
+  },
+  "owner_resumed_at": 1797169612.9494596,
+  "latest_finished_with_times": [
+    {
+      "id": 10687,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-13 13:48:53.693",
+      "stoppedAt": "2026-12-13 13:48:54.690"
+    },
+    {
+      "id": 10688,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-13 13:48:54.722",
+      "stoppedAt": "2026-12-13 13:48:55.949"
+    },
+    {
+      "id": 10689,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-13 13:48:55.983",
+      "stoppedAt": "2026-12-13 13:48:56.097"
+    },
+    {
+      "id": 10690,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-13 13:48:56.175",
+      "stoppedAt": "2026-12-13 13:48:57.266"
+    }
+  ],
+  "all_four_successful_polls_after_owner_resume": true,
+  "inspection": {
+    "observed_at": "2026-12-13T13:49:23.410680+00:00",
+    "readiness": "not_checked",
+    "snapshot_note": "Sources sampled separately. History/ownership, native readiness and actual stop/write proofs are not validated; use normal resume/recovery checks.",
+    "sources": {
+      "services": {
+        "available": true,
+        "data": {
+          "runner": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "n8n": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          },
+          "model-gateway": {
+            "state": "running",
+            "running": true,
+            "container_health": "healthy"
+          }
+        }
+      },
+      "ledger": {
+        "available": true,
+        "data": {
+          "paused": false,
+          "schema_version": 2,
+          "slot": {
+            "attempt_id": null,
+            "generation": 0,
+            "hold_reason": null
+          },
+          "unreleased_attempts": [],
+          "unreleased_count": 0,
+          "unresolved_effects": [],
+          "unresolved_effect_count": 0,
+          "unresolved_writes": [],
+          "unresolved_write_count": 0,
+          "active_issue_leases": [],
+          "active_issue_lease_count": 0
+        }
+      },
+      "jobs": {
+        "available": true,
+        "data": {
+          "states": {
+            "stopped": 15
+          },
+          "pending_jobs": [],
+          "pending_count": 0,
+          "inventory_recorded": true,
+          "inventory_uncertain": false,
+          "orphan_count": 0,
+          "orphan_fingerprints": []
+        }
+      },
+      "maintenance": {
+        "available": true,
+        "data": {
+          "phase": "complete",
+          "unresolved_publications": [],
+          "original": {
+            "collect": {
+              "published": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "saved": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            "refine": {
+              "published": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "saved": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            "reserve": {
+              "published": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "saved": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            "track": {
+              "published": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "saved": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          }
+        }
+      },
+      "live_tasks": {
+        "available": true,
+        "data": {
+          "count": 0,
+          "container_ids": []
+        }
+      },
+      "n8n": {
+        "available": true,
+        "data": {
+          "workflows": [
+            {
+              "id": "8jcFVWeKV2qoqzCh",
+              "active": 1,
+              "versionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+              "activeVersionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49"
+            },
+            {
+              "id": "5XGHsvt7GPIeMx8S",
+              "active": 1,
+              "versionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b",
+              "activeVersionId": "2a1d65a6-b4eb-4307-a08a-747f30aa6b1b"
+            },
+            {
+              "id": "bedFRxpAiNZpAxcu",
+              "active": 1,
+              "versionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+              "activeVersionId": "96e1c68d-960f-402d-be61-d5777e252f9e"
+            },
+            {
+              "id": "GW6jFFDL9X0gkIlM",
+              "active": 1,
+              "versionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+              "activeVersionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+            }
+          ],
+          "guard": [
+            {
+              "key": "global",
+              "busy": 0,
+              "execution_id": "10687",
+              "issue_number": null,
+              "started_at": "2026-12-13T13:48:53.774Z"
+            }
+          ],
+          "active": [],
+          "latest_finished": [
+            {
+              "id": 10687,
+              "workflowId": "5XGHsvt7GPIeMx8S",
+              "status": "success"
+            },
+            {
+              "id": 10688,
+              "workflowId": "GW6jFFDL9X0gkIlM",
+              "status": "success"
+            },
+            {
+              "id": 10689,
+              "workflowId": "8jcFVWeKV2qoqzCh",
+              "status": "success"
+            },
+            {
+              "id": 10690,
+              "workflowId": "bedFRxpAiNZpAxcu",
+              "status": "success"
+            }
+          ],
+          "active_count": 0,
+          "active_counts": {},
+          "guard_owner_active": false
+        }
+      }
+    },
+    "workflow_ids": {
+      "collect": "8jcFVWeKV2qoqzCh",
+      "refine": "5XGHsvt7GPIeMx8S",
+      "reserve": "bedFRxpAiNZpAxcu",
+      "track": "GW6jFFDL9X0gkIlM"
+    },
+    "findings": [],
+    "summary": "No blockers observed in these snapshots; admission readiness was not checked."
+  },
+  "limits": [
+    "Owner performed deployment and native qualification. Readback only checked installed artifacts, retained evidence, publication and diagnostic state.",
+    "Verifier artifact checked in a temporary network-none read-only container without deployment volumes. No operational restart, publication, task approval or GitHub mutation.",
+    "Short polling readback is not multi-hour stability or another genuine task."
+  ]
+}

@@ -19,7 +19,7 @@ remain on the host. An update preserves stores and never migrates retired state.
 
 Verifier and gateway now have explicit build inputs instead of inheriting all
 runner source. The verifier retains offline Docker/Compose tools and tests the
-mounted checkout. This source increment awaits normal rebuild/qualification;
+mounted checkout. The owner adopted these image inputs on 2026-12-13;
 see [image inputs](../docs/compose-setup.md#image-build-inputs).
 
 Owner commands (`inspect` now explains observed blockers; add `--json` for data):

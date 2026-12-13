@@ -561,3 +561,18 @@ not a general recovery shortcut. Source implementation, reset completion and
 post-deployment observation are recorded separately in the simplification plan
 and session handoff. Historical task evidence remains valid in GitHub and dated
 repository records even when it is no longer present in the new live ledger.
+
+## Qualification controller packaging
+
+The source now runs `factory.executor.native_controller` from the reviewed runner
+image rather than rewriting the isolated fixture's Python on the host. A trusted
+qualification adapter retains service locking, exact protected profile/context
+selection and the fixed verifier command after normal production context checks.
+Deadlines, native receipt checks, canary cleanup and verified workspace returns
+remain in the existing qualification sequence. No task API selects this adapter.
+
+This source increment awaits the normal idle pause/build/qualify/resume adoption.
+Run all native stages as before; offline equivalence tests cannot replace them.
+No workflow import, credential change, state migration or manual publication is
+needed. Older images without the controller must be rebuilt first; no uploaded
+controller fallback is provided.

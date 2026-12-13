@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-13",
+  "status": "source-and-installed-module-validated-full-native-adoption-pending",
+  "previous_source_commit": "79fe8565f590b96c2bf216e349f6ea4bac283d9c",
+  "purpose": "Replace native qualification text rewriting and uploaded controller source with one installed controller and explicit trusted qualification adapter.",
+  "source_sha256": {
+    "factory/executor/native_controller.py": "785755c0d2289d4c8b29cd54031a2d4cbdf4f0e9792c49529abd96daaebc8e6f",
+    "factory/scripts/qualify-test.py": "cb389fb30a6cef84054fc5f005d6ece26f4acf4b198c4e66531c0179ca08ac7c",
+    "factory/tests/integration/fixtures/isolation/executor_driver.py": "453b71d20bcdadc6461a1ed3dcbca40fdf1e7880e8f69bd909497abcd45e4819",
+    "factory/executor/tests/test_native_controller.py": "8faf567878bc735ea72052e3da9fea0a7d23e3ebceef06bdfa0841049862ed7b",
+    "factory/executor/tests/test_native_observation.py": "3eed0fa54d3fa0cf97b83a88edf4ec4409f42e598ad18713cba2813b6d59acaa"
+  },
+  "offline_checks": {
+    "groups": [
+      {
+        "id": "runner",
+        "passed": true
+      },
+      {
+        "id": "executor",
+        "passed": true
+      },
+      {
+        "id": "gateway",
+        "passed": true
+      },
+      {
+        "id": "product",
+        "passed": true
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true
+      },
+      {
+        "id": "generator.refine",
+        "passed": true
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true
+      },
+      {
+        "id": "generator.collect",
+        "passed": true
+      },
+      {
+        "id": "generator.track",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true
+      }
+    ],
+    "events": {
+      "passed": 535
+    },
+    "new_adapter_tests": 8,
+    "regression_report_sha256": "fb6ffd1740bf487761a7d8f22ebd3de5bda0ebede3e5796827cf3f1900d45b12",
+    "environment": "Clean source snapshot with new module; installed verifier entry, non-root UID 1000, no network/Engine socket/credentials/operational volumes. Real OS lock contention/release with synthetic configs.",
+    "covered_behavior": [
+      "Exact protected policy/profile/context and approved fixed agent probe payload",
+      "Missing, ambiguous and mismatched policies refused",
+      "Production context resolution occurs before fixed verifier command override",
+      "Locked service prevents controller execution; failed probes release lock without retry",
+      "Unsupported recovery/resource/non-receipt qualification selections refused",
+      "Fixture default registration preserved; uncertain reads observe same job and keep original deadline"
+    ],
+    "final_import_cleanup": "After full regression passed, the observation tests were changed to import the installed module directly and the fixture alias retained only main. The affected native tests were rerun separately.",
+    "final_native_tests_passed": 34,
+    "final_native_test_log_sha256": "2eccc3c8e3fd33ab8aaa69662deca45e99fda9f53c21ca2cd3c98dedf44edcc2"
+  },
+  "equivalence": {
+    "unchanged_function_asts": [
+      "observe_native",
+      "resolve_boundary",
+      "create_boundary",
+      "resolve_resources"
+    ],
+    "previous_patched_controller_registration_equivalence": [
+      {
+        "stage": "verification",
+        "policy": "core",
+        "exact_context_and_registration_match": true
+      },
+      {
+        "stage": "verification",
+        "policy": "other",
+        "exact_context_and_registration_match": true
+      },
+      {
+        "stage": "agent",
+        "policy": "coding",
+        "exact_context_and_registration_match": true
+      }
+    ]
+  },
+  "installed_packaging": {
+    "hash_matches": "785755c0d2289d4c8b29cd54031a2d4cbdf4f0e9792c49529abd96daaebc8e6f",
+    "module_without_protected_config_refused": true,
+    "fixture_alias_resolves_installed_controller": true,
+    "no_live_probe_or_host_source_fallback": true
+  },
+  "review_images": {
+    "runner": {
+      "tag": "factory-test-native-controller-be217428-runner:local",
+      "id": "sha256:4cd840fe10511d1398c299132eb741c5409a4b585b4649c2e0df07ea63ae0305",
+      "digest": "factory-test-native-controller-be217428-runner@sha256:4cd840fe10511d1398c299132eb741c5409a4b585b4649c2e0df07ea63ae0305",
+      "size": 958506802
+    },
+    "verifier": {
+      "tag": "factory-test-native-controller-be217428-verifier:local",
+      "id": "sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+      "digest": "factory-test-image-inputs-8b7c6fd3-verifier@sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+      "size": 933990441
+    }
+  },
+  "adoption": {
+    "required": true,
+    "sequence": [
+      "manage.py pause",
+      "docker --context factory-isolated compose up -d --build",
+      "manage.py qualify",
+      "manage.py resume",
+      "manage.py resume --apply"
+    ],
+    "full_native_stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "workspace_returns_and_current_package_proof_required": true,
+    "workflow_import_required": false,
+    "credential_change_required": false,
+    "database_migration_required": false
+  },
+  "limits": [
+    "No operational qualification, model request, service restart, workflow publication, task approval, guard release, history deletion or GitHub mutation performed by this source increment.",
+    "Previous image-input package adoption is recorded separately in independent-image-inputs-adoption.json; it is not native evidence for this new controller.",
+    "Offline/source equivalence and installed protected-config refusal are not proof that the new controller passed real kernel quota/model/network native stages. Owner adoption retains all existing native checks.",
+    "The isolated fixture alias now requires a rebuilt selected runner image containing the module. No source-upload fallback or ordinary task/API adapter flag exists.",
+    "Missing/ambiguous/mismatched protected policy selection now explicitly refuses instead of relying on first-match or indirect downstream failure.",
+    "All stopped-proof, receipt sealing/qualification, canary cleanup and workspace acknowledgement rules remain; no evidence reuse or qualification skip was added."
+  ]
+}

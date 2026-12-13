@@ -202,12 +202,13 @@ source and Docker tooling; agent inputs are unchanged.
 A runner-only source edit therefore leaves verifier/gateway image artifacts
 unchanged. Compose disables automatic build attestations: their timestamps changed
 otherwise identical image references, and the factory never used them as admission
-proof. Immutable artifact digests and native evidence checks remain required. This does not yet shorten the qualification procedure: initializer
+proof. Immutable artifact digests and native evidence checks remain required.
+This does not yet shorten the qualification procedure: initializer
 package changes, gateway identity, executor code and execution policy still have
-their existing admission checks. This increment is source-ready; operational
-adoption is pending. Use the existing idle pause/build/qualify/resume sequence;
-no workflow import, credential change or storage migration is needed. See
-[validation evidence](../evidence/independent-image-inputs.json).
+their existing admission checks. The owner adopted these image inputs on
+2026-12-13; installed artifacts, native evidence, exact publication restoration
+and fresh polls were read back. See [validation evidence](../evidence/independent-image-inputs.json)
+and [adoption evidence](../evidence/independent-image-inputs-adoption.json).
 
 ## Updating code later
 

@@ -1,3 +1,31 @@
+# Image inputs adopted; explicit controller source ready — 2026-12-13
+
+Owner deployed `79fe856`, passed all three native stages, returned workspaces
+`d14b0787-2df6-4009-b7dd-dd2a1b14e2fe`,
+`cb4d0596-f84a-48ec-976d-ac4d437ef69e`,
+`2e465c24-fca2-4736-ad8f-7b650c22ef09` and resumed all four workflows. Readback
+matched installed verifier/gateway files and absence of inherited control source,
+passed private native evidence, complete exact-version/graph restoration and
+fresh successful polls with no inspection findings. See
+[image adoption](independent-image-inputs-adoption.json).
+
+The next source increment replaces qualification's controller text rewriting
+with installed `factory.executor.native_controller` and an explicit trusted
+qualification adapter. The isolated fixture remains a thin alias; tests now
+import the shared module directly. Normal task requests cannot select the
+adapter. The service lock, exact protected policy/context, fixed probe command,
+original budgets, native receipts and stopped-workspace return remain.
+
+All 16 offline groups passed / 535 events, including eight new adapter/lock/refusal
+checks. Exact registrations matched the old rewritten implementation for two
+verifier policies and agent. Four probe functions have identical ASTs. Installed
+module hash and missing protected-config refusal passed. These checks are not
+new native kernel/model/network evidence: the source awaits the existing idle
+pause/build/full qualify/resume sequence. No live probe, operational restart,
+publication or GitHub change was performed. See
+[controller validation](explicit-native-controller.json). Longer stability,
+qualification ceremony and record review remain open; reporting stays parked.
+
 # Independent image inputs — source ready, adoption pending, 2026-12-13
 
 Verifier and gateway now inherit a cleaned/checked dependency base rather than

@@ -254,3 +254,21 @@ ownership and failure-publication recovery tied to the configured Collect ID.
 Publication fixtures ensure Track refuses an unreleased or partially confirmed
 Collect result. These replace the old global table interlock's responsibilities;
 they do not grant permission to replay unknown writes.
+
+## Trusted native probe controller
+
+The source now shares `factory/executor/native_controller.py` between owner native
+qualification and isolated probes. The old fixture `executor_driver.py` is an
+installed-module alias. Qualification invokes the module from its reviewed runner
+image; it no longer rewrites or uploads controller Python. The explicit adapter
+keeps the service lock, exact protected policy/context and fixed verifier command.
+Only fixed qualification selections are accepted; ordinary task contexts cannot
+select the adapter. Normal fixture defaults and resource/recovery cases still
+use the fixture entry without the qualification adapter.
+
+This controller increment awaits owner full native qualification/adoption. Rebuild
+a selected isolated runner image before using the updated fixture alias; an old
+image missing the module fails rather than receiving a host-code fallback. Offline
+adapter/lock/equivalence tests are not proof that model, quota and isolation stages
+passed natively. Qualification's real stages and stopped-workspace acknowledgement
+remain required; this change adds no skip or receipt reuse.

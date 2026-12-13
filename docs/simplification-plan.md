@@ -183,7 +183,33 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
-### Current source: independent verifier/gateway image inputs — 2026-12-13
+### Current source: explicit installed native controller — 2026-12-13
+
+Purpose: remove qualification's brittle string rewriting/upload of a test fixture.
+Share one installed controller between isolated fixtures and owner qualification;
+keep fixed synthetic jobs and the current qualification/admission requirements.
+
+- [x] Move shared probe behavior into `factory/executor/native_controller.py`;
+  retain the isolated fixture path as a thin installed-module alias.
+- [x] Replace host text substitutions with an explicit qualification adapter for
+  service locking, protected profile/context selection and fixed verifier command.
+  Only the trusted entry selects it; no task-context flag or API route is added.
+- [x] Refuse missing/ambiguous/mismatched profiles and unsupported qualification
+  selections. Preserve current deadlines, observation/reconciliation, receipts,
+  canary cleanup, stopped proofs and workspace return.
+- [x] Complete isolated tests, installed packaging and equivalence comparisons.
+  All 16 offline groups passed / 535 events. Eight new tests cover protected context,
+  refusal and service locks; old patched/new installed registrations match for
+  two verifier policies and agent. Four probe functions retain identical ASTs.
+  See [source validation](../evidence/explicit-native-controller.json).
+- [ ] Owner adoption: idle pause/build/full qualify/resume preview/apply. No graph
+  import, migration or qualification skip. Full native stage equivalence remains
+  an adoption check; no operational probe/restart is authorized by source work.
+
+Affected files: installed controller, fixture alias, qualification launcher,
+focused tests, current docs and evidence. No new service, store or credential.
+
+### Independent verifier/gateway image inputs — adopted 2026-12-13
 
 Purpose: stop runner/setup/workflow edits from rebuilding verifier and gateway
 artifacts. Keep the existing dependency release and all qualification gates.
@@ -203,8 +229,11 @@ artifacts. Keep the existing dependency release and all qualification gates.
 Affected files: Compose Dockerfile, validation evidence and current docs. No new
 service, dependency release, state format, workflow graph or credential.
 
-- [ ] Owner adoption with the existing idle pause/build/qualify/resume sequence.
-  Full native qualification remains required. Source validation passed all 16
+- [x] Owner adoption with the existing idle pause/build/qualify/resume sequence.
+  All three native stages passed, workspaces returned and all four workflow versions/
+  graphs were restored. Installed files/native evidence and fresh successful polls
+  were read back. See [adoption evidence](../evidence/independent-image-inputs-adoption.json).
+  Full native qualification remains required for changed packages. Source validation passed all 16
   groups / 527 events, final Compose rendering, actual image-reference comparisons
   and real supervised verifier/gateway probes. These do not replace quota/model
   native checks. See [validation evidence](../evidence/independent-image-inputs.json).
@@ -568,10 +597,10 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   necessary responsibilities, image coupling and the probe source rewriting.
 - [x] Implement explicit verifier/gateway image inputs and stable artifact builds
   with isolated validation; source checks and adoption status are recorded above.
-- [ ] Complete owner native adoption of those image changes, then replace the
-  native controller's source rewriting with an explicit adapter/shared code.
-  Controller and qualification gates have not changed. Preserve equivalent
-  isolation and stopped-workspace proofs.
+- [x] Complete owner native adoption of the image-input changes.
+- [ ] Adopt the explicit installed native controller after isolated validation;
+  its source change is recorded above. Qualification gates remain; preserve
+  equivalent isolation and stopped-workspace proofs.
 
 ### 4. Validate and adopt each increment
 

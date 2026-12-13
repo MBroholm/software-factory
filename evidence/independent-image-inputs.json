@@ -284,5 +284,11 @@
     "installed_import_passed": true,
     "initialization_invoked": false,
     "tag": "factory-test-image-inputs-8b7c6fd3-initialize:local"
+  },
+  "adoption_followup": {
+    "date": "2026-12-13",
+    "operational_adopted": true,
+    "record": "independent-image-inputs-adoption.json",
+    "source_validation_above_is_the_pre_adoption_snapshot": true
   }
 }
