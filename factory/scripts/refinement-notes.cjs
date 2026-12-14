@@ -16,7 +16,7 @@ module.exports = [
       ['Acquire control', 'Updates the idle global row to busy=true with this execution\'s context. An unsuccessful or uncertain update must not authorize remote work.'],
       ['Check acquire receipt', 'Checks that the update returned exactly the expected busy row and execution context. Stops if acquisition was not acknowledged.'],
       ['Read acquired control', 'Reads the control table again after acquisition. This independently checks persisted state rather than trusting only the update response.'],
-      ['Verify acquisition', 'Requires the persisted singleton row to match this execution\'s acquisition. Only a confirmed hold reaches task discovery; failure leaves recovery to the owner.'],
+      ['Verify acquisition', 'Requires the persisted singleton row to match this execution\'s acquisition. Only a confirmed hold reaches candidate inspection; failure leaves recovery to the owner.'],
     ],
   },
   {
@@ -182,3 +182,20 @@ for(const entry of module.exports[0].nodes){
  if(entry[0]==='Verify acquisition')entry[1]='Requires persisted row and execution/start context to match acknowledged acquisition. Restores discovered candidates only after ownership is confirmed; later failures retain the guard.';
 }
 module.exports[1].summary='Use the initial discovery snapshot only after confirmed guard acquisition, then inspect owner-authored candidates in sequence. Recheck issue/source/history before every relevant write. No eligible work releases the owned guard normally.';
+
+// Present the ordinary refinement route before its separate owner-answer branch.
+const answers=module.exports.splice(2,1)[0];
+const questionGate=answers.nodes.find(e=>e[0]==='Question revision');
+answers.nodes=answers.nodes.filter(e=>e!==questionGate);
+module.exports[1].nodes.push(questionGate);
+module.exports.splice(5,0,answers);
+const headings=[
+ 'Check the hold, discover tasks and claim the guard',
+ 'Choose a task or route an owner answer',
+ 'Recheck the task and enter Refining',
+ 'Reuse a refinement or ask Gemini',
+ 'Publish the refinement and return to Ready',
+ 'Continue an approved task after an owner answer',
+ 'Verify completion and release this guard',
+];
+module.exports.forEach((stage,i)=>{stage.title=`${i+1}. ${headings[i]}`;});

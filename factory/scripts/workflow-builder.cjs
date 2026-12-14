@@ -36,9 +36,8 @@ function builder(kind){
   }
 
   w.name=`Factory ${kind[0].toUpperCase()+kind.slice(1)}`;w.active=false;w.pinData={};
-  let i=0;for(const n of w.nodes){n.position=[i%7*320,Math.floor(i/7)*250];i++;}
-  for(const [i,title,summary] of [[0,'Start a runner-coordinated poll','No n8n control-table access. Atomic reservation and durable effect receipts remain in the runner.'],[1,'Read durable task state','Authenticated runner reads and complete GitHub history; unknown target or evidence stops.'],[2,'Journal and apply effects',kind==='collect'?'Exact candidate/policy evidence; additive Flagged before QA. Journal every write and reconcile lost acknowledgements without replay.':'Intent before write; no blind POST replay. Exact marker/head/base and source readback.'],[3,'Confirm and release','Reserve only acknowledges submission; collect releases durable slot only with stopped/publication proof. Owner reviews and manually imports matching artifacts.']])add(`${i+1}. ${title}`,'stickyNote',{content:`## ${i+1}. ${title}\n\n${summary}`,height:230,width:450}).position=[-500,i*850];
   if(kind==='collect')require('./collection-layout.cjs').layoutCollection(w);
+  else require('./workflow-layout.cjs').layoutWorkflow(w,kind);
   require('./broker-workflows.cjs').brokerize(w,kind);
   const path=`factory/workflows/${kind}.json`,output=JSON.stringify(w,null,2)+'\n';if(process.argv.includes('--check')){if(read(path)!==output)throw Error(kind+'.json stale');console.log(kind+'.json matches source');}else fs.writeFileSync(path,output);
  }

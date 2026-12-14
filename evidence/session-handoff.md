@@ -1,3 +1,27 @@
+# Workflow comprehension increment ready for owner review — 2026-12-14
+
+The owner selected unnecessary workflow elements, naming, layout and notes as the
+next focus. All four sources were reviewed. Reserve/Track now use named purpose
+bands rather than a creation-order grid; Collect keeps outcome lanes but follows
+connected traversal. Refine presents the ordinary route before scoped answers and
+uses a current route guide. Stage names distinguish ending a poll from releasing
+the task slot or the separate refinement guard.
+
+Track's three single-input ledger-snapshot copies were removed; all consumers and
+broker write expressions use the unchanged authenticated predecessor snapshots.
+Executable comparison confirms no other Track change, and exact non-presentation
+identity for the other three graphs. All sixteen isolated groups passed (556
+passing events), plus 388 refinement native checks and native broker checks of
+142/54/184/95 in pinned n8n 2.48.8 VM evaluation. Final presentation-only trigger
+placement was checked by regeneration and executable comparison.
+
+See [the reading/review guide](../docs/workflow-review.md) and
+[validation evidence](workflow-clarity.json). A clickable offline canvas preview is
+in `factory/local/workflow-clarity-20261214/review.html`; it is not the live n8n UI.
+No operational changes or imports were performed. Owner visual feedback is the
+next checkpoint before mapped manual import. Further reductions remain open,
+especially a full Collect outcome-path review and an empty Refine read-only exit.
+
 # Retention scan retry adopted — 2026-12-14
 
 The owner explicitly authorized deployment. Regular pause unpublished/drained all

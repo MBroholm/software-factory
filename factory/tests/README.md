@@ -299,3 +299,14 @@ It uses synthetic state and a stubbed wait; it does not inject operational failu
 or authorize deletion. See [retention scan retry evidence](../../evidence/retention-scan-retry.json)
 for the passing runner suite; [adoption evidence](../../evidence/retention-scan-retry-adoption.json)
 records installed-source and healthy resumed readback. No live scan failure was injected.
+
+
+Workflow clarity validation distinguishes presentation from execution. Refine,
+Reserve and Collect compare exactly after removing notes/positions; Track compares
+after bypassing three single-input identity nodes and redirecting references to
+their unchanged predecessors. All four generator checks, the isolated regression
+and pinned n8n VM checks passed. The native broker fixtures use
+`integration/check-broker-native.cjs`, which supplies fixture-specific execution
+IDs; the refinement-only evaluator is not interchangeable. See
+[workflow clarity evidence](../../evidence/workflow-clarity.json). Actual n8n canvas
+review and owner import remain separate from these synthetic checks.

@@ -8,8 +8,8 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        100,
+        200
       ],
       "parameters": {},
       "notes": "Run only with identified isolated resources. No refinement table access."
@@ -20,8 +20,8 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        320,
-        0
+        460,
+        200
       ],
       "parameters": {
         "rule": {
@@ -41,8 +41,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        640,
-        0
+        100,
+        6200
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -56,8 +56,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
-        0
+        460,
+        6200
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -71,8 +71,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1280,
-        0
+        820,
+        200
       ],
       "parameters": {
         "method": "GET",
@@ -115,8 +115,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
-        0
+        1180,
+        200
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -130,8 +130,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1920,
-        0
+        1180,
+        440
       ],
       "parameters": {
         "conditions": {
@@ -165,8 +165,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        250
+        100,
+        1040
       ],
       "parameters": {
         "method": "GET",
@@ -209,8 +209,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
-        250
+        460,
+        1040
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -224,8 +224,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        640,
-        250
+        820,
+        1040
       ],
       "parameters": {
         "method": "GET",
@@ -268,8 +268,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
-        250
+        1180,
+        1040
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -283,8 +283,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1280,
-        250
+        1180,
+        1280
       ],
       "parameters": {
         "method": "POST",
@@ -354,8 +354,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
-        250
+        820,
+        1280
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -369,8 +369,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1920,
-        250
+        460,
+        1280
       ],
       "parameters": {
         "conditions": {
@@ -404,8 +404,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        500
+        100,
+        1280
       ],
       "parameters": {
         "method": "POST",
@@ -475,8 +475,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
-        500
+        100,
+        1520
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -490,8 +490,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        640,
-        500
+        460,
+        1520
       ],
       "parameters": {
         "conditions": {
@@ -525,8 +525,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        960,
-        500
+        100,
+        5360
       ],
       "parameters": {
         "conditions": {
@@ -560,8 +560,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1280,
-        500
+        460,
+        5360
       ],
       "parameters": {
         "method": "GET",
@@ -604,8 +604,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
-        500
+        820,
+        5360
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -619,8 +619,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1920,
-        500
+        1180,
+        5360
       ],
       "parameters": {
         "conditions": {
@@ -654,8 +654,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
-        750
+        1180,
+        5600
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -669,8 +669,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        320,
-        750
+        820,
+        5600
       ],
       "parameters": {
         "method": "POST",
@@ -716,8 +716,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        640,
-        750
+        460,
+        5600
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -731,8 +731,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
-        750
+        1180,
+        6200
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -746,8 +746,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1280,
-        750
+        100,
+        2120
       ],
       "parameters": {
         "method": "POST",
@@ -817,8 +817,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1600,
-        750
+        460,
+        2120
       ],
       "parameters": {
         "method": "POST",
@@ -888,8 +888,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1920,
-        750
+        820,
+        2120
       ],
       "parameters": {
         "method": "POST",
@@ -935,8 +935,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        1000
+        1180,
+        2120
       ],
       "parameters": {
         "method": "GET",
@@ -979,8 +979,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
-        1000
+        1180,
+        2360
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -994,8 +994,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        640,
-        1000
+        820,
+        2360
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1009,8 +1009,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
-        1000
+        460,
+        2360
       ],
       "parameters": {
         "method": "PUT",
@@ -1056,8 +1056,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        1000
+        100,
+        2360
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1071,8 +1071,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
-        1000
+        100,
+        2960
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1086,8 +1086,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1920,
-        1000
+        460,
+        2960
       ],
       "parameters": {
         "method": "PUT",
@@ -1133,8 +1133,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
-        1250
+        820,
+        2960
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1148,8 +1148,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        320,
-        1250
+        1180,
+        2960
       ],
       "parameters": {
         "method": "POST",
@@ -1195,8 +1195,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        640,
-        1250
+        1180,
+        3200
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1210,8 +1210,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
-        1250
+        820,
+        3200
       ],
       "parameters": {
         "method": "POST",
@@ -1257,8 +1257,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        1250
+        460,
+        3200
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1272,8 +1272,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1600,
-        1250
+        100,
+        3200
       ],
       "parameters": {
         "method": "POST",
@@ -1319,8 +1319,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1920,
-        1250
+        100,
+        3440
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1334,8 +1334,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        1500
+        460,
+        3440
       ],
       "parameters": {
         "method": "PUT",
@@ -1381,8 +1381,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
-        1500
+        820,
+        3440
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1396,8 +1396,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        640,
-        1500
+        1180,
+        3440
       ],
       "parameters": {
         "method": "PUT",
@@ -1443,8 +1443,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
-        1500
+        1180,
+        3680
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1458,8 +1458,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1280,
-        1500
+        820,
+        3680
       ],
       "parameters": {
         "method": "POST",
@@ -1505,8 +1505,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
-        1500
+        460,
+        3680
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1520,8 +1520,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1920,
-        1500
+        100,
+        3680
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1535,8 +1535,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        1750
+        100,
+        3920
       ],
       "parameters": {
         "method": "PUT",
@@ -1582,8 +1582,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
-        1750
+        460,
+        3920
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1597,8 +1597,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        640,
-        1750
+        100,
+        4520
       ],
       "parameters": {
         "method": "POST",
@@ -1668,8 +1668,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
-        1750
+        460,
+        4520
       ],
       "parameters": {
         "method": "POST",
@@ -1739,8 +1739,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1280,
-        1750
+        820,
+        4520
       ],
       "parameters": {
         "method": "POST",
@@ -1786,8 +1786,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
-        1750
+        1180,
+        4520
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1801,8 +1801,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1920,
-        1750
+        1180,
+        4760
       ],
       "parameters": {
         "method": "POST",
@@ -1848,8 +1848,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
-        2000
+        820,
+        4760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1863,8 +1863,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
-        2000
+        820,
+        6200
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1873,63 +1873,115 @@
       "notes": "End this poll after confirming the accepted attempt identity. Coding owns the separate durable task reservation."
     },
     {
-      "id": "d93df3d3d99e9d7106f03e1af0a99701",
-      "name": "1. Start a runner-coordinated poll",
+      "id": "reserve-stage-1",
+      "name": "1. Check whether a task owns the runner",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -500,
+        0,
         0
       ],
       "parameters": {
-        "content": "## 1. Start a runner-coordinated poll\n\nNo n8n control-table access. Atomic reservation and durable effect receipts remain in the runner.",
-        "height": 230,
-        "width": 450
+        "content": "## 1. Check whether a task owns the runner\n\nRead the one-task slot. An empty unheld slot may select approved work; an occupied slot enters submission recovery below. No task is approved here.",
+        "width": 1600,
+        "height": 680,
+        "color": 4
       }
     },
     {
-      "id": "95c0c10087f9c28787a08a1b5e315e3d",
-      "name": "2. Read durable task state",
+      "id": "reserve-stage-2",
+      "name": "2. Choose owner-approved work",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -500,
-        850
+        0,
+        840
       ],
       "parameters": {
-        "content": "## 2. Read durable task state\n\nAuthenticated runner reads and complete GitHub history; unknown target or evidence stops.",
-        "height": 230,
-        "width": 450
+        "content": "## 2. Choose owner-approved work\n\nRead answers, safe retries and issue approval history. Choose one eligible task; an empty queue ends this poll. Orphan Building state stops for inspection.",
+        "width": 1600,
+        "height": 920,
+        "color": 5
       }
     },
     {
-      "id": "a0cf67f7e072dc39e204b33d6d6200ed",
-      "name": "3. Journal and apply effects",
+      "id": "reserve-stage-3",
+      "name": "3. Freeze input and reserve the slot",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -500,
-        1700
+        0,
+        1920
       ],
       "parameters": {
-        "content": "## 3. Journal and apply effects\n\nIntent before write; no blind POST replay. Exact marker/head/base and source readback.",
-        "height": 230,
-        "width": 450
+        "content": "## 3. Freeze input and reserve the slot\n\nRecheck the approval, discussion and base commit; capture the runner policy and immutable task input. Atomically claim the slot before any Building writes.",
+        "width": 1600,
+        "height": 680,
+        "color": 3
       }
     },
     {
-      "id": "acfdd721a8803803ab054bdb1dcc883a",
-      "name": "4. Confirm and release",
+      "id": "reserve-stage-4",
+      "name": "4. Publish Building and the attempt marker",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -500,
-        2550
+        0,
+        2760
       ],
       "parameters": {
-        "content": "## 4. Confirm and release\n\nReserve only acknowledges submission; collect releases durable slot only with stopped/publication proof. Owner reviews and manually imports matching artifacts.",
-        "height": 230,
-        "width": 450
+        "content": "## 4. Publish Building and the attempt marker\n\nRecord write intent, add Building before removing Approved, then publish the exact attempt marker. Confirm each write. An uncertain effect keeps the slot held.",
+        "width": 1600,
+        "height": 1400,
+        "color": 6
+      }
+    },
+    {
+      "id": "reserve-stage-5",
+      "name": "5. Recheck and start the worker",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        4320
+      ],
+      "parameters": {
+        "content": "## 5. Recheck and start the worker\n\nRead current history, comments and issue again after publication. Start only the same approved input and acknowledged attempt. Start acknowledgement is not task completion.",
+        "width": 1600,
+        "height": 680,
+        "color": 2
+      }
+    },
+    {
+      "id": "reserve-stage-6",
+      "name": "6. Recover an interrupted submission",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        5160
+      ],
+      "parameters": {
+        "content": "## 6. Recover an interrupted submission\n\nInspect the existing reservation only. Reconcile its exact receipts before repeating a start request; never select a second task or reset an uncertain hold.",
+        "width": 1600,
+        "height": 680,
+        "color": 7
+      }
+    },
+    {
+      "id": "reserve-stage-7",
+      "name": "7. End this poll",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        6000
+      ],
+      "parameters": {
+        "content": "## 7. End this poll\n\nAcknowledge no work or accepted submission. The runner retains the task slot while the worker runs; Collect later releases it with stopped and publication evidence.",
+        "width": 1600,
+        "height": 440,
+        "color": 4
       }
     }
   ],

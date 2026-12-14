@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-14",
+  "source_base_commit": "21c018d",
+  "status": "local source ready for owner canvas review; not imported or deployed",
+  "owner_goal": "Understand the four workflows, remove unnecessary elements and improve naming, canvas layout and notes.",
+  "changes": [
+    "Reserve and Track use named purpose bands, explicit recovery/cancellation paths and End this poll instead of a misleading task-release heading.",
+    "Collect retains outcome bands with connected traversal order, not creation order. Manual and scheduled entries remain adjacent.",
+    "Refine shows ordinary refinement before scoped-answer continuation, with current stage names and a route guide instead of the historical US2 banner.",
+    "Track removes three exact identity nodes: Read/Recheck/Final ledger snapshot. Consumers, broker expressions and native fixtures use their existing authenticated predecessors."
+  ],
+  "graphs": {
+    "refine": {
+      "executable_nodes_before": 106,
+      "executable_nodes_after": 106,
+      "numbered_stages": 7,
+      "executable_equivalence": "exact",
+      "sha256": "2990682d6780995d048eb7c2c7d26f13f902464ba0e14638a287f1e1c759cf51"
+    },
+    "reserve": {
+      "executable_nodes_before": 58,
+      "executable_nodes_after": 58,
+      "numbered_stages": 7,
+      "executable_equivalence": "exact",
+      "sha256": "94526138b4c23c4a5a26b337d8a7a83737e69d9f460f0fa8ee80c1f8a1002785"
+    },
+    "collect": {
+      "executable_nodes_before": 167,
+      "executable_nodes_after": 167,
+      "numbered_stages": 6,
+      "executable_equivalence": "exact",
+      "sha256": "a21fcc9a3f62320b1d4dbe59c7ad36faa69746a36725ab7d7b77c263005b8926"
+    },
+    "track": {
+      "executable_nodes_before": 79,
+      "executable_nodes_after": 76,
+      "numbered_stages": 7,
+      "executable_equivalence": "exact after bypassing three identity nodes and redirecting references",
+      "sha256": "9580e469fd7511e12da373420d32f1c72a08f1da4f03bcb17f325c2b0f2cc621"
+    }
+  },
+  "preserved": [
+    "all Refine, Reserve and Collect executable node fields and connections",
+    "Track decision, validation, receipt and publication code after explicit identity-node bypass/reference substitution",
+    "owner initial approval and merge, single task, questions, independent verification, exact verified candidate, Flagged",
+    "guard ownership, unknown-write retention and before/after-write checks",
+    "inactive export and current operational graph/version/credential bindings"
+  ],
+  "checks": {
+    "all_four_generators": "passed --check against final artifacts",
+    "executable_comparison": "Compared against git source base after omitting presentation fields; Track bypasses only three single-input return-input code nodes and substitutes their predecessor references. Final presentation-only trigger arrangement rechecked after regression.",
+    "layout": "Every node assigned exactly once to a named band; roots must exist; shared stage assignments, missing nodes and duplicate positions refused/checked. Refine retains its per-node documentation coverage check.",
+    "isolated_regression": {
+      "groups": 16,
+      "failed_groups": 0,
+      "outcomes": {
+        "passed": 556
+      },
+      "report_sha256": "92331ad6d111e227e991b187f900a2faecd6c6a9a54981fa5b1d4b273743dba6",
+      "summary_sha256": "708c55e00aa37af041a56f9a63c25fcbefa6684f86a570f55d02e6cf0fc9e2c3"
+    },
+    "native_vm": {
+      "baseline": "n8n 2.48.8 pinned image, VM engine",
+      "refinement_parameter_timer_checks": 388,
+      "typed_broker_checks": {
+        "refine": 142,
+        "reserve": 54,
+        "collect": 184,
+        "track": 95
+      },
+      "generation": "38 refinement scenario groups and 356 broker parameter fixtures/checks; independent Python closed-operation planning passed.",
+      "network": "none; no credentials, deployment data, workflow import, scheduling or provider calls"
+    },
+    "initial_attempts": [
+      "Host workflow check could not import jsonschema; equipped isolated checks used locked dependencies.",
+      "An initial snapshot caught a stale broker expression referring to a removed Track copy node. Corrected source and reran all 16 groups successfully.",
+      "Initial native preparation lacked a bind-mount destination; only the test snapshot mount directory was added.",
+      "The refinement-only VM checker was mistakenly used for a broker fixture and mismatched synthetic execution IDs. The dedicated broker VM checker passed all four final sets."
+    ]
+  },
+  "review": {
+    "guide": "docs/workflow-review.md",
+    "local_preview": "factory/local/workflow-clarity-20261214/review.html",
+    "preview_limits": "Offline generated source canvas with straight-line edges and clickable notes; not an actual n8n screenshot or a full workflow execution. Visual owner acceptance remains pending.",
+    "next_candidates": [
+      "Review one complete Collect outcome path for further simplification without hiding writes in a monolithic Code node.",
+      "Consider a separately tested read-only empty Refine discovery exit without guard acquisition/release. Not implemented."
+    ]
+  },
+  "adoption": {
+    "performed": false,
+    "next": "Owner reviews visual organization, then manually imports reviewed mapped artifacts under the existing workflow IDs while paused. No operational graph import is authorized by this source review.",
+    "new_runner_deployment_required_for_canvas_only": false
+  },
+  "limits": [
+    "Runtime equivalence and synthetic VM checks do not prove a live workflow end-to-end execution.",
+    "No operational pause, scheduling change, task approval, guard release, history deletion, GitHub mutation or merge performed.",
+    "This is a first workflow-comprehension increment, not closure of the overall simplification plan."
+  ]
+}

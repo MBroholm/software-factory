@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Workflow comprehension — local source ready, 2026-12-14:**
+[Review guide](../docs/workflow-review.md) and [validation](workflow-clarity.json)
+record purpose-based canvas bands, clearer stage names/notes and removal of three
+Track copy nodes. All 16 groups / 556 events and pinned-n8n VM checks passed.
+Owner visual review and manual import remain pending; live graphs are unchanged.
+
 **Record review and retention scan retry — adopted, 2026-12-14:**
 [Review and validation](retention-scan-retry.json) records the current decision to
 keep both store formats, a reproduced scan-level notifier crash and seven focused

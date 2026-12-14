@@ -9,7 +9,7 @@ function fixtures(graph){
   Object.assign(values,{
    'Read runner slot':{statusCode:200,body:{attempt_id:id,generation:1,hold_reason:null}},'Reserve runner':{statusCode:201,body:a},'Read attempt':{statusCode:200,body:a},
    'Read question registry':{statusCode:200,body:[a]},'Plan owner answer':{predecessor:id},'Plan revision':{issue,original_state:'Ideas',meta:source},
-   'Read ledger snapshot':{issue,comments:[],events:[],pulls:[],ledger:a},'Compare snapshot':{from:'Building',target:'Your QA',body:'Synthetic historical marker'},
+   'Read attach ledger':{issue,comments:[],events:[],pulls:[],ledger:a},'Compare snapshot':{from:'Building',target:'Your QA',body:'Synthetic historical marker'},
    'Plan collection':{body:'Synthetic failure',pr_content:{head:'issue-23',base:'main',title:'Synthetic PR',body:'Synthetic PR body'}},
    'Select candidate':{issue},'Select tracked issue':{issue},'Freeze approved input':{id,payload:a.payload},
   });

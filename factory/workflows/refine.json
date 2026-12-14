@@ -308,7 +308,7 @@
       "typeVersion": 2,
       "position": [
         0,
-        4760
+        4800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -324,7 +324,7 @@
       "typeVersion": 1.1,
       "position": [
         300,
-        4760
+        4800
       ],
       "parameters": {
         "resource": "row",
@@ -352,7 +352,7 @@
       "typeVersion": 2,
       "position": [
         600,
-        4760
+        4800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -368,7 +368,7 @@
       "typeVersion": 1.1,
       "position": [
         900,
-        4760
+        4800
       ],
       "parameters": {
         "resource": "row",
@@ -467,7 +467,7 @@
       "typeVersion": 2,
       "position": [
         1200,
-        4760
+        4800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -483,7 +483,7 @@
       "typeVersion": 1.1,
       "position": [
         1500,
-        4760
+        4800
       ],
       "parameters": {
         "resource": "row",
@@ -511,7 +511,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        4760
+        4800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -527,7 +527,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        4760
+        4800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -911,7 +911,7 @@
       "typeVersion": 1.1,
       "position": [
         0,
-        2600
+        1280
       ],
       "parameters": {
         "resource": "row",
@@ -1000,7 +1000,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        2600
+        1280
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1016,7 +1016,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        2600
+        1280
       ],
       "parameters": {
         "method": "POST",
@@ -1064,7 +1064,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        2600
+        1280
       ],
       "parameters": {
         "method": "POST",
@@ -1136,7 +1136,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        2600
+        1280
       ],
       "parameters": {
         "method": "POST",
@@ -1208,7 +1208,7 @@
       "typeVersion": 2,
       "position": [
         1500,
-        2600
+        1280
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1224,7 +1224,7 @@
       "typeVersion": 4.2,
       "position": [
         1800,
-        2600
+        1280
       ],
       "parameters": {
         "method": "POST",
@@ -1272,7 +1272,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        2600
+        1280
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1288,7 +1288,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        2840
+        1520
       ],
       "parameters": {
         "method": "POST",
@@ -1336,7 +1336,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        2840
+        1520
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1352,7 +1352,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        3240
+        1920
       ],
       "parameters": {
         "method": "POST",
@@ -1400,7 +1400,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        3240
+        1920
       ],
       "parameters": {
         "method": "POST",
@@ -1472,7 +1472,7 @@
       "typeVersion": 2,
       "position": [
         600,
-        3240
+        1920
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1488,7 +1488,7 @@
       "typeVersion": 2.2,
       "position": [
         900,
-        3240
+        1920
       ],
       "parameters": {
         "conditions": {
@@ -1524,7 +1524,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        3240
+        1920
       ],
       "parameters": {
         "method": "POST",
@@ -1577,7 +1577,7 @@
       "typeVersion": 2,
       "position": [
         1500,
-        3240
+        1920
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1593,7 +1593,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        3240
+        1920
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1609,7 +1609,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        3240
+        1920
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1625,7 +1625,7 @@
       "typeVersion": 1.1,
       "position": [
         0,
-        3480
+        2160
       ],
       "parameters": {
         "resource": "row",
@@ -1653,7 +1653,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        3480
+        2160
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1669,7 +1669,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        3480
+        2160
       ],
       "parameters": {
         "method": "POST",
@@ -1717,7 +1717,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        3480
+        2160
       ],
       "parameters": {
         "method": "POST",
@@ -1789,7 +1789,7 @@
       "typeVersion": 2,
       "position": [
         1200,
-        3480
+        2160
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1805,7 +1805,7 @@
       "typeVersion": 4.2,
       "position": [
         1500,
-        3480
+        2160
       ],
       "parameters": {
         "method": "POST",
@@ -1858,7 +1858,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        3480
+        2160
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1874,7 +1874,7 @@
       "typeVersion": 2.2,
       "position": [
         2100,
-        3480
+        2160
       ],
       "parameters": {
         "conditions": {
@@ -1910,7 +1910,7 @@
       "typeVersion": 1.1,
       "position": [
         0,
-        3720
+        2400
       ],
       "parameters": {
         "resume": "timeInterval",
@@ -1927,7 +1927,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        3720
+        2400
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1943,7 +1943,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        4120
+        2800
       ],
       "parameters": {
         "method": "POST",
@@ -1991,7 +1991,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        4120
+        2800
       ],
       "parameters": {
         "method": "POST",
@@ -2063,7 +2063,7 @@
       "typeVersion": 2,
       "position": [
         600,
-        4120
+        2800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2079,7 +2079,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        4120
+        2800
       ],
       "parameters": {
         "method": "POST",
@@ -2127,7 +2127,7 @@
       "typeVersion": 2,
       "position": [
         1200,
-        4120
+        2800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2143,7 +2143,7 @@
       "typeVersion": 4.2,
       "position": [
         1500,
-        4120
+        2800
       ],
       "parameters": {
         "method": "POST",
@@ -2191,7 +2191,7 @@
       "typeVersion": 4.2,
       "position": [
         1800,
-        4120
+        2800
       ],
       "parameters": {
         "method": "POST",
@@ -2263,7 +2263,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        4120
+        2800
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2279,7 +2279,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        4360
+        3040
       ],
       "parameters": {
         "method": "POST",
@@ -2327,7 +2327,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        4360
+        3040
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2343,7 +2343,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        4360
+        3040
       ],
       "parameters": {
         "method": "POST",
@@ -2391,7 +2391,7 @@
       "typeVersion": 2,
       "position": [
         900,
-        4360
+        3040
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2407,7 +2407,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        4360
+        3040
       ],
       "parameters": {
         "method": "POST",
@@ -2455,7 +2455,7 @@
       "typeVersion": 4.2,
       "position": [
         1500,
-        4360
+        3040
       ],
       "parameters": {
         "method": "POST",
@@ -2527,7 +2527,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        4360
+        3040
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2543,7 +2543,7 @@
       "typeVersion": 2.2,
       "position": [
         0,
-        1240
+        880
       ],
       "parameters": {
         "conditions": {
@@ -2578,8 +2578,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        300,
-        1240
+        0,
+        3440
       ],
       "parameters": {
         "method": "GET",
@@ -2623,8 +2623,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        600,
-        1240
+        300,
+        3440
       ],
       "parameters": {
         "method": "POST",
@@ -2671,8 +2671,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        900,
-        1240
+        600,
+        3440
       ],
       "parameters": {
         "method": "POST",
@@ -2743,8 +2743,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1200,
-        1240
+        900,
+        3440
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2759,8 +2759,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1500,
-        1240
+        1200,
+        3440
       ],
       "parameters": {
         "conditions": {
@@ -2795,8 +2795,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1800,
-        1240
+        1500,
+        3440
       ],
       "parameters": {
         "conditions": {
@@ -2831,8 +2831,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2100,
-        1240
+        1800,
+        3440
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2847,8 +2847,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        1480
+        2100,
+        3440
       ],
       "parameters": {
         "method": "PUT",
@@ -2895,8 +2895,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        300,
-        1480
+        0,
+        3680
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2911,8 +2911,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        600,
-        1480
+        300,
+        3680
       ],
       "parameters": {
         "method": "POST",
@@ -2959,8 +2959,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        900,
-        1480
+        600,
+        3680
       ],
       "parameters": {
         "method": "POST",
@@ -3031,8 +3031,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1200,
-        1480
+        900,
+        3680
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3047,8 +3047,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1500,
-        1480
+        1200,
+        3680
       ],
       "parameters": {
         "method": "POST",
@@ -3095,8 +3095,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1800,
-        1480
+        1500,
+        3680
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3111,8 +3111,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2100,
-        1480
+        1800,
+        3680
       ],
       "parameters": {
         "method": "POST",
@@ -3159,8 +3159,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
-        1720
+        2100,
+        3680
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3175,8 +3175,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        300,
-        1720
+        0,
+        3920
       ],
       "parameters": {
         "method": "POST",
@@ -3223,8 +3223,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        600,
-        1720
+        300,
+        3920
       ],
       "parameters": {
         "method": "POST",
@@ -3295,8 +3295,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        900,
-        1720
+        600,
+        3920
       ],
       "parameters": {
         "method": "POST",
@@ -3367,8 +3367,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1200,
-        1720
+        900,
+        3920
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3383,8 +3383,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1500,
-        1720
+        1200,
+        3920
       ],
       "parameters": {
         "method": "PUT",
@@ -3431,8 +3431,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1800,
-        1720
+        1500,
+        3920
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3447,8 +3447,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2100,
-        1720
+        1800,
+        3920
       ],
       "parameters": {
         "method": "POST",
@@ -3495,8 +3495,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        1960
+        2100,
+        3920
       ],
       "parameters": {
         "method": "POST",
@@ -3567,8 +3567,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        300,
-        1960
+        0,
+        4160
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3583,8 +3583,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        600,
-        1960
+        300,
+        4160
       ],
       "parameters": {
         "method": "POST",
@@ -3631,8 +3631,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        900,
-        1960
+        600,
+        4160
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3647,8 +3647,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1200,
-        1960
+        900,
+        4160
       ],
       "parameters": {
         "method": "POST",
@@ -3695,8 +3695,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1500,
-        1960
+        1200,
+        4160
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3711,8 +3711,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1800,
-        1960
+        1500,
+        4160
       ],
       "parameters": {
         "method": "POST",
@@ -3759,8 +3759,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2100,
-        1960
+        1800,
+        4160
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3775,8 +3775,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        2200
+        2100,
+        4160
       ],
       "parameters": {
         "method": "PUT",
@@ -3823,8 +3823,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        300,
-        2200
+        0,
+        4400
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3843,14 +3843,14 @@
         -440
       ],
       "parameters": {
-        "content": "## US2 — INACTIVE, owner manual import after review\nMap EVERY Data Table to the same isolated control table. Map GitHub, Gemini and separate private runner bearer credentials privately; configure the reviewed runner address. No token values in this JSON. Execute whole workflow only with all schedules paused/drained. No stranded-state recovery or write retries. See evidence/refinement-validation.md. Runtime prompt v3 / template v1 embedded by build-refine.cjs. Production activation remains gated.",
-        "height": 300,
+        "content": "## Refine — make a task ready for owner review\n\nOrdinary route: stages 1–5, then stage 7. Waiting tasks branch from stage 2 to the owner-answer route in stage 6. Initial task approval always belongs to the owner.\n\nFollow the connections within each numbered stage. Errors after guard acquisition keep the hold for inspection; there is no automatic reset.\n\nImport remains inactive. Map all Data Table nodes to the same intended control table, plus Gemini and private runner credentials. GitHub operations go through the runner. Manual executions are for isolated testing with schedules paused and drained.",
+        "height": 340,
         "width": 750
       }
     },
     {
-      "id": "456fdc2f8325f392dba35d475555670f",
-      "name": "1. Discover before acquiring",
+      "id": "709f5fe90fc74a315678f43af8a53889",
+      "name": "1. Check the hold, discover tasks and claim the guard",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -3858,15 +3858,15 @@
         -60
       ],
       "parameters": {
-        "content": "## 1. Discover before acquiring\n\nValidate the original row and skip an existing hold. Read and validate issue discovery before acquiring anything; failures leave idle unchanged. Then acquire conditionally and verify ownership before issue-specific work. No cleanup or automatic guard reset is added.",
+        "content": "## 1. Check the hold, discover tasks and claim the guard\n\nValidate the original row and skip an existing hold. Read and validate issue discovery before acquiring anything; failures leave idle unchanged. Then acquire conditionally and verify ownership before issue-specific work. No cleanup or automatic guard reset is added.",
         "height": 480,
         "width": 420,
         "color": 4
       }
     },
     {
-      "id": "2b51b72bf25f0d2161171dbe8a9488ca",
-      "name": "2. Find a task and a new revision",
+      "id": "1092020d6de701b40f2193fbdc55db9c",
+      "name": "2. Choose a task or route an owner answer",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -3874,87 +3874,87 @@
         580
       ],
       "parameters": {
-        "content": "## 2. Find a task and a new revision\n\nUse the initial discovery snapshot only after confirmed guard acquisition, then inspect owner-authored candidates in sequence. Recheck issue/source/history before every relevant write. No eligible work releases the owned guard normally.",
-        "height": 440,
+        "content": "## 2. Choose a task or route an owner answer\n\nUse the initial discovery snapshot only after confirmed guard acquisition, then inspect owner-authored candidates in sequence. Recheck issue/source/history before every relevant write. No eligible work releases the owned guard normally.",
+        "height": 480,
         "width": 420,
         "color": 5
       }
     },
     {
-      "id": "039639d7b123d53cac13d4cac419f565",
-      "name": "3. Continue scoped owner answers",
+      "id": "95ead13bc5ff95be3a4af1fe6adc71c7",
+      "name": "3. Recheck the task and enter Refining",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         -480,
-        1180
+        1220
       ],
       "parameters": {
-        "content": "## 3. Continue scoped owner answers\n\nWaiting questions use exact ledger-bound markers and one unchanged-scope owner reply. Persist and independently verify the derived authorization before adding Approved. A changed-scope answer returns to Ideas/refinement and renewed explicit owner approval. No reply is initial approval.",
-        "height": 1200,
-        "width": 420,
-        "color": 3
-      }
-    },
-    {
-      "id": "0f2024bcf4b8a7de736663c551c5eb62",
-      "name": "4. Recheck source and enter Refining",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -480,
-        2540
-      ],
-      "parameters": {
-        "content": "## 4. Recheck source and enter Refining\n\nRecord the selected issue in the held guard, then reread GitHub before changing state. Add Refining first and remove the old state only after acknowledgement. Partial transitions stop with busy held; they are never repaired automatically.",
+        "content": "## 3. Recheck the task and enter Refining\n\nRecord the selected issue in the held guard, then reread GitHub before changing state. Add Refining first and remove the old state only after acknowledgement. Partial transitions stop with busy held; they are never repaired automatically.",
         "height": 480,
         "width": 420,
         "color": 3
       }
     },
     {
-      "id": "32ebe986a329b3db395fde9c71e211b9",
-      "name": "5. Reuse output or ask Gemini",
+      "id": "bed7aa08db86d1fab940193ede7ea92b",
+      "name": "4. Reuse a refinement or ask Gemini",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         -480,
-        3180
+        1860
       ],
       "parameters": {
-        "content": "## 5. Reuse output or ask Gemini\n\nReuse an exact revision or count the prepared request once. Generation may retry explicit 503/UNAVAILABLE twice, after 10s/30s, under the same held guard. Recheck guard and source before every attempt. Other failures/exhaustion stop for manual recovery. Only validated output proceeds to publication.",
+        "content": "## 4. Reuse a refinement or ask Gemini\n\nReuse an exact revision or count the prepared request once. Generation may retry explicit 503/UNAVAILABLE twice, after 10s/30s, under the same held guard. Recheck guard and source before every attempt. Other failures/exhaustion stop for manual recovery. Only validated output proceeds to publication.",
         "height": 720,
         "width": 420,
         "color": 6
       }
     },
     {
-      "id": "09752f2102969c7cbda9ba48570298dd",
-      "name": "6. Publish and return to Ready",
+      "id": "1961845af3c7c393aadfd13597885ac9",
+      "name": "5. Publish the refinement and return to Ready",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         -480,
-        4060
+        2740
       ],
       "parameters": {
-        "content": "## 6. Publish and return to Ready\n\nCheck the source after inference before posting. Verify the comment receipt or reused output, then add Ready and remove Refining. This refinement path never grants initial approval; scoped answer continuation uses the separate durable-claim stage. Source changes, uncertain writes or inconsistent evidence retain busy for manual recovery.",
+        "content": "## 5. Publish the refinement and return to Ready\n\nCheck the source after inference before posting. Verify the comment receipt or reused output, then add Ready and remove Refining. This refinement path never grants initial approval; scoped answer continuation uses the separate durable-claim stage. Source changes, uncertain writes or inconsistent evidence retain busy for manual recovery.",
         "height": 480,
         "width": 420,
         "color": 7
       }
     },
     {
-      "id": "a49079b13bdf1412e407e00619aa28e3",
-      "name": "7. Release only acknowledged work",
+      "id": "a272682208998d67dd122af276d6093e",
+      "name": "6. Continue an approved task after an owner answer",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         -480,
-        4700
+        3380
       ],
       "parameters": {
-        "content": "## 7. Release only acknowledged work\n\nSuccessful work and ordinary no-work join here. Check guard ownership, clear busy, verify the update receipt and reread the row. Failures never flow through an unconditional cleanup; an uncertain release requires inspection even if the update may have committed.",
+        "content": "## 6. Continue an approved task after an owner answer\n\nWaiting questions use exact ledger-bound markers and one unchanged-scope owner reply. Persist and independently verify the derived authorization before adding Approved. A changed-scope answer returns to Ideas/refinement and renewed explicit owner approval. No reply is initial approval.",
+        "height": 1200,
+        "width": 420,
+        "color": 3
+      }
+    },
+    {
+      "id": "0743cd824fc35293c6476697ed7b5a4e",
+      "name": "7. Verify completion and release this guard",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        4740
+      ],
+      "parameters": {
+        "content": "## 7. Verify completion and release this guard\n\nSuccessful work and ordinary no-work join here. Check guard ownership, clear busy, verify the update receipt and reread the row. Failures never flow through an unconditional cleanup; an uncertain release requires inspection even if the update may have committed.",
         "height": 440,
         "width": 420,
         "color": 4

@@ -98,3 +98,9 @@ Qualify can reuse an existing exact owner-accepted collection with matching priv
 inputs, preserving timestamps and making no new model calls. Legacy evidence needs
 one full run. Pause/drain and normal resume gates remain. See [operations](../docs/operations.md#qualification-reuse--adopted-2026-12-14)
 for the verified full-then-reuse deployment trial; no workflow import is needed.
+
+
+For the owner's current canvas-comprehension work, see the
+[workflow reading/review guide](../docs/workflow-review.md). The new purpose bands
+and Track's three removed copy nodes are local source awaiting owner review and
+manual import; they are not yet the operational graphs.

@@ -15,6 +15,24 @@ independently discover the Node game tests. See [current architecture](architect
 [verification evidence](../evidence/node-product-verification.json) and
 [dated deployment observations](../evidence/session-handoff.md).
 
+## Current owner focus — workflow comprehension (2026-12-14)
+
+Review unnecessary workflow elements and improve naming, layout and notes before
+further infrastructure work. The [workflow reading/review guide](workflow-review.md)
+traces all four routes, distinguishes useful repeated checks from copy-only nodes,
+and records the first local canvas increment. This is the owner's selected next
+core improvement; reporting remains parked.
+
+- [x] Review all four generators, canvas stages and current notes.
+- [x] Replace Reserve/Track creation-order grids with named purpose bands; follow
+  connections within Collect's existing outcome bands and clarify Refine's main
+  versus owner-answer route.
+- [x] Remove Track's three redundant single-input snapshot copies, preserving the
+  authenticated predecessor and redirecting all consumers, including broker writes.
+- [ ] Owner reviews the resulting canvas clarity before manual operational import.
+- [ ] Select the next concrete workflow reduction after that review; keep the
+  largest Collect path and the read-only empty Refine exit as explicit candidates.
+
 ## Next simplification increments
 
 The previous closeout recommendation was premature. Owner direction keeps this
@@ -816,8 +834,8 @@ Validation for qualification reuse: all 16 offline groups passed, with 555 passi
 
 ## Next owner checkpoint
 
-The listed technical reviews and retention retry adoption are current.
-Assess understandability with the owner before
-selecting further core simplification. Keep the report parked and optional
-advanced features unselected. Do not equate these reviewed decisions with closure
-of the overall simplification plan.
+The owner selected workflow comprehension as the next core improvement. Review
+this increment's numbered routes and notes before manual import, then choose a
+specific remaining path to simplify, with Collect the largest candidate. Keep
+report writing parked. Passing checks and one canvas increment do not close the
+overall simplification plan.

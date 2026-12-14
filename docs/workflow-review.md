@@ -1,0 +1,99 @@
+# Reading the four workflows
+
+This 2026-12-14 review addresses the owner's current priority: understanding the
+n8n canvases. The revised graphs are local, inactive source artifacts awaiting
+owner review and manual import. They have not replaced the operational graphs.
+
+Each workflow performs one part of a task. A scheduled poll may find nothing;
+that is a normal end, not a completed product task.
+
+```mermaid
+flowchart LR
+    Idea[Owner's idea] --> Refine[Refine: clarify the task]
+    Refine --> Ready[Ready for owner review]
+    Ready --> Approval[Owner approves]
+    Approval --> Reserve[Reserve: claim and submit one task]
+    Reserve --> Worker[Runner: code and independently test]
+    Worker --> Collect[Collect: publish the stopped result]
+    Collect --> QA[Your QA: owner reviews the PR]
+    QA --> Merge[Owner merges]
+    Merge --> Track[Track: verify merge and mark Done]
+```
+
+Questions and failures branch out of this route. Collect may ask the owner a
+question or report Stuck. Refine handles exact scoped answers to previously
+approved work; changed scope returns to refinement and renewed owner approval.
+Neither importing a graph nor resuming the runner approves a task.
+
+## Follow the numbered bands
+
+Read along connections within a band. The canvas follows connected traversal
+rather than the order in which the generator happened to create nodes. A branch
+may jump to cancellation, recovery or the final completion band. Refine's question
+route is separate from the ordinary refinement route.
+
+| Workflow | Main route | Separate branches / meaning of completion |
+| --- | --- | --- |
+| Refine | Check hold and discover → claim guard → choose revision → recheck → Gemini or existing output → publish Ready → verify/release guard | Waiting tasks use the owner-answer band. Failure after acquisition keeps the hold; discovery failure occurs before acquisition. Completion releases this refinement guard, not a build reservation. |
+| Reserve | Check runner slot → choose Approved task → freeze input/reserve → publish Building and attempt marker → recheck/start worker | An occupied slot permits only exact interrupted-submission recovery. Completion acknowledges submission; the task is still running. |
+| Collect | Read reserved attempt → inspect stopped outcome → publish verified work, question or failure → confirm/release task | Running work ends the poll and keeps the slot. Closure records cancellation; cancellation acknowledgement alone is not stopped proof. The six bands represent alternative outcomes, not six stages every task visits. |
+| Track | Choose tracked issue → read current result → recheck planned write → publish marker/state → verify final result | Unchanged results end without write rechecks. Closed issues first request cancellation. Owner merge of the verified PR is required for Done; Track never merges. |
+
+Reserve and Track now have named bands for their recovery/cancellation paths and
+an explicit **End this poll** band. Their old “Confirm and release” heading implied
+that they released the task slot; that was misleading. Collect owns that release
+with runner validation. Refine's acquisition/release refers to its separate row.
+
+## What the extra nodes are doing
+
+| Repeated-looking element | Why it remains |
+| --- | --- |
+| Plan, recheck, final readback | Plan what should change; check that owner/source/result evidence still matches before writing; then verify what actually changed. Track skips the latter stages when there is no planned write. |
+| Journal intent, HTTP write, receipt, readback, confirmation | A network timeout can occur after GitHub committed a write. Retained intent and exact readback prevent duplicate comments/PRs or forgetting an uncertain effect. |
+| Add target label before removing source | Avoid losing the visible task state. Partial transitions stop for inspection. |
+| Runner attempt reference and stopped-job proof | An acknowledged start is different from a container that has actually stopped. Safe task release needs the latter, plus reconciled external writes. |
+| Refine guard update receipt and separate table read | Check both the response and persisted ownership; never release another execution's hold. |
+| Track's final result join | Its detailed-PR and no-result paths converge there. It is an explicit join, unlike the removed single-input copy nodes below. |
+
+## What changed in this increment
+
+- Reserve/Track use purpose-based numbered bands instead of a creation-order grid.
+  Collect keeps its outcome bands but orders nodes by connected traversal.
+- Refine presents its ordinary route before the owner-answer branch. Stage names
+  explain the different guard and task ownership; the old US2 banner is replaced
+  by a route/import guide. Existing node notes remain available on the nodes.
+- Track's `Read ledger snapshot`, `Recheck ledger snapshot` and `Final ledger snapshot`
+  were pure single-input copies. Their predecessors already produce the same
+  authenticated snapshot. The three copies are removed and their consumers,
+  including broker expressions, reference those predecessors directly.
+- Executable node counts: Refine 106 unchanged; Reserve 58 unchanged; Collect 167
+  unchanged; Track 79 → 76. Stage notes are additional visual guides, not execution
+  nodes. Counts alone do not measure understandability.
+
+This is a first concrete canvas improvement, not a claim that every remaining
+node name or all 167 Collect nodes are necessary forever. Existing executable
+names are mostly retained to avoid broad expression churn in a presentation pass.
+The stage titles now provide the plain-language route around them.
+
+## Further simplification candidates
+
+Review a complete outcome path before deleting more checks. The largest remaining
+canvas is Collect; its verified-work path and alternate question/failure paths
+are a useful next discussion. Moving them into a single large Code node would
+hide the writes and checks rather than explain them.
+
+An empty Refine discovery currently still acquires/releases its guard before
+reporting no work. A separate bounded change could consider a direct read-only
+empty exit, but it must preserve held-row semantics, acknowledged completion and
+concurrent-acquisition checks. That behavior has not been changed here.
+
+## Review and adoption
+
+See [validation evidence](../evidence/workflow-clarity.json). Generator checks,
+executable comparison, isolated regression and pinned-n8n VM expression checks
+are distinct from visual acceptance in n8n and live workflow execution. The local
+HTML canvas preview is a review aid; its straight-line edges are not n8n routing.
+Owner review should decide whether the new bands are easier to follow before any
+operational import. No workflow was imported, published or manually run in this
+increment. Use the existing manual mapping/import procedure after review; keeping
+the existing workflow IDs preserves maintenance bindings.
