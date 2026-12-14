@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Current-saved maintenance — source ready, adoption pending, 2026-12-14:**
+[Validation evidence](current-saved-maintenance.json) records the owner-authorized
+active-subset/current-saved publication contract, 16 passing regression groups,
+46 final affected tests and a real isolated n8n API edit-while-paused trial. Legacy
+receipts and uncertain outcomes stay protected; no operational scheduling changed.
+
 **Discovery before guard — source ready, adoption pending, 2026-12-14:**
 [Validation evidence](discovery-before-guard.json) records initial discovery before
 conditional Refine acquisition, bounded read diagnostics, 38 local scenarios,

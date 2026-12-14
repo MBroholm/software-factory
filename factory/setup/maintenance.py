@@ -2,7 +2,6 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -20,10 +19,6 @@ from .n8n_binding import KINDS, NAMES
 from .recovery import private_json, quiescent
 
 REPO = Path(__file__).resolve().parents[2]
-
-
-def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
 def save(path, value):
@@ -91,7 +86,6 @@ def workflow(value):
     active = value.get('active')
     if type(active) is not bool or bool(result['activeVersionId']) != active or not result['versionId']:
         raise ValueError('Consistent saved and published n8n versions required')
-    result['graph_hash'] = digest({k: value.get(k) for k in ('nodes', 'connections', 'settings')})
     return result
 
 
@@ -163,7 +157,7 @@ with l.tx() as db:
 
     def resume(self, apply):
         args = ['python3', str(REPO / 'factory/scripts/resume-operational.py')]
-        if apply: args += ['--apply', '--owner-record', self.owner_record or 'Owner requested resume and restoration of recorded published versions']
+        if apply: args += ['--apply', '--owner-record', self.owner_record or 'Owner reviewed currently saved workflows and requested resume/publication of the previously active set']
         return json.loads(self.run(args, timeout=180))
 
     def health(self):
@@ -195,25 +189,51 @@ class Maintenance:
             raise ValueError('Bound workflow identity changed')
         return value
 
-    def unchanged(self, kind):
-        current = self.read(kind)
-        original = self.state['original'][kind]
-        if any(current[k] != original[k] for k in ('id', 'name', 'versionId', 'graph_hash')):
-            raise ValueError('Saved workflow changed during maintenance; manual review required')
-        return current
+    def published_set(self):
+        # Old receipts retain their audit data; only active/inactive status is
+        # carried into a new resume decision. No graph/version pin migration.
+        values = self.state.get('published')
+        if values is None:
+            values = {k: bool(w['activeVersionId']) for k,w in self.state['original'].items()}
+        if set(values) != set(KINDS) or any(type(v) is not bool for v in values.values()):
+            raise ValueError('Complete previous publication set required')
+        return values
+
+    def recorded_targets(self):
+        if 'targets' in self.state:
+            targets=self.state['targets']
+        elif 'original' in self.state:
+            # Preserve the exact outcome of an already-started older restoration.
+            targets={k:w['activeVersionId'] for k,w in self.state['original'].items()}
+        elif self.state['phase']=='restore_failed':
+            targets={k:None for k in KINDS}  # Failure before any target was selected.
+        else:raise ValueError('Recorded publication targets required')
+        if set(targets)!=set(KINDS) or any(v is not None and (not isinstance(v,str) or not v) for v in targets.values()):
+            raise ValueError('Complete exact publication targets required')
+        return targets
+
+    def plan(self):
+        published = self.published_set()
+        return {k: self.read(k)['versionId'] if published[k] else None for k in KINDS}
 
     def publication(self, kind, version, phase):
-        current = self.unchanged(kind)
+        current = self.read(kind)
         key = phase + ':' + kind
         intent = self.state['actions'].get(key)
+        if intent and intent['version'] != version:
+            raise ValueError('Publication intent target changed; inspect original outcome')
         if current['activeVersionId'] == version:
             if intent and intent['state'] == 'intent':
                 intent['state'] = 'confirmed'; self.persist()
             return
         if intent and intent['state'] != 'rejected':
             raise ValueError('Unresolved or changed publication outcome for ' + kind + '; inspect before retrying')
-        if current['activeVersionId'] not in (None, self.state['original'][kind]['activeVersionId']):
+        # Resume never replaces an unexpected publication. Failure cleanup only
+        # removes this attempt's published target, not a concurrent owner's work.
+        if version and current['activeVersionId'] is not None:
             raise ValueError('Unexpected published version; maintenance will not replace it')
+        if phase.startswith('cleanup') and current['activeVersionId'] not in (None, self.recorded_targets().get(kind)):
+            raise ValueError('Unexpected publication during cleanup; inspect it')
         rejections = intent.get('rejections', []) if intent else []
         self.state['actions'][key] = {'version': version, 'state': 'intent', 'rejections': rejections}
         self.persist()
@@ -225,8 +245,7 @@ class Maintenance:
                 self.state['actions'][key]['state'] = 'rejected'
                 self.state['actions'][key]['rejections'].append(str(error))
                 self.persist()
-        # A lost acknowledgement is confirmed only by exact API readback.
-        if self.unchanged(kind)['activeVersionId'] != version:
+        if self.read(kind)['activeVersionId'] != version:
             if error: raise error
             raise ValueError('n8n publication readback mismatch')
         self.state['actions'][key]['state'] = 'confirmed'; self.persist()
@@ -253,7 +272,7 @@ class Maintenance:
                 os.replace(self.path, self.path.with_name('maintenance-' + self.state['id'] + '.json'))
             self.state = {'id': uuid.uuid4().hex, 'deployment_id': self.v['deployment_id'],
                           'workflow_ids': self.v['workflow_ids'], 'phase': 'entering',
-                          'original': original, 'actions': {}}
+                          'published': {k:bool(w['activeVersionId']) for k,w in original.items()}, 'actions': {}}
             self.persist()
         if self.state['phase'] not in ('entering', 'paused'):
             raise ValueError('Existing maintenance restoration requires inspection')
@@ -272,43 +291,51 @@ class Maintenance:
 
     def resume(self, apply=False):
         if not self.state: raise ValueError('No saved maintenance publication receipt')
+        self.published_set()
         if self.state['phase'] == 'complete':
             self.runtime.health()
-            for k in KINDS:
-                if self.unchanged(k)['activeVersionId'] != self.state['original'][k]['activeVersionId']:
+            for k,version in self.recorded_targets().items():
+                if self.read(k)['activeVersionId'] != version:
                     raise ValueError('Completed maintenance publication state changed')
             return {'maintenance_resumed': True, 'already_complete': True}
         if self.state['phase'] == 'restore_failed':
             if any(a['state'] == 'intent' for a in self.state['actions'].values()):
                 raise ValueError('Uncertain publication remains; exact outcome inspection required')
-            if any(self.unchanged(k)['activeVersionId'] for k in KINDS):
+            if any(self.read(k)['activeVersionId'] for k in KINDS):
                 raise ValueError('Failed restoration still has published workflows; inspect cleanup')
             if apply:
                 self.state['phase'] = 'paused'; self.persist()
             else:
                 self.runtime.resume(False)
-                return {'apply': False, 'operation': 'resume', 'retry_after_refusal': True}
+                return {'apply': False, 'operation': 'resume', 'retry_after_refusal': True,
+                        'publish_saved_versions': self.plan()}
         if self.state['phase'] not in ('paused', 'restoring'):
             raise ValueError('Maintenance pause incomplete or restoration failed; inspect retained receipt')
-        for k in KINDS: self.unchanged(k)
         if self.state['phase'] == 'paused':
             if any(self.read(k)['activeVersionId'] for k in KINDS):
                 raise ValueError('Keep workflows unpublished until maintenance resume')
             self.drain(1)
             self.runtime.resume(False)
-        if not apply: return {'apply': False, 'operation': 'resume', 'phase': self.state['phase']}
+        if not apply:
+            return {'apply': False, 'operation': 'resume', 'phase': self.state['phase'],
+                    'publish_saved_versions': self.plan() if self.state['phase']=='paused' else self.recorded_targets()}
         try:
             if self.state['phase'] == 'paused':
                 self.runtime.resume(True)
+                self.runtime.health()
+                if any(self.read(k)['activeVersionId'] for k in KINDS):
+                    raise ValueError('Unexpected publication during runner resume')
+                # Bind API intents to the saved versions sampled for this apply.
+                # Imports between pause/preview/apply do not pin old versions.
+                self.state['targets'] = self.plan()
                 self.state['generation'] = self.state.get('generation', 0) + 1
+                self.state['phase'] = 'restoring'; self.persist()
             self.runtime.health()
-            self.state['phase'] = 'restoring'; self.persist()
-            # Restore only the recorded reviewed versions; admit new tasks last.
             for k in ('refine', 'track', 'collect', 'reserve'):
-                version = self.state['original'][k]['activeVersionId']
+                version = self.recorded_targets()[k]
                 if version: self.publication(k, version, 'resume' + str(self.state['generation']))
-            for k in KINDS:
-                if self.unchanged(k)['activeVersionId'] != self.state['original'][k]['activeVersionId']:
+            for k,version in self.recorded_targets().items():
+                if self.read(k)['activeVersionId'] != version:
                     raise ValueError('Restored publication set changed; inspect before continuing')
             self.state['phase'] = 'complete'; self.persist()
         except Exception as error:
@@ -321,7 +348,7 @@ class Maintenance:
                 try: self.publication(k, None, 'cleanup' + str(self.state.get('generation', 0)))
                 except Exception: pass
             raise ValueError('Maintenance resume failed; runner pause and schedule cleanup attempted. Inspect receipt before retrying.') from None
-        return {'maintenance_resumed': True, 'restored': [k for k in KINDS if self.state['original'][k]['activeVersionId']],
+        return {'maintenance_resumed': True, 'restored': [k for k,v in self.recorded_targets().items() if v],
                 'task_approval_granted': False}
 
 

@@ -47,8 +47,9 @@ named volumes and host quota-backed workspaces; old deployments are not migrated
 Startup never approves a task, imports/publishes workflows or clears a guard.
 For later runtime maintenance, regular pause unpublishes/drains schedules and
 pauses the idle runner. Resume previews; `resume --apply` validates and restores
-only the recorded published versions. This owner-invoked operation does not
-replace manual adoption of new workflow graphs.
+current saved versions for the previously active subset, after owner review of
+the preview. No paused-receipt retirement is needed for reviewed imports with the
+new implementation. This owner-invoked operation does not import graphs.
 
 For the ordinary path and question replies, see [owner decisions](architecture.md#owner-decisions-along-that-path).
 

@@ -37,7 +37,10 @@ python3 factory/scripts/manage.py stop
 
 Regular pause unpublishes/drains the workflows and pauses the idle runner. Use
 `pause --plan` to preview. `resume` previews, and `resume --apply` restores the
-previously published versions after validation. Initial workflow import/publishing,
+previously active workflow subset using current saved versions after validation.
+The preview lists publication targets; reviewed imports while paused need no
+receipt retirement. This simpler contract is source-ready, awaiting owner adoption.
+Initial workflow import/publishing,
 native qualification, task approval and merge remain explicit owner actions. Startup alone does not grant ordinary task admission.
 Use `manage.py recover-task --help` for narrow owner recovery procedures. The two
 failed-task cases and `refinement-lease` case were adopted on 2026-12-13.

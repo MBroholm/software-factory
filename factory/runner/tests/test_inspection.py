@@ -144,6 +144,15 @@ class Inspection(unittest.TestCase):
         with self.ledger.tx() as db: db.execute('UPDATE control SET paused=1')
         codes=self.codes(self.inspect());self.assertNotIn('publication_changed',codes);self.assertIn('runner_paused',codes)
         self.runtime.value['workflows'][0]['versionId']='edited-draft'
+        self.assertNotIn('publication_changed',self.codes(self.inspect()))
+
+    def test_new_publication_set_receipt_allows_saved_drafts_and_checks_actual_targets(self):
+        original=self.receipt.pop('original')
+        self.receipt.update(phase='complete',published={k:True for k in original},targets={k:w['activeVersionId'] for k,w in original.items()})
+        self.save_receipt()
+        for w in self.runtime.value['workflows']:w['versionId']='edited-draft'
+        self.assertNotIn('publication_changed',self.codes(self.inspect()))
+        self.runtime.value['workflows'][0]['activeVersionId']='unexpected-publication'
         self.assertIn('publication_changed',self.codes(self.inspect()))
 
     def test_orphan_disappearance_and_unconfirmed_output_never_imply_safe_stop(self):

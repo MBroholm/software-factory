@@ -127,7 +127,13 @@ versions of the four bound workflows, including its deployment trial. It does
 not import graphs, publish changed/unreviewed versions or grant task approval.
 Owner direction on 2026-12-13 folds this exact-version maintenance behavior into
 regular `manage.py pause` and `resume`; initial adoption without a pause receipt
-still leaves publishing manual. Keep isolated test resources separate from the
+still leaves publishing manual. On 2026-12-14 the owner superseded exact-version
+restoration: pause remembers the active subset; resume preview shows current saved
+versions and explicit apply publishes those owner-reviewed versions for that subset.
+Manual imports remain owner actions. Keep bound IDs, admission/drain checks and
+exact per-attempt publication receipts/readback; remove old graph/version pins as
+an import barrier. No automatic task approval, merge or guard reset is authorized.
+Keep isolated test resources separate from the
 operational instance; this is an environment boundary, not a software mode.
 
 Owner direction on 2026-12-12 additionally authorizes a one-time archived reset

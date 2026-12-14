@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-14",
+  "status": "source-and-isolated-api-validated-operational-adoption-pending",
+  "previous_source_commit": "11961704c7ebfc41b0afa2bcc05fcd29f09fd98f",
+  "owner_authorization": "Owner explicitly selected pause active-subset capture and resume preview/apply publishing currently saved reviewed workflows, replacing exact previous-version restoration.",
+  "purpose": "Remove workflow version/graph pins and receipt retirement from normal reviewed paused imports; retain bound identities, readiness and uncertain-publication reconciliation.",
+  "source_sha256": {
+    "factory/setup/maintenance.py": "66c12169e26bea05afe8cae24a884106405451e34aefdc18d08c27233b061388",
+    "factory/setup/inspection.py": "49756c18b5786412875b0dbbc4f072d4063a9da6a80db5d5ccbf2caa443c2a7c",
+    "factory/scripts/manage.py": "8358f6867451dcbc090ae81ebcf578ff15dcad96205e742d6fb5e8763758f48c",
+    "factory/runner/tests/test_maintenance.py": "bef9e2cca99867468f7b15952b6279759ce915510d18f2c9638fa37f91497523",
+    "factory/runner/tests/test_inspection.py": "63c9f414fdd223cd75893aa17b7d979d25dba4b4345db3febddc9e42654315fa",
+    "factory/tests/integration/probe-maintenance-api.py": "0afc1e4e9fe4718a9e7394daa57844180db662779935eaeb2fc92f624474b98c"
+  },
+  "contract": {
+    "pause_records": "Bound workflow active/inactive booleans, not graph/saved-version pins",
+    "preview": "Shows current saved version target for each previously active workflow; null for an inactive workflow; no receipt mutation/publication",
+    "apply": "After successful runner validation/resume, sample current saved versions for previously active workflows, record targets and publish with Reserve last",
+    "uncertainty": "Exact per-attempt target/intents/readback retained; unknown attempts block retry even if another draft is saved",
+    "legacy": "Derive active subset from old paused receipt without migration. Already-started old restoration uses its exact original targets for reconciliation.",
+    "initial_without_receipt": "Runner-only resume; publishing remains manual because no previous active set exists."
+  },
+  "offline_checks": {
+    "group_results": [
+      {
+        "id": "runner",
+        "passed": true
+      },
+      {
+        "id": "executor",
+        "passed": true
+      },
+      {
+        "id": "gateway",
+        "passed": true
+      },
+      {
+        "id": "product",
+        "passed": true
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true
+      },
+      {
+        "id": "generator.refine",
+        "passed": true
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true
+      },
+      {
+        "id": "generator.collect",
+        "passed": true
+      },
+      {
+        "id": "generator.track",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true
+      }
+    ],
+    "events": {
+      "passed": 541
+    },
+    "regression_report_sha256": "45ffe52d40c5981421337060761bcbb3d4155b03a4f17364848606ba41f6dd5a",
+    "final_affected_tests_passed": 46,
+    "focused_log_sha256": "8d87acffefcdcb75c902d4e9493feb60d4138a9d632d82691b02ca6e9cd40890",
+    "sequence": "All 16 groups passed. Two final tests were then added for legacy in-flight reconciliation and new-format diagnostic receipts; all 46 maintenance/inspection tests passed after that test-only addition.",
+    "environment": "Clean source snapshot, isolated installed verifier entry, UID 1000, no network/Engine socket/credentials/operational volumes. Synthetic APIs/runner with real private files, SQLite and locks.",
+    "covered_behavior": [
+      "Review/import while paused no longer refuses saved version/graph edits",
+      "Preview never mutates receipt or publication; apply selects saved versions after runner validation",
+      "Initially inactive workflows remain inactive; repeated completed resume does not publish later draft edits",
+      "Unknown publish cannot be retried/replaced by new draft; lost acknowledgement readback, definitive auth refusal/retry and failure cleanup retained",
+      "Competing/unexpected publication is not claimed complete or overwritten during cleanup",
+      "Original guard/owned task/drain/readiness checks retained",
+      "Legacy paused/complete/in-flight receipts handled without deleting evidence or switching unresolved targets",
+      "Inspection permits saved edits but flags actual active publication mismatch"
+    ]
+  },
+  "installed_review_runner_source_hashes": {
+    "/opt/factory/app/factory/setup/maintenance.py": "66c12169e26bea05afe8cae24a884106405451e34aefdc18d08c27233b061388",
+    "/opt/factory/app/factory/setup/inspection.py": "49756c18b5786412875b0dbbc4f072d4063a9da6a80db5d5ccbf2caa443c2a7c"
+  },
+  "review_images": {
+    "runner": {
+      "tag": "factory-test-current-saved-574acab8-runner:local",
+      "id": "sha256:0ad4b477d486c74ed4d42ce16a9bdbc9d7f5393c5b448f70641e35fffd00d361",
+      "digest": "factory-test-current-saved-574acab8-runner@sha256:0ad4b477d486c74ed4d42ce16a9bdbc9d7f5393c5b448f70641e35fffd00d361",
+      "size": 958535932
+    },
+    "verifier": {
+      "tag": "factory-test-current-saved-574acab8-verifier:local",
+      "id": "sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+      "digest": "factory-test-current-saved-574acab8-verifier@sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+      "size": 933990441
+    }
+  },
+  "real_isolated_n8n_api": {
+    "passed": true,
+    "image": "sha256:e0df076a41076127d5f765e05acb8ba746bddff86442a92269c0f5a7219a7e4b",
+    "container": "factory-maintenance-saved-test",
+    "isolation": "New factory.test=maintenance container on a labelled internal network, no mounts/operational volumes; HTTP transported by docker exec with synthetic private owner/API credentials. Four inert webhook workflows; never invoked.",
+    "edited_while_paused": true,
+    "preview_target_verified": true,
+    "preview_did_not_write_receipt": true,
+    "current_saved_versions_published": true,
+    "previously_inactive_preserved": true,
+    "repeated_completed_resume_passed": true,
+    "fixture_workflows_left_unpublished": true,
+    "fixture_container_stopped": true,
+    "private_evidence_sha256": "8001833e013d881ccc07ef9a518135bc90a10fc9c3e6abe1f8cf9277ba5b3dd1",
+    "runner_qualification_and_idle_guard_are_synthetic": true
+  },
+  "adoption": {
+    "required": true,
+    "sequence": [
+      "manage.py pause",
+      "docker --context factory-isolated compose up -d --build",
+      "manage.py qualify",
+      "manage.py resume",
+      "manage.py resume --apply"
+    ],
+    "workflow_graph_import_required_for_this_increment": false,
+    "receipt_retirement_required": false,
+    "credential_change_required": false,
+    "state_migration_required": false,
+    "future_workflow_updates": "Same pause/resume sequence with owner map/import of changed existing workflows between pause and qualification; no manual republishing when a previous active set exists."
+  },
+  "limits": [
+    "No operational scheduling/publication, task approval, guard release, history deletion, GitHub mutation, qualification or service restart was performed by this increment.",
+    "The new contract intentionally authorizes currently saved owner-reviewed workflows on explicit resume apply. Do not edit during apply; review the preview after importing.",
+    "Per-attempt version IDs remain necessary API/audit data. They no longer pin a pre-pause graph or prevent a reviewed import.",
+    "Initial adoption without a pause receipt still needs manual publication. This avoids inferring or activating a previously inactive workflow.",
+    "The real API test validates n8n publication/version behavior with inert fixtures, not a live factory task or independent native qualification. Existing runtime qualification requirements remain."
+  ]
+}

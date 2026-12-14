@@ -42,6 +42,12 @@ only previously published versions of the four bound workflows, including its
 trial during the recovery-package deployment. This does not authorize graph
 imports, task approval or merging. On 2026-12-13 the owner requested folding
 this behavior into regular pause/resume; the same publication boundary applies.
+On 2026-12-14 the owner replaced the exact-version restoration contract: regular
+pause remembers which bound workflows were published; resume preview lists current
+saved versions, and explicit resume apply may publish those currently saved,
+owner-reviewed versions for the previously active subset. Imports remain manual.
+Keep publication intents/exact outcome readback for uncertainty, not old graph or
+version pins that block reviewed imports. No task approval or merge is granted.
 Report remaining manual adoption actions.
 Do not delete deployment volumes, completed history or evidence as part of source
 simplification. An uncertain old run must be confirmed stopped before new admission.

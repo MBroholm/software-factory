@@ -9,7 +9,7 @@ ACTIONS={'status':'compose-operational.py','inspect':'inspect-operational.py','p
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__, epilog="pause unpublishes/drains workflows and pauses the runner; pause --plan previews. resume previews; resume --apply restores saved versions. maintenance is a compatibility alias.")
+    parser=argparse.ArgumentParser(description=__doc__, epilog="pause unpublishes/drains workflows and pauses the runner; pause --plan previews. resume previews; resume --apply publishes current saved versions for previously active workflows. maintenance is a compatibility alias.")
     parser.add_argument('action',choices=ACTIONS)
     if len(sys.argv)>1 and sys.argv[1] in ACTIONS:
         args=parser.parse_args(sys.argv[1:2]);remaining=sys.argv[2:]

@@ -1,3 +1,31 @@
+# Current-saved pause/resume — source ready, adoption pending, 2026-12-14
+
+Owner explicitly selected replacing exact-version restoration with active-subset
+capture and current-saved publication after review. Pause now records booleans;
+preview lists saved versions; apply validates/resumes the runner and records exact
+publication targets for that attempt. Imports/edits while paused need no receipt
+retirement. Previously inactive workflows stay inactive. Unknown requests still
+block retries or changing to a newer draft; completed resume verifies its outcome
+without republishing a later edit. Initial resume without a pause receipt remains
+runner-only/manual publication. Bound IDs, task/guard/drain/readiness checks remain.
+
+Old paused receipts derive the subset without migration; already-started legacy
+restoration uses its exact original targets for reconciliation. Inspection accepts
+saved drafts but flags changed active publication. No graph hash or old saved-
+version equality gate remains. Agent boundaries and current operation/setup docs
+record the owner's revised publication authority; historical records are retained.
+
+All 16 offline regression groups passed; after two additional test-only cases,
+46 maintenance/inspection checks passed. The real isolated n8n fixture passed
+pause/edit/preview/current-saved publish, inactive preservation and completed-
+resume idempotence; its four inert webhooks were never invoked and were left
+unpublished. The fixture was stopped. No operational control, publication, task
+approval, guard, history or GitHub state was changed. Adopt through the normal
+idle pause/build/qualify/resume sequence; no graph import, receipt retirement or
+new key is needed for this control-code change. See
+[validation evidence](current-saved-maintenance.json). Runtime qualification and
+other simplification reviews remain open; reporting stays parked.
+
 # Discovery fix imported/qualified/resumed; owner publication pending — 2026-12-14
 
 Owner paused/rebuilt/mapped and manually saved the new Refine graph, then passed

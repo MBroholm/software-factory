@@ -233,9 +233,11 @@ After a package or gateway replacement, run `manage.py qualify`,
 need no remapping/reimport: Reserve discovers the current policy automatically.
 If workflow behavior or saved-reference mappings changed, remap and manually
 replace the existing workflows, keeping them unpublished until resume succeeds.
-After intentional workflow edits, the old pause receipt refuses restoration;
-follow [manual adoption of reviewed graph changes](operations.md#intentional-workflow-changes)
-rather than using it to publish changed graphs.
+For workflow edits, map/import the reviewed changed graphs under their existing
+IDs while paused, then review `resume` and apply. The new current-saved maintenance
+contract restores the previous active subset using saved versions; no receipt
+retirement or manual republishing is needed. See [workflow updates](operations.md#intentional-workflow-changes)
+for source/adoption status and uncertainty handling.
 `--force-recreate` is not normally needed.
 
 The target repository must contain the test suite/source changes before an
@@ -251,8 +253,8 @@ python3 factory/scripts/manage.py resume
 python3 factory/scripts/manage.py resume --apply
 ```
 
-A restarted runner starts paused. Resume validates and restores the exact versions
-recorded by pause. Requalify before resume if package, gateway identity or host
+A restarted runner starts paused. Resume validates and publishes current saved
+versions for the workflow subset that was active before pause. Requalify before resume if package, gateway identity or host
 boot changed; the resume checks refuse stale qualification.
 
 Stopping retains both named volumes and host workspaces. Do not repeat host setup

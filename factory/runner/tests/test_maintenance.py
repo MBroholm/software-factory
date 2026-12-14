@@ -1,4 +1,4 @@
-"""Owner scheduling maintenance: exact publication versions, drain and refusal."""
+"""Owner scheduling maintenance: current saved publication, drain and refusal."""
 import copy
 import json
 from pathlib import Path
@@ -69,7 +69,7 @@ class SchedulingMaintenance(unittest.TestCase):
         self.assertEqual(self.api.calls, []); self.assertEqual(self.runtime.actions, [])
         self.assertFalse(self.path.exists())
 
-    def test_pause_resume_restore_exact_versions_and_preexisting_inactive_state(self):
+    def test_pause_resume_publish_current_saved_versions_and_preserve_inactive_state(self):
         self.api.values['track'].update(active=False, activeVersionId=None)
         self.m.pause(True)
         self.assertTrue(self.runtime.paused)
@@ -80,9 +80,9 @@ class SchedulingMaintenance(unittest.TestCase):
         self.m.resume(False); self.assertTrue(self.runtime.paused)
         self.m.resume(True)
         self.assertFalse(self.runtime.paused)
-        self.assertEqual(self.api.values['refine']['activeVersionId'], 'published-refine')
+        self.assertEqual(self.api.values['refine']['activeVersionId'], 'saved-refine')
         self.assertIsNone(self.api.values['track']['activeVersionId'])
-        self.assertEqual(self.api.calls[-1], ('reserve', 'published-reserve'))
+        self.assertEqual(self.api.calls[-1], ('reserve', 'saved-reserve'))
         calls = self.api.calls[:]
         self.reload().resume(True); self.assertEqual(calls, self.api.calls)
 
@@ -142,14 +142,18 @@ class SchedulingMaintenance(unittest.TestCase):
         self.reload().pause(True)
         self.assertTrue(self.runtime.paused)
 
-    def test_saved_edit_or_binding_change_refuses_restoration(self):
+    def test_saved_edit_is_previewed_and_published_without_receipt_retirement(self):
         self.m.pause(True)
-        self.api.values['refine']['versionId'] = 'edited'
-        with self.assertRaisesRegex(ValueError, 'Saved workflow changed'): self.m.resume(True)
-        self.assertTrue(self.runtime.paused)
-        self.assertEqual(len(self.api.calls), 4)
-        with self.assertRaisesRegex(ValueError, 'different deployment'):
-            Maintenance({**self.v, 'deployment_id': 'other'}, self.path, self.api, self.runtime)
+        self.api.values['refine'].update(versionId='edited',nodes=[{'reviewed':'new'}])
+        before=self.path.read_bytes()
+        plan=self.m.resume(False)
+        self.assertEqual(plan['publish_saved_versions']['refine'],'edited')
+        self.assertEqual(self.path.read_bytes(),before);self.assertTrue(self.runtime.paused)
+        self.m.resume(True)
+        self.assertEqual(self.api.values['refine']['activeVersionId'],'edited')
+        self.assertNotIn('original',self.reload().state)
+        with self.assertRaisesRegex(ValueError,'different deployment'):
+            Maintenance({**self.v,'deployment_id':'other'},self.path,self.api,self.runtime)
 
     def test_concurrent_publication_of_originally_inactive_workflow_is_not_claimed_restored(self):
         self.api.values['track'].update(active=False, activeVersionId=None)
@@ -306,3 +310,50 @@ class OwnerCommandRouting(unittest.TestCase):
             runtime.resume.assert_called_once_with(True)
             self.assertFalse(json.loads(output.getvalue())['workflow_activation_performed'])
             self.assertFalse((Path(folder) / 'maintenance.json').exists())
+
+class CurrentSavedPublication(unittest.TestCase):
+    setUp=SchedulingMaintenance.setUp
+    reload=SchedulingMaintenance.reload
+    sleep=SchedulingMaintenance.sleep
+    def test_legacy_paused_receipt_accepts_new_saved_version_with_same_safety_rules(self):
+        original={k:copy.deepcopy(w) for k,w in self.api.values.items()}
+        self.m.pause(True)
+        state=self.m.state;state.pop('published');state['original']=original;self.m.persist()
+        self.api.values['refine']['versionId']='reviewed-import'
+        self.reload().resume(True)
+        self.assertEqual(self.api.values['refine']['activeVersionId'],'reviewed-import')
+
+    def test_unknown_publish_is_not_replaced_by_a_new_draft_on_retry(self):
+        self.m.pause(True)
+        self.api.fail=ValueError('unknown transport outcome')
+        with self.assertRaisesRegex(ValueError,'resume failed'):self.m.resume(True)
+        before=self.api.calls[:];self.api.fail=None;self.api.values['refine']['versionId']='newer'
+        with self.assertRaisesRegex(ValueError,'Uncertain publication'):self.reload().resume(True)
+        self.assertEqual(self.api.calls,before)
+
+    def test_completed_cycle_ignores_saved_edits_but_detects_changed_publication(self):
+        self.m.pause(True);self.m.resume(True)
+        self.api.values['refine']['versionId']='new-draft'
+        before=self.api.calls[:];self.reload().resume(True);self.assertEqual(self.api.calls,before)
+        self.api.values['refine'].update(activeVersionId='external',active=True)
+        with self.assertRaisesRegex(ValueError,'publication state changed'):self.reload().resume(True)
+
+    def test_inflight_legacy_restore_keeps_exact_targets_after_saved_edit(self):
+        original={k:copy.deepcopy(w) for k,w in self.api.values.items()}
+        self.m.pause(True)
+        state=self.m.state;state.pop('published');state.update(original=original,phase='restoring',generation=1)
+        state['actions']['resume1:refine']={'version':'published-refine','state':'intent','rejections':[]}
+        self.m.persist();self.runtime.paused=False
+        self.api.values['refine'].update(active=True,activeVersionId='published-refine',versionId='new-draft')
+        before=self.api.calls[:];self.reload().resume(True)
+        self.assertEqual(self.api.values['refine']['activeVersionId'],'published-refine')
+        self.assertNotIn(('refine','published-refine'),self.api.calls[len(before):])
+
+    def test_apply_selects_current_saved_versions_after_runner_validation(self):
+        self.m.pause(True);self.m.resume(False)
+        original=self.runtime.resume
+        def changed(apply):
+            original(apply)
+            if apply:self.api.values['refine']['versionId']='latest-reviewed'
+        self.runtime.resume=changed;self.m.resume(True)
+        self.assertEqual(self.api.values['refine']['activeVersionId'],'latest-reviewed')

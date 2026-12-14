@@ -185,6 +185,31 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
+### Current source: publish saved workflows on owner resume — 2026-12-14
+
+Owner replaced the exact-version restoration promise with a simpler one: pause
+remembers the active subset; preview lists saved publication versions; explicit
+apply publishes currently saved owner-reviewed workflows for that subset.
+
+- [x] Remove graph-hash and saved-version pins as an import gate; retain bound
+  workflow IDs/names, safe pause/drain/readiness and prior active/inactive status.
+- [x] Keep exact per-apply targets/intents/readback for lost responses and failure
+  cleanup. Uncertain actions must block retry even when another draft is saved.
+- [x] Read old receipt status without migration/archival; continue an already
+  started old publication attempt using its exact targets, not a new draft.
+- [x] Update inspection to allow saved edits and detect actual publication drift.
+- [x] Validate all 16 offline groups plus final 46 affected checks, and real
+  isolated n8n edit-while-paused preview/publication with inactive preservation.
+  Update current instructions/agent boundaries; preserve dated historical evidence.
+  See [source validation](../evidence/current-saved-maintenance.json).
+- [ ] Owner adoption with the ordinary idle pause/build/qualify/resume sequence.
+  No workflow graph import, receipt retirement or new credential is needed for
+  this control-code change. Source availability is not a live publication trial.
+
+Affected files: maintenance owner control, inspection, CLI help, tests/native API
+fixture and current docs. No new service, state store, mode switch or approval flag.
+Version IDs remain only as API/publication-attempt data, not a previous-graph pin.
+
 ### Current source: discovery before refinement ownership — 2026-12-14
 
 Purpose: prevent the demonstrated initial discovery-read failure from stranding

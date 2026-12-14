@@ -102,15 +102,16 @@ def registry_snapshot(root, deployment):
 
 
 def receipt_snapshot(v):
-    state = Maintenance(v, Path(v['root']) / 'maintenance.json', None, None).state
+    maintenance = Maintenance(v, Path(v['root']) / 'maintenance.json', None, None)
+    state = maintenance.state
     if state is None: return {'phase': None, 'unresolved_publications': []}
     if state['phase'] not in ('entering', 'paused', 'restoring', 'restore_failed', 'complete'):
         raise ValueError('Unknown maintenance phase')
-    if set(state['original']) != set(v['workflow_ids']):
-        raise ValueError('Incomplete original publication set')
+    published = maintenance.published_set()
     return {'phase': state['phase'],
             'unresolved_publications': [k for k, action in state['actions'].items() if action['state'] == 'intent'],
-            'original': {k: {'published': w['activeVersionId'], 'saved': w['versionId']} for k, w in state['original'].items()}}
+            'previously_published': published,
+            'targets': maintenance.recorded_targets() if state['phase'] in ('restoring','complete') else {}}
 
 
 class Docker:
@@ -266,11 +267,10 @@ def diagnose(report):
         if n8n and phase in ('paused', 'complete'):
             for w in n8n['workflows']:
                 kind = next(k for k, id in report['workflow_ids'].items() if id == w['id'])
-                old = maintenance['original'][kind]
-                expected = None if phase == 'paused' else old['published']
-                if w['activeVersionId'] != expected or w['versionId'] != old['saved']:
-                    add('publication_changed', kind + ' no longer matches the saved pause/restore set.',
-                        'Review the saved/published versions and receipt. Intentional graph changes require owner manual adoption; never publish a newer draft automatically.')
+                expected = None if phase == 'paused' else maintenance['targets'][kind]
+                if w['activeVersionId'] != expected:
+                    add('publication_changed', kind + ' no longer matches the confirmed publication outcome.',
+                        'Inspect publication receipts and the actual active version. Saved draft edits are allowed; uncertain publication outcomes still need reconciliation.')
     if ledger and ledger['paused']:
         action = 'After other findings are resolved, run manage.py resume to validate the plan; apply only if it passes. Initial publication remains manual without a saved set.'
         if maintenance and maintenance['phase'] == 'complete':

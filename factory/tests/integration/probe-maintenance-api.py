@@ -80,8 +80,8 @@ def main():
         current=api.get(ids[k])
         if current['activeVersionId']:api.publication(ids[k],None)
         if k!='track':api.publication(ids[k],current['versionId'])
-    # Keep an unpublished draft newer than the published version. Maintenance
-    # must restore the previously published version, not publish the new draft.
+    # Keep a newer draft, then edit/import again while paused. Resume must
+    # preview/publish the saved version and preserve the inactive subset.
     current=api.get(ids['refine']);draft={k:copy.deepcopy(current[k]) for k in ('name','nodes','connections','settings')}
     draft['nodes'][0]['position'][0]+=10
     request('PUT','/api/v1/workflows/'+ids['refine']+'?publishIfActive=false',draft,key)
@@ -104,15 +104,22 @@ def main():
     assert not path.exists()
     maintenance.pause(True)
     assert all(not api.get(id)['activeVersionId'] for id in ids.values())
-    maintenance.resume(False);maintenance.resume(True)
+    current=api.get(ids['refine']);edited={k:copy.deepcopy(current[k]) for k in ('name','nodes','connections','settings')}
+    edited['nodes'][0]['position'][0]+=10
+    request('PUT','/api/v1/workflows/'+ids['refine']+'?publishIfActive=false',edited,key)
+    reviewed=api.get(ids['refine'])['versionId']
+    before=path.read_bytes();plan=maintenance.resume(False)
+    assert plan['publish_saved_versions']['refine']==reviewed and path.read_bytes()==before
+    maintenance.resume(True)
     after={k:workflow(api.get(ids[k])) for k in KINDS}
-    assert after==original,(after,original)
+    assert after['refine']['activeVersionId']==reviewed and after['track']['activeVersionId'] is None
+    assert all(w['activeVersionId']==w['versionId'] for k,w in after.items() if k!='track')
     maintenance.resume(True)
     result={'passed':True,'container':a.container,'image':container['Image'],'workflow_ids':ids,'original':original,'restored':after,'receipt':path.name,'deltas':'Real isolated n8n API/version readback over docker-exec loopback HTTP; runner pause/qualification and free guard are synthetic. Inert test webhooks never invoked.'}
     (a.state_dir/'evidence.json').write_text(json.dumps(result,indent=2)+'\n')
     for id in ids.values():
         if api.get(id)['activeVersionId']:api.publication(id,None)
-    print(json.dumps({'passed':True,'exact_versions_restored':True,'preexisting_inactive_preserved':True,'workflows':4,'fixture_workflows_left_unpublished':True}))
+    print(json.dumps({'passed':True,'current_saved_versions_published':True,'preexisting_inactive_preserved':True,'workflows':4,'fixture_workflows_left_unpublished':True}))
 
 
 if __name__=='__main__':main()

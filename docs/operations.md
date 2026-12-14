@@ -68,7 +68,7 @@ check leaves admission stopped; partial mounts/audits remain for inspection.
 The stack restarts paused. Qualification/resume are separate runtime checks,
 not replacements inside recovery. Inspect `manage.py maintenance status` after
 recovery. A `paused` receipt from the planned shutdown supports ordinary resume
-and exact-version restoration. If there is no receipt, or only a `complete` receipt
+and restoration of the previously active subset. If there is no receipt, or only a `complete` receipt
 from an earlier cycle, run regular `pause` once after recovery and before qualify:
 it records the currently unpublished set. Resume will then leave those workflows
 unpublished; the owner must manually publish the reviewed versions after success.
@@ -105,7 +105,7 @@ history or uncertain external write is accepted. An empty stopped ledger is
 paused before repair. The helper saves and syncs a private `.device-reaccept-*.json`
 audit before calling the existing ownership-acceptance function under that lease.
 A repeat with unchanged identity adds no acceptance or audit. Restart remains
-paused. Qualification and resume remain separate; exact-version restoration uses
+paused. Qualification and resume remain separate; publication restoration uses
 a successful `paused` receipt, while a manually unpublished baseline requires owner
 publication as described above.
 
@@ -173,11 +173,16 @@ a guard, release a slot, discard a receipt or replay a write automatically.
 
 ## Owner-invoked scheduling maintenance
 
-Owner authorization, 2026-12-12: the maintenance command may unpublish the four
-bound workflows and restore only the exact versions that were published when
-maintenance began. It does not import workflow JSON, publish edited drafts,
-approve tasks or merge PRs. Owner direction on 2026-12-13 folds this behavior into
-regular `pause` and `resume`; the `maintenance` prefix remains a compatibility alias.
+Owner direction, 2026-12-14: pause remembers which of the four bound workflows
+were published. Resume preview lists currently saved versions; explicit apply may
+publish those owner-reviewed versions for the previously active subset. Imports
+remain manual. No task approval or merge is granted. This replaces the earlier
+exact-version restoration contract; the `maintenance` prefix remains an alias.
+
+This simplified contract is source-ready and awaits owner use/deployment. The
+previous version-pinned operational implementation needs the earlier manual
+receipt retirement until this source is adopted; historical evidence retains
+that procedure and its outcomes.
 
 Create an owner n8n API key through Settings → n8n API, with workflow read,
 publish/activate and unpublish/deactivate permissions. Save it privately to
@@ -218,15 +223,23 @@ python3 factory/scripts/manage.py resume
 python3 factory/scripts/manage.py resume --apply
 ```
 
-The plan runs the existing resume checks. Apply runs the existing explicit runner
-resume, requires health HTTP 200, then restores the recorded published versions,
-with Reserve last. It preserves any workflow that was already unpublished and
-refuses saved-graph/version changes. A newer draft is not published by maintenance.
-Without a saved pause receipt (initial adoption), resume uses the existing runner
-validation and never publishes workflows; no n8n API key is needed for that initial
-resume. This command is for runtime updates; use the manual import/publication procedure
-when intentionally changing workflows. Completed receipts are retained when a
-new cycle begins. Repeating a completed resume verifies rather than republishes.
+The preview runs the existing resume checks and lists saved version IDs to publish
+(`null` means leave unpublished). Review saved imports and this preview before
+apply; do not edit workflows while apply runs. Apply validates/resumes the runner,
+requires health HTTP 200, then publishes the currently saved versions of only the
+previously active workflows, with Reserve last. Imports and saved edits while
+paused do not invalidate the receipt. Originally inactive workflows stay inactive.
+No graph hashes or previous saved-version pins are used as approval gates.
+
+Publication targets are recorded for that apply attempt so a lost response can be
+reconciled by exact readback. An uncertain attempt cannot be replaced with a newer
+draft or blindly retried. Repeating completed resume verifies its publication
+outcome without publishing another saved edit; begin another pause cycle for a
+new update. Completed receipts remain archived when the next cycle begins.
+
+Without a saved pause receipt (initial adoption), resume validates/resumes only
+the runner and leaves publication manual; it cannot infer a previous active set.
+No n8n API key is needed for that initial runner-only resume.
 
 A restoration failure records the cause, attempts to pause admission and
 unpublish any restored versions, and leaves its receipt for inspection. Do not
@@ -285,27 +298,31 @@ the updated runner policy automatically.
 
 ### Intentional workflow changes
 
-Automatic resume deliberately refuses a saved graph/version edit. For a reviewed
-workflow change, use manual adoption rather than restoring the old pause set:
+Use the same pause/resume cycle for runtime and workflow updates:
 
-1. Complete regular pause with idle/reconciled work. Rebuild, map and manually
-   import the reviewed workflows under their existing IDs, keeping them unpublished.
-2. Retain the old `maintenance.json` as a private archive at the receipt location
-   reported by pause, with no maintenance command running. Retire that receipt
-   from the active name only after the owner
-   has reviewed the new graphs, its phase is `paused`, and every recorded publication
-   outcome is confirmed. Never retire an entering/restoring/failed or uncertain
-   receipt to bypass its refusal; inspect and reconcile it first.
-3. Run qualification for the changed package, then regular `resume` and
-   `resume --apply`. With no active pause receipt this uses the existing initial
-   adoption validator and resumes only the runner; all four workflows must still
-   be unpublished, with a free guard and valid current qualification.
-4. Manually publish the reviewed new versions. The next regular pause records
-   that publication set for later automatic restoration. Preserve the old receipt
-   archive as evidence of the preceding versions.
+1. Run regular pause with idle/reconciled work. All four workflows must be
+   unpublished/drained and the runner paused before importing changes.
+2. Rebuild if runtime/source changed; map the reviewed workflows and manually
+   import only changed graphs into their existing IDs. Preserve credential/table
+   mappings and leave all four unpublished.
+3. Run qualification when required by the changed package/boot, then regular
+   `resume`. Review the listed currently saved versions and inactive subset.
+4. Run `resume --apply`. It resumes the validated runner and publishes current
+   saved versions of the workflows that were active before pause.
+5. Verify fresh scheduled executions and normal guard release.
 
-This exception is for owner-reviewed graph adoption. Routine runtime-only updates
-use the regular pair without touching the receipt or manually publishing.
+No receipt retirement, extra publication flag or manual republishing is needed
+for a normal paused update. Existing legacy paused receipts also derive their
+previously active set and allow reviewed imports; they need no migration or
+manual archival. Already-started publication attempts keep their recorded target
+for exact reconciliation rather than silently switching versions. Incomplete or
+uncertain receipts still block normal resume. Initial adoption without a pause
+receipt still uses manual publishing.
+
+The owner remains responsible for reviewing imported/saved workflows before
+apply. The command binds the four existing IDs; it never imports graphs or grants
+task approval. The older version-pinned procedure and one-off receipt archival
+remain in dated evidence as history, not current update instructions.
 
 ## Runner coordination update — 2026-12-09
 
@@ -460,7 +477,7 @@ Owner task approval, scope changes, PR review and merge remain manual decisions.
 
 | Observation | Next step |
 |---|---|
-| Reserve reports admission not ready; runner paused | Inspect the slot, guard and pause receipt. A `paused` receipt supports resume plan/apply with automatic exact-version restoration. An incomplete receipt or uncertain work requires reconciliation first. Initial/manual adoption still requires owner publishing. |
+| Reserve reports admission not ready; runner paused | Inspect the slot, guard and pause receipt. A `paused` receipt supports resume plan/apply with publication of current saved versions for the previously active subset. An incomplete receipt or uncertain work requires reconciliation first. Initial/manual adoption still requires owner publishing. |
 | Stuck with released slot and stopped jobs | Read the issue's latest failure; repair the cause before fresh owner approval. Retries preserve the original baseline; use a new issue when a fix on current main must be included. |
 | Held slot, unknown write or busy guard after an error | Preserve execution/job IDs and reconcile exact effects/stopped proof. Do not retry the execution or clear the guard blindly. |
 | Done label but GitHub issue still open or Flagged | Done tracks the verified merge; it does not automatically close the issue or erase review warnings. |
@@ -645,7 +662,8 @@ This source change is not deployed. Review `factory/workflows/refine.json`, then
 use [intentional workflow adoption](#intentional-workflow-changes), replacing only
 Refine's existing graph with the mapped `factory/local/mapped/operational/refine.json`.
 The other three workflow graphs are unchanged. Keep all four unpublished through
-qualification/resume. Preserve the old pause receipt as described there; automatic
-resume must not restore a saved older version over a reviewed new graph. Manually
-publish the reviewed versions only after the runner resumes successfully. No
+qualification. With the new current-saved maintenance implementation, review the
+resume preview and apply to restore the previous active subset; no receipt
+retirement or manual republishing is needed. The earlier discovery-fix adoption
+used the old version-pinned procedure, as recorded in its dated evidence. No
 credential/table/workflow ID, storage or history migration is required.

@@ -189,6 +189,17 @@ without acquiring or releasing anything. Failures after acquisition retain the
 current conservative hold behavior. The deployed graphs described above remain
 unchanged until owner manual adoption. See [the source/adoption procedure](operations.md#discovery-read-failure-fix--source-ready-adoption-pending).
 
+## Current-saved workflow maintenance — source ready
+
+The owner selected a simpler contract on 2026-12-14: pause records which bound
+workflows were active, and resume apply publishes their currently saved versions
+after owner review. Previously inactive workflows stay inactive. Graph/old-version
+pins no longer block a reviewed paused import. Per-attempt target IDs and receipts
+still reconcile exact API outcomes; unknown publication is not retried blindly.
+This does not import graphs, approve tasks or merge PRs. Initial adoption without
+a pause record still leaves publishing manual. Operational adoption of this source
+increment is pending; earlier exact-version restoration is dated history.
+
 ## Trust and persistence
 
 The trusted runner now holds both GitHub credentials and the dedicated rootless
