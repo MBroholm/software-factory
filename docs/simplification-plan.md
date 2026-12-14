@@ -657,8 +657,12 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
 - [x] Fix the smaller demonstrated retention scan exception-handler defect.
   A sweep-level failure must log and retry instead of referencing an undefined
   job and terminating the background notifier. Eligibility/history rules remain.
-- [ ] Adopt the retention scan retry correction after owner authorization to
-  pause/rebuild/qualify/preview/resume. No workflow import or schema migration.
+- [x] Adopt the retention scan retry correction through owner-authorized
+  pause/build/qualify/preview/resume. Installed source matched, protected evidence
+  was reused unchanged beyond its initial freshness window, and healthy resumed
+  readback and all four fresh scheduled polls passed. No workflow import or schema
+  migration. See
+  [adoption evidence](../evidence/retention-scan-retry-adoption.json).
 - [x] Review and simplify the targeted recovery helpers. Publication/not-started
   and refinement lease retirement now share installed data-only transport with
   their distinct original validators. Reboot recovery and read-only inspection
@@ -812,8 +816,8 @@ Validation for qualification reuse: all 16 offline groups passed, with 555 passi
 
 ## Next owner checkpoint
 
-The listed technical reviews are current; retention retry adoption is the next
-runtime action. After that, assess understandability with the owner before
+The listed technical reviews and retention retry adoption are current.
+Assess understandability with the owner before
 selecting further core simplification. Keep the report parked and optional
 advanced features unselected. Do not equate these reviewed decisions with closure
 of the overall simplification plan.

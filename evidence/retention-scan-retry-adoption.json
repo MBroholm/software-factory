@@ -1,0 +1,106 @@
+{
+  "observed_at": "2026-12-14T13:15:13.351598+00:00",
+  "source_commit": "51a6c0d",
+  "status": "deployed-qualified-reused-and-resumed",
+  "installed_retention_source_sha256": "ee79da1145018bb9de02a9119d71079cfd42decee43cd9bbeb8344c071e45746",
+  "installed_source_matches": true,
+  "qualification_results": [
+    {
+      "native_evidence_reused": true,
+      "collection_id": "2f0cc69a-8191-4a60-ac78-9a701520a3df",
+      "checked_at": 1797253084.714618,
+      "qualified_at": 1797253112.5152366,
+      "new_model_calls": 0
+    },
+    {
+      "qualified_for_current_package_and_boot": true,
+      "runner_paused": true,
+      "workflows_active": false
+    }
+  ],
+  "accepted_native_identity": {
+    "reusable": true,
+    "collection_id": "2f0cc69a-8191-4a60-ac78-9a701520a3df",
+    "package_hash": "fc5262d30b7e9ac041b2dc4740c176b137e3b1320f9686f3348898a1398b34a1",
+    "boot_id": "43324980-b244-40f4-ac5c-9cbff16e8c00",
+    "evidence_hash": "6f01593052edbb95ea9a3ca40f0abdce0f26f3737fcbfbf8123d5df9a4af5c37",
+    "checked_at": 1797253084.714618,
+    "qualified_at": 1797253112.5152366
+  },
+  "native_identity_and_timestamps_unchanged_from_previous_adoption": true,
+  "native_observation_age_seconds": 1028.636999130249,
+  "reused_after_initial_maximum_300_second_window": true,
+  "maintenance": {
+    "phase": "complete",
+    "receipt_id": "2ceb103ecbfe4cb29fe436d83dd57fdb",
+    "publish_saved_versions": {
+      "refine": "6d847cfb-2c66-4e68-9a8b-89ee0a25f4ae",
+      "reserve": "96e1c68d-960f-402d-be61-d5777e252f9e",
+      "collect": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+      "track": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+    },
+    "readback_matches": true
+  },
+  "runner": {
+    "paused": false,
+    "schema_version": 2,
+    "slot": {
+      "id": 1,
+      "attempt_id": null,
+      "generation": 0,
+      "reserved_at": null,
+      "hold_reason": null,
+      "release_evidence": null
+    },
+    "attempt": null
+  },
+  "runner_health": "healthy",
+  "guard": [
+    {
+      "key": "global",
+      "busy": 0,
+      "execution_id": "14540",
+      "issue_number": null,
+      "started_at": "2026-12-14T13:14:40.946Z"
+    }
+  ],
+  "active_executions": [],
+  "latest_finished_polls": [
+    {
+      "id": 14540,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-14 13:14:40.210",
+      "stoppedAt": "2026-12-14 13:14:41.239"
+    },
+    {
+      "id": 14541,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-14 13:14:41.279",
+      "stoppedAt": "2026-12-14 13:14:42.145"
+    },
+    {
+      "id": 14542,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-14 13:14:42.194",
+      "stoppedAt": "2026-12-14 13:14:42.353"
+    },
+    {
+      "id": 14543,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-14 13:14:42.437",
+      "stoppedAt": "2026-12-14 13:14:43.623"
+    }
+  ],
+  "all_four_successful_polls_after_resume": true,
+  "inspection_findings": [],
+  "limits": [
+    "Owner explicitly authorized pause/rebuild/qualify/resume. No workflow graph import, schedule configuration edit, task approval, guard release, history deletion or GitHub mutation performed.",
+    "Transient database failure was tested in the isolated background-thread regression, not deliberately injected in the live runner.",
+    "Qualification safely reused previously accepted isolation evidence; this deployment made zero new model calls and is not a new native probe or genuine task.",
+    "Short post-resume polling readback is not a long-term stability observation."
+  ]
+}

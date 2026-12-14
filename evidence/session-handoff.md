@@ -1,3 +1,23 @@
+# Retention scan retry adopted — 2026-12-14
+
+The owner explicitly authorized deployment. Regular pause unpublished/drained all
+four workflows; Compose rebuilt the runner and retained the stores. Qualify reused
+collection `2f0cc69a-8191-4a60-ac78-9a701520a3df` with zero new model calls and the
+original observation/acceptance times. The observation was older than the initial
+300-second maximum freshness window; exact protected acceptance still matched.
+Resume preview/apply restored all four reviewed saved versions. Installed retention
+source matched the tested correction; runner health was healthy, its slot empty,
+the Refine guard free, and inspection reported no blockers. All four fresh
+scheduled polls succeeded after resume. No workflow import,
+schedule configuration change, task approval, guard release or history deletion.
+
+See [adoption evidence](retention-scan-retry-adoption.json). A scan-level database
+failure was exercised only in isolated tests, not injected operationally. The
+current plan now needs an owner understanding checkpoint to select any remaining
+concrete pain point. Reporting remains parked and overall simplification is open.
+
+## Prior local review before this adoption
+
 # Store review complete; retention scan retry ready — 2026-12-14
 
 The owner requested continued simplification until an owner action is needed.

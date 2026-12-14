@@ -297,4 +297,5 @@ operational graph import was part of this change.
 actual notifier thread, followed by a successful sweep and duplicate-ack refusal.
 It uses synthetic state and a stubbed wait; it does not inject operational failures
 or authorize deletion. See [retention scan retry evidence](../../evidence/retention-scan-retry.json)
-for the passing runner suite and pending package adoption.
+for the passing runner suite; [adoption evidence](../../evidence/retention-scan-retry-adoption.json)
+records installed-source and healthy resumed readback. No live scan failure was injected.

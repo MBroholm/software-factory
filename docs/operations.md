@@ -532,8 +532,10 @@ Normal cleanup runs in the services without an owner command or shutdown:
 The 2026-12-14 source correction also keeps that background notifier alive when
 its ledger scan fails before selecting any job. It logs the error class and uses
 the existing sixty-second sweep retry; per-job failures retain their separate
-backoff. This correction is validated locally and awaits package adoption. See
-[retention retry evidence](../evidence/retention-scan-retry.json).
+backoff. This correction is deployed; installed source matched, qualification reused the
+unchanged accepted collection, and resume restored all four reviewed workflows.
+See [validation](../evidence/retention-scan-retry.json) and
+[adoption evidence](../evidence/retention-scan-retry-adoption.json).
 
 The runner's job module owns deletion and receives release receipts by direct
 method calls. There is no separate executor control connection. No storage mounts or credentials are shared

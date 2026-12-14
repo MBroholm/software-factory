@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "source_base_commit": "0c95845",
-  "status": "validated locally; adoption pending",
+  "status": "adopted; see retention-scan-retry-adoption.json",
   "discovery": "During store-consolidation review, scan-level exception handling referenced undefined job before warning/wait, killing background retention notification.",
   "change": "Remove the invalid per-job deferral from the scan-level handler; log exception class and retain existing sixty-second sweep retry. Per-job five-minute deferral and all release/stop/effect/retention eligibility rules are unchanged.",
   "source_sha256": {
@@ -22,13 +22,15 @@
     },
     "new_test": "Actual background thread encounters synthetic SQLite OperationalError, continues to next sweep, records one release notification and never duplicates the durable acknowledgement. Wait is stubbed to avoid sixty-second blocking; join is bounded.",
     "environment": "Isolated verifier container, synthetic SQLite ledger and fake local release adapter; no network, deployment mounts, credentials or capabilities.",
-    "limits": "No live scan failure injection, cleanup, service restart or runtime adoption performed. This does not establish native isolation or another genuine task."
+    "limits": "Isolated validation performed no live scan failure injection, cleanup, service restart or runtime adoption. Subsequent owner-authorized adoption is recorded separately; this test suite alone does not establish native isolation or another genuine task."
   },
   "adoption": {
     "requires_workflow_import": false,
     "requires_schema_migration": false,
     "requires_history_deletion": false,
-    "owner_step": "Authorize maintenance pause/build/qualify/resume for this new runner source; unchanged qualified isolation evidence may be reused if checks match."
+    "owner_step": "Completed owner-authorized pause/build/qualify/resume; no new model probes required because protected native identity and private inputs matched.",
+    "verified": true,
+    "record": "retention-scan-retry-adoption.json"
   },
   "review": {
     "record_consolidation": "Keep existing formats for now: no concrete validator/write/operator step removed by one-file storage. Reopen against a specific measurable benefit.",

@@ -146,5 +146,6 @@ The review found one smaller actionable defect: a scan-level retention failure
 used an undefined `job` variable in its background exception handler. Source now
 logs that failure and waits for the next sweep without inventing a job-specific
 backoff. Per-job deferral, durable acknowledgement and eligibility rules remain.
-See [retention retry validation](../evidence/retention-scan-retry.json). This fix
-requires package adoption; the review did not modify operational state or history.
+See [retention retry validation](../evidence/retention-scan-retry.json). The source review itself changed no operational state or history. The owner
+subsequently authorized deployment; installed hashes, accepted-evidence reuse and
+healthy resumed readback passed. See [adoption evidence](../evidence/retention-scan-retry-adoption.json).
