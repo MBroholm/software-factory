@@ -164,5 +164,10 @@
   "installed_review_runner_source_hashes": {
     "/opt/factory/app/factory_runner/api.py": "d7a87cbf5273d0a8a5d48eb9a15b793c60c126f745301554cb5ba4ee136cfc70",
     "/opt/factory/app/factory_runner/github_broker.py": "acf82c9fe122d692f62d06f920c1e84c9dd37eed2b2172744816103651f5f2fe"
+  },
+  "adoption_followup": {
+    "record": "discovery-before-guard-adoption.json",
+    "status": "runner-resumed-reviewed-refine-imported-awaiting-owner-publication",
+    "full_adoption_complete": false
   }
 }

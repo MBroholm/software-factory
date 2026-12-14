@@ -206,6 +206,10 @@ reset or new cleanup/retry mechanism is introduced.
   under its existing ID while unpublished, preserve/retire the confirmed paused
   receipt via the documented graph-change procedure, qualify/resume and manually
   publish. This is a workflow change; routine automatic restoration is unsuitable.
+  Owner imported Refine and native qualification passed. The confirmed paused
+  receipt was archived after graph/default review; runner resume passed. All four
+  workflows remain unpublished, so manual publication and fresh poll readback are
+  still pending. See [adoption progress](../evidence/discovery-before-guard-adoption.json).
 
 Affected files: broker read/dispatch, Refine builder/notes/JSON, affected tests and
 current docs. No new service, credential, state format, generic guard reset or

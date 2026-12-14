@@ -1,3 +1,25 @@
+# Discovery fix imported/qualified/resumed; owner publication pending — 2026-12-14
+
+Owner paused/rebuilt/mapped and manually saved the new Refine graph, then passed
+all three native stages and immutable workspace returns. Regular resume correctly
+refused the old pause receipt because Refine's saved version changed. Readback
+matched new Refine code/connections/credential IDs after verifying omitted node
+defaults against the installed n8n definitions. Other three graph hashes/versions
+were unchanged, all four unpublished, no active writers, free guard and paused
+empty runner. The receipt phase was paused and every unpublish was confirmed.
+
+Under the documented intentional graph-adoption procedure, the old receipt was
+privately archived unchanged as `maintenance-be88be79306049e2b8153282acae8199-before-d681b9b.json`.
+The preview then passed and the owner's already-attempted resume apply was
+completed: runner resumed, slot empty, guard free, workflows still unpublished.
+Installed broker/API hashes match reviewed source and private qualification
+passed. No workflow publication, task approval or GitHub mutation was performed.
+
+Owner must manually publish the four reviewed workflow versions. Do not repeat
+qualification merely because the old receipt refusal occurred. Full adoption
+and new scheduled-graph behavior remain pending until publication/fresh polls
+are verified. See [adoption progress](discovery-before-guard-adoption.json).
+
 # Discovery-before-guard fix — source ready, adoption pending, 2026-12-14
 
 The proposed Refine graph skips an existing hold, reads/validates discovery before

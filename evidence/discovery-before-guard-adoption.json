@@ -1,0 +1,70 @@
+{
+  "observed_at": "2026-12-14T09:48:12.808392+00:00",
+  "source_commit": "d681b9b",
+  "status": "runner-resumed-reviewed-refine-imported-awaiting-owner-publication",
+  "receipt_retirement": {
+    "receipt_archived": true,
+    "archive_name": "maintenance-be88be79306049e2b8153282acae8199-before-d681b9b.json",
+    "receipt_sha256": "99875609c2f9a9ae37cce4ad6e741de5bf1ee7350c833842f76ad6e110392186",
+    "phase": "paused",
+    "all_pause_actions_confirmed": true,
+    "refine_parameters_connections_types_and_credential_ids_match_after_installed_default_normalization": true,
+    "other_three_graphs_and_versions_unchanged": true,
+    "runner_paused": true,
+    "guard_free": true,
+    "workflows_unpublished": true,
+    "refine_saved_version": "6d847cfb-2c66-4e68-9a8b-89ee0a25f4ae"
+  },
+  "installed_diagnostic_source_hashes": {
+    "/opt/factory/app/factory_runner/api.py": "d7a87cbf5273d0a8a5d48eb9a15b793c60c126f745301554cb5ba4ee136cfc70",
+    "/opt/factory/app/factory_runner/github_broker.py": "acf82c9fe122d692f62d06f920c1e84c9dd37eed2b2172744816103651f5f2fe"
+  },
+  "installed_sources_match": true,
+  "native_qualification": {
+    "owner_reported_all_stages_passed": true,
+    "workspace_returns": [
+      "1634471a-d637-4878-a03a-3b4c495d23d0",
+      "44d1b32e-0300-435e-b83c-2c4adf4248ca",
+      "75b51d4d-6fbf-4581-b6b3-3b8386a69b60"
+    ],
+    "private_evidence_sha256": "80cde933489f43dce3cb607e07055f6241a5314038a8261abd5dbe187a28c7ad",
+    "private_evidence_passed": true
+  },
+  "runner_resumed": true,
+  "workflows_all_unpublished": true,
+  "slot_empty": true,
+  "guard_free": true,
+  "owner_resumed_at": 1797241655.0167086,
+  "workflow_versions": [
+    {
+      "id": "8jcFVWeKV2qoqzCh",
+      "active": 0,
+      "versionId": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+      "activeVersionId": null
+    },
+    {
+      "id": "5XGHsvt7GPIeMx8S",
+      "active": 0,
+      "versionId": "6d847cfb-2c66-4e68-9a8b-89ee0a25f4ae",
+      "activeVersionId": null
+    },
+    {
+      "id": "bedFRxpAiNZpAxcu",
+      "active": 0,
+      "versionId": "96e1c68d-960f-402d-be61-d5777e252f9e",
+      "activeVersionId": null
+    },
+    {
+      "id": "GW6jFFDL9X0gkIlM",
+      "active": 0,
+      "versionId": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77",
+      "activeVersionId": null
+    }
+  ],
+  "limits": [
+    "Owner performed manual Refine import, rebuild and qualification. Reviewed execution code/connections/credential IDs match mapped artifact after installed-default normalization; other three graph hashes/versions match their original paused set.",
+    "Only the confirmed paused publication receipt was privately renamed under the documented graph-change procedure; original bytes/hash are preserved. No uncertainty or failed publication was bypassed.",
+    "Runner resume apply was completed under the owner explicit attempted command authorization after successful review/preview. No task approval or workflow publication was performed.",
+    "Owner must manually publish the four reviewed versions. Fresh scheduled polling and full graph adoption remain unverified until then."
+  ]
+}
