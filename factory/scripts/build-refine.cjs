@@ -74,6 +74,7 @@ workflow.nodes.find(n=>n.name==='Prepare acquisition').parameters.jsCode = `cons
 return [{json:{id:row.id,key:'global',busy:true,execution_id:String($execution.id),issue_number:null,started_at:new Date().toISOString()}}];`;
 add('Use discovered candidates','code',{mode:'runOnceForAllItems',jsCode:"return $('Discover candidates').all();"});
 gate('Have candidates','!$json.no_candidates');
+code('Empty discovery complete',"const items=$('Discover candidates').all();demand(items.length===1 && items[0].json.no_candidates===true,'Empty discovery acknowledgement required');return [{json:{status:'read_only',outcome:'no_work',acknowledged:true,guard_acquired:false}}];");
 add('Each candidate','splitInBatches',{batchSize:1,options:{}});
 // This node receives the candidate directly from the loop. Avoid cross-node lookup
 // during HTTP parameter resolution; execution 748 resolved that lookup to undefined.
@@ -172,9 +173,10 @@ chain('Persist scoped answer','Verify answer claim','Recheck answered issue','Re
 chain('Journal changed scope','Verify changed scope intent','Recheck changed scope issue','Recheck changed scope comments','Validate changed scope routing','Add changed scope Ideas','Check changed scope Ideas','Remove changed scope Waiting','Check changed scope removal','Read changed scope final issue','Verify changed scope state','Confirm changed scope','Complete changed scope','Require acknowledged completion');
 workflow.nodes.find(n=>n.name==='Report completion').parameters.jsCode="const work=$('Require acknowledged completion').first().json;\nreturn [{json:{status:'released',outcome:work.outcome,question_decision:work.question_decision??null,message:work.message??null,authorization_id:work.authorization_id??null,...(work.outcome==='success'?{issue_number:work.issue_number,source_key:work.source_key,refinement_comment_id:work.refinement_comment_id,budget:work.budget,generation:work.generation}:{}),control:$input.first().json}}];";
 connect('Already held','Discover issues',1);
-chain('Discover issues','Discover candidates','Prepare acquisition');
-chain('Verify acquisition','Use discovered candidates','Have candidates');
-connect('Have candidates','Each candidate',0); connect('Have candidates','No work',1);
+chain('Discover issues','Discover candidates','Have candidates');
+connect('Have candidates','Prepare acquisition');
+connect('Have candidates','Empty discovery complete',1);
+chain('Verify acquisition','Use discovered candidates','Each candidate');
 connect('Each candidate','No work',0); connect('Each candidate','Read stage events',1);
 chain('Read stage events','Read source comments','Plan revision','New revision');
 connect('New revision','Set issue context',0); connect('New revision','Each candidate',1);

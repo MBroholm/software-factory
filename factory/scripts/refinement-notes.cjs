@@ -199,3 +199,11 @@ const headings=[
  'Verify completion and release this guard',
 ];
 module.exports.forEach((stage,i)=>{stage.title=`${i+1}. ${headings[i]}`;});
+
+// Empty discovery is a read-only terminal path; only selected work acquires a hold.
+const candidateGate=module.exports[1].nodes.find(e=>e[0]==='Have candidates');
+module.exports[1].nodes=module.exports[1].nodes.filter(e=>e!==candidateGate);
+candidateGate[1]='True: at least one candidate was discovered, so attempt conditional guard acquisition. False: finish this read-only poll without acquiring, releasing or claiming the row is still idle.';
+module.exports[0].nodes.splice(module.exports[0].nodes.findIndex(e=>e[0]==='Prepare acquisition'),0,candidateGate,
+ ['Empty discovery complete','Acknowledge validated empty discovery without any table update, issue write or model call. Another execution may have acquired the row since entry; preserve it unchanged. This is not a guard-release result.']);
+module.exports[0].summary='Validate the row and preserve any existing hold. Read and validate discovery before acquiring. Empty discovery ends read-only; candidates proceed to conditional acquisition and ownership readback. Invalid discovery stops without acquisition. No automatic guard reset.';

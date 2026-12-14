@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-14",
+  "source_base_commit": "3e68851",
+  "status": "remaining local planned workflow work complete; owner review/import deferred",
+  "owner_authorization": "Complete what can be done without the owner joint walkthrough or operational import.",
+  "collect_review": {
+    "paths": [
+      "stopped question to Waiting for you",
+      "stopped failure to Stuck",
+      "owner-closed issue to stopped/reconciled closure Done"
+    ],
+    "result": "Retain distinct publication, allowed-state, stopped-proof and uncertain-effect responsibilities. No further safe copy-only deletion identified. Notes clarify branches and closure Done versus successful merged Done.",
+    "execution_change": false,
+    "guide": "docs/collect-other-paths.md"
+  },
+  "refine_change": {
+    "result": "Validated empty discovery terminates read-only before guard acquisition. Candidates retain conditional acquisition, ownership readback, inspection and normal owned no-work release.",
+    "new_terminal": "Empty discovery complete",
+    "output": {
+      "status": "read_only",
+      "outcome": "no_work",
+      "acknowledged": true,
+      "guard_acquired": false
+    },
+    "row_claim": "Does not claim current row is idle; a competing acquisition remains untouched.",
+    "empty_poll_guard_updates_before": 2,
+    "empty_poll_guard_updates_after": 0,
+    "guide": "docs/refine-empty-poll.md"
+  },
+  "comparison": {
+    "collect": {
+      "executable_nodes": 166,
+      "executable_identity": "exact; notes only",
+      "sha256": "1790a61d7a35bd4373a423a2b8a9094dfaa997838ff86fcb878662b3e103fa24"
+    },
+    "refine": {
+      "executable_nodes_before": 106,
+      "executable_nodes_after": 107,
+      "change": "Move existing candidate branch before acquisition; add validated read-only terminal result; restored nonempty candidates go directly to existing loop. All pre-existing execution node fields and other connections unchanged.",
+      "sha256": "684de5ea9473cb5aace940262e0be7050ded3b609f3e72ea7d0a7556426de1e7"
+    }
+  },
+  "checks": {
+    "all_four_generators": "passed --check against final artifacts",
+    "isolated_regression": {
+      "groups": 16,
+      "failed_groups": 0,
+      "outcomes": {
+        "passed": 556
+      },
+      "report_sha256": "92331ad6d111e227e991b187f900a2faecd6c6a9a54981fa5b1d4b273743dba6",
+      "summary_sha256": "5824772094fe1375eb3fcfb66ce92f5138b1774b0cb71cdc3d4f2adabd66c577"
+    },
+    "final_refinement_scenarios": {
+      "passed_groups": 40,
+      "failed": 0,
+      "environment": "Final focused run in network-none, read-only isolated verifier container after adding explicit empty malformed-row/held-row coverage; no runtime source changed after full suite.",
+      "report_sha256": "5cde3ccc135004be1ebf29e24d944c12435aa43a40f619ffd6a8a91f00de5731"
+    },
+    "coverage": [
+      "empty and ignored issue queues end read-only with no acquisition/release/model/issue writes",
+      "empty discovery preserves a competing acquisition",
+      "malformed/missing row stops before discovery; existing held row is preserved without discovery",
+      "nonempty competing acquisition, unknown discovery failures, source changes and held failures remain covered",
+      "unchanged selected candidate retains normal owned no-work release"
+    ],
+    "native_vm": {
+      "baseline": "pinned n8n 2.48.8, VM engine",
+      "refinement_parameter_timer_checks": 381,
+      "typed_broker_checks": {
+        "refine": 142,
+        "reserve": 54,
+        "collect": 184,
+        "track": 95
+      },
+      "fixtures": "Synthetic contexts only; 356 broker parameter preparations/checks and independent Python closed-operation planning passed.",
+      "network": "none",
+      "imports": false,
+      "credentials": false
+    },
+    "comparison_method": "Omit notes/positions/sticky notes. Collect compares exactly. Refine permits the named terminal addition and only three explicit connection replacements; all pre-existing executable node fields remain equal."
+  },
+  "adoption": {
+    "performed": false,
+    "owner_action_now": "None; review/import can wait until the owner has time.",
+    "pending": [
+      "Review accepted canvas/note changes",
+      "Generate/check mapped artifacts and manually import under existing workflow IDs while paused",
+      "Resume only after applicable checks; verify fresh polls and empty Refine read-only output"
+    ],
+    "runner_code_changed": false,
+    "history_migration_or_deletion": false
+  },
+  "limits": [
+    "No operational service/scheduling change, workflow import, task approval, guard release, history deletion, GitHub mutation or merge performed.",
+    "Generated-graph scenarios and VM parameter/timer checks are not a live workflow end-to-end/concurrency or provider test.",
+    "Local planned work completion does not close overall simplification or unpause report writing."
+  ]
+}

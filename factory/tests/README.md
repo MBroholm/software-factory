@@ -317,3 +317,12 @@ an initially closed issue with stopped work, and closure after its initial read
 before publication. The latter must be detected by fresh pre-write evidence.
 See `evidence/collect-success-path.json` and `docs/collect-success-path.md`. These
 fixtures do not operate n8n or prove new live cancellation/termination behavior.
+
+
+The empty Refine poll follow-up moves the candidate gate before acquisition and
+adds a validated read-only terminal. Forty final scenarios cover empty/ignored
+queues, malformed/missing rows, existing holds, competing acquisition and retained
+owned release for unchanged candidates. Collect's other-path follow-up changes
+notes only. See `evidence/workflow-remaining-paths.json`. Native VM counts fall for
+the empty path because it no longer visits guard-update/readback expressions;
+this is not reduced coverage of those nodes on candidate-work paths.

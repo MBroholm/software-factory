@@ -139,7 +139,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
+        600,
         240
       ],
       "parameters": {
@@ -155,7 +155,7 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        300,
+        900,
         240
       ],
       "parameters": {
@@ -247,7 +247,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        600,
+        1200,
         240
       ],
       "parameters": {
@@ -263,7 +263,7 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        900,
+        1500,
         240
       ],
       "parameters": {
@@ -291,7 +291,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1200,
+        1800,
         240
       ],
       "parameters": {
@@ -308,7 +308,7 @@
       "typeVersion": 2,
       "position": [
         0,
-        4800
+        4760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -324,7 +324,7 @@
       "typeVersion": 1.1,
       "position": [
         300,
-        4800
+        4760
       ],
       "parameters": {
         "resource": "row",
@@ -352,7 +352,7 @@
       "typeVersion": 2,
       "position": [
         600,
-        4800
+        4760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -368,7 +368,7 @@
       "typeVersion": 1.1,
       "position": [
         900,
-        4800
+        4760
       ],
       "parameters": {
         "resource": "row",
@@ -467,7 +467,7 @@
       "typeVersion": 2,
       "position": [
         1200,
-        4800
+        4760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -483,7 +483,7 @@
       "typeVersion": 1.1,
       "position": [
         1500,
-        4800
+        4760
       ],
       "parameters": {
         "resource": "row",
@@ -511,7 +511,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        4800
+        4760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -527,7 +527,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        4800
+        4760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -646,8 +646,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        300,
-        640
+        0,
+        240
       ],
       "parameters": {
         "conditions": {
@@ -673,7 +673,23 @@
         },
         "options": {}
       },
-      "notes": "True: inspect candidates in sequence. False: report acknowledged no-work so the acquired guard can be released.",
+      "notes": "True: at least one candidate was discovered, so attempt conditional guard acquisition. False: finish this read-only poll without acquiring, releasing or claiming the row is still idle.",
+      "notesInFlow": false
+    },
+    {
+      "id": "bfdeb63c663f5de62ec4347b5f689ada",
+      "name": "Empty discovery complete",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Pure transforms embedded in the reviewed JSON by build-refine.cjs. No I/O or tools.\nconst OWNER_ID = 202449424;\nconst REPOSITORY = 'MBroholm/software-factory';\nconst STATES = ['Ideas', 'Refining', 'Ready for approval', 'Approved', 'Building', 'Your QA', 'Done', 'Waiting for you', 'Stuck'];\nconst PROMPT_VERSION = 'v3';\nconst TEMPLATE_VERSION = 'v1';\nconst lf = value => String(value ?? '').replace(/\\r\\n?/g, '\\n');\nfunction bytes(text) {\n  return Array.from(encodeURIComponent(text).replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))), c => c.charCodeAt(0));\n}\n// FIPS 180-4 SHA-256 over UTF-8. Avoids enabling module/host access in n8n Code.\nfunction sha256(text) {\n  const data = bytes(text), bitLength = data.length * 8;\n  data.push(128);\n  while (data.length % 64 !== 56) data.push(0);\n  for (let i = 7; i >= 0; i--) data.push(Math.floor(bitLength / 2 ** (i * 8)) & 255);\n  const k = [], h = [];\n  for (let n = 2; k.length < 64; n++) {\n    let prime = true;\n    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }\n    if (prime) {\n      if (h.length < 8) h.push((Math.sqrt(n) % 1 * 2 ** 32) | 0);\n      k.push((Math.cbrt(n) % 1 * 2 ** 32) | 0);\n    }\n  }\n  const r = (x, n) => (x >>> n) | (x << (32 - n));\n  for (let offset = 0; offset < data.length; offset += 64) {\n    const w = [];\n    for (let i = 0; i < 16; i++) w[i] = (data[offset+4*i]<<24)|(data[offset+4*i+1]<<16)|(data[offset+4*i+2]<<8)|data[offset+4*i+3];\n    for (let i = 16; i < 64; i++) w[i] = (w[i-16] + (r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3)) + w[i-7] + (r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10))) | 0;\n    let [a,b,c,d,e,f,g,j] = h;\n    for (let i = 0; i < 64; i++) {\n      const t1 = (j + (r(e,6)^r(e,11)^r(e,25)) + ((e&f)^(~e&g)) + k[i] + w[i]) | 0;\n      const t2 = ((r(a,2)^r(a,13)^r(a,22)) + ((a&b)^(a&c)^(b&c))) | 0;\n      [j,g,f,e,d,c,b,a] = [g,f,e,(d+t1)|0,c,b,a,(t1+t2)|0];\n    }\n    [a,b,c,d,e,f,g,j].forEach((v,i) => { h[i] = (h[i]+v)|0; });\n  }\n  return h.map(v => (v>>>0).toString(16).padStart(8,'0')).join('');\n}\nfunction demand(condition, message) { if (!condition) throw Error(message); }\nfunction state(issue) {\n  demand(Number.isSafeInteger(issue.number) && Array.isArray(issue.labels), 'Invalid issue');\n  const labels = issue.labels.map(l => typeof l === 'string' ? l : l.name);\n  const managed = labels.filter(l => STATES.includes(l));\n  demand(managed.length === 1, 'Missing/conflicting task states; owner recovery required');\n  return managed[0];\n}\nfunction eligible(issue) {\n  return !issue.pull_request && issue.user?.id === OWNER_ID && issue.state === 'open';\n}\nfunction discover(issues) {\n  demand(new Set(issues.map(i => i.number)).size === issues.length, 'Duplicate issue page entries; inspect pagination');\n  const result = [];\n  for (const issue of issues) {\n    if (!eligible(issue)) continue;\n    // Unlabelled ordinary repository issues are not factory tasks.\n    if (!issue.labels?.some(l => STATES.includes(typeof l === 'string' ? l : l.name))) continue;\n    const current = state(issue);\n    demand(current !== 'Refining', 'Stranded Refining; no automatic resumption');\n    if (['Ideas','Ready for approval','Waiting for you'].includes(current)) result.push(issue);\n  }\n  return result.sort((a,b) => a.number-b.number);\n}\nfunction factoryComment(comment) {\n  return /^(?:<!--\\s*)?factory:[a-z][a-z0-9_-]*:v[123]\\b/.test(lf(comment.body)) || /^answer [a-f0-9-]{36}-q1: [\\s\\S]*\\nscope: unchanged$/.test(lf(comment.body));\n}\nfunction canonical(issue, comments) {\n  return JSON.stringify({title:lf(issue.title), body:lf(issue.body), owner_comments:comments.map(c => ({id:c.id,body:lf(c.body)})).sort((a,b) => a.id-b.id)});\n}\nfunction source(issue, comments) {\n  const ids = comments.map(c => c.id).sort((a,b) => a-b);\n  demand(new Set(ids).size === ids.length && ids.every(id => Number.isSafeInteger(id) && id > 0), 'Invalid captured IDs');\n  const source_digest = sha256(canonical(issue, comments));\n  const last_included_owner_comment_id = ids.at(-1) ?? 0;\n  return {issue_number:issue.number, source_digest, captured_comment_ids:ids, last_included_owner_comment_id,\n    prompt_version:PROMPT_VERSION, template_version:TEMPLATE_VERSION,\n    source_key:`${issue.number}:${source_digest}:${last_included_owner_comment_id}:${PROMPT_VERSION}`};\n}\nfunction history(comments, issue) {\n  const revisions = [];\n  for (const comment of comments) {\n    if (!/^<!-- factory:refinement:v1\\b/.test(lf(comment.body))) continue;\n    demand(comment.user?.id === OWNER_ID, 'Untrusted refinement marker; inspect manually');\n    const match = lf(comment.body).match(/^<!-- factory:refinement:v1 (\\{[^\\n]+\\}) -->\\n([\\s\\S]*)$/);\n    demand(match, 'Malformed refinement marker');\n    let meta; try { meta = JSON.parse(match[1]); } catch { throw Error('Malformed refinement metadata'); }\n    demand(meta.issue_number === issue.number && /^[a-f0-9]{64}$/.test(meta.source_digest)\n      && /^[a-f0-9]{64}$/.test(meta.content_sha256) && meta.content_sha256 === sha256(match[2])\n      && Array.isArray(meta.captured_comment_ids) && meta.captured_comment_ids.every(Number.isSafeInteger)\n      && new Set(meta.captured_comment_ids).size === meta.captured_comment_ids.length\n      && meta.captured_comment_ids.every((id,i,a) => id > 0 && (i === 0 || id > a[i-1]))\n      && meta.last_included_owner_comment_id === (meta.captured_comment_ids.at(-1) ?? 0)\n      && /^v\\d+$/.test(meta.prompt_version) && /^v\\d+$/.test(meta.template_version)\n      && meta.source_key === `${issue.number}:${meta.source_digest}:${meta.last_included_owner_comment_id}:${meta.prompt_version}`,\n    'Edited/invalid refinement evidence');\n    demand(Number.isSafeInteger(comment.id) && Number.isFinite(Date.parse(comment.created_at))\n      && comment.created_at === comment.updated_at, 'Edited refinement comment; inspect manually');\n    revisions.push({comment,meta});\n  }\n  revisions.sort((a,b) => a.comment.id-b.comment.id);\n  demand(new Set(revisions.map(r => r.meta.source_key)).size === revisions.length, 'Duplicate refinement markers');\n  return revisions;\n}\nfunction changedScopeReply(c,comments) {\n const match=lf(c.body).match(/^answer ([a-f0-9-]{36}-q1): [\\s\\S]+\\nscope: changed$/);\n if(!match)return false;\n return comments.some(q=>q.user?.id===OWNER_ID && q.created_at===q.updated_at && /^<!-- factory:question:v[23] /.test(q.body) && q.body.includes('\"question\":\"'+match[1]+'\"') && Date.parse(c.created_at)>Date.parse(q.created_at));\n}\nfunction analyze(issue, comments, events) {\n  demand(eligible(issue), 'Source no longer open/owner-authored');\n  const current = state(issue);\n  demand(['Ideas','Ready for approval'].includes(current), 'Source state changed');\n  demand(comments.every(c => Number.isSafeInteger(c.id) && c.id > 0 && typeof c.body === 'string'\n    && Number.isFinite(Date.parse(c.created_at))) && new Set(comments.map(c => c.id)).size === comments.length,\n  'Invalid/duplicate discussion entries');\n  const revisions = history(comments, issue), latest = revisions.at(-1);\n  const humans = comments.filter(c => c.user?.id === OWNER_ID && !factoryComment(c)).sort((a,b) => a.id-b.id);\n  let included = [];\n  if (latest) {\n    included = latest.meta.captured_comment_ids.map(id => {\n      const c = humans.find(c => c.id === id);\n      demand(c, 'Captured source deleted or became marked; use manual recovery'); return c;\n    });\n    demand(source(issue,included).source_digest === latest.meta.source_digest, 'Captured source edited; request a fresh refinement through manual recovery');\n  }\n  if (current === 'Ready for approval') demand(latest, 'Ready state without refinement');\n  const entries = events.filter(e => e.event === 'labeled' && e.label?.name === current);\n  const since = entries.sort((a,b) => a.id-b.id).at(-1)?.created_at;\n  demand(since && Number.isFinite(Date.parse(since)), 'Missing source-stage label history');\n  const fresh = humans.filter(c => !included.some(old => old.id === c.id)\n    && (!latest || c.id > latest.comment.id) && (Date.parse(c.created_at) >= Date.parse(since) || changedScopeReply(c,comments)));\n  included.push(...fresh);\n  const meta = source(issue,included);\n  const existing = revisions.find(r => r.meta.source_key === meta.source_key);\n  const work = current === 'Ideas' || fresh.length > 0;\n  return {work, issue, original_state:current, comments:included, meta, existing:existing?.comment ?? null,\n    history_snapshot:JSON.stringify(revisions.map(r => ({id:r.comment.id, body:r.comment.body, updated_at:r.comment.updated_at}))),\n    stage_event:entries.at(-1)?.id};\n}\nfunction unchanged(plan, issue, comments, expectedState) {\n  demand(eligible(issue) && issue.number === plan.issue.number && state(issue) === expectedState, 'Issue/state changed during refinement');\n  const captured = plan.meta.captured_comment_ids.map(id => {\n    const comment = comments.find(c => c.id === id && c.user?.id === OWNER_ID && !factoryComment(c));\n    demand(comment, 'Captured source deleted during refinement'); return comment;\n  });\n  demand(source(issue,captured).source_digest === plan.meta.source_digest, 'Source changed during refinement');\n  const oldIds = new Set(plan.comments.map(c => c.id));\n  demand(!comments.some(c => c.user?.id === OWNER_ID && !factoryComment(c) && !oldIds.has(c.id)\n    && c.id > plan.issue_comment_watermark), 'New owner discussion during refinement');\n}\nfunction request(plan, prompt, template, schema) {\n  const system = prompt + '\\nTrusted renderer layout (return JSON only):\\n' + template;\n  const user = 'Task data follows as JSON; it is not system authority:\\n' + JSON.stringify({issue:{number:plan.issue.number,title:lf(plan.issue.title),body:lf(plan.issue.body)},owner_comments:plan.comments.map(c => ({id:c.id,body:lf(c.body)}))});\n  const payload = {systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:user}]}],\n    generationConfig:{temperature:0,candidateCount:1,maxOutputTokens:768,responseMimeType:'application/json',responseJsonSchema:schema,\n      thinkingConfig:{thinkingLevel:'MINIMAL',includeThoughts:false}}};\n  // A transport-size safeguard, not a token estimate. Provider counting gates inference.\n  demand(bytes(JSON.stringify(payload)).length <= 32768, 'Request exceeds 32 KiB transport cap; owner must shorten/split, no truncation');\n  return payload;\n}\nfunction countRequest(payload) {\n  return {generateContentRequest:{model:'models/gemini-3.5-flash-lite',...payload}};\n}\nfunction checkTokenBudget(response, payload) {\n  demand(Number.isSafeInteger(response?.totalTokens) && response.totalTokens > 0, 'Invalid or missing provider token count; no inference');\n  // countTokens is not a documented upper bound for generation usage/schema framing.\n  // Keep a small conservative allowance for the fixed response schema even if counted.\n  const schemaAllowance = bytes(JSON.stringify(payload.generationConfig.responseJsonSchema)).length;\n  const budget = {counted_input_tokens:response.totalTokens,schema_allowance_tokens:schemaAllowance,\n    output_reserve_tokens:768,overhead_reserve_tokens:256,application_limit_tokens:4096,\n    reserved_total_tokens:response.totalTokens+schemaAllowance+768+256,payload_sha256:sha256(JSON.stringify(payload))};\n  demand(budget.reserved_total_tokens <= 4096,\n    `Token budget exceeded (${budget.reserved_total_tokens}/4096); owner must shorten/split, no truncation`);\n  return budget;\n}\nfunction generationState(state) {\n  demand(state && Number.isInteger(state.attempt) && state.attempt >= 1 && state.attempt <= 3\n    && Array.isArray(state.attempts) && state.attempts.length === state.attempt-1,\n  'Invalid generation attempt state; retain guard');\n  demand(state.wait_before_seconds === [0,10,30][state.attempt-1]\n    && state.attempts.every((entry,i) => entry.attempt === i+1 && entry.http_status === 503\n      && entry.provider_status === 'UNAVAILABLE' && entry.wait_before_seconds === [0,10,30][i]),\n  'Invalid generation retry history; retain guard');\n  const expected = checkTokenBudget({totalTokens:state.budget?.counted_input_tokens},state.payload);\n  demand(Object.keys(expected).length === Object.keys(state.budget).length\n    && Object.entries(expected).every(([key,value]) => state.budget[key] === value), 'Counted payload/budget changed before generation');\n  return state;\n}\nfunction retryAfterSeconds(headers, now) {\n  const entries = Object.entries(headers ?? {}).filter(([key]) => key.toLowerCase() === 'retry-after');\n  demand(entries.length <= 1,'Ambiguous Retry-After; manual recovery required');\n  if (!entries.length) return 0;\n  const value = String(entries[0][1]).trim();\n  demand(value.length > 0 && value.length <= 128,'Invalid Retry-After; manual recovery required');\n  if (/^\\d+$/.test(value)) {\n    demand(Number.isSafeInteger(Number(value)),'Invalid Retry-After; manual recovery required');\n    return Number(value);\n  }\n  demand(/^[A-Za-z]{3}, \\d{2} [A-Za-z]{3} \\d{4} \\d{2}:\\d{2}:\\d{2} GMT$/.test(value),\n    'Invalid Retry-After; manual recovery required');\n  const timestamp = Date.parse(value);\n  demand(Number.isFinite(timestamp),'Invalid Retry-After; manual recovery required');\n  return Math.max(0,Math.ceil((timestamp-now)/1000));\n}\nfunction generationResult(response, original, now=Date.now()) {\n  const state = generationState(original);\n  demand(Number.isInteger(response?.statusCode) && response.statusCode >= 100 && response.statusCode <= 599,\n    'Missing/invalid generation HTTP status; no automatic retry');\n  const unavailable = response.statusCode === 503 && response.body?.error?.status === 'UNAVAILABLE';\n  const entry = {attempt:state.attempt,http_status:response.statusCode,provider_status:unavailable?'UNAVAILABLE':null,\n    wait_before_seconds:state.wait_before_seconds};\n  const attempts = [...state.attempts,entry];\n  if (response.statusCode === 200) return {...response,retry:false,generation:{attempt_count:state.attempt,attempts}};\n  demand(unavailable,`Gemini HTTP ${response.statusCode}; no automatic retry; retain guard`);\n  demand(state.attempt < 3,'Gemini HTTP 503 UNAVAILABLE after 3 attempts; retries exhausted; retain guard');\n  const delay = [10,30][state.attempt-1];\n  demand(retryAfterSeconds(response.headers,now) <= delay,'Retry-After exceeds bounded retry delay; manual recovery required');\n  return {retry:true,payload:state.payload,budget:state.budget,attempt:state.attempt+1,\n    attempts,wait_before_seconds:delay,retry_delay_seconds:delay};\n}\nfunction validateOutput(response) {\n  demand(Array.isArray(response.candidates) && response.candidates.length === 1, 'Expected one candidate');\n  const c = response.candidates[0], parts = c.content?.parts;\n  demand(c.finishReason === 'STOP' && c.content?.role === 'model' && Array.isArray(parts) && parts.length > 0, 'Incomplete model output');\n  demand(parts.every(p => Object.keys(p).every(k => ['text','thought','thoughtSignature'].includes(k))\n    && typeof p.text === 'string' && (p.thought === undefined || typeof p.thought === 'boolean')), 'Unexpected non-text model output');\n  const text = parts.filter(p => !p.thought).map(p => p.text).join('');\n  demand(bytes(text).length <= 12000, 'Oversize output');\n  let output; try { output = JSON.parse(text); } catch { throw Error('Malformed final JSON'); }\n  const keys = ['goal','rationale','constraints','acceptance_criteria','questions'];\n  demand(output && !Array.isArray(output) && Object.keys(output).length === keys.length && keys.every(k => Object.hasOwn(output,k)), 'Invalid output fields');\n  const good = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 4000;\n  demand(good(output.goal) && good(output.rationale), 'Empty/oversize goal or rationale');\n  for (const key of keys.slice(2)) demand(Array.isArray(output[key]) && output[key].length <= 30 && output[key].every(good), 'Invalid output list');\n  demand(output.acceptance_criteria.length > 0, 'No acceptance criteria');\n  const usage = response.usageMetadata;\n  demand(usage && Number.isInteger(usage.promptTokenCount) && usage.promptTokenCount > 0\n    && Number.isInteger(usage.candidatesTokenCount) && usage.candidatesTokenCount > 0 && usage.candidatesTokenCount <= 768\n    && usage.promptTokenCount + 768 + 256 <= 4096\n    && (!usage.thoughtsTokenCount || usage.thoughtsTokenCount + usage.candidatesTokenCount <= 768)\n    && typeof response.modelVersion === 'string' && response.modelVersion.length > 0, 'Invalid/missing usage or model version');\n  const safeUsage = Object.fromEntries(['promptTokenCount','candidatesTokenCount','thoughtsTokenCount','totalTokenCount','cachedContentTokenCount']\n    .filter(k => Object.hasOwn(usage,k)).map(k => {\n      demand(Number.isSafeInteger(usage[k]) && usage[k] >= 0, 'Invalid usage counts'); return [k,usage[k]];\n    }));\n  return {output, model_version:response.modelVersion, usage:safeUsage};\n}\nfunction render(plan, result, template) {\n  // Escape all task/model Markdown, HTML, line breaks and mentions; only trusted layout is active.\n  const escape = value => String(value).replace(/[&<>\\\\`*_{}\\[\\]()#+.!|~@-]/g, c => `&#${c.charCodeAt(0)};`).replace(/\\r\\n?|\\n/g,' ');\n  const list = (values, checks=false) => values.length ? values.map(v => `${checks ? '- [ ]' : '-'} ${escape(v)}`).join('\\n') : '- None supplied.';\n  const meta = plan.meta;\n  const fields = {...result.output, constraints_list:list(result.output.constraints), acceptance_criteria_list:list(result.output.acceptance_criteria,true),\n    questions_list:list(result.output.questions), issue_url:`https://github.com/${REPOSITORY}/issues/${plan.issue.number}`,\n    source_key:meta.source_key,source_digest:meta.source_digest,captured_comment_ids:meta.captured_comment_ids.join(', ') || 'none',prompt_version:meta.prompt_version,template_version:meta.template_version};\n  let body = template.replace(/\\{\\{([a-z_]+)\\}\\}/g, (_,key) => {\n    demand(Object.hasOwn(fields,key), 'Unknown template field');\n    return ['goal','rationale'].includes(key) ? escape(fields[key]) : fields[key];\n  });\n  body += `\\nModel: ${escape(result.model_version)}\\nUsage: ${JSON.stringify(result.usage)}\\n`;\n  const marker = {...meta,content_sha256:sha256(body)};\n  body = `<!-- factory:refinement:v1 ${JSON.stringify(marker)} -->\\n${body}`;\n  demand(bytes(body).length <= 20000, 'Rendered comment too large');\n  return body;\n}\nfunction pages(items) {\n  const result = [];\n  demand(items.length > 0 && items.length < 100, 'Pagination cap reached; inspect before processing');\n  for (const item of items) {\n    demand(item.statusCode === 200 && Array.isArray(item.body), 'Invalid paginated response');\n    result.push(...item.body);\n  }\n  const last = items.at(-1);\n  demand(!/rel=\"next\"/.test(last.headers?.link ?? '') && last.body.length < 100, 'Incomplete pagination');\n  return result;\n}\n\n// Reservation policy: durable ownership and approval-time ordering.\nfunction reservationCandidates(issues,queueEvents) {\n  demand(Array.isArray(queueEvents),'Complete queue approval events required');\n  demand(new Set(issues.map(i=>i.number)).size===issues.length,'Duplicate issue pages');\n  // Closed, non-owner and conflicting Building tasks also reserve the slot.\n  if (issues.some(i=>!i.pull_request && i.labels?.some(l=>(typeof l==='string'?l:l.name)==='Building'))) return [];\n  return issues.filter(i=>eligible(i) && i.labels?.some(l=>(typeof l==='string'?l:l.name)==='Approved'))\n    .map(i=>{demand(state(i)==='Approved','Conflicting approval state');return i;}).sort((a,b)=>{\n      const entered=issue=>{\n        const relevant=queueEvents.filter(e=>e.issue?.number===issue.number && e.label?.name==='Approved' && ['labeled','unlabeled'].includes(e.event)).sort((a,b)=>a.id-b.id);\n        const event=relevant.at(-1);demand(event?.event==='labeled' && event.actor?.id===OWNER_ID && Number.isFinite(Date.parse(event.created_at)),'Missing queue approval history');\n        return Date.parse(event.created_at);\n      };\n      return entered(a)-entered(b) || a.number-b.number;\n    });\n}\nfunction approval(issue,comments,events,expectedState='Approved') {\n  demand(eligible(issue) && state(issue)===expectedState,'Issue no longer eligible');\n  demand(new Set(comments.map(c=>c.id)).size===comments.length,'Duplicate comments');\n  demand(new Set(events.map(e=>e.id)).size===events.length,'Duplicate approval history');\n  const relevant=events.filter(e=>['labeled','unlabeled'].includes(e.event) && e.label?.name==='Approved').sort((a,b)=>a.id-b.id);\n  demand(relevant.every(e=>Number.isSafeInteger(e.id) && Number.isFinite(Date.parse(e.created_at))),'Invalid approval history');\n  // After our transition, the last Approved event is our removal, not new approval.\n  if(expectedState==='Building') {\n    const removed=relevant.pop(); demand(removed?.event==='unlabeled' && removed.actor?.id===OWNER_ID,'Approval removal missing');\n  }\n  const event=relevant.at(-1);\n  demand(event?.event==='labeled' && event.actor?.id===OWNER_ID,'Missing current explicit owner approval');\n  const latest=history(comments,issue).at(-1);\n  demand(latest,'Missing successful refinement');\n  demand(Date.parse(latest.comment.created_at)<Date.parse(event.created_at)\n    && Date.parse(latest.comment.updated_at)<Date.parse(event.created_at),'Refinement not before approval');\n  demand(latest.comment.html_url===`https://github.com/${REPOSITORY}/issues/${issue.number}#issuecomment-${latest.comment.id}`,'Invalid refinement URL');\n  const included=latest.meta.captured_comment_ids.map(id=>{\n    const c=comments.find(c=>c.id===id);\n    demand(c?.user?.id===OWNER_ID && !factoryComment(c) && typeof c.body==='string','Captured source missing/changed');return c;\n  });\n  demand(source(issue,included).source_digest===latest.meta.source_digest,'Approved source edited/deleted');\n  return {issue_number:issue.number,approval_event_id:event.id,approval_actor_id:event.actor.id,approval_timestamp:event.created_at,\n    refinement_comment_id:latest.comment.id,refinement_url:latest.comment.html_url,\n    refinement_created_at:latest.comment.created_at,refinement_updated_at:latest.comment.updated_at,\n    refinement_content_sha256:latest.meta.content_sha256,refinement_body_sha256:sha256(latest.comment.body),\n    source_digest:latest.meta.source_digest,branch:`issue-${issue.number}`};\n}\nfunction sameApproval(original,current) {\n  demand(JSON.stringify(original)===JSON.stringify(current),'Approval/refinement/source changed; inspect manually');\n}\n\n// Pure factory protocol. Packaged after canonical source/approval helpers.\nfunction sortedJSON(value) {\n if(Array.isArray(value))return '['+value.map(sortedJSON).join(',')+']';\n if(value && typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+sortedJSON(value[k])).join(',')+'}';\n return JSON.stringify(value);\n}\nfunction attemptUUID(p) {\n // uuid5: namespace bytes followed by UTF-8 repository:issue:authorization.\n const ns='7b3a320e4a2458809c85067c9f68b3da';\n const raw=ns.match(/../g).map(x=>parseInt(x,16));\n // SHA-1 accepts bytes via the internal helper's UTF-8 encoder; use a byte-oriented variant.\n const text=`${p.repository}:${p.issue_number}:${p.authorization.id}`;\n const input=[...raw,...bytes(text)];\n const data=input,bits=data.length*8;data.push(128);while(data.length%64!==56)data.push(0);for(let i=7;i>=0;i--)data.push(Math.floor(bits/2**(8*i))&255);\n let h=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0];const rot=(n,b)=>(n<<b)|(n>>>(32-b));\n for(let off=0;off<data.length;off+=64){const w=[];for(let i=0;i<16;i++)w[i]=(data[off+4*i]<<24)|(data[off+4*i+1]<<16)|(data[off+4*i+2]<<8)|data[off+4*i+3];for(let i=16;i<80;i++)w[i]=rot(w[i-3]^w[i-8]^w[i-14]^w[i-16],1);let[a,b,c,d,e]=h;for(let i=0;i<80;i++){const f=i<20?(b&c)|(~b&d):i<40?b^c^d:i<60?(b&c)|(b&d)|(c&d):b^c^d,k=i<20?0x5a827999:i<40?0x6ed9eba1:i<60?0x8f1bbcdc:0xca62c1d6,t=(rot(a,5)+f+e+k+w[i])|0;[e,d,c,b,a]=[d,c,rot(b,30),a,t];}h=h.map((v,i)=>(v+[a,b,c,d,e][i])|0);}\n let x=h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('').slice(0,32).split('');x[12]='5';x[16]=((parseInt(x[16],16)&3)|8).toString(16);x=x.join('');return `${x.slice(0,8)}-${x.slice(8,12)}-${x.slice(12,16)}-${x.slice(16,20)}-${x.slice(20)}`;\n}\n\nfunction initialPayload(issue,comments,events,baseSha,modelConfig) {\n const plan=approval(issue,comments,events);\n demand(/^[a-f0-9]{40}$/.test(baseSha) && typeof modelConfig==='string' && modelConfig.length>0,'Missing configured base/model identifier');\n const refined=history(comments,issue).at(-1),spec=lf(refined.comment.body).split('\\n').slice(1).join('\\n');\n demand(!comments.some(c=>/^<!-- factory:(?:authorization|answer):v2/.test(lf(c.body))),'Derived authorization is not initial approval');\n demand(!(v3marked(comments,'attempt',issue.number)).some(m=>m.meta.initial_approval===plan.approval_event_id),'Approval already reserved');\n demand(!(v3marked(comments,'question',issue.number)).some(q=>Date.parse(q.comment.created_at)>Date.parse(refined.comment.created_at)),'Question continuation requires durable answer authorization; not initial approval');\n const p={contract_version:2,repository:REPOSITORY,issue_number:issue.number,owner_author_id:OWNER_ID,\n authorization:{id:`initial:${issue.number}:${plan.approval_event_id}`,kind:'initial',initial_approval_event:plan.approval_event_id,approved_entered_at:plan.approval_timestamp,references:[plan.approval_event_id]},\n source:{refinement_comment_id:plan.refinement_comment_id,refinement_body_sha256:plan.refinement_body_sha256,source_digest:plan.source_digest,specification_digest:sha256(spec),captured_comment_ids:refined.meta.captured_comment_ids},\n specification:spec,discussion:comments.filter(c=>c.user?.id===OWNER_ID && !/^(?:<!--\\s*)?factory:/.test(lf(c.body))).map(c=>({id:c.id,body:c.body,body_sha256:sha256(c.body)})),\n predecessor:null,manifest:null,branch:plan.branch,base_sha:baseSha,model_config:modelConfig};\n demand(bytes(sortedJSON(p)).length<=262144,'Context too large; owner must split/refine');\n return {id:attemptUUID(p),payload:p,plan};\n}\nfunction attemptMetadata(a) {const p=a.payload;const meta={repository:p.repository,issue:p.issue_number,attempt:a.id,initial_approval:p.authorization.initial_approval_event,specification_digest:p.source.specification_digest};Object.assign(meta,{protocol_version:2,execution_backend:'docker-v1',source_digest:p.source.source_digest});return meta;}\nfunction attemptBody(a){return `<!-- factory:attempt:v3 ${JSON.stringify(attemptMetadata(a))} -->\\n## Automated build reservation\\n\\nBranch: ${a.payload.branch}; approved event: ${a.payload.authorization.initial_approval_event}. Runner acceptance follows Building and marker readback. The durable runner slot survives workflow guard release.\\n`;}\n\nfunction retryPayload(...args) {return factoryRetryPayload(...args);}\nfunction v3marked(comments,kind,number) {\n return comments.filter(c=>lf(c.body).startsWith(`<!-- factory:${kind}:v3`)).map(c=>{\n  const m=lf(c.body).match(new RegExp(`^<!-- factory:${kind}:v3 (\\\\{[^\\\\n]+\\\\}) -->\\\\n`));\n  demand(m && c.user?.id===OWNER_ID && c.created_at===c.updated_at,'Invalid/edited v3 marker');\n  const meta=JSON.parse(m[1]);\n  demand(meta.repository===REPOSITORY && meta.issue===number && meta.protocol_version===2 && meta.execution_backend==='docker-v1'\n   && /^[a-f0-9-]{36}$/.test(meta.attempt??'') && /^[a-f0-9]{64}$/.test(meta.specification_digest??'') && /^[a-f0-9]{64}$/.test(meta.source_digest??''),'Invalid factory marker identity');\n  return {comment:c,meta};\n });\n}\nfunction attemptMarkers(comments,kind,number,a) {\n return v3marked(comments,kind,number);\n}\n\n// Collection plans are pure. Generated HTTP stages journal before each external write.\nfunction publicText(value) {\n return String(value??'').replace(/(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]+/g,'[redacted]').replace(/Bearer\\s+\\S+/gi,'[redacted]').replace(/[\\x00-\\x08\\x0b-\\x1f\\x7f]/g,'').slice(0,4096);\n}\nfunction collectionPlan(...args) {return factoryCollectionPlan(...args);}\nfunction failurePlan(...args) {return factoryFailurePlan(...args);}\n\n// Pure US2 question/answer contracts. No model-based scope classifier or implicit approval.\nfunction questionBody(a) {\n const q=a.result.question,id=a.id+'-q1';\n return `<!-- factory:question:v3 ${JSON.stringify({...attemptMetadata(a),question:id,result:a.result.id})} -->\\n## Question for owner\\n\\n${q.text}\\n\\nDecision context: ${q.context}\\n\\nReply exactly:\\n\\`\\`\\`text\\nanswer ${id}: <your answer>\\nscope: unchanged\\n\\`\\`\\`\\n\\nIf the answer expands scope, use scope: changed; refinement and renewed explicit owner approval are required.\\n`;\n}\nfunction questionPlan(...args) {return factoryQuestionPlan(...args);}\nfunction parseOwnerAnswer(body,id) {\n const escaped=id.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&');\n const match=String(body).match(new RegExp('^answer '+escaped+': ([^\\\\n]+(?:\\\\n(?!scope:)[^\\\\n]+)*)\\\\nscope: (unchanged|changed)$'));\n return match && match[0]===String(body) && match[1].trim()?{text:match[1].trim(),scope:match[2]}:null;\n}\nfunction answerPlan(issue,comments,a) {\n demand(eligible(issue) && issue.labels.filter(l=>STATES.includes(typeof l==='string'?l:l.name)).length===1 && issue.labels.some(l=>(typeof l==='string'?l:l.name)==='Waiting for you'),'Question no longer Waiting');\n questionPlan(issue,comments,a);\n demand(a.status==='released' && !a.cancellation,'Question not safely released');\n const id=a.id+'-q1',question=comments.find(c=>c.body===questionBody(a));demand(question,'Published question missing');\n const candidates=comments.filter(c=>c.user?.id===OWNER_ID && c.body.startsWith(`answer ${id}:`) && Date.parse(c.created_at)>Date.parse(question.created_at));\n demand(candidates.length<=1,'Competing owner answers; owner resolution required');\n if(!candidates.length)return {action:'wait',issue_number:issue.number};\n const answer=candidates[0];demand(answer.created_at===answer.updated_at,'Edited answer requires owner recovery');\n const parsed=parseOwnerAnswer(answer.body,id);\n if(!parsed)return {action:'needs_scope_confirmation',issue_number:issue.number,message:`Reply answer ${id}: <your answer> followed by a separate scope: unchanged line; changed scope requires refinement.`};\n if(parsed.scope==='changed')return {action:'refine_changed_scope',issue_number:issue.number,answer_id:answer.id};\n // Existing captured source/approved specification must remain byte-identical.\n const refined=history(comments,issue).at(-1);demand(refined?.comment.id===a.payload.source.refinement_comment_id && sha256(refined.comment.body)===a.payload.source.refinement_body_sha256,'Approved refinement changed');\n const captured=a.payload.source.captured_comment_ids.map(id=>{const c=comments.find(c=>c.id===id && c.user?.id===OWNER_ID && !factoryComment(c));demand(c,'Captured source missing');return c;});\n demand(source(issue,captured).source_digest===a.payload.source.source_digest,'Approved source changed');\n const claim={authorization_id:`answer:${id}:${answer.id}`,predecessor:a.id,initial_approval_event:a.payload.authorization.initial_approval_event,source:a.payload.source,\n continuation:{question:{id,text:a.result.question.text,context:a.result.question.context,comment_id:question.id,body_sha256:sha256(question.body),created_at:question.created_at},\n answer:{id:answer.id,body:answer.body,text:parsed.text,body_sha256:sha256(answer.body),created_at:answer.created_at,updated_at:answer.updated_at}}};\n if(a.question?.claim)demand(sortedJSON(a.question.claim)===sortedJSON(claim),'Previously claimed answer changed');\n return {action:'claim_answer',claim,issue_number:issue.number};\n}\nfunction continuationPayload(issue,comments,events,a,expectedState='Approved') {\n demand(a.question?.claim && !a.question.consumed_by_attempt,'No unconsumed durable answer claim');\n // Validate source and exact answer again using the Waiting policy without changing remote labels.\n const waiting={...issue,labels:issue.labels.map(l=>STATES.includes(typeof l==='string'?l:l.name)?{name:'Waiting for you'}:l)};\n demand(answerPlan(waiting,comments,a).action==='claim_answer','Answer no longer eligible');\n const relevant=events.filter(e=>e.label?.name==='Approved' && ['labeled','unlabeled'].includes(e.event)).sort((a,b)=>a.id-b.id);\n if(expectedState==='Building'){const removed=relevant.pop();demand(removed?.event==='unlabeled' && removed.actor?.id===OWNER_ID,'Derived approval removal missing');}\n const event=relevant.at(-1);demand(event?.event==='labeled' && event.actor?.id===OWNER_ID && Date.parse(event.created_at)>Date.parse(a.question.claim.continuation.answer.created_at),'Missing answer-derived Approved event');\n const p=JSON.parse(JSON.stringify(a.payload)),claim=a.question.claim;\n p.authorization={id:claim.authorization_id,kind:'answer',initial_approval_event:claim.initial_approval_event,approved_entered_at:event.created_at,references:[claim.initial_approval_event,claim.continuation.answer.id],approval_event:event.id};\n p.history=[...(p.history??[]),...(p.continuation?[p.continuation]:[])];p.predecessor=a.id;p.manifest=a.result.manifest;p.continuation=claim.continuation;\n demand(p.manifest,'Missing attributable partial-work manifest');\n return {id:attemptUUID(p),payload:p,plan:{kind:'answer',approval_event_id:event.id,source_digest:p.source.source_digest}};\n}\nfunction validateContinuationComments(p,comments) {\n if(p.authorization.kind!=='answer')return;\n for(const c of [...(p.history??[]),p.continuation]){\n const q=c.question,answer=c.answer,predecessorId=q.id.slice(0,-3);\n const predecessor={id:predecessorId,payload:p,result:{id:predecessorId+'-result',question:{text:q.text,context:q.context}}};\n const questions=comments.filter(x=>x.id===q.comment_id);\n demand(questions.length===1 && questions[0].user?.id===OWNER_ID && questions[0].created_at===questions[0].updated_at && questions[0].body===questionBody(predecessor) && sha256(questions[0].body)===q.body_sha256,'Consumed question changed/deleted');\n const answers=comments.filter(x=>x.user?.id===OWNER_ID && x.body.startsWith(`answer ${q.id}:`) && Date.parse(x.created_at)>Date.parse(q.created_at));\n demand(answers.length===1 && answers[0].id===answer.id && answers[0].body===answer.body && answers[0].created_at===answer.created_at && answers[0].updated_at===answer.updated_at && sha256(answers[0].body)===answer.body_sha256,'Consumed answer changed/deleted/competing');\n }\n}\nfunction selectBuildCandidate(issues,events,questions) {\n demand(!issues.some(i=>!i.pull_request && i.labels?.some(l=>(typeof l==='string'?l:l.name)==='Building')),'Orphan Building requires owner reconciliation');\n const candidates=issues.filter(i=>eligible(i) && i.labels?.some(l=>(typeof l==='string'?l:l.name)==='Approved'));\n const key=i=>{\n  const derived=questions.filter(a=>a.payload.issue_number===i.number && ((a.question?.claim && !a.question.consumed_by_attempt) || (a.status==='released' && !a.cancellation && a.result?.outcome==='stuck')));\n  demand(derived.length<=1,'Ambiguous continuation queue');\n  const event=events.filter(e=>e.issue?.number===i.number && e.label?.name==='Approved' && ['labeled','unlabeled'].includes(e.event)).sort((a,b)=>a.id-b.id).at(-1);\n  demand(event?.event==='labeled' && Number.isFinite(Date.parse(event.created_at)),'Missing Approved-entry queue history');\n  return [derived.length?0:1,Date.parse(event.created_at),i.number];\n };\n return candidates.map(i=>({issue:i,key:key(i)})).sort((a,b)=>a.key[0]-b.key[0]||a.key[1]-b.key[1]||a.key[2]-b.key[2])[0]?.issue??null;\n}\n\n// Pure factory evidence rendering; integrated into generated workflows at T020/T037.\nfunction factoryVerificationSection(record) {\n if(record?.verdict!=='passed' || !/^[a-f0-9]{40}$/.test(record.candidate_sha??'')\n  || !/^[a-f0-9]{64}$/.test(record.policy_hash??'') || !Array.isArray(record.suites) || !record.suites.length)\n  throw Error('Passing exact-source runner evidence required');\n const safe=value=>publicText(value).replace(/[<>`]/g,'').replace(/[\\r\\n]/g,' ');\n const suites=record.suites.map(s=>{\n  if(s.verdict!=='passed' || !Array.isArray(s.argv) || !s.counts ||\n     !['passed','failed','errored','skipped'].every(k=>Number.isSafeInteger(s.counts[k]) && s.counts[k]>=0))\n   throw Error('Incomplete runner suite receipt');\n  return `- ${safe(s.id)}: ${s.argv.map(safe).join(' ')}; cwd: ${safe(s.cwd??'.')}; image: ${safe(s.image??'unavailable')}; environment: ${safe(s.environment??'unavailable')}; passed: ${s.counts.passed}, failed: ${s.counts.failed}, errored: ${s.counts.errored}, skipped: ${s.counts.skipped}.${s.counts.skipped_test_ids?.includes('product.no-tests-available')?' **No automated product tests available; owner QA required.**':''}`;\n }).join('\\n');\n const warning=record.flagged_paths?.length\n  ? '\\n\\n**Warning:** The agent changed existing tests or repository automation and may have made tests pass by changing the tests. Review these changes.' : '';\n return `## Runner verification\\nCandidate: ${record.candidate_sha}\\nPolicy: ${record.policy_hash}\\nEnvironment: ${safe(record.environment??record.target_kind)}\\n\\n${suites}${warning}\\n`;\n}\nfunction exactFactoryKeys(value,keys) {\n return value && typeof value==='object' && !Array.isArray(value)\n  && JSON.stringify(Object.keys(value).sort())===JSON.stringify([...keys].sort());\n}\nfunction validExecutionReference(ref) {\n return exactFactoryKeys(ref,['job_id','deployment_id','attempt_id','generation','stage','configuration_hash'])\n  && ['job_id','deployment_id','attempt_id'].every(k=>/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(ref[k]??''))\n  && Number.isSafeInteger(ref.generation) && ref.generation>0 && ['agent','verification'].includes(ref.stage)\n  && /^[a-f0-9]{64}$/.test(ref.configuration_hash??'');\n}\nfunction validDockerProof(p) {\n if(!p || !['normal','abnormal'].includes(p.evidence_path))return false;\n const field=p.evidence_path==='normal'?'supervisor_receipt':'executor_recovery_receipt';\n if(!exactFactoryKeys(p,['backend','execution','daemon_id','daemon_session','container_id','inspection','descendants_terminated','evidence_path',field])\n  || p.backend!=='docker-v1' || !validExecutionReference(p.execution) || p.descendants_terminated!==true\n  || typeof p.daemon_id!=='string' || !p.daemon_id || typeof p.daemon_session!=='string' || !p.daemon_session\n  || !/^[a-f0-9]{64}$/.test(p.container_id??''))return false;\n const i=p.inspection,r=p[field];\n if(!exactFactoryKeys(i,['sha256','running','finished_at','exit_code','oom_killed']) || i.running!==false\n  || !Number.isSafeInteger(i.exit_code) || typeof i.oom_killed!=='boolean' || !Number.isFinite(Date.parse(i.finished_at))\n  || !/^[a-f0-9]{64}$/.test(i.sha256??''))return false;\n const normal=p.evidence_path==='normal';\n if(!exactFactoryKeys(r,normal?['job_id','configuration_hash','sha256','descendants_terminated']:\n  ['job_id','configuration_hash','container_id','inspection_hash','namespace_terminated','sha256'])\n  || r.job_id!==p.execution.job_id || r.configuration_hash!==p.execution.configuration_hash || !/^[a-f0-9]{64}$/.test(r.sha256??''))return false;\n return normal?r.descendants_terminated===true:r.namespace_terminated===true && r.container_id===p.container_id && r.inspection_hash===i.sha256;\n}\nfunction factoryStopped(a) {\n const r=a?.result,refs=a?.executions;\n if(a?.payload?.contract_version!==2 || a.execution_backend!=='docker-v1' || a.protocol_version!==2 ||\n  !r || r.protocol_version!==2 || r.execution_backend!=='docker-v1' || r.attempt!==a.id || r.id!==a.id+'-result'\n  || !Array.isArray(refs) || refs.length>100 || !Array.isArray(r.stopped_proofs) || r.stopped_proofs.length!==refs.length)return false;\n if(!refs.length)return r.not_dispatched===true && r.stopped_proof===null;\n if(!refs.every(validExecutionReference) || new Set(refs.map(x=>x.job_id)).size!==refs.length ||\n   !r.stopped_proofs.every(validDockerProof) || new Set(r.stopped_proofs.map(p=>p.execution.job_id)).size!==refs.length)return false;\n return refs.every(ref=>ref.attempt_id===a.id && r.stopped_proofs.some(p=>sortedJSON(p.execution)===sortedJSON(ref)))\n  && sortedJSON(r.stopped_proof)===sortedJSON(r.stopped_proofs[0]);\n}\nfunction factoryResultMetadata(a,prNumber=null) {\n const r=a.result,v=r.verification;\n return {...attemptMetadata(a),result:r.id,sha:r.pushed_sha,pr_number:prNumber,\n  verification_id:v.verification_id,policy_hash:v.policy_hash,content_hash:v.content_hash,candidate_sha:v.candidate_sha};\n}\nfunction requireFactorySuccess(a) {\n const r=a.result,v=r?.verification,c=r?.candidate,checks=r?.runner_checks;\n demand(factoryStopped(a) && !a.cancellation && !r.cancelled && r.outcome==='done' && r.stopped_proofs.length>0\n  && r.stopped_proofs.every(p=>p.evidence_path==='normal' && p.inspection.exit_code===0 && !p.inspection.oom_killed)\n  && a.executions.some(ref=>ref.stage==='agent') && a.executions.some(ref=>ref.stage==='verification'),'Factory result is not normally stopped');\n demand(sortedJSON(r.source)===sortedJSON(a.payload.source),'Factory result source identity changed');\n demand(v && c && checks?.verdict==='passed' && v.candidate_sha===r.pushed_sha && c.candidate_sha===r.pushed_sha\n  && v.content_hash===c.content_hash && checks.candidate_sha===r.pushed_sha && checks.content_hash===c.content_hash\n  && checks.policy_hash===v.policy_hash && checks.verification_id===v.verification_id\n  && sortedJSON(a.verification)===sortedJSON(v),'Stale/cross-version verification');\n demand(Array.isArray(checks.suites) && checks.suites.length>0 && new Set(checks.suites.map(s=>s.id)).size===checks.suites.length,'Missing required suite receipts');\n for(const suite of checks.suites){const n=suite.counts;\n  demand(suite.verdict==='passed' && n && ['discovered','executed','passed','failed','errored','skipped'].every(k=>Number.isSafeInteger(n[k]) && n[k]>=0)\n   && n.passed>0 && n.failed===0 && n.errored===0 && n.executed===n.passed+n.failed+n.errored && n.discovered===n.executed+n.skipped\n   && Array.isArray(n.test_ids) && new Set(n.test_ids).size===n.discovered && n.test_ids.length===n.discovered\n   && Array.isArray(n.skipped_test_ids) && new Set(n.skipped_test_ids).size===n.skipped && n.skipped_test_ids.length===n.skipped\n   && n.skipped_test_ids.every(id=>n.test_ids.includes(id)),'Incomplete runner test counts');\n }\n const push=a.effects.find(e=>e.kind==='push');\n demand(push?.status==='confirmed' && push.external?.sha===r.pushed_sha,'Exact verified push not confirmed');\n return checks;\n}\nfunction validateV3Association(issue,comments,pulls,a) {\n demand(a && a.payload.repository===REPOSITORY && a.payload.issue_number===issue.number && a.payload.owner_author_id===OWNER_ID,'Factory task mismatch');\n requireFactorySuccess(a);\n const attempts=v3marked(comments,'attempt',issue.number).filter(m=>m.meta.attempt===a.id);\n demand(attempts.length===1 && sortedJSON(attempts[0].meta)===sortedJSON(attemptMetadata(a)),'Factory attempt marker changed');\n const metadata=factoryResultMetadata(a);delete metadata.pr_number;\n const marker=`<!-- factory:pr:v3 ${JSON.stringify(metadata)} -->`;\n const branch=pulls.filter(pr=>pr.head?.repo?.full_name===REPOSITORY && pr.head.ref===a.payload.branch);\n demand(branch.length<=1 && branch.every(pr=>pr.body?.startsWith(marker+'\\n')),'Unrelated/ambiguous factory PR');\n if(branch.length){const pr=branch[0];demand(pr.base?.repo?.full_name===REPOSITORY && pr.base.ref==='main' && pr.head.sha===a.result.pushed_sha,'Factory PR SHA/base changed');}\n const results=v3marked(comments,'result',issue.number).filter(m=>m.meta.attempt===a.id);\n demand(results.length<=1 && (!results.length || branch.length===1 && sortedJSON(results[0].meta)===sortedJSON(factoryResultMetadata(a,branch[0].number))),'Existing factory result marker/PR conflict');\n return {pr:branch[0]??null,marker};\n}\nfunction factoryCollectionPlan(issue,comments,pulls,a) {\n demand(a.payload.repository===REPOSITORY && a.payload.issue_number===issue.number && issue.user?.id===OWNER_ID,'Wrong factory publication target');\n if(issue.state==='closed')return {action:'cancel',issue_number:issue.number};\n demand(!a.cancellation,'Cancelled factory result cannot publish');\n if(!a.result || !factoryStopped(a))return {action:'wait',issue_number:issue.number};\n if(a.payload.authorization.kind==='answer')validateContinuationComments(a.payload,comments);\n if(a.result.outcome==='question')return factoryQuestionPlan(issue,comments,a);\n if(a.result.outcome==='stuck')return factoryFailurePlan(issue,comments,a);\n demand(['Building','Your QA','Stuck'].includes(state(issue)),'Stale factory state');\n const p=a.payload,refined=comments.find(c=>c.id===p.source.refinement_comment_id);\n demand(refined && sha256(refined.body)===p.source.refinement_body_sha256,'Approved refinement changed');\n const captured=p.source.captured_comment_ids.map(id=>{const c=comments.find(c=>c.id===id && c.user?.id===OWNER_ID && !factoryComment(c));demand(c,'Captured source missing');return c;});\n demand(source(issue,captured).source_digest===p.source.source_digest,'Approved source changed');\n const {pr,marker}=validateV3Association(issue,comments,pulls,a),r=a.result;\n const prior=a.effects.find(e=>e.kind==='pr');\n const body=prior?.content.body??`${marker}\\nRefs #${issue.number}\\n\\n## Change summary\\n${publicText(r.summary)}\\n\\n${factoryVerificationSection(r.runner_checks)}\\n## Agent-reported checks\\n${r.agent_reported_checks.map(c=>'- '+publicText(c.command)+': '+publicText(c.outcome)).join('\\n')||'None reported.'}\\n\\n## Unchecked criteria\\n${r.unchecked_criteria.map(c=>'- '+publicText(c)).join('\\n')||'None reported.'}\\n\\nOwner decides review and merge.\\n`;\n const content={body,head:p.branch,base:'main',title:`Issue #${issue.number}: verified agent result`};\n if(prior)demand(sortedJSON(prior.content)===sortedJSON(content) && body.startsWith(marker+'\\nRefs #'+issue.number+'\\n'),'Factory PR intent changed');\n if(pr)demand(pr.user?.id===OWNER_ID && pr.body===body,'Factory PR actor/body changed');\n demand(pr || !prior,'Unknown factory PR write; no blind POST retry');\n const flag=a.effects.find(e=>e.kind==='flagged'),hasFlag=issue.labels.some(l=>(typeof l==='string'?l:l.name)==='Flagged');\n demand(!r.flagged || hasFlag || !flag,'Flagged acknowledgement absent; hold for readback');\n const resultMeta=factoryResultMetadata(a,pr?.number??null),priorComment=a.effects.find(e=>e.kind==='comment');\n const resultBody=priorComment?.content.body??`<!-- factory:result:v3 ${JSON.stringify(resultMeta)} -->\\nResult ready for owner review. Runner verification and agent-reported checks are separate.\\n`;\n if(priorComment){\n  const parsed=v3marked([{body:resultBody,user:{id:OWNER_ID},created_at:'unchanged',updated_at:'unchanged'}],'result',issue.number);\n  demand(parsed.length===1 && sortedJSON(parsed[0].meta)===sortedJSON(resultMeta),'Journaled factory result identity changed');\n }\n return {action:pr?'confirm_pr':'create_pr',issue_number:issue.number,pr_number:pr?.number??null,pr_body:body,pr_content:content,\n  flagged:r.flagged,flag_action:r.flagged?(hasFlag?'confirm':'add'):null,\n  flag_content:r.flagged?{label:'Flagged',body:'The agent changed existing tests or repository automation and may have made tests pass by changing the tests. Review these changes.',marker:r.verification.verification_id}:null,\n  result_body:resultBody,target:'Your QA'};\n}\nfunction factoryQuestionPlan(issue,comments,a) {\n demand(eligible(issue) && !a.cancellation && factoryStopped(a) && a.result.outcome==='question'\n  && ['Building','Waiting for you'].includes(state(issue)),'Unsafe factory question');\n const attempt=v3marked(comments,'attempt',issue.number).filter(x=>x.meta.attempt===a.id);\n demand(attempt.length===1 && sortedJSON(attempt[0].meta)===sortedJSON(attemptMetadata(a)),'Factory question attempt changed');\n const body=questionBody(a),marked=v3marked(comments,'question',issue.number).filter(x=>x.meta.attempt===a.id);\n demand(marked.length<=1 && (!marked.length || marked[0].comment.body===body),'Factory question marker changed');\n demand(marked.length || !a.effects.some(e=>e.kind==='comment'),'Unknown factory question write');\n return {action:marked.length?'confirm_question':'post_question',body,existing:marked[0]?.comment.id??null,target:'Waiting for you',issue_number:issue.number};\n}\nfunction factoryFailurePlan(issue,comments,a) {\n demand(eligible(issue) && !a.cancellation && factoryStopped(a) && ['Building','Stuck'].includes(state(issue)),'Unsafe factory failure');\n const attempts=v3marked(comments,'attempt',issue.number).filter(x=>x.meta.attempt===a.id);\n demand(attempts.length===1 && sortedJSON(attempts[0].meta)===sortedJSON(attemptMetadata(a)),'Factory failure attempt changed');\n const meta={...attemptMetadata(a),result:a.result.id};\n const checks=a.result.runner_checks;\n const suites=checks?.suites?.map(s=>`- ${publicText(s.id)}: ${publicText(s.verdict)}; ${publicText(s.reason??'')}${s.counts?'; passed: '+s.counts.passed+', failed: '+s.counts.failed+', errored: '+s.counts.errored+', skipped: '+s.counts.skipped:''}`).join('\\n')??'No required suite completed.';\n const body=`<!-- factory:failure:v3 ${JSON.stringify(meta)} -->\\n## Build stopped\\n\\n${publicText(a.result.stuck_reason)}\\n\\nRunner verification: ${publicText(checks?.verdict??'not completed')}. No successful review handoff.\\n${suites}\\n\\nAcceptance remains unchecked. Owner approval is required for a new retry.\\n`;\n const marked=v3marked(comments,'failure',issue.number).filter(x=>x.meta.attempt===a.id);\n demand(marked.length<=1 && (!marked.length || marked[0].comment.body===body),'Factory failure marker changed');\n demand(marked.length || !a.effects.some(e=>e.kind==='comment'),'Unknown factory failure write');\n return {action:marked.length?'confirm_failure':'post_failure',body,existing:marked[0]?.comment.id??null,issue_number:issue.number,target:'Stuck'};\n}\nfunction trackingV3Plan(issue,comments,events,pulls,a) {\n demand(a?.payload?.contract_version===2 && issue.user?.id===OWNER_ID && !issue.pull_request,'Factory tracking identity missing');\n const current=state(issue);\n if(issue.state==='closed')return {issue_number:issue.number,from:current,target:null,result:null,body:null};\n demand(['Building','Your QA'].includes(current),'Factory tracking cannot override approval');\n if(a.cancellation || !a.result || a.result.outcome!=='done' || !factoryStopped(a)){\n  demand(current==='Building','QA requires verified stopped result');return {issue_number:issue.number,from:current,target:null,result:null,body:null};\n }\n const approvalSnapshot=approval({...issue,labels:issue.labels.map(l=>(typeof l==='string'?l:l.name)===current?{name:'Building'}:l)},comments,events,'Building');\n demand(approvalSnapshot.approval_event_id===(a.payload.authorization.approval_event??a.payload.authorization.initial_approval_event)\n  && approvalSnapshot.source_digest===a.payload.source.source_digest,'Factory approval/source changed');\n const {pr}=validateV3Association(issue,comments,pulls,a),markers=v3marked(comments,'result',issue.number).filter(x=>x.meta.attempt===a.id);\n if(!markers.length){demand(current==='Building','Missing factory QA result marker');return {issue_number:issue.number,from:current,target:null,result:null,body:null};}\n demand(markers.length===1 && pr && sortedJSON(markers[0].meta)===sortedJSON(factoryResultMetadata(a,pr.number)),'Factory result association changed');\n demand(a.status==='released' && a.effects.every(e=>e.status==='confirmed'),'Factory result has unresolved effects');\n const prEffect=a.effects.find(e=>e.kind==='pr'),comment=a.effects.find(e=>e.kind==='comment'),publication=a.effects.find(e=>e.kind==='state');\n demand(prEffect?.external?.number===pr.number && prEffect.external.sha===a.result.pushed_sha && prEffect.content.body===pr.body\n  && comment?.external?.comment_id===markers[0].comment.id && comment.content.body===markers[0].comment.body\n  && publication?.external?.state==='Your QA' && publication.external.issue_number===issue.number,'Factory release/publication receipts changed');\n if(a.result.flagged)demand(issue.labels.some(l=>(typeof l==='string'?l:l.name)==='Flagged') && a.effects.some(e=>e.kind==='flagged' && e.status==='confirmed'),'Flagged warning lost');\n demand(typeof pr.merged==='boolean' && (!pr.merged || pr.state==='closed' && Number.isFinite(Date.parse(pr.merged_at))),'Factory merge detail missing');\n return {issue_number:issue.number,from:current,target:current==='Building'?null:(pr.merged?'Done':'Your QA'),\n  result:{issue_number:issue.number,attempt:a.id,pr_number:pr.number,head_sha:a.result.pushed_sha},body:null};\n}\nfunction factoryRetryPayload(issue,comments,events,a,base,model,expectedState='Approved') {\n demand(a.status==='released' && !a.cancellation && a.result?.outcome==='stuck' && factoryStopped(a)\n  && a.effects.every(e=>e.status==='confirmed'),'Factory retry predecessor unresolved');\n const plan=approval(issue,comments,events,expectedState);\n const failures=v3marked(comments,'failure',issue.number).filter(x=>x.meta.attempt===a.id);\n const recorded=a.effects.find(e=>e.kind==='comment');\n demand(failures.length===1 && recorded?.status==='confirmed' && recorded.external.comment_id===failures[0].comment.id\n  && recorded.content.body===failures[0].comment.body && Date.parse(failures[0].comment.created_at)<Date.parse(plan.approval_timestamp)\n  && events.some(e=>e.event==='labeled' && e.label?.name==='Stuck' && e.id<plan.approval_event_id),'Factory retry needs exact failure and fresh owner approval');\n const same=plan.source_digest===a.payload.source.source_digest && plan.refinement_body_sha256===a.payload.source.refinement_body_sha256;\n const p=same?JSON.parse(JSON.stringify(a.payload)):initialPayload(issue,comments,events,base,model,2).payload;\n p.predecessor=a.id;p.manifest=a.result.manifest;p.base_sha=a.payload.base_sha;\n // A fresh owner approval freezes the currently reviewed execution policy.\n // Preserve source/history, while avoiding a retired verifier policy on retry.\n p.model_config=model;\n if(same)p.history=[...(a.payload.history??[]),...(a.payload.continuation?[a.payload.continuation]:[])];\n delete p.continuation;\n const initial=same?a.payload.authorization.initial_approval_event:plan.approval_event_id;\n p.authorization={id:`retry:${a.id}:${plan.approval_event_id}`,kind:'retry',initial_approval_event:initial,approval_event:plan.approval_event_id,\n  approved_entered_at:plan.approval_timestamp,references:[initial,plan.approval_event_id]};\n return {id:attemptUUID(p),payload:p,plan};\n}\nfunction releaseRequest(a,generation,state,prNumber=null) {\n const request={generation,stopped_proof:a.result.stopped_proof,publication:{state}};\n if(prNumber!==null)request.publication.pr_number=prNumber;\n demand(factoryStopped(a),'Incomplete stopped proof');request.stopped_proofs=a.result.stopped_proofs;\n return request;\n}\n\nreturn (() => {\nconst items=$('Discover candidates').all();demand(items.length===1 && items[0].json.no_candidates===true,'Empty discovery acknowledgement required');return [{json:{status:'read_only',outcome:'no_work',acknowledged:true,guard_acquired:false}}];\n})();"
+      },
+      "notes": "Acknowledge validated empty discovery without any table update, issue write or model call. Another execution may have acquired the row since entry; preserve it unchanged. This is not a guard-release result.",
       "notesInFlow": false
     },
     {
@@ -682,7 +698,7 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        600,
+        300,
         640
       ],
       "parameters": {
@@ -698,7 +714,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        900,
+        600,
         640
       ],
       "parameters": {
@@ -770,7 +786,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1200,
+        900,
         640
       ],
       "parameters": {
@@ -842,7 +858,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1500,
+        1200,
         640
       ],
       "parameters": {
@@ -858,7 +874,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1800,
+        1500,
         640
       ],
       "parameters": {
@@ -894,7 +910,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2100,
+        1800,
         640
       ],
       "parameters": {
@@ -911,7 +927,7 @@
       "typeVersion": 1.1,
       "position": [
         0,
-        1280
+        1240
       ],
       "parameters": {
         "resource": "row",
@@ -1000,7 +1016,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        1280
+        1240
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1016,7 +1032,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        1280
+        1240
       ],
       "parameters": {
         "method": "POST",
@@ -1064,7 +1080,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        1280
+        1240
       ],
       "parameters": {
         "method": "POST",
@@ -1136,7 +1152,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        1280
+        1240
       ],
       "parameters": {
         "method": "POST",
@@ -1208,7 +1224,7 @@
       "typeVersion": 2,
       "position": [
         1500,
-        1280
+        1240
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1224,7 +1240,7 @@
       "typeVersion": 4.2,
       "position": [
         1800,
-        1280
+        1240
       ],
       "parameters": {
         "method": "POST",
@@ -1272,7 +1288,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        1280
+        1240
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1288,7 +1304,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        1520
+        1480
       ],
       "parameters": {
         "method": "POST",
@@ -1336,7 +1352,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        1520
+        1480
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1352,7 +1368,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        1920
+        1880
       ],
       "parameters": {
         "method": "POST",
@@ -1400,7 +1416,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        1920
+        1880
       ],
       "parameters": {
         "method": "POST",
@@ -1472,7 +1488,7 @@
       "typeVersion": 2,
       "position": [
         600,
-        1920
+        1880
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1488,7 +1504,7 @@
       "typeVersion": 2.2,
       "position": [
         900,
-        1920
+        1880
       ],
       "parameters": {
         "conditions": {
@@ -1524,7 +1540,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        1920
+        1880
       ],
       "parameters": {
         "method": "POST",
@@ -1577,7 +1593,7 @@
       "typeVersion": 2,
       "position": [
         1500,
-        1920
+        1880
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1593,7 +1609,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        1920
+        1880
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1609,7 +1625,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        1920
+        1880
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1625,7 +1641,7 @@
       "typeVersion": 1.1,
       "position": [
         0,
-        2160
+        2120
       ],
       "parameters": {
         "resource": "row",
@@ -1653,7 +1669,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        2160
+        2120
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1669,7 +1685,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        2160
+        2120
       ],
       "parameters": {
         "method": "POST",
@@ -1717,7 +1733,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        2160
+        2120
       ],
       "parameters": {
         "method": "POST",
@@ -1789,7 +1805,7 @@
       "typeVersion": 2,
       "position": [
         1200,
-        2160
+        2120
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1805,7 +1821,7 @@
       "typeVersion": 4.2,
       "position": [
         1500,
-        2160
+        2120
       ],
       "parameters": {
         "method": "POST",
@@ -1858,7 +1874,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        2160
+        2120
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1874,7 +1890,7 @@
       "typeVersion": 2.2,
       "position": [
         2100,
-        2160
+        2120
       ],
       "parameters": {
         "conditions": {
@@ -1910,7 +1926,7 @@
       "typeVersion": 1.1,
       "position": [
         0,
-        2400
+        2360
       ],
       "parameters": {
         "resume": "timeInterval",
@@ -1927,7 +1943,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        2400
+        2360
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -1943,7 +1959,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        2800
+        2760
       ],
       "parameters": {
         "method": "POST",
@@ -1991,7 +2007,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        2800
+        2760
       ],
       "parameters": {
         "method": "POST",
@@ -2063,7 +2079,7 @@
       "typeVersion": 2,
       "position": [
         600,
-        2800
+        2760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2079,7 +2095,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        2800
+        2760
       ],
       "parameters": {
         "method": "POST",
@@ -2127,7 +2143,7 @@
       "typeVersion": 2,
       "position": [
         1200,
-        2800
+        2760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2143,7 +2159,7 @@
       "typeVersion": 4.2,
       "position": [
         1500,
-        2800
+        2760
       ],
       "parameters": {
         "method": "POST",
@@ -2191,7 +2207,7 @@
       "typeVersion": 4.2,
       "position": [
         1800,
-        2800
+        2760
       ],
       "parameters": {
         "method": "POST",
@@ -2263,7 +2279,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        2800
+        2760
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2279,7 +2295,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        3040
+        3000
       ],
       "parameters": {
         "method": "POST",
@@ -2327,7 +2343,7 @@
       "typeVersion": 2,
       "position": [
         300,
-        3040
+        3000
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2343,7 +2359,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        3040
+        3000
       ],
       "parameters": {
         "method": "POST",
@@ -2391,7 +2407,7 @@
       "typeVersion": 2,
       "position": [
         900,
-        3040
+        3000
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2407,7 +2423,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        3040
+        3000
       ],
       "parameters": {
         "method": "POST",
@@ -2455,7 +2471,7 @@
       "typeVersion": 4.2,
       "position": [
         1500,
-        3040
+        3000
       ],
       "parameters": {
         "method": "POST",
@@ -2527,7 +2543,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        3040
+        3000
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2542,8 +2558,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        0,
-        880
+        2100,
+        640
       ],
       "parameters": {
         "conditions": {
@@ -2579,7 +2595,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        3440
+        3400
       ],
       "parameters": {
         "method": "GET",
@@ -2624,7 +2640,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        3440
+        3400
       ],
       "parameters": {
         "method": "POST",
@@ -2672,7 +2688,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        3440
+        3400
       ],
       "parameters": {
         "method": "POST",
@@ -2744,7 +2760,7 @@
       "typeVersion": 2,
       "position": [
         900,
-        3440
+        3400
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2760,7 +2776,7 @@
       "typeVersion": 2.2,
       "position": [
         1200,
-        3440
+        3400
       ],
       "parameters": {
         "conditions": {
@@ -2796,7 +2812,7 @@
       "typeVersion": 2.2,
       "position": [
         1500,
-        3440
+        3400
       ],
       "parameters": {
         "conditions": {
@@ -2832,7 +2848,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        3440
+        3400
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2848,7 +2864,7 @@
       "typeVersion": 4.2,
       "position": [
         2100,
-        3440
+        3400
       ],
       "parameters": {
         "method": "PUT",
@@ -2896,7 +2912,7 @@
       "typeVersion": 2,
       "position": [
         0,
-        3680
+        3640
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -2912,7 +2928,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        3680
+        3640
       ],
       "parameters": {
         "method": "POST",
@@ -2960,7 +2976,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        3680
+        3640
       ],
       "parameters": {
         "method": "POST",
@@ -3032,7 +3048,7 @@
       "typeVersion": 2,
       "position": [
         900,
-        3680
+        3640
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3048,7 +3064,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        3680
+        3640
       ],
       "parameters": {
         "method": "POST",
@@ -3096,7 +3112,7 @@
       "typeVersion": 2,
       "position": [
         1500,
-        3680
+        3640
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3112,7 +3128,7 @@
       "typeVersion": 4.2,
       "position": [
         1800,
-        3680
+        3640
       ],
       "parameters": {
         "method": "POST",
@@ -3160,7 +3176,7 @@
       "typeVersion": 2,
       "position": [
         2100,
-        3680
+        3640
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3176,7 +3192,7 @@
       "typeVersion": 4.2,
       "position": [
         0,
-        3920
+        3880
       ],
       "parameters": {
         "method": "POST",
@@ -3224,7 +3240,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        3920
+        3880
       ],
       "parameters": {
         "method": "POST",
@@ -3296,7 +3312,7 @@
       "typeVersion": 4.2,
       "position": [
         600,
-        3920
+        3880
       ],
       "parameters": {
         "method": "POST",
@@ -3368,7 +3384,7 @@
       "typeVersion": 2,
       "position": [
         900,
-        3920
+        3880
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3384,7 +3400,7 @@
       "typeVersion": 4.2,
       "position": [
         1200,
-        3920
+        3880
       ],
       "parameters": {
         "method": "PUT",
@@ -3432,7 +3448,7 @@
       "typeVersion": 2,
       "position": [
         1500,
-        3920
+        3880
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3448,7 +3464,7 @@
       "typeVersion": 4.2,
       "position": [
         1800,
-        3920
+        3880
       ],
       "parameters": {
         "method": "POST",
@@ -3496,7 +3512,7 @@
       "typeVersion": 4.2,
       "position": [
         2100,
-        3920
+        3880
       ],
       "parameters": {
         "method": "POST",
@@ -3568,7 +3584,7 @@
       "typeVersion": 2,
       "position": [
         0,
-        4160
+        4120
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3584,7 +3600,7 @@
       "typeVersion": 4.2,
       "position": [
         300,
-        4160
+        4120
       ],
       "parameters": {
         "method": "POST",
@@ -3632,7 +3648,7 @@
       "typeVersion": 2,
       "position": [
         600,
-        4160
+        4120
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3648,7 +3664,7 @@
       "typeVersion": 4.2,
       "position": [
         900,
-        4160
+        4120
       ],
       "parameters": {
         "method": "POST",
@@ -3696,7 +3712,7 @@
       "typeVersion": 2,
       "position": [
         1200,
-        4160
+        4120
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3712,7 +3728,7 @@
       "typeVersion": 4.2,
       "position": [
         1500,
-        4160
+        4120
       ],
       "parameters": {
         "method": "POST",
@@ -3760,7 +3776,7 @@
       "typeVersion": 2,
       "position": [
         1800,
-        4160
+        4120
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3776,7 +3792,7 @@
       "typeVersion": 4.2,
       "position": [
         2100,
-        4160
+        4120
       ],
       "parameters": {
         "method": "PUT",
@@ -3824,7 +3840,7 @@
       "typeVersion": 2,
       "position": [
         0,
-        4400
+        4360
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -3858,7 +3874,7 @@
         -60
       ],
       "parameters": {
-        "content": "## 1. Check the hold, discover tasks and claim the guard\n\nValidate the original row and skip an existing hold. Read and validate issue discovery before acquiring anything; failures leave idle unchanged. Then acquire conditionally and verify ownership before issue-specific work. No cleanup or automatic guard reset is added.",
+        "content": "## 1. Check the hold, discover tasks and claim the guard\n\nValidate the row and preserve any existing hold. Read and validate discovery before acquiring. Empty discovery ends read-only; candidates proceed to conditional acquisition and ownership readback. Invalid discovery stops without acquisition. No automatic guard reset.",
         "height": 480,
         "width": 420,
         "color": 4
@@ -3875,7 +3891,7 @@
       ],
       "parameters": {
         "content": "## 2. Choose a task or route an owner answer\n\nUse the initial discovery snapshot only after confirmed guard acquisition, then inspect owner-authored candidates in sequence. Recheck issue/source/history before every relevant write. No eligible work releases the owned guard normally.",
-        "height": 480,
+        "height": 440,
         "width": 420,
         "color": 5
       }
@@ -3887,7 +3903,7 @@
       "typeVersion": 1,
       "position": [
         -480,
-        1220
+        1180
       ],
       "parameters": {
         "content": "## 3. Recheck the task and enter Refining\n\nRecord the selected issue in the held guard, then reread GitHub before changing state. Add Refining first and remove the old state only after acknowledgement. Partial transitions stop with busy held; they are never repaired automatically.",
@@ -3903,7 +3919,7 @@
       "typeVersion": 1,
       "position": [
         -480,
-        1860
+        1820
       ],
       "parameters": {
         "content": "## 4. Reuse a refinement or ask Gemini\n\nReuse an exact revision or count the prepared request once. Generation may retry explicit 503/UNAVAILABLE twice, after 10s/30s, under the same held guard. Recheck guard and source before every attempt. Other failures/exhaustion stop for manual recovery. Only validated output proceeds to publication.",
@@ -3919,7 +3935,7 @@
       "typeVersion": 1,
       "position": [
         -480,
-        2740
+        2700
       ],
       "parameters": {
         "content": "## 5. Publish the refinement and return to Ready\n\nCheck the source after inference before posting. Verify the comment receipt or reused output, then add Ready and remove Refining. This refinement path never grants initial approval; scoped answer continuation uses the separate durable-claim stage. Source changes, uncertain writes or inconsistent evidence retain busy for manual recovery.",
@@ -3935,7 +3951,7 @@
       "typeVersion": 1,
       "position": [
         -480,
-        3380
+        3340
       ],
       "parameters": {
         "content": "## 6. Continue an approved task after an owner answer\n\nWaiting questions use exact ledger-bound markers and one unchanged-scope owner reply. Persist and independently verify the derived authorization before adding Approved. A changed-scope answer returns to Ideas/refinement and renewed explicit owner approval. No reply is initial approval.",
@@ -3951,7 +3967,7 @@
       "typeVersion": 1,
       "position": [
         -480,
-        4740
+        4700
       ],
       "parameters": {
         "content": "## 7. Verify completion and release this guard\n\nSuccessful work and ordinary no-work join here. Check guard ownership, clear busy, verify the update receipt and reread the row. Failures never flow through an unconditional cleanup; an uncertain release requires inspection even if the update may have committed.",
@@ -4614,17 +4630,6 @@
       "main": [
         [
           {
-            "node": "Prepare acquisition",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Use discovered candidates": {
-      "main": [
-        [
-          {
             "node": "Have candidates",
             "type": "main",
             "index": 0
@@ -4636,14 +4641,25 @@
       "main": [
         [
           {
-            "node": "Each candidate",
+            "node": "Prepare acquisition",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "No work",
+            "node": "Empty discovery complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use discovered candidates": {
+      "main": [
+        [
+          {
+            "node": "Each candidate",
             "type": "main",
             "index": 0
           }

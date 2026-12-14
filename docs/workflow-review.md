@@ -66,12 +66,12 @@ with runner validation. Refine's acquisition/release refers to its separate row.
   were pure single-input copies. Their predecessors already produce the same
   authenticated snapshot. The three copies are removed and their consumers,
   including broker expressions, reference those predecessors directly.
-- Executable node counts: Refine 106 unchanged; Reserve 58 unchanged; Collect 167
+- First canvas-pass counts (`c83c37f`): Refine 106 unchanged; Reserve 58 unchanged; Collect 167
   unchanged in the first canvas pass (166 after the follow-up below); Track 79 → 76. Stage notes are additional visual guides, not execution
   nodes. Counts alone do not measure understandability.
 
 This is a first concrete canvas improvement, not a claim that every remaining
-node name or all 167 Collect nodes are necessary forever. Existing executable
+node name or all remaining Collect nodes are necessary forever. Existing executable
 names are mostly retained to avoid broad expression churn in a presentation pass.
 The stage titles now provide the plain-language route around them.
 
@@ -82,10 +82,10 @@ canvas is Collect; its verified-work path and alternate question/failure paths
 are a useful next discussion. Moving them into a single large Code node would
 hide the writes and checks rather than explain them.
 
-An empty Refine discovery currently still acquires/releases its guard before
-reporting no work. A separate bounded change could consider a direct read-only
-empty exit, but it must preserve held-row semantics, acknowledged completion and
-concurrent-acquisition checks. That behavior has not been changed here.
+The empty Refine follow-up is now implemented locally: validated empty discovery
+ends read-only, while candidates still acquire the guard before inspection.
+`docs/refine-empty-poll.md` explains the separate no-work paths and concurrency
+checks. It is not yet imported operationally.
 
 ## Review and adoption
 
@@ -107,3 +107,14 @@ One redundant closure branch was removed; fresh reads and all write/receipt/rele
 checks remain. `Done ready` is now `Successful build ready`. Collect's local source
 has 166 executable nodes and ten numbered bands. Operational import still awaits
 the owner's available time; no immediate owner action is required.
+
+
+## Remaining-path review completed locally
+
+`docs/collect-other-paths.md` covers questions, failures and closure. Those
+execution paths are unchanged; their checks have distinct responsibilities and
+notes now explain them. Closure Done records an owner-closed, stopped/reconciled
+task; it is not proof of a merged successful build. Refine now has 107 executable
+nodes because its explicit read-only terminal replaces the empty poll's guard
+operations; Collect remains 166. Local planned reviews are complete. Owner visual
+review, manual import and post-import polling readback remain deferred.

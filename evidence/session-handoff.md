@@ -1,3 +1,32 @@
+# Remaining local workflow work complete — 2026-12-14
+
+The owner asked to finish what can be done without their joint walkthrough.
+Collect's question/failure/cancellation routes were reviewed and retain distinct
+write, allowed-state, stopped-proof and uncertain-effect checks. Their execution
+compares exactly with the preceding source; notes now explain these responsibilities
+and distinguish owner-closed reconciled Done from a successful merged build.
+
+Refine's existing candidate gate now precedes acquisition. A validated empty queue
+returns acknowledged `read_only` no-work with `guard_acquired:false`, without table
+updates or a claim that the row remains idle. Candidates retain conditional
+acquisition/readback and existing owned no-work release. A new named terminal adds
+one node (106→107) while removing empty polls' two guard updates and readbacks.
+Malformed rows, existing holds and competing acquisition remain protected.
+
+All sixteen isolated regression groups passed (556 passing events), forty final
+refinement scenario groups passed in the isolated container, and native VM checks
+passed: refinement 381 plus typed broker 142/54/184/95. Structural comparison permits
+only the new terminal and three connection changes for Refine, and notes only for
+Collect. No operational change or import was performed.
+
+See `docs/collect-other-paths.md`, `docs/refine-empty-poll.md` and
+`evidence/workflow-remaining-paths.json`. The offline preview at
+`factory/local/workflow-clarity-20261214/review.html` is updated. All selected local
+reviews/changes are ready; owner visual review, mapped manual imports and fresh
+post-import polling remain deferred until time permits. No immediate owner action
+is needed. No further speculative reduction is selected; reporting stays parked.
+Use plain project-relative paths in chat, as requested by the owner.
+
 # Collect successful-build review saved locally — 2026-12-14
 
 The owner had no time for a joint canvas walkthrough and authorized independent

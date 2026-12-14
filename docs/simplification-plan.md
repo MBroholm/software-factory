@@ -34,9 +34,17 @@ core improvement; reporting remains parked.
   initial snapshot, retain all fresh reads, clarify successful-build versus issue
   Done, and split warning/PR/comment/QA/release into named bands. See
   `docs/collect-success-path.md` and `evidence/collect-success-path.json`.
-- [ ] Owner reviews the resulting canvas clarity before manual operational import.
-- [ ] Select the next concrete workflow reduction after that review; keep the
-  largest Collect path and the read-only empty Refine exit as explicit candidates.
+- [x] Review Collect question/failure/cancellation branches. Retain their distinct
+  publication, stopped-proof and uncertain-effect responsibilities; clarify their
+  notes and the meaning of closure Done in `docs/collect-other-paths.md`.
+- [x] Implement the read-only empty Refine discovery exit without guard updates;
+  retain owned no-work release for inspected candidates, held-row semantics,
+  discovery validation and conditional competing acquisition. See
+  `docs/refine-empty-poll.md` and `evidence/workflow-remaining-paths.json`.
+- [ ] Owner accepts the revised understanding/canvases and manually imports the
+  reviewed mapped graphs when time permits; verify fresh polls afterward.
+- [ ] Choose any further simplification from owner feedback or a demonstrated
+  problem. No additional speculative workflow reduction is currently selected.
 
 ## Next simplification increments
 

@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Remaining workflow paths — local planned work complete, 2026-12-14:**
+`docs/collect-other-paths.md`, `docs/refine-empty-poll.md` and
+`evidence/workflow-remaining-paths.json` record retained Collect responsibilities
+and the read-only empty Refine exit. All 16 regression groups, 40 final refinement
+scenario groups and pinned-n8n VM checks passed. Owner review/import is deferred.
+
 **Collect successful-build path — local follow-up ready, 2026-12-14:**
 `docs/collect-success-path.md` and `evidence/collect-success-path.json` trace the
 path, remove one duplicate closure test and clarify build success versus issue

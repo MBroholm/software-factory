@@ -101,7 +101,7 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
   } catch(e) {error=e;}
   return {row,error,issues,comments,events,trace,calls,waits,outputs};
 }
-function good(r) { assert.equal(r.error,null,r.error?.stack);assert.equal(r.row.busy,false);assert(r.trace.includes('Confirm idle')); }
+function good(r) { assert.equal(r.error,null,r.error?.stack);assert.equal(r.row.busy,false);if(r.trace.includes('Empty discovery complete')){assert(!r.trace.includes('Acquire control'));assert(!r.trace.includes('Release control'));assert.equal(r.outputs.get('Empty discovery complete')[0].json.guard_acquired,false);}else assert(r.trace.includes('Confirm idle')); }
 function held(r) {
   assert(r.error,'expected failure');assert.equal(r.row.busy,true);assert(!r.trace.includes('Report completion'));
   const before=JSON.stringify(r.row),later=run({row:r.row});assert.equal(later.error,null);assert.equal(later.calls.length,0);assert.equal(JSON.stringify(later.row),before);
@@ -154,10 +154,25 @@ test('Ideas -> Refining -> marked comment -> Ready, unrelated label retained',()
   const writes=r.calls.filter(c=>c.method!=='GET');assert.deepEqual(writes.map(w=>w.name),['Add Refining','Remove Refining source','Gemini countTokens','Gemini generateContent','Post refinement','Add Ready','Remove Ready source']);
   assert.equal(R.history(r.comments[1],r.issues[0]).length,1);assert.equal(r.outputs.get('Success')[0].json.issue_number,1);
 });
-test('empty/non-owner/PR/closed/Approved ordinary no-work release',()=>{
+test('empty/non-owner/PR/closed/Approved discovery ends read-only',()=>{
   for(const issues of [[],[{...issue(),user:{id:7}}],[{...issue(),pull_request:{}}],[{...issue(),state:'closed'}],[issue(1,['Approved'])]]) {
-    const r=run({issues});good(r);assert.equal(r.calls.length,1);
+    const r=run({issues});good(r);assert.equal(r.calls.length,1);assert.deepEqual(r.row,idle());assert(r.trace.includes('Empty discovery complete'));assert(!r.trace.includes('Read before release'));assert(r.calls.every(c=>c.method==='GET'));
   }
+});
+test('empty queue never bypasses malformed-row validation or an existing hold',()=>{
+  for(const row of [null,{...idle(),busy:'false'},{...idle(),key:'wrong'}]){
+    const r=run({issues:[],row});assert(r.error);assert.equal(r.calls.length,0);
+    assert(!r.trace.includes('Empty discovery complete'));assert(!r.trace.includes('Acquire control'));assert(!r.trace.includes('Release control'));
+  }
+  const row={...idle(),busy:true,execution_id:'prior'},before=clone(row),r=run({issues:[],row});
+  assert.equal(r.error,null);assert.deepEqual(row,before);assert.equal(r.calls.length,0);
+  assert(!r.trace.includes('Empty discovery complete'));assert(!r.trace.includes('Acquire control'));assert(!r.trace.includes('Release control'));
+});
+test('empty discovery preserves a competing acquisition without releasing it',()=>{
+  const r=run({issues:[],fault:{at:'Discover candidates',before:({row})=>{row.busy=true;row.execution_id='competing';row.started_at=time;}}});
+  assert.equal(r.error,null);assert.equal(r.row.busy,true);assert.equal(r.row.execution_id,'competing');
+  assert(r.trace.includes('Empty discovery complete'));assert(!r.trace.includes('Acquire control'));assert(!r.trace.includes('Release control'));
+  assert(r.calls.every(c=>c.method==='GET'));assert.equal(r.outputs.get('Empty discovery complete')[0].json.status,'read_only');
 });
 test('unchanged poll and owner-authored factory comments do not infer or repost',()=>{
   const a=run();good(a);a.comments[1].push(comment(20000,'<!-- factory:handoff:v1 {} -->\nSession summary'));
