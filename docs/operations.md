@@ -606,14 +606,17 @@ execution/no-writer/no-write checks and explicit owner authorization, only that
 row's busy field was released. Fresh Refine cycle `10755` completed and released
 normally. This case does not authorize future resets; reconcile each exact case.
 
-A temporary private three-hour observation now samples health, queue/failure and
-guard state, slot occupancy and ledger growth once per minute. Its result remains
-pending; [window evidence](../evidence/stability-window-2026-12-13.json) records the
-baseline, intervention and private result location. It changes no factory controls
-and stops automatically. Leave the machine awake and deployment unchanged for a
-useful window; sleep, missing sources and changes invalidate continuous coverage.
-The diagnostic can be stopped with
-`systemctl --user stop factory-stability-20261213.service`; this stops observation
-only, not the factory. Raw status/samples are private under
-`factory/local/stability-20261213/`. Do not describe the window as passed until its
-completed samples and any gaps/failures have been reviewed.
+The temporary private observation completed three hours with 180 samples on
+2026-12-13; assessment on 2026-12-14 passed the sampled idle-polling checkpoint.
+There were no sampling gaps/unavailable sources, health failures, new workflow
+errors or stranded guards. Median health was 31.6 ms, maximum 97.6 ms; the ledger
+remained 110592 bytes / 14 advanced events. Queues of up to two executions were
+sampled, then cleared while all four workflows advanced. The final queue was empty.
+See [assessed evidence](../evidence/stability-window-2026-12-13.json).
+
+The collector stopped automatically. Raw status/samples remain private under
+`factory/local/stability-20261213/`; no observer is needed for routine operation.
+This was sampled idle polling after a specific authorized recovery, not a coding
+load trial or proof of general unattended reliability. The original unconfirmed
+read/error path remains unexplained. No automatic release, qualification shortcut,
+additional history clearing or runtime change follows from this assessment.

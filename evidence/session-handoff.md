@@ -1,3 +1,29 @@
+# Three-hour idle-polling checkpoint assessed — 2026-12-14
+
+The observer completed 2026-12-13T19:36:13Z–22:36:13Z (three hours), 180 samples,
+with no gaps over 90 seconds or unavailable sources. Every health sample was
+HTTP 200 / healthy: median 31.6 ms, p95 44.7 ms, maximum 97.6 ms. The package and
+owner-resume identity stayed unchanged. Ledger stayed 110592 bytes / 14 advanced
+events, WAL zero; task slot was empty and admission resumed in every sample.
+
+No new workflow errors or terminal guard owners were observed. Busy guards were
+owned by running Refine executions. Nine samples had one or two new executions;
+both runs of consecutive queued samples cleared, all four workflows advanced and
+the final active queue was empty. No latest finished poll was older than 120
+seconds. Counts of distinct sampled latest IDs are not total execution counts.
+
+Assessment: passed for sampled idle polling after the specific owner-authorized
+recovery. No additional history clearing, cache or performance refactor is
+justified by these results. The original unconfirmed read behind execution 10727
+remains unexplained and its error path unmodified; later polling success does
+not establish unattended reliability. No coding-load trial/genuine task occurred.
+Collector stopped automatically. Raw files remain private; sanitized assessment
+and hashes are in [window evidence](stability-window-2026-12-13.json). Assessment
+only read retained files and updated documentation; no runtime action was taken.
+Next review the demonstrated discovery-read diagnostics/failure path before
+claiming broader reliability. Qualification and record reviews remain open;
+reporting stays parked.
+
 # Owner task-path documentation reviewed — 2026-12-13
 
 Documentation-only review against reservation/question/publication runtimes,

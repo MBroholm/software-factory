@@ -6,8 +6,10 @@ controller, eight new adapter tests, 16 passing offline groups / 535 events and
 exact old/new registration comparisons. [Adoption evidence](explicit-native-controller-adoption.json)
 records owner native stages, installed/native source hashes and exact publication
 restoration. [Stability window](stability-window-2026-12-13.json) records a later
-held guard, explicit one-field recovery and the still-running observation; no
-multi-hour passing result is claimed.
+held guard and explicit one-field recovery. Its completed three-hour assessment
+passed sampled idle polling: 180 samples, no gaps/health failures/new errors,
+unchanged ledger and no queue accumulation. This is not coding-load evidence or
+a resolution of the original discovery-read failure.
 
 **Independent image inputs — adopted, 2026-12-13:**
 [Validation evidence](independent-image-inputs.json) records 16 passing offline

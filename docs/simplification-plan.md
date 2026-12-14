@@ -169,15 +169,14 @@ initial task approval and owner merge remain unchanged.
   qualification, resume and exact-version restore succeeded. The trial required
   separately approved queued-poll recovery and n8n restart/one-field guard release;
   it is not unattended reliability evidence. See [adoption](../evidence/scheduling-maintenance-adoption.json).
-- [ ] Complete a longer post-fix stability observation. The earlier two-hour
-  interruption exposed health timeouts and 103 queued polls. The later owner-
-  authorized archive/reset and poll-retention fix passed short scheduled cycles,
-  with 25–32 ms health and unchanged 98,304-byte ledger; regular pause/resume and
-  the owner-reported restart passed too. A comparable multi-hour observation of
-  health, queue depth and ledger growth has not yet completed. A three-hour
-  once-per-minute window started after the separately authorized guard 10727
-  release; [window evidence](../evidence/stability-window-2026-12-13.json) records
-  the intervention and pending baseline. No passing outcome is claimed. No further
+- [x] Complete a longer post-fix idle-polling observation. After the separately
+  authorized guard 10727 release, the three-hour window completed with 180 samples,
+  no sampling gaps/unavailable sources, no health failures/new workflow errors or
+  stranded guards. Median health was 31.6 ms, maximum 97.6 ms; ledger remained
+  110592 bytes / 14 advanced events. Queues peaked at two and cleared, with all four
+  workflows advancing. See [assessed window](../evidence/stability-window-2026-12-13.json).
+  This is sampled idle operation, not coding-load or general unattended reliability
+  proof. The earlier discovery-read failure remains unexplained; no additional
   history clearing or guard reset is authorized by this checklist.
 
 
@@ -613,11 +612,14 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
 - [x] Complete owner native adoption of the image-input changes.
 - [x] Adopt the explicit installed native controller after isolated validation;
   native stages passed as recorded above. Qualification gates remain.
-- [ ] Assess the three-hour stability window before changing qualification rules.
-  A failed discovery read left guard 10727 held; only explicit owner authorization
-  permitted its one-field release. Fresh cycle 10755 then completed and released
-  normally. The temporary once-per-minute observer is running; no passing outcome
-  is claimed. See [window evidence](../evidence/stability-window-2026-12-13.json).
+- [x] Assess the three-hour stability window before changing qualification rules.
+  The sampled idle-polling checkpoint passed as recorded above; no timeout, queue
+  accumulation or ledger growth justified more performance work.
+- [ ] Review the demonstrated Refine discovery-read failure/error diagnostics.
+  Execution 10727 stranded a guard before issue selection while later polls
+  reported success. Its one-field release required explicit owner authorization.
+  Passing idle polling does not fix that path or authorize automatic recovery.
+  Any workflow behavior change still needs reviewed source and owner adoption.
 
 ### 4. Validate and adopt each increment
 

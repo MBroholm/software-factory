@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "status": "observation-running-assessment-pending",
+  "status": "completed-idle-polling-checkpoint-passed",
   "deployed_source": "56edfd7",
   "controller_adoption": "explicit-native-controller-adoption.json",
   "incident": {
@@ -132,14 +132,123 @@
     },
     "stops_on_deployment_or_package_or_owner_resume_change": true,
     "bounded_runtime_seconds": 11000,
-    "assessment": "Not yet complete; review every sample, gaps, unavailable sources, new failures, guard owners, queue depth, latency and ledger growth at end."
+    "assessment": "Completed and assessed on 2026-12-14; see assessment below."
   },
   "limits": [
-    "Owner-qualified controller adoption passed, but the subsequent held guard means this interval cannot be represented as unattended stable operation.",
-    "The release is a single explicit owner-authorized recovery, not an automatic reset, lease retirement or permission for future releases.",
-    "Only the guard busy field was modified. No workflow graph/publication, task approval, GitHub state or history was changed.",
-    "Collector is a temporary private diagnostic process, not a new factory service or deployed feature. It issues bounded reads and no control operations.",
-    "Sampling does not prove absence of short failures between samples; health and poll success alone do not prove useful task progress.",
-    "Window is still running. Machine sleep, Engine unavailability or package changes must be reported as gaps/interruption, not a passing multi-hour observation."
-  ]
+    "A specific owner-authorized recovery was needed before this window; its successful follow-up and three hours of polling do not erase that incident.",
+    "This is 180 snapshots, not continuous telemetry. Short events between samples are not excluded.",
+    "The task slot was empty in every sample and retained event count stayed constant; this is idle polling evidence, not a coding-load trial or additional genuine task.",
+    "The underlying exception behind execution 10727 remains unknown. No workflow error-handling fix, automatic guard release or new recovery authorization was introduced.",
+    "Collector completed and stopped automatically. Assessment only read retained diagnostic files; no runtime, scheduling, publication, approval, history or GitHub state was changed."
+  ],
+  "assessment": {
+    "assessed_at": "2026-12-14T08:15:25.343020+00:00",
+    "verdict": "passed-for-sampled-idle-polling-after-owner-recovery",
+    "window_start": "2026-12-13T19:36:13.067297+00:00",
+    "window_end": "2026-12-13T22:36:13.067488+00:00",
+    "elapsed_seconds": 10800.437567472458,
+    "samples": 180,
+    "sampling_gap_threshold_seconds": 90,
+    "sampling_gaps": 0,
+    "maximum_sample_gap_seconds": 60.881484031677246,
+    "unavailable_sources": {},
+    "same_deployment_and_package_all_samples": true,
+    "health_http_200_and_healthy_samples": 180,
+    "health_latency_ms": {
+      "min": 28.837786998337833,
+      "median": 31.56086900344235,
+      "p95": 44.70481500175083,
+      "max": 97.56481899967184
+    },
+    "new_workflow_errors_observed": 0,
+    "terminal_guard_owner_observations": [],
+    "observed_busy_guards": [
+      {
+        "at": "2026-12-13T19:50:19.518103+00:00",
+        "owner": {
+          "id": 10811,
+          "status": "running",
+          "workflowId": "5XGHsvt7GPIeMx8S"
+        }
+      },
+      {
+        "at": "2026-12-13T19:51:19.954815+00:00",
+        "owner": {
+          "id": 10815,
+          "status": "running",
+          "workflowId": "5XGHsvt7GPIeMx8S"
+        }
+      },
+      {
+        "at": "2026-12-13T22:02:19.702981+00:00",
+        "owner": {
+          "id": 11339,
+          "status": "running",
+          "workflowId": "5XGHsvt7GPIeMx8S"
+        }
+      },
+      {
+        "at": "2026-12-13T22:03:20.168394+00:00",
+        "owner": {
+          "id": 11343,
+          "status": "running",
+          "workflowId": "5XGHsvt7GPIeMx8S"
+        }
+      }
+    ],
+    "queue": {
+      "samples_with_new_executions": 9,
+      "peak_new_executions": 2,
+      "queue_sample_runs": [
+        {
+          "first_queued_sample": "2026-12-13T19:51:19.954815+00:00",
+          "last_queued_sample": "2026-12-13T19:54:21.429644+00:00",
+          "queued_samples": 4,
+          "peak_new_executions": 2,
+          "cleared_by": "2026-12-13T19:55:21.866078+00:00",
+          "all_four_workflows_advanced": true
+        },
+        {
+          "first_queued_sample": "2026-12-13T22:02:19.702981+00:00",
+          "last_queued_sample": "2026-12-13T22:06:21.543281+00:00",
+          "queued_samples": 5,
+          "peak_new_executions": 2,
+          "cleared_by": "2026-12-13T22:07:22.018378+00:00",
+          "all_four_workflows_advanced": true
+        }
+      ],
+      "final_active_counts": [],
+      "interpretation": "Both runs of consecutive queued samples cleared; all four workflows advanced. Snapshots do not establish that each queue persisted continuously between samples."
+    },
+    "progress": {
+      "distinct_latest_finished_ids_per_workflow": {
+        "5XGHsvt7GPIeMx8S": 179,
+        "GW6jFFDL9X0gkIlM": 179,
+        "8jcFVWeKV2qoqzCh": 179,
+        "bedFRxpAiNZpAxcu": 179
+      },
+      "latest_finished_stale_over_120_seconds": [],
+      "not_a_total_execution_count": true
+    },
+    "ledger": {
+      "initial_bytes": 110592,
+      "final_bytes": 110592,
+      "all_observed_sizes": [
+        110592
+      ],
+      "growth_bytes": 0,
+      "advanced_events_all_samples": [
+        14
+      ],
+      "wal_bytes_all_samples": [
+        0
+      ]
+    },
+    "paused_samples": 0,
+    "occupied_slot_samples": 0,
+    "raw_samples_sha256": "33090c53fe0bf024302cb5d40eb4fc55fdc32b0fa64f36b4f8d161f1bd07921a",
+    "private_final_status_sha256": "854e0d9034ca3a81d2020e041be63ec16c2d7d111dad86c2eeeabb29838435f7",
+    "conclusion": "No recurrence of health timeouts, accumulating queues, ledger growth or stranded guards was observed during this three-hour idle-polling window. No additional history clearing, hashing cache or performance refactor is justified by these samples.",
+    "remaining_issue": "The earlier unconfirmed discovery read that stranded Refine remains unexplained and unrepaired. Review its diagnostics/error path separately before claiming unattended reliability."
+  }
 }
