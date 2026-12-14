@@ -24,6 +24,7 @@ module.exports = [
     summary: 'Read all pages, select open owner-authored Ideas/Ready tasks, and inspect one candidate at a time. Capture only relevant owner discussion. An unchanged candidate loops to the next; no eligible work takes the normal release path.',
     color: 5,
     nodes: [
+      ['Use discovered candidates', 'After confirmed acquisition, restores the read-only discovery snapshot to the candidate gate; later issue/source checks still run before writes.'],
       ['Discover issues', 'Reads all pages of open repository issues. No GitHub write occurs. A pagination cap, API error or incomplete list is rejected downstream rather than treated as an empty queue.'],
       ['Discover candidates', 'Excludes PR objects, closed/non-owner issues and unlabelled ordinary issues. Orders Ideas/Ready candidates by issue number. Conflicting managed labels or stranded Refining stop for inspection.'],
       ['Have candidates', 'True: inspect candidates in sequence. False: report acknowledged no-work so the acquired guard can be released.'],
@@ -162,3 +163,22 @@ for(const stage of module.exports)for(const entry of stage.nodes){
  if(entry[0]==='Discover candidates')entry[1]='Select open owner-authored Ideas/Ready/Waiting tasks by issue number. Conflicting labels or stranded Refining stop; question replies cannot enter ordinary refinement as factory output.';
  if(entry[0]==='Plan revision')entry[1]='Dispatch Waiting to the exact question policy. For Ideas/Ready, validate prior refinement/captured source and compute the canonical revision; include applicable changed-scope owner replies for renewed refinement.';
 }
+
+for(const stage of module.exports) {
+ for(const entry of stage.nodes) {
+  if(entry[0]==='Discover issues')entry[1]='Before acquiring the refinement guard, reads all bounded issue pages. Transport, HTTP or malformed-page failure stops without changing the idle row. Existing held rows skip discovery.';
+  if(entry[0]==='Discover candidates')entry[1]='Before guard acquisition, validates discovery pages and selects open owner-authored Ideas/Ready/Waiting tasks. Read failures include only bounded status/category/request identity. Conflicting state and incomplete discovery stop without acquisition.';
+  if(entry[0]==='Prepare acquisition')entry[1]='After successful discovery, prepares ownership from the originally validated row. Conditional acquisition and its readback still refuse a changed or foreign hold.';
+ }
+}
+
+const discovery=module.exports[1].nodes.filter(e=>['Discover issues','Discover candidates'].includes(e[0]));
+module.exports[1].nodes=module.exports[1].nodes.filter(e=>!['Discover issues','Discover candidates'].includes(e[0]));
+module.exports[0].nodes.splice(module.exports[0].nodes.findIndex(e=>e[0]==='Prepare acquisition'),0,...discovery);
+module.exports[0].title='1. Discover before acquiring';
+module.exports[0].summary='Validate the original row and skip an existing hold. Read and validate issue discovery before acquiring anything; failures leave idle unchanged. Then acquire conditionally and verify ownership before issue-specific work. No cleanup or automatic guard reset is added.';
+for(const entry of module.exports[0].nodes){
+ if(entry[0]==='Already held')entry[1]='True: preserve the existing hold and exit without reads. False: perform initial read-only discovery before attempting acquisition.';
+ if(entry[0]==='Verify acquisition')entry[1]='Requires persisted row and execution/start context to match acknowledged acquisition. Restores discovered candidates only after ownership is confirmed; later failures retain the guard.';
+}
+module.exports[1].summary='Use the initial discovery snapshot only after confirmed guard acquisition, then inspect owner-authored candidates in sequence. Recheck issue/source/history before every relevant write. No eligible work releases the owned guard normally.';

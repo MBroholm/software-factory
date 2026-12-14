@@ -106,6 +106,10 @@ function held(r) {
   assert(r.error,'expected failure');assert.equal(r.row.busy,true);assert(!r.trace.includes('Report completion'));
   const before=JSON.stringify(r.row),later=run({row:r.row});assert.equal(later.error,null);assert.equal(later.calls.length,0);assert.equal(JSON.stringify(later.row),before);
 }
+function beforeAcquisition(r) {
+ assert(r.error);assert.deepEqual(r.row,idle());assert(!r.trace.includes('Acquire control'));assert(!r.trace.includes('Release control'));
+ assert(r.calls.every(c=>c.method==='GET'));assert(!r.trace.includes('Report completion'));
+}
 test('SHA-256 UTF-8/LF known and multiblock vectors',()=>{
   for(const s of ['', 'abc','æ 😀\n','x'.repeat(5000)]) assert.equal(R.sha256(s),crypto.createHash('sha256').update(s).digest('hex'));
   assert.equal(R.source(issue(),[comment(2,'a\r\nb')]).source_digest,R.source(issue(),[comment(2,'a\nb')]).source_digest);
@@ -180,8 +184,8 @@ test('captured edit/deletion, issue edit, edited/duplicate marker hold',()=>{
     const b=run({issues:a.issues,comments:a.comments,events:a.events});held(b);assert(!b.calls.some(c=>c.method!=='GET'));
   }
 });
-test('stranded or conflicting state holds without mutation',()=>{
-  for(const labels of [['Refining'],['Ideas','Approved']]) {const r=run({issues:[issue(1,labels)]});held(r);assert.equal(r.calls.length,1);}
+test('stranded or conflicting state stops before acquisition',()=>{
+  for(const labels of [['Refining'],['Ideas','Approved']]) {const r=run({issues:[issue(1,labels)]});beforeAcquisition(r);assert.equal(r.calls.length,1);}
 });
 test('reuse exact marked source at Ideas without inference or duplicate comment',()=>{
   const a=run();good(a);a.issues[0].labels=[{name:'Ideas'}];a.events[1].push(event('Ideas',30000));
@@ -247,19 +251,19 @@ test('model HTML/Markdown/mentions and fake markers are escaped in fixed templat
   assert.equal(R.history([comment(100,text)],issue()).length,1);
 });
 test('unexpected failure before/after remote effect retains interlock; later polls skip',()=>{
-  for(const fault of [{at:'Discover issues',throw:true},{at:'Add Refining',after:true},{at:'Gemini generateContent',throw:true},{at:'Post refinement',after:true},{at:'Add Ready',after:true},{at:'Release control',throw:true}]) held(run({fault}));
+  for(const fault of [{at:'Add Refining',after:true},{at:'Gemini generateContent',throw:true},{at:'Post refinement',after:true},{at:'Add Ready',after:true},{at:'Release control',throw:true}]) held(run({fault}));
 });
 test('another Building issue does not block refinement under a free workflow guard',()=>{
   const building=issue(2,['Building']);const r=run({issues:[building,issue()],nativeLabel:'refine-during-build'});
   good(r);assert(r.trace.includes('Post refinement'));assert.deepEqual(building.labels,[{name:'Building'}]);
   assert(!r.calls.some(c=>c.url?.includes('/slot')),'Refinement must not wait for an empty build slot');
 });
-test('failed acquisition prevents all HTTP calls; held row remains untouched',()=>{
-  const r=run({fault:{at:'Acquire control',throw:true}});assert(r.error);assert.equal(r.calls.length,0);assert.equal(r.row.busy,false);
+test('failed acquisition permits only initial discovery; held row remains untouched',()=>{
+  const r=run({fault:{at:'Acquire control',throw:true}});assert(r.error);assert.equal(r.calls.length,1);assert.equal(r.calls[0].name,'Discover issues');assert.equal(r.row.busy,false);
   const row={...idle(),busy:true,execution_id:'prior',issue_number:99};const before=JSON.stringify(row),s=run({row});assert.equal(s.error,null);assert.equal(s.calls.length,0);assert.equal(JSON.stringify(row),before);
 });
 test('HTTP failure and uncertain release cannot report completion',()=>{
-  for(const at of ['Discover issues','Gemini generateContent','Post refinement','Add Ready']) {
+  for(const at of ['Gemini generateContent','Post refinement','Add Ready']) {
     held(run({fault:{at,result:r=>[{json:{...r[0].json,statusCode:429}}]}}));
   }
   const r=run({fault:{at:'Check release receipt',throw:true}});assert(r.error);assert(!r.trace.includes('Report completion'));
@@ -313,6 +317,17 @@ test('server Retry-After is respected within the bounded waits or stops for manu
   const ok=run({generationResponses:[unavailable({'retry-after':'5'}),accepted()]});good(ok);assert.deepEqual(ok.waits.map(w=>w.seconds),[10]);
   for(const value of ['60','invalid']){const r=run({generationResponses:[unavailable({'retry-after':value})]});held(r);assert.equal(r.waits.length,0);assert.equal(r.calls.filter(c=>c.name==='Gemini generateContent').length,1);}
 });
+test('discovery transport, status, malformed and incomplete pages never acquire or release',()=>{
+ for(const fault of [{at:'Discover issues',throw:true},{at:'Discover issues',result:()=>[{json:{statusCode:503,body:{failure_code:'timeout',request_id:'11111111-1111-4111-8111-111111111111'}}}]},{at:'Discover issues',result:()=>[{json:{statusCode:200,body:{not:'a page'}}}]},{at:'Discover issues',result:()=>[{json:{statusCode:200,body:Array.from({length:100},(_,i)=>issue(i+1))}}]}])beforeAcquisition(run({fault}));
+ const r=run({fault:{at:'Discover issues',result:()=>[{json:{statusCode:503,body:{failure_code:'timeout',request_id:'11111111-1111-4111-8111-111111111111',secret:'PRIVATE'}}}]}});
+ assert.match(r.error.message,/category timeout/);assert.match(r.error.message,/11111111-1111-4111-8111-111111111111/);assert(!r.error.message.includes('PRIVATE'));
+ good(run({row:r.row}));
+});
+test('competing hold after discovery is not overwritten or released',()=>{
+ const r=run({fault:{at:'Prepare acquisition',before:({row})=>Object.assign(row,{busy:true,execution_id:'competing',issue_number:99,started_at:'other'})}});
+ assert(r.error);assert.equal(r.row.execution_id,'competing');assert.equal(r.row.busy,true);assert(!r.trace.includes('Release control'));assert(r.calls.every(c=>c.method==='GET'));
+});
+
 console.log(`${count} local refinement scenario groups passed; native/live T012/T014 checks UNRUN.`);
 if(process.argv.includes('--native-fixtures')) {
   // Synthetic successful/no-work/held contexts for every parameter, never live issue/model data.

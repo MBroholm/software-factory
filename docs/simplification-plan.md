@@ -185,6 +185,32 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
+### Current source: discovery before refinement ownership — 2026-12-14
+
+Purpose: prevent the demonstrated initial discovery-read failure from stranding
+an idle refinement guard, and retain bounded useful diagnostics. No automatic
+reset or new cleanup/retry mechanism is introduced.
+
+- [x] Respect an existing hold before HTTP work; complete initial discovery and
+  candidate validation before preparing/conditionally acquiring the guard.
+- [x] Restore discovered candidates after acquisition; retain every subsequent
+  source/history/write check and conservative post-acquisition failure hold.
+- [x] Classify read timeout/connection/invalid-response/HTTP/unavailable outcomes
+  without exception text; retain request identity in the dispatch and failed node.
+  Keep bounded retry/cache retention and every write rule unchanged.
+- [x] Complete 38 local workflow scenarios, all 16 offline regression groups,
+  generator consistency and 388 pinned-n8n expression/pagination/timer checks.
+  See [source evidence](../evidence/discovery-before-guard.json) for exact counts,
+  synthetic/live limits, concurrency/write refusals and manual adoption steps.
+- [ ] Owner review and adoption: rebuild the runner, map/import the reviewed Refine
+  under its existing ID while unpublished, preserve/retire the confirmed paused
+  receipt via the documented graph-change procedure, qualify/resume and manually
+  publish. This is a workflow change; routine automatic restoration is unsuitable.
+
+Affected files: broker read/dispatch, Refine builder/notes/JSON, affected tests and
+current docs. No new service, credential, state format, generic guard reset or
+changed admission authority. Deployment remains unchanged by source validation.
+
 ### Explicit installed native controller — adopted 2026-12-13
 
 Purpose: remove qualification's brittle string rewriting/upload of a test fixture.

@@ -106,7 +106,8 @@ class BrokerContracts(unittest.TestCase):
         for ref in ('other','main?url=evil','refs/heads/main','../main','https://evil.example'):
             with self.assertRaises(ValueError):self.broker.execute(self.request('get_ref',{'ref':ref}),role='orchestrator')
         self.remote.data=[{'id':1},{'id':1}]
-        with self.assertRaises(ValueError):self.broker.execute(self.request(),role='orchestrator')
+        receipt=self.broker.execute(self.request(),role='orchestrator')
+        self.assertEqual(receipt['state'],'unknown');self.assertEqual(receipt['failure_code'],'invalid_response');self.assertIsNone(receipt['data'])
 
     def test_only_durable_unchanged_owner_answer_can_resume_and_edits_are_rechecked(self):
         from test_worker import FactoryJourney

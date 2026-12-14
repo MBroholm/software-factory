@@ -620,3 +620,32 @@ This was sampled idle polling after a specific authorized recovery, not a coding
 load trial or proof of general unattended reliability. The original unconfirmed
 read/error path remains unexplained. No automatic release, qualification shortcut,
 additional history clearing or runtime change follows from this assessment.
+
+## Discovery-read failure fix — source ready, adoption pending
+
+The proposed Refine graph now checks the existing row, skips a held row, then
+reads and validates the initial issue pages before acquiring ownership. A timeout,
+HTTP error, malformed/incomplete page or conflicting candidate state stops at
+that point with the original idle row unchanged. A later fresh poll may attempt
+new discovery; it does not replay the failed execution. Acquisition remains a
+conditional update with receipt/readback checks. A competing hold is never
+replaced or released. Issue-specific reads, source validation and all writes
+still require confirmed ownership; failures there retain the hold as before.
+
+Broker read failures now expose only a bounded category (`timeout`, `connection`,
+`invalid_response`, `http_status`, `unavailable`), original request identity and
+upstream status when known. Refine's failed discovery node includes those safe
+fields. Exception text, tokens and arbitrary response bodies are not copied into
+that error. Read retention remains bounded in memory and write intents/unknown
+results remain durable. Malformed read pages yield an explicit failed-read receipt
+rather than an unhandled server exception. No write retry or automatic guard
+reset is added.
+
+This source change is not deployed. Review `factory/workflows/refine.json`, then
+use [intentional workflow adoption](#intentional-workflow-changes), replacing only
+Refine's existing graph with the mapped `factory/local/mapped/operational/refine.json`.
+The other three workflow graphs are unchanged. Keep all four unpublished through
+qualification/resume. Preserve the old pause receipt as described there; automatic
+resume must not restore a saved older version over a reviewed new graph. Manually
+publish the reviewed versions only after the runner resumes successfully. No
+credential/table/workflow ID, storage or history migration is required.

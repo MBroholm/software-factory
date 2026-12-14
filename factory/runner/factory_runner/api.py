@@ -164,6 +164,17 @@ def create_app(
             headers["X-Factory-Pagination"] = json.dumps(
                 result["pagination"], separators=(",", ":")
             )
+        from .github_broker import READS
+        if result.get("operation") in READS and state != "confirmed":
+            code = result.get("failure_code")
+            if code not in {"timeout", "connection", "invalid_response", "http_status", "unavailable"}:
+                code = "unavailable"
+            return JSONResponse(
+                {"error": "typed read failed", "request_id": result["request_id"],
+                 "failure_code": code, "upstream_status": status},
+                status if type(status) == int and 400 <= status <= 599 else 503,
+                headers=headers,
+            )
         if state in ("confirmed", "definitive_failure") and type(status) == int:
             return JSONResponse(result.get("data"), status, headers=headers)
         return JSONResponse(

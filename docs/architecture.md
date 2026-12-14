@@ -179,6 +179,16 @@ not a real-task/build-overlap demonstration. The earlier
 Collect-only import candidate is superseded. Follow
 [the adoption steps](operations.md#runner-coordination-update--2026-12-09).
 
+## Proposed initial discovery ordering — not deployed
+
+The source now places Refine's initial read-only discovery and candidate validation
+before conditional guard acquisition. It still skips an existing hold. Successful
+discovery is restored after acquisition for the unchanged candidate loop; current
+issue/source/history checks still run before writes. An initial read failure stops
+without acquiring or releasing anything. Failures after acquisition retain the
+current conservative hold behavior. The deployed graphs described above remain
+unchanged until owner manual adoption. See [the source/adoption procedure](operations.md#discovery-read-failure-fix--source-ready-adoption-pending).
+
 ## Trust and persistence
 
 The trusted runner now holds both GitHub credentials and the dedicated rootless

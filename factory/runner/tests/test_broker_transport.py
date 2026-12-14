@@ -83,3 +83,14 @@ class BrokerTransport(unittest.TestCase):
         self.assertEqual(replay.json()['state'],'confirmed');self.assertEqual(len(self.opens),1)
         bad={**req,'request_id':str(uuid.uuid4()),'parameters':req['arguments']}
         self.assertEqual(self.client.request('POST','/v2/github/operations',json=bad,headers=self.headers).status_code,422)
+
+    def test_dispatch_read_diagnostics_distinguish_failure_without_private_text(self):
+        from unittest.mock import Mock
+        for error,code in [(TimeoutError('PRIVATE'),'timeout'),(OSError('PRIVATE'),'connection'),(ValueError('PRIVATE'),'invalid_response'),(RuntimeError('PRIVATE'),'unavailable')]:
+            with self.subTest(code=code):
+                self.transport.request=Mock(side_effect=error)
+                req=self.request();response=self.client.request('POST','/v2/github/dispatch',json=req,headers=self.headers)
+                self.assertEqual(response.status_code,503);body=response.json()
+                self.assertEqual(body['failure_code'],code);self.assertEqual(body['request_id'],req['request_id']);self.assertNotIn('PRIVATE',str(body))
+        self.transport.request=Mock(return_value=(429,None));response=self.client.request('POST','/v2/github/dispatch',json=self.request(),headers=self.headers)
+        self.assertEqual(response.status_code,429);self.assertEqual(response.json()['failure_code'],'http_status');self.assertEqual(self.transport.request.call_count,1)

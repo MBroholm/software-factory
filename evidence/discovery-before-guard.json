@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-14",
+  "status": "source-and-isolated-checks-passed-operational-adoption-pending",
+  "previous_source_commit": "3a56170edebd4048672b795fa5eb0b5831b2c1d8",
+  "incident": "stability-window-2026-12-13.json",
+  "purpose": "Read and validate initial Refine discovery before conditional guard acquisition; classify broker read failures without private exception text.",
+  "source_sha256": {
+    "factory/runner/factory_runner/api.py": "d7a87cbf5273d0a8a5d48eb9a15b793c60c126f745301554cb5ba4ee136cfc70",
+    "factory/runner/factory_runner/github_broker.py": "acf82c9fe122d692f62d06f920c1e84c9dd37eed2b2172744816103651f5f2fe",
+    "factory/scripts/build-refine.cjs": "07870de24b1b970029a0c80113a634f8d7354761bb865d1a8c185aeb57003a40",
+    "factory/scripts/refinement-notes.cjs": "8e3dae81eb4421aea9f13ca9166e93806455b0c6bce215b5b3c13b1b9f01389b",
+    "factory/workflows/refine.json": "5b763961183b9f78aa8395f269835913631257bb4486549d8f9e6cc70dc1959d",
+    "factory/tests/check-refinement.cjs": "925b69acf66822ecc63c1e340b24ae38bc92ac7af508729b61a27232ca35abe7",
+    "factory/tests/check-refinement-native-expressions.cjs": "af0e60a35f41c4671ff188a32f5db7d242ec81e07c2afa2b039e901e5f44fec2"
+  },
+  "workflow_changes": {
+    "only_changed_graph": "refine",
+    "changed_existing_operational_node_parameters": [
+      "Discover candidates",
+      "Prepare acquisition"
+    ],
+    "added_operational_nodes": [
+      "Use discovered candidates"
+    ],
+    "connections": "Already held false -> Discover issues -> Discover candidates -> Prepare acquisition; confirmed acquisition -> Use discovered candidates -> Have candidates; all subsequent work/release rules retained.",
+    "notes_and_stage_layout_updated": true,
+    "existing_busy_rows_skip_all_http_work": true,
+    "no_auto_reset_or_new_cleanup_path": true
+  },
+  "offline_checks": {
+    "groups": [
+      {
+        "id": "runner",
+        "passed": true
+      },
+      {
+        "id": "executor",
+        "passed": true
+      },
+      {
+        "id": "gateway",
+        "passed": true
+      },
+      {
+        "id": "product",
+        "passed": true
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true
+      },
+      {
+        "id": "generator.refine",
+        "passed": true
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true
+      },
+      {
+        "id": "generator.collect",
+        "passed": true
+      },
+      {
+        "id": "generator.track",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true
+      }
+    ],
+    "events": {
+      "passed": 537
+    },
+    "local_refinement_scenario_groups": 38,
+    "regression_report_sha256": "1f7971608fb2a2c1c99bcf85bda4d7db3f2618d1a0f90a4f3c9931335ca1dfcb",
+    "environment": "Clean source snapshot, installed verifier entry, UID 1000, no network/Engine socket/credentials/operational volumes. Synthetic broker transports and GitHub/Data Table worlds.",
+    "covered_behavior": [
+      "Read diagnostics: timeout/connection/invalid response/HTTP/unavailable, no exception-text leakage, bounded in-memory cache, no durable read history",
+      "Write transport/server failures still make one request and preserve unknown receipts",
+      "Transport/status/malformed/incomplete discovery stops with exact idle row unchanged and no release",
+      "A healthy later fresh poll can proceed",
+      "Existing held row skips all HTTP; competing hold after discovery is not overwritten or released",
+      "Existing post-acquisition failures, lost write acknowledgements and uncertain releases retain the guard",
+      "Exact candidate processing/source checks and question/approval paths retain prior behavior"
+    ]
+  },
+  "pinned_n8n_checks": {
+    "image": "docker.n8n.io/n8nio/n8n@sha256:e0df076a41076127d5f765e05acb8ba746bddff86442a92269c0f5a7219a7e4b",
+    "passed": 388,
+    "vm_parameter_contexts": 263,
+    "scope": "Synthetic native expression/pagination and in-process Wait checks only; no workflow import, credentials, database or external requests.",
+    "log_sha256": "082971ccc2f82f141b91e5e7f439142c18436b7ea466720b3b1258ccf70ef622"
+  },
+  "review_images": {
+    "runner": {
+      "tag": "factory-test-discovery-read-49082592-runner:local",
+      "id": "sha256:051fb54dfdf8907dd2c8269efcf5363aed50fa8773bc01a7f9559677efd29404",
+      "digest": "factory-test-discovery-read-49082592-runner@sha256:051fb54dfdf8907dd2c8269efcf5363aed50fa8773bc01a7f9559677efd29404",
+      "size": 958526668
+    },
+    "verifier": {
+      "tag": "factory-test-discovery-read-49082592-verifier:local",
+      "id": "sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+      "digest": "factory-test-discovery-read-49082592-verifier@sha256:e0da41d6a4199512f6ffc5483462d6e3869a8af7f9761bfa2e38aae1005db3a9",
+      "size": 933990441
+    }
+  },
+  "validation_corrections": [
+    "Malformed duplicate-ID page test now checks the explicit invalid_response receipt rather than an unhandled ValueError; malformed content is still refused.",
+    "Legacy native URL-regression lookup now accepts current broker jsonBody contexts; explicit negative run index is still checked. Native pagination now supplies broker request body and validates page request identities."
+  ],
+  "adoption": {
+    "required": true,
+    "runtime_rebuild_and_full_native_qualification_required": true,
+    "manual_refine_import_required": true,
+    "other_workflow_graphs_changed": false,
+    "review_artifact": "factory/workflows/refine.json",
+    "mapped_import_artifact": "factory/local/mapped/operational/refine.json",
+    "procedure": "docs/operations.md#intentional-workflow-changes",
+    "sequence": [
+      "Regular pause with idle/reconciled work",
+      "Rebuild and map reviewed source",
+      "Owner import Refine into existing ID, retaining credentials/table mappings and leaving all four workflows unpublished",
+      "Privately archive/retire only the confirmed paused publication receipt per documented intentional graph adoption; do not bypass uncertain publication",
+      "Full native qualification, resume preview/apply (runner-only without active pause receipt)",
+      "Owner manually publish the reviewed versions"
+    ],
+    "storage_or_history_migration_required": false
+  },
+  "limits": [
+    "No operational workflow import/publication, guard mutation/reset, model request, task approval, history deletion, restart or GitHub mutation was performed.",
+    "This is a source candidate; the deployed graph still acquires before discovery until the owner manually adopts the reviewed Refine graph.",
+    "The exact upstream exception behind execution 10727 remains unknown. New diagnostics classify future failures; the ordering fix prevents this initial read failure from owning a guard.",
+    "Failures after acquisition intentionally still retain the guard. This is not a general recovery/replay mechanism.",
+    "Full native workflow execution, actual provider requests and deliberate operational fault injection were not performed. Pinned expression checks and synthetic graph scenarios are distinct from live end-to-end evidence.",
+    "All current owner approval, one task slot, question scope, 30-minute attempt budget, independent verifier, exact candidate push, Flagged and owner review/merge gates remain."
+  ],
+  "installed_review_runner_source_hashes": {
+    "/opt/factory/app/factory_runner/api.py": "d7a87cbf5273d0a8a5d48eb9a15b793c60c126f745301554cb5ba4ee136cfc70",
+    "/opt/factory/app/factory_runner/github_broker.py": "acf82c9fe122d692f62d06f920c1e84c9dd37eed2b2172744816103651f5f2fe"
+  }
+}

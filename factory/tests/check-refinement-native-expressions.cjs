@@ -35,19 +35,29 @@ async function main() {
       assert.deepEqual(normalize(value),fixture.expected,`${fixture.label}: ${fixture.node}.${fixture.path}`);
       checks++;
     }
-    const candidate=fixtureSet.fixtures.find(f=>f.label==='initial-refinement' && f.node==='Read source comments' && f.path==='url');
+    const candidate=fixtureSet.fixtures.find(f=>f.label==='initial-refinement' && f.node==='Read source comments' && ['url','jsonBody'].includes(f.path));
     assert(candidate,'Missing loop URL regression fixture');
     const node=workflow.getNode(candidate.node), saved=node.parameters.url;
     node.parameters.url="={{ ('https://api.github.com/repos/MBroholm/software-factory/issues/' + $('Each candidate').first(1, -1).json.number) + '/comments' }}";
     assert.equal(NodeExecutionContext.prototype._getNodeParameter.call(context(candidate),'url',0),undefined,'Original explicit -1 regression must reproduce in installed VM');
-    node.parameters.url=saved;
+    node.parameters.url=node.parameters.url.replace('.first(1, -1)', '.first(1)');
     assert.equal(NodeExecutionContext.prototype._getNodeParameter.call(context(candidate),'url',0),'https://api.github.com/repos/MBroholm/software-factory/issues/1/comments');
+    node.parameters.url=saved;
     checks+=2;
     for(const node of fixtureSet.graph.nodes.filter(n=>n.parameters.options?.pagination)) {
       const p=node.parameters.options.pagination.pagination;
       for(const pageCount of [0,1]) {
-        const value=workflow.expression.getParameterValue(p.parameters.parameters[0].value,null,0,0,node.name,[{json:{}}],'manual',{$pageCount:pageCount});
-        assert.equal(value,pageCount+1,`${node.name}: page number`);checks++;
+        const request={body:{parameters:{page:1,per_page:100},request_id:'11111111-1111-4111-8111-111111111111'}};
+        for(const parameter of p.parameters.parameters){
+          const value=workflow.expression.getParameterValue(parameter.value,null,0,0,node.name,[{json:{}}],'manual',{$pageCount:pageCount,$request:request});
+          if(parameter.type==='body' && parameter.name==='parameters'){
+            assert.equal(value.page,pageCount+1,`${node.name}: page number`);assert.equal(value.per_page,100);
+          } else if(parameter.type==='body' && parameter.name==='request_id'){
+            const id=request.body.request_id;
+            assert.equal(value,id.slice(0,24)+(BigInt('0x'+id.slice(24)) ^ BigInt(pageCount)).toString(16).padStart(12,'0'),`${node.name}: page request identity`);
+          } else assert.equal(value,pageCount+1,`${node.name}: page number`);
+          checks++;
+        }
       }
       for(const [body,statusCode,expected] of [[[],200,true],[Array(100).fill({}),200,false],[{},200,true],[[],429,true]]) {
         const value=workflow.expression.getParameterValue(p.completeExpression,null,0,0,node.name,[{json:{}}],'manual',{$response:{body,statusCode}});

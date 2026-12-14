@@ -117,10 +117,14 @@ class Broker:
                 'pagination': None, 'recorded_at': self.ledger.clock()}
             try:
                 status, data = self._request(method, path, body)
-            except Exception:
-                result = {**receipt, 'state': 'unknown'}
-            else:
                 result = self._outcome(request, receipt, status, data, page)
+                if result['state'] != 'confirmed':result['failure_code']='http_status'
+            except Exception as error:
+                # Closed categories only: exception text can contain private data.
+                code = ('timeout' if isinstance(error, TimeoutError) else
+                        'connection' if isinstance(error, OSError) else
+                        'invalid_response' if isinstance(error, (ValueError, UnicodeError)) else 'unavailable')
+                result = {**receipt, 'state': 'unknown', 'failure_code': code}
             result['completed_at'] = self.ledger.clock()
             encoded = canonical(result).encode()
             while self._reads and (self._read_bytes + len(encoded) > READ_CACHE_BYTES or len(self._reads) >= READ_CACHE_ENTRIES):

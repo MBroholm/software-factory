@@ -41,7 +41,7 @@ class ReadRetry(unittest.TestCase):
                 self.remote.request=Mock(side_effect=[failure]);result=self.broker.execute(self.request(),role='orchestrator')
                 self.assertNotEqual(result['state'],'confirmed');self.assertEqual(self.remote.request.call_count,1)
         self.remote.request=Mock(return_value=(200,{'not':'a page'}))
-        with self.assertRaisesRegex(ValueError,'invalid broker page'):self.broker.execute(self.request(),role='orchestrator')
+        self.assertEqual(self.broker.execute(self.request(),role='orchestrator')['failure_code'],'invalid_response')
         self.assertEqual(self.remote.request.call_count,1)
 
     def test_post_and_delete_never_retry_on_transport_or_server_failure(self):
@@ -54,3 +54,12 @@ class ReadRetry(unittest.TestCase):
                     self.assertEqual(result['state'],'unknown');self.assertEqual(self.remote.request.call_count,1)
                     self.assertEqual(self.broker.execute(request,role='orchestrator'),result)
                     self.assertEqual(self.remote.request.call_count,1)
+
+    def test_read_failure_categories_are_bounded_cached_and_never_durable(self):
+        for error,code in [(TimeoutError('PRIVATE'), 'timeout'),(ConnectionError('PRIVATE'),'connection'),(ValueError('PRIVATE'),'invalid_response'),(RuntimeError('PRIVATE'),'unavailable')]:
+            with self.subTest(code=code):
+                request=self.request();self.remote.request=Mock(side_effect=error)
+                result=self.broker.execute(request,role='orchestrator')
+                self.assertEqual(result['failure_code'],code);self.assertNotIn('PRIVATE',str(result))
+                self.assertEqual(self.broker.execute(request,role='orchestrator'),result)
+                with self.ledger.connect() as c:self.assertEqual(c.execute("SELECT count(*) FROM advanced_events WHERE identity=?",(request['request_id'],)).fetchone()[0],0)

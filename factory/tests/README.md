@@ -272,3 +272,11 @@ image missing the module fails rather than receiving a host-code fallback. Offli
 adapter/lock/equivalence tests are not proof that model, quota and isolation stages
 passed natively. Qualification's real stages and stopped-workspace acknowledgement
 remain required; this change adds no skip or receipt reuse.
+
+The Refine discovery-before-acquisition increment adds cases for transport/HTTP/
+malformed/incomplete discovery, a healthy subsequent poll and a competing hold
+between discovery and acquisition. Existing post-acquisition unknown-write and
+foreign-guard tests remain. Its separate pinned-n8n VM check now supplies the
+broker body pagination context (parameters and per-page request ID) and keeps the
+legacy negative-run-index regression. Native parameter checks use synthetic data;
+they do not import or execute the operational graph.

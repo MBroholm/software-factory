@@ -1,5 +1,12 @@
 # Software Factory evidence index
 
+**Discovery before guard — source ready, adoption pending, 2026-12-14:**
+[Validation evidence](discovery-before-guard.json) records initial discovery before
+conditional Refine acquisition, bounded read diagnostics, 38 local scenarios,
+all 16 offline regression groups and 388 pinned-n8n expression/pagination/timer
+checks. Existing/competing holds and uncertain writes remain protected. No live
+workflow was changed; owner manual Refine adoption is required.
+
 **Explicit native controller — adopted, 2026-12-13:**
 [Validation evidence](explicit-native-controller.json) records the installed shared
 controller, eight new adapter tests, 16 passing offline groups / 535 events and

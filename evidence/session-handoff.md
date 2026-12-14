@@ -1,3 +1,30 @@
+# Discovery-before-guard fix — source ready, adoption pending, 2026-12-14
+
+The proposed Refine graph skips an existing hold, reads/validates discovery before
+conditional acquisition, then restores the candidate snapshot after confirmed
+ownership. No automatic release/reset or cleanup branch is added. An initial
+read failure leaves idle unchanged; later fresh polls can try new discovery.
+All subsequent issue/source/write checks and uncertain-write holds remain.
+Broker read receipts/dispatch expose only fixed failure categories, status and
+request identity; malformed read content is refused as an explicit failure.
+
+All 16 offline regression groups passed, including 38 local Refine scenarios.
+Pinned n8n passed 388 expression/pagination/timer checks across 263 synthetic
+parameter contexts. Existing post-acquisition failure and write-uncertainty cases
+remain; new tests cover no acquisition on initial failure and a competing hold.
+See [validation evidence](discovery-before-guard.json). These are isolated fixtures,
+not full native graph execution or another genuine task. The precise upstream
+exception behind 10727 remains unknown; future failures have better diagnostics.
+
+No operational service, graph, publication, guard or GitHub state was changed.
+Owner review/manual import of mapped Refine under the existing ID is required in
+addition to runtime rebuild. Use the documented intentional graph-adoption path:
+regular pause, rebuild/map, owner import unpublished, preserve/retire only the
+confirmed paused receipt, full qualify/resume runner-only and owner manual
+publication. Other graphs and credentials/table/workflow IDs remain unchanged.
+Do not use the routine runtime-only automatic restore over a changed saved graph.
+Qualification and record reviews remain open; reporting stays parked.
+
 # Three-hour idle-polling checkpoint assessed — 2026-12-14
 
 The observer completed 2026-12-13T19:36:13Z–22:36:13Z (three hours), 180 samples,

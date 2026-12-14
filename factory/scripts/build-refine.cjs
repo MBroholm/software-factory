@@ -56,7 +56,23 @@ const body = name => `$('${name}').first().json.body`;
 const values = name => `pages($('${name}').all().map(i=>i.json))`;
 const plan = `$('Plan revision').first().json`;
 http('Discover issues',base+'?state=open&sort=created&direction=asc',{paginated:true});
-code('Discover candidates',`const candidates = discover(pages($input.all().map(i=>i.json)));\nreturn candidates.length ? candidates.map(issue=>({json:issue})) : [{json:{no_candidates:true}}];`);
+code('Discover candidates',`const inputs=$input.all().map(i=>i.json);
+for(const r of inputs){
+ if(r.statusCode!==200 || !Array.isArray(r.body)){
+  const codes=['timeout','connection','invalid_response','http_status','unavailable'];
+  const category=codes.includes(r.body?.failure_code)?r.body.failure_code:'unavailable';
+  const id=typeof r.body?.request_id==='string' && /^[a-f0-9-]{36}$/.test(r.body.request_id)?r.body.request_id:'unavailable';
+  const status=Number.isInteger(r.statusCode) && r.statusCode>=100 && r.statusCode<=599?r.statusCode:'unavailable';
+  throw Error('Issue discovery read failed: HTTP '+status+'; category '+category+'; request '+id+'. Guard acquisition has not run.');
+ }
+}
+const candidates = discover(pages(inputs));
+return candidates.length ? candidates.map(issue=>({json:issue})) : [{json:{no_candidates:true}}];`);
+// Discovery is read-only and precedes ownership. Acquisition still uses the
+// original validated row and its conditional update; stale ownership refuses.
+workflow.nodes.find(n=>n.name==='Prepare acquisition').parameters.jsCode = `const row=$('Validate entry').first().json;
+return [{json:{id:row.id,key:'global',busy:true,execution_id:String($execution.id),issue_number:null,started_at:new Date().toISOString()}}];`;
+add('Use discovered candidates','code',{mode:'runOnceForAllItems',jsCode:"return $('Discover candidates').all();"});
 gate('Have candidates','!$json.no_candidates');
 add('Each candidate','splitInBatches',{batchSize:1,options:{}});
 // This node receives the candidate directly from the loop. Avoid cross-node lookup
@@ -155,7 +171,9 @@ chain('Read question registry','Read Waiting issue','Read Waiting comments','Pla
 chain('Persist scoped answer','Verify answer claim','Recheck answered issue','Recheck answered comments','Validate before derived approval','Add answered Approved','Check answered Approved','Remove answered Waiting','Check answered Waiting removal','Read answered final issue','Read answered final comments','Read answered final events','Verify answered approval','Require acknowledged completion');
 chain('Journal changed scope','Verify changed scope intent','Recheck changed scope issue','Recheck changed scope comments','Validate changed scope routing','Add changed scope Ideas','Check changed scope Ideas','Remove changed scope Waiting','Check changed scope removal','Read changed scope final issue','Verify changed scope state','Confirm changed scope','Complete changed scope','Require acknowledged completion');
 workflow.nodes.find(n=>n.name==='Report completion').parameters.jsCode="const work=$('Require acknowledged completion').first().json;\nreturn [{json:{status:'released',outcome:work.outcome,question_decision:work.question_decision??null,message:work.message??null,authorization_id:work.authorization_id??null,...(work.outcome==='success'?{issue_number:work.issue_number,source_key:work.source_key,refinement_comment_id:work.refinement_comment_id,budget:work.budget,generation:work.generation}:{}),control:$input.first().json}}];";
-chain('Verify acquisition','Discover issues','Discover candidates','Have candidates');
+connect('Already held','Discover issues',1);
+chain('Discover issues','Discover candidates','Prepare acquisition');
+chain('Verify acquisition','Use discovered candidates','Have candidates');
 connect('Have candidates','Each candidate',0); connect('Have candidates','No work',1);
 connect('Each candidate','No work',0); connect('Each candidate','Read stage events',1);
 chain('Read stage events','Read source comments','Plan revision','New revision');
