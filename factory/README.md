@@ -92,9 +92,9 @@ short read-only storage preview; add `--verbose` for details. See
 [retention instructions](../docs/operations.md#automatic-job-cleanup) for adoption
 and optional early manual expiry.
 
-## Qualification reuse — source ready, adoption pending (2026-12-14)
+## Qualification reuse — adopted (2026-12-14)
 
 Qualify can reuse an existing exact owner-accepted collection with matching private
 inputs, preserving timestamps and making no new model calls. Legacy evidence needs
-one full run. Pause/drain and normal resume gates remain. See [operations](../docs/operations.md#qualification-reuse--source-ready-adoption-pending-2026-12-14)
-for the pending full-then-reuse deployment trial; no workflow import is needed.
+one full run. Pause/drain and normal resume gates remain. See [operations](../docs/operations.md#qualification-reuse--adopted-2026-12-14)
+for the verified full-then-reuse deployment trial; no workflow import is needed.

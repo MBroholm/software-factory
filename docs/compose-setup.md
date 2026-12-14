@@ -203,9 +203,9 @@ A runner-only source edit therefore leaves verifier/gateway image artifacts
 unchanged. Compose disables automatic build attestations: their timestamps changed
 otherwise identical image references, and the factory never used them as admission
 proof. Immutable artifact digests and native evidence checks remain required.
-This does not yet shorten the qualification procedure: initializer
-package changes, gateway identity, executor code and execution policy still have
-their existing admission checks. The owner adopted these image inputs on
+That image-input increment did not shorten qualification. The later reuse path
+below avoids recollection only when protected evidence and private inputs match;
+gateway identity, executor code and execution policy retain their admission checks. The owner adopted these image inputs on
 2026-12-13; installed artifacts, native evidence, exact publication restoration
 and fresh polls were read back. See [validation evidence](../evidence/independent-image-inputs.json)
 and [adoption evidence](../evidence/independent-image-inputs-adoption.json).
@@ -306,11 +306,11 @@ by the clean trial. Current source updates preserve existing named volumes; they
 do not migrate or replace a retired deployment. Follow
 [the working plan](simplification-plan.md) for further simplification.
 
-## Qualification reuse — source ready, adoption pending (2026-12-14)
+## Qualification reuse — adopted (2026-12-14)
 
 After installing this change, the first `manage.py qualify` runs full native probes
 because older evidence does not bind private inputs. While still paused, repeat
 qualify: unchanged accepted evidence should report `native_evidence_reused: true`
 and `new_model_calls: 0`, retaining collection/timestamps. Then preview/apply resume.
-No workflow import is needed. See [operations](operations.md#qualification-reuse--source-ready-adoption-pending-2026-12-14)
-for invalidation and checks; live adoption has not yet been verified.
+No workflow import is needed. See [operations](operations.md#qualification-reuse--adopted-2026-12-14)
+for invalidation and checks; the full-then-reuse deployment trial passed.

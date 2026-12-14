@@ -1,0 +1,192 @@
+{
+  "observed_at": "2026-12-14T13:01:45.545534+00:00",
+  "source_base_commit": "8abddcb",
+  "host_fix": "Gateway restart uses --no-deps to avoid Compose restarting the stopped runner. Twelve focused tests passed after this correction.",
+  "host_source_sha256": "39e26df66114a1f8da7b0c039faac914a1542dad0aea6ed714bd1cbacd78e545",
+  "status": "adopted-full-then-reuse-and-resumed",
+  "first_attempt": {
+    "result": "Stopped before first native probe; exclusive service lock held by dependency-restarted runner.",
+    "retained_private_log": "native-bootstrap-2dff45abddfd42e79514905d6687dc01/boundary-failure.log",
+    "recovery": "No lock/guard reset. Corrected gateway-only restart; normal qualifier stopped runner and passed all stages on retry."
+  },
+  "full_native_results": [
+    {
+      "native_stage": "boundary",
+      "passed": true
+    },
+    {
+      "native_stage": "agent",
+      "passed": true
+    },
+    {
+      "native_stage": "agent-boundary",
+      "passed": true
+    },
+    {
+      "current_package_readiness": true,
+      "admission_still_disabled": true
+    },
+    {
+      "workspace_returned": true,
+      "job_id": "2deadc58-9d96-4ae7-9e80-a7fda68baf0f",
+      "immutable_output_verified": true
+    },
+    {
+      "workspace_returned": true,
+      "job_id": "44d4f222-d90f-4ce8-b47b-37aa61ca1693",
+      "immutable_output_verified": true
+    },
+    {
+      "workspace_returned": true,
+      "job_id": "908304c6-421d-4014-8655-13a26f957882",
+      "immutable_output_verified": true
+    },
+    {
+      "qualified_for_current_package_and_boot": true,
+      "runner_paused": true,
+      "workflows_active": false
+    }
+  ],
+  "reuse_result": [
+    {
+      "native_evidence_reused": true,
+      "collection_id": "2f0cc69a-8191-4a60-ac78-9a701520a3df",
+      "checked_at": 1797253084.714618,
+      "qualified_at": 1797253112.5152366,
+      "new_model_calls": 0
+    },
+    {
+      "qualified_for_current_package_and_boot": true,
+      "runner_paused": true,
+      "workflows_active": false
+    }
+  ],
+  "before": {
+    "native": {
+      "reusable": true,
+      "collection_id": "2f0cc69a-8191-4a60-ac78-9a701520a3df",
+      "package_hash": "fc5262d30b7e9ac041b2dc4740c176b137e3b1320f9686f3348898a1398b34a1",
+      "boot_id": "43324980-b244-40f4-ac5c-9cbff16e8c00",
+      "evidence_hash": "6f01593052edbb95ea9a3ca40f0abdce0f26f3737fcbfbf8123d5df9a4af5c37",
+      "checked_at": 1797253084.714618,
+      "qualified_at": 1797253112.5152366
+    },
+    "qualification_events": 9,
+    "services": {
+      "runner": {
+        "id": "9018481d29de0ff60a918e33aa934904e90022f66a951cf877661173ff06f2a9",
+        "started_at": "2026-12-14T12:58:34.416160955Z",
+        "restart_count": 0,
+        "health": "healthy"
+      },
+      "model-gateway": {
+        "id": "bba59995fa2741aa1b6628a473f6923dafa9577ec13b4f47c0f78728ef1cc7f3",
+        "started_at": "2026-12-14T12:57:47.979593806Z",
+        "restart_count": 0,
+        "health": "healthy"
+      }
+    },
+    "helper_sha256": "8335ffc43e61991516b112b9f5bdf7e0dbe674799d3a9ec4f3a9a748c0af31b8"
+  },
+  "after": {
+    "native": {
+      "reusable": true,
+      "collection_id": "2f0cc69a-8191-4a60-ac78-9a701520a3df",
+      "package_hash": "fc5262d30b7e9ac041b2dc4740c176b137e3b1320f9686f3348898a1398b34a1",
+      "boot_id": "43324980-b244-40f4-ac5c-9cbff16e8c00",
+      "evidence_hash": "6f01593052edbb95ea9a3ca40f0abdce0f26f3737fcbfbf8123d5df9a4af5c37",
+      "checked_at": 1797253084.714618,
+      "qualified_at": 1797253112.5152366
+    },
+    "qualification_events": 9,
+    "services": {
+      "runner": {
+        "id": "9018481d29de0ff60a918e33aa934904e90022f66a951cf877661173ff06f2a9",
+        "started_at": "2026-12-14T12:58:34.416160955Z",
+        "restart_count": 0,
+        "health": "healthy"
+      },
+      "model-gateway": {
+        "id": "bba59995fa2741aa1b6628a473f6923dafa9577ec13b4f47c0f78728ef1cc7f3",
+        "started_at": "2026-12-14T12:57:47.979593806Z",
+        "restart_count": 0,
+        "health": "healthy"
+      }
+    },
+    "helper_sha256": "8335ffc43e61991516b112b9f5bdf7e0dbe674799d3a9ec4f3a9a748c0af31b8"
+  },
+  "all_host_proof_files_unchanged_on_reuse": true,
+  "proof_file_count": 24,
+  "resume": {
+    "phase": "complete",
+    "receipt_id": "2dc34da368a14c28830241300e944f58",
+    "targets": {
+      "refine": "6d847cfb-2c66-4e68-9a8b-89ee0a25f4ae",
+      "reserve": "96e1c68d-960f-402d-be61-d5777e252f9e",
+      "collect": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+      "track": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+    },
+    "publication_readback_matches": true,
+    "owner_resumed_at": 1797253222.3496213
+  },
+  "runner": {
+    "paused": false,
+    "schema_version": 2,
+    "slot": {
+      "id": 1,
+      "attempt_id": null,
+      "generation": 0,
+      "reserved_at": null,
+      "hold_reason": null,
+      "release_evidence": null
+    },
+    "attempt": null
+  },
+  "guard": [
+    {
+      "key": "global",
+      "busy": 0,
+      "execution_id": "14496",
+      "issue_number": null,
+      "started_at": "2026-12-14T13:01:24.897Z"
+    }
+  ],
+  "active_executions": [],
+  "latest_finished_polls": [
+    {
+      "id": 14496,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-14 13:01:24.045",
+      "stoppedAt": "2026-12-14 13:01:25.216"
+    },
+    {
+      "id": 14497,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-14 13:01:25.252",
+      "stoppedAt": "2026-12-14 13:01:26.248"
+    },
+    {
+      "id": 14498,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-14 13:01:26.278",
+      "stoppedAt": "2026-12-14 13:01:26.395"
+    },
+    {
+      "id": 14499,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-14 13:01:26.483",
+      "stoppedAt": "2026-12-14 13:01:27.544"
+    }
+  ],
+  "all_four_successful_polls_after_resume": true,
+  "inspection_findings": [],
+  "limits": [
+    "Owner explicitly authorized deployment and resume in this session. No workflow graph import, task approval, GitHub mutation, merge, history deletion or guard release performed.",
+    "This is native maintenance/adoption evidence, not an issue-driven task or long-term stability observation.",
+    "Live reuse was tested shortly after qualification; reuse beyond the initial freshness window is covered by existing acceptance behavior and isolated tests, not a delayed live trial here."
+  ]
+}

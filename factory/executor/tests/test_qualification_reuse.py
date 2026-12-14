@@ -112,6 +112,7 @@ class BoundInputs(unittest.TestCase):
             if full_prefix is not None and 'stop' in argv:
                 full_prefix.append('stop-runner');return b''
             if full_prefix is not None and 'restart' in argv:
+                self.assertIn('--no-deps',argv)  # Compose must not revive the stopped runner.
                 full_prefix.append('restart-gateway');raise FullPathReached()
             if 'factory.setup.qualification' in argv:return json.dumps(self.native).encode()
             raise AssertionError('Unexpected full probe/control command: '+str(argv))

@@ -1,11 +1,11 @@
 {
   "date": "2026-12-14",
-  "status": "source validated; operational adoption pending",
+  "status": "adopted; see qualification-reuse-adoption.json",
   "purpose": "Reuse exact existing owner-accepted native evidence for unchanged execution and private inputs without renewing observations or acceptance.",
   "source": {
     "factory/setup/qualification.py": "8335ffc43e61991516b112b9f5bdf7e0dbe674799d3a9ec4f3a9a748c0af31b8",
-    "factory/scripts/qualify-test.py": "eaf05fd467f92ae5574854b47dd7be42019428169a906284fcd495cef9882502",
-    "factory/executor/tests/test_qualification_reuse.py": "c338285ede75969ef76176870961dcf8855e9c6d4087340256ef46610fafb00f"
+    "factory/scripts/qualify-test.py": "39e26df66114a1f8da7b0c039faac914a1542dad0aea6ed714bd1cbacd78e545",
+    "factory/executor/tests/test_qualification_reuse.py": "2d052bb7001f754e812658436fb78618df098b5ebc63b3d1e516977e2a095603"
   },
   "behavior": {
     "prerequisites": [
@@ -101,11 +101,16 @@
       ],
       "report_sha256": "7f6b9066c511c32d66741fc0f7ee0776bcd5132aa8b033da35cf916966888eaa",
       "environment": "Unique isolated verifier image; clean source snapshot read-only; UID 1000, no network, no capabilities, read-only filesystem, bounded tmpfs; no deployment mounts."
+    },
+    "final_host_restart_correction": {
+      "change": "restart --no-deps model-gateway; prevents dependent runner restart and service lock conflict",
+      "focused_tests_passed": 12,
+      "native_retry_passed": true
     }
   },
   "adoption": {
-    "verified": false,
-    "live_changes_this_increment": false,
+    "verified": true,
+    "live_changes_this_increment": true,
     "workflow_import_required": false,
     "steps": [
       "manage.py pause",
@@ -117,8 +122,9 @@
     ],
     "limits": [
       "Isolated fixtures and installed-helper refusal are not live kernel/model/network reuse evidence.",
-      "No scheduling, task approval, guard release, history deletion, ordinary task execution or merge performed.",
+      "Source validation made no operational changes. The separately authorized deployment paused/resumed scheduling; no task approval, guard release, history deletion, ordinary task execution or merge was performed.",
       "Overall simplification remains open."
-    ]
+    ],
+    "record": "qualification-reuse-adoption.json"
   }
 }

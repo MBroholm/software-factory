@@ -667,7 +667,7 @@ evidence. The other three graphs were unchanged. Future reviewed updates use the
 current-saved [pause/import/resume procedure](#intentional-workflow-changes); the
 earlier one-off paused-receipt archival is retained only as dated adoption history.
 
-## Qualification reuse — source ready, adoption pending (2026-12-14)
+## Qualification reuse — adopted (2026-12-14)
 
 `manage.py qualify` first checks that workflows are unpublished and drained, the
 Refine guard is free, the runner is paused with an empty unheld slot, and managed
@@ -681,10 +681,12 @@ legacy evidence has no private-input binding. Successful full qualification adds
 that binding to its existing private evidence file only after workspace return.
 Changed sign-in/bootstrap inputs or invalid native identity require full probes;
 uncertain work still blocks progress. Full probes reload the gateway credentials
-before observing model access. No old evidence is retroactively bound or renewed.
+before observing model access, using `restart --no-deps` so Compose does not restart
+the deliberately stopped runner through its dependency rule. No old evidence is retroactively bound or renewed.
 
 Use the existing pause/build/qualify/resume sequence. For adoption, keep workflows
 paused after the first successful full qualification and run `manage.py qualify`
 again. Expect `native_evidence_reused: true`, `new_model_calls: 0` and unchanged
 collection/timestamps, then run resume preview and explicit apply. No workflow
-import is needed. This source change has not yet been verified on the live stack.
+import is needed. The full-then-reuse deployment trial passed; see
+[adoption evidence](../evidence/qualification-reuse-adoption.json).

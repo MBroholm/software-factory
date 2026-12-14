@@ -67,7 +67,7 @@ else:
  full_inputs=inputs(v,auth)
  # Bind fresh model observations to the credentials actually loaded by gateway.
  # Initializer may have changed the mounted file without recreating that process.
- call([*C,'restart','model-gateway'],30)
+ call([*C,'restart','--no-deps','model-gateway'],30)
  probe=root/('native-bootstrap-'+uuid.uuid4().hex);probe.mkdir(mode=0o700,exist_ok=False)
  for name in ('evidence',):(probe/name).mkdir(mode=0o700)
  # Run the fixed installed controller; never rewrite or upload Python source.

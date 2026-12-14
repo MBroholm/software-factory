@@ -665,9 +665,9 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
 - [x] Implement the bounded reuse decision inside qualify using existing protected
   acceptance, paused/drained/quiescent checks and private-input binding. Legacy
   proofs require one full run; no acceptance or timestamp is refreshed.
-- [ ] Adopt qualification reuse: first run full probes, then repeat qualify while
-  still paused and verify the same collection/timestamps with zero model calls.
-  Resume only after preview. Native checks remain available for changed inputs.
+- [x] Adopt qualification reuse: full probes passed, then a paused repeat kept
+  the same collection/timestamps with zero model calls and no service restarts.
+  Resume restored all four expected versions; native checks remain for changed inputs.
 - [x] Review startup services, wrappers and helper scripts. The
   [startup/qualification review](startup-qualification-review.md) traces callers,
   necessary responsibilities, image coupling and the probe source rewriting.
@@ -798,6 +798,7 @@ and focused executor tests. A task still passes through owner approval, singleto
 reservation, isolated execution/testing and owner merge; this change only reduces
 repeated operator checks before admission. No new store, service or mode is added.
 Checks and limits: see [qualification reuse evidence](../evidence/qualification-reuse.json).
-Owner adoption remains the full-then-reuse trial described in operations.
+The owner-authorized full-then-reuse trial passed; see
+[adoption evidence](../evidence/qualification-reuse-adoption.json).
 
-Validation for qualification reuse: all 16 offline groups passed, with 555 passing events and 12 new reuse/refusal tests. Installed helper hash matched and missing deployment configuration safely refused reuse. Live adoption remains pending.
+Validation for qualification reuse: all 16 offline groups passed, with 555 passing events and 12 new reuse/refusal tests. Installed helper hash matched and missing deployment configuration safely refused reuse. Live full-then-reuse adoption passed.

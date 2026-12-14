@@ -1,3 +1,23 @@
+# Qualification reuse adopted — 2026-12-14
+
+The owner authorized deployment and resume. Full native verifier/model/network
+qualification passed and all three workspaces returned. A second paused qualify
+reused collection `2f0cc69a-8191-4a60-ac78-9a701520a3df` with zero model calls;
+observation/acceptance times, event count (9), all host proofs and both service
+start times were unchanged. Resume preview/apply restored the four expected saved
+workflow versions. All four fresh scheduled polls succeeded after resume. Readback
+found resumed empty runner, free guard and no blockers.
+
+The initial attempt stopped before any probe because restarting the gateway also
+restarted its dependent runner, which correctly held the service lock. The host
+qualifier now uses `restart --no-deps`; twelve affected tests and the native retry
+passed. No lock or guard was reset. Failed proof/logs remain retained. See
+[adoption evidence](qualification-reuse-adoption.json). This maintenance trial is
+not a new issue-driven task or a long-term stability observation. The overall
+simplification plan remains open.
+
+## Prior source-validation handoff (before the adoption above)
+
 # Qualification reuse implemented locally; adoption pending — 2026-12-14
 
 The owner authorized the bounded follow-up below. `manage.py qualify` now checks
@@ -1096,4 +1116,4 @@ Owner may publish all four without reimport. Source/evidence remain uncommitted;
 commit before another ordinary build. Historical runs are not retrospectively
 reverified. See [the evidence](node-product-verification.json).
 
-Validation for qualification reuse: all 16 offline groups passed, with 555 passing events and 12 new reuse/refusal tests. Installed helper hash matched and missing deployment configuration safely refused reuse. Live adoption remains pending.
+Validation for qualification reuse: all 16 offline groups passed, with 555 passing events and 12 new reuse/refusal tests. Installed helper hash matched and missing deployment configuration safely refused reuse. Live adoption subsequently passed, as recorded above.

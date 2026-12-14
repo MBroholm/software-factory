@@ -287,5 +287,7 @@ synthetic private inputs and an actual SQLite owner-acceptance fixture. They che
 unchanged timestamps/acceptance count, missing acceptance, changed native/private
 inputs, held work, host pause/guard refusal, no launches on reuse, and gateway
 reload before fresh probes. They do not prove a live native reuse cycle. The first
-owner deployment must qualify fully, repeat while paused and then preview/apply
-resume; no operational graph import is part of this source change.
+owner-authorized deployment passed full qualification, immediate paused reuse and
+resume, with exact unchanged identity/timestamps and fresh scheduled polls. This
+does not substitute for a delayed live trial beyond the freshness window. No
+operational graph import was part of this change.

@@ -268,12 +268,12 @@ only those recorded versions, with Reserve last. Initial adoption without a
 receipt resumes only the runner and leaves first publication manual. Low-level
 runner pause and automatic shutdown do not themselves call the n8n API.
 
-## Qualification reuse — source ready, adoption pending (2026-12-14)
+## Qualification reuse — adopted (2026-12-14)
 
 The host qualifier keeps pause/drain/guard/slot/job checks, then asks the installed
 `factory.setup.qualification` helper to validate existing protected acceptance.
 An exact native identity plus unchanged sign-in/bootstrap inputs can reuse that
 collection without launching jobs or renewing timestamps. Binding is added to the
 existing private full-run evidence after workspace return; no new store or service
-is introduced. Legacy evidence requires full probes. See the [operator procedure](operations.md#qualification-reuse--source-ready-adoption-pending-2026-12-14)
-for the pending full-then-reuse deployment trial.
+is introduced. Legacy evidence requires full probes. See the [operator procedure](operations.md#qualification-reuse--adopted-2026-12-14)
+for the verified full-then-reuse deployment trial.
