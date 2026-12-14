@@ -47,7 +47,7 @@ class RetentionNotifier:
                 self.wake.clear()
                 try: self.sweep()
                 except Exception as error:
-                    self.deferred[job] = self.ledger.clock() + 300
+                    # No job is known when the scan itself fails; retry next sweep.
                     logging.getLogger(__name__).warning('Retention notification deferred (%s)', type(error).__name__)
                 self.wake.wait(60)
         self.thread = threading.Thread(target=run, name='factory-retention', daemon=True)

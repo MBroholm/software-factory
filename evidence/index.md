@@ -1,5 +1,10 @@
 # Software Factory evidence index
 
+**Record review and retention scan retry — source ready, 2026-12-14:**
+[Review and validation](retention-scan-retry.json) records the current decision to
+keep both store formats, a reproduced scan-level notifier crash and seven focused
+/ 277 runner tests after its fix. Deployment is pending; no history was changed.
+
 **Qualification reuse — adopted, 2026-12-14:**
 [Validation evidence](qualification-reuse.json) separates isolated regression and
 installed-helper checks from the [full-then-reuse adoption trial](qualification-reuse-adoption.json).

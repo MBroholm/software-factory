@@ -1,3 +1,23 @@
+# Store review complete; retention scan retry ready — 2026-12-14
+
+The owner requested continued simplification until an owner action is needed.
+Review found no concrete benefit from moving both schemas into one file: attempt
+intent/publication facts and actual stopped-job facts still need their separate
+validators and reconciliation. The shared inspect view already provides the owner
+one diagnostic entry point. This decision can be reopened against a removable
+write/validator/operator step; it does not close overall simplification.
+
+The review found and fixed an undefined `job` reference in the background retention
+scan exception handler. A failed scan now logs its error class and retries on the
+existing sweep schedule. All seven affected tests and all 277 runner tests passed;
+the new test reproduced failure before the fix. Per-job eligibility, backoff and
+durable acknowledgement are unchanged. No live cleanup or runtime change occurred.
+See [validation evidence](retention-scan-retry.json). Source adoption is next:
+owner-authorized pause/build/qualify/resume; no workflow import or schema migration.
+The Refine discovery review's unchecked plan item was stale and now links its
+already completed adoption. Report writing stays parked. After adoption, the next
+checkpoint is owner understanding and selection of a concrete remaining pain point.
+
 # Qualification reuse adopted — 2026-12-14
 
 The owner authorized deployment and resume. Full native verifier/model/network

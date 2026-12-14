@@ -6,6 +6,7 @@ import sqlite3
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 import uuid
 from types import SimpleNamespace
 import support
@@ -60,6 +61,34 @@ class Notification(unittest.TestCase):
         self.fail = False; self.now += 301; self.notifier.sweep()
         self.assertEqual(len(self.calls), 2)
         self.notifier.sweep(); self.assertEqual(len(self.calls), 2)
+
+    def test_background_scan_failure_keeps_worker_alive_for_next_sweep(self):
+        sweep = self.notifier.sweep
+        attempts = []
+        errors = []
+        def transient_failure():
+            attempts.append(True)
+            if len(attempts) == 1:
+                raise sqlite3.OperationalError('synthetic unavailable ledger')
+            sweep()
+            self.notifier.stop.set()
+        self.notifier.sweep = transient_failure
+        self.addCleanup(self.notifier.close)
+        with patch.object(self.notifier.wake, 'wait', return_value=True), \
+                patch('threading.excepthook', side_effect=lambda args: errors.append(args.exc_value)), \
+                self.assertLogs('factory_runner.retention', level='WARNING') as logs:
+            self.notifier.start()
+            self.notifier.thread.join(timeout=2)
+        self.assertFalse(self.notifier.thread.is_alive())
+        self.assertEqual(errors, [])
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(len(self.calls), 1)
+        self.assertIn('OperationalError', logs.output[0])
+        self.assertEqual(self.notifier.deferred, {})
+        self.notifier.sweep = sweep
+        self.notifier.stop.clear()
+        self.notifier.sweep()
+        self.assertEqual(len(self.calls), 1)  # Durable acknowledgement prevents duplicates.
 
     def test_background_worker_starts_wakes_and_stops(self):
         seen = threading.Event()

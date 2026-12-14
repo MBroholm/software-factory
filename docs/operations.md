@@ -529,6 +529,12 @@ Normal cleanup runs in the services without an owner command or shutdown:
   images and quota slots are preserved. Metadata/Git/n8n history can still grow;
   automatic retention is not a total disk-usage cap.
 
+The 2026-12-14 source correction also keeps that background notifier alive when
+its ledger scan fails before selecting any job. It logs the error class and uses
+the existing sixty-second sweep retry; per-job failures retain their separate
+backoff. This correction is validated locally and awaits package adoption. See
+[retention retry evidence](../evidence/retention-scan-retry.json).
+
 The runner's job module owns deletion and receives release receipts by direct
 method calls. There is no separate executor control connection. No storage mounts or credentials are shared
 with task containers. Per-job locks isolate cleanup from live work. Network and

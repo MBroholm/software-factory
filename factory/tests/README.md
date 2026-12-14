@@ -291,3 +291,10 @@ owner-authorized deployment passed full qualification, immediate paused reuse an
 resume, with exact unchanged identity/timestamps and fresh scheduled polls. This
 does not substitute for a delayed live trial beyond the freshness window. No
 operational graph import was part of this change.
+
+
+`test_automatic_retention.py` now exercises a scan-level SQLite failure in the
+actual notifier thread, followed by a successful sweep and duplicate-ack refusal.
+It uses synthetic state and a stubbed wait; it does not inject operational failures
+or authorize deletion. See [retention scan retry evidence](../../evidence/retention-scan-retry.json)
+for the passing runner suite and pending package adoption.

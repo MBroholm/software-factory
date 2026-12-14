@@ -648,11 +648,17 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   Installed hashes/imports matched, native qualification passed, and the runner
   resumed healthy and idle. Owner workflow publishing remains separate; no
   workflow reimport is needed. See [the evidence](../evidence/shared-task-snapshots.json).
-- [ ] Review record consolidation against a concrete code/operator benefit.
-  The [state inventory](state-records.md) is the baseline. Retain both database
-  formats until a specific history strategy preserves completed attempts,
-  unknown writes, job stopped proofs and ownership records. Inventory is complete;
-  consolidation is neither implemented nor permanently ruled out.
+- [x] Review record consolidation against a concrete code/operator benefit.
+  [The updated inventory](state-records.md#record-consolidation-review--2026-12-14)
+  traces pre-launch intent, actual job state, stopped-proof release and retention.
+  One-file storage would retain both state machines and external-effect recovery;
+  the existing inspect view already removes separate operator lookups. Keep formats
+  for now and reopen against a specific removable write/validator/operator step.
+- [x] Fix the smaller demonstrated retention scan exception-handler defect.
+  A sweep-level failure must log and retry instead of referencing an undefined
+  job and terminating the background notifier. Eligibility/history rules remain.
+- [ ] Adopt the retention scan retry correction after owner authorization to
+  pause/rebuild/qualify/preview/resume. No workflow import or schema migration.
 - [x] Review and simplify the targeted recovery helpers. Publication/not-started
   and refinement lease retirement now share installed data-only transport with
   their distinct original validators. Reboot recovery and read-only inspection
@@ -679,11 +685,12 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
 - [x] Assess the three-hour stability window before changing qualification rules.
   The sampled idle-polling checkpoint passed as recorded above; no timeout, queue
   accumulation or ledger growth justified more performance work.
-- [ ] Review the demonstrated Refine discovery-read failure/error diagnostics.
-  Execution 10727 stranded a guard before issue selection while later polls
-  reported success. Its one-field release required explicit owner authorization.
-  Passing idle polling does not fix that path or authorize automatic recovery.
-  Any workflow behavior change still needs reviewed source and owner adoption.
+- [x] Review and fix the demonstrated Refine discovery-read failure/error
+  diagnostics. Initial discovery now precedes guard acquisition; diagnostics and
+  owner import/publication/fresh polls are verified in
+  [discovery evidence](../evidence/discovery-before-guard-adoption.json).
+  The earlier unchecked entry was stale. Later uncertain failures still retain
+  their holds; no automatic recovery was introduced.
 
 ### 4. Validate and adopt each increment
 
@@ -802,3 +809,11 @@ The owner-authorized full-then-reuse trial passed; see
 [adoption evidence](../evidence/qualification-reuse-adoption.json).
 
 Validation for qualification reuse: all 16 offline groups passed, with 555 passing events and 12 new reuse/refusal tests. Installed helper hash matched and missing deployment configuration safely refused reuse. Live full-then-reuse adoption passed.
+
+## Next owner checkpoint
+
+The listed technical reviews are current; retention retry adoption is the next
+runtime action. After that, assess understandability with the owner before
+selecting further core simplification. Keep the report parked and optional
+advanced features unselected. Do not equate these reviewed decisions with closure
+of the overall simplification plan.

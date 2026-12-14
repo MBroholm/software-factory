@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-14",
+  "source_base_commit": "0c95845",
+  "status": "validated locally; adoption pending",
+  "discovery": "During store-consolidation review, scan-level exception handling referenced undefined job before warning/wait, killing background retention notification.",
+  "change": "Remove the invalid per-job deferral from the scan-level handler; log exception class and retain existing sixty-second sweep retry. Per-job five-minute deferral and all release/stop/effect/retention eligibility rules are unchanged.",
+  "source_sha256": {
+    "factory/runner/factory_runner/retention.py": "ee79da1145018bb9de02a9119d71079cfd42decee43cd9bbeb8344c071e45746",
+    "factory/runner/tests/test_automatic_retention.py": "03b01890c6183306d7e5569b0ef6d14ecd72548bfb866b7081b79c24bee3ed92"
+  },
+  "checks": {
+    "reproduction_before_fix": "New background scan failure test failed because thread exited before warning/retry.",
+    "focused_after_fix": {
+      "passed": 7,
+      "failed": 0
+    },
+    "full_runner_suite": {
+      "passed": 277,
+      "failed": 0,
+      "seconds": 20.209,
+      "report_sha256": "a3928d69554db94726fbaefb37e19fdb004a77f7593fba80259b9957fba48688"
+    },
+    "new_test": "Actual background thread encounters synthetic SQLite OperationalError, continues to next sweep, records one release notification and never duplicates the durable acknowledgement. Wait is stubbed to avoid sixty-second blocking; join is bounded.",
+    "environment": "Isolated verifier container, synthetic SQLite ledger and fake local release adapter; no network, deployment mounts, credentials or capabilities.",
+    "limits": "No live scan failure injection, cleanup, service restart or runtime adoption performed. This does not establish native isolation or another genuine task."
+  },
+  "adoption": {
+    "requires_workflow_import": false,
+    "requires_schema_migration": false,
+    "requires_history_deletion": false,
+    "owner_step": "Authorize maintenance pause/build/qualify/resume for this new runner source; unchanged qualified isolation evidence may be reused if checks match."
+  },
+  "review": {
+    "record_consolidation": "Keep existing formats for now: no concrete validator/write/operator step removed by one-file storage. Reopen against a specific measurable benefit.",
+    "source_references": [
+      "factory/runner/factory_runner/worker.py",
+      "factory/runner/factory_runner/execution.py",
+      "factory/runner/factory_runner/ledger.py",
+      "factory/runner/factory_runner/effects.py",
+      "factory/runner/factory_runner/ownership.py",
+      "factory/executor/registry.py",
+      "factory/setup/inspection.py"
+    ],
+    "no_live_database_inspection": true
+  }
+}

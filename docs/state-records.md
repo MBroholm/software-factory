@@ -6,9 +6,9 @@ links an attempt to a container job. It contains deployment, attempt and job IDs
 stage, generation and configuration hash. A GitHub label is a view of progress;
 it is not permission to forget an unfinished local operation.
 
-This inventory was checked against source through `83f34ae`; the snapshot-sharing
-change did not merge or migrate these stores. This is a source inventory, not a
-fresh inspection of live databases. Further simplification is open in
+The original inventory was checked through `83f34ae`; the 2026-12-14 review below
+rechecked the current handoff and recovery code at `0c95845`. No stores were
+merged or migrated. This is a source review, not a fresh inspection of live databases. Further simplification is open in
 [the working plan](simplification-plan.md).
 
 Regular `manage.py inspect` now projects these existing records into one read-only
@@ -49,7 +49,7 @@ the runner, not another running service.
 | `gateway-audit` | Gateway-owned bounded evidence of completed/denied model requests. | Contains identities and hashes, not prompt text or provider credentials. |
 | Workspace `.deployment.json`, `.provisioning.json`, quota slots and remount audits | Original bounded storage, quota/subvolume identities and owner-authorized device receipt refreshes. | No formatting or new quotas during reboot recovery. Occupied or changed subvolumes are refused. |
 | `ownership/*.json`, history fence and deployment proof | Deployment ownership and protection against replacing retained state with older/copied history. | Recovery must not clear the fence to bless missing history. Device-only quota repair is a different operation. |
-| `maintenance.json` and archived `maintenance-<id>.json` in settings | Original published versions/graph hashes, pause/restoration phase and API publication intents/readbacks. | Regular pause/resume share this receipt and lock. Preserve unknown publication outcomes; restore only the recorded set, retaining originally inactive workflows. |
+| `maintenance.json` and archived `maintenance-<id>.json` in settings | Previously active subset, pause/resume phase and exact per-apply publication intents/readbacks. Legacy receipts may also contain old graph/version fields. | Regular pause/resume share this receipt and lock. Preserve unknown publication outcomes; explicit apply publishes current saved owner-reviewed versions for the previously active subset. Originally inactive workflows stay inactive. |
 | Private runtime configuration, policy, workflow binding and native readiness evidence | Which package, profiles, credentials and workflows belong to this deployment; whether required native checks match the current package/boot. | Readiness must match what is installed. No automatic workflow publishing follows startup. |
 
 ## One concrete example
@@ -104,3 +104,47 @@ task evidence retain their durable reconciliation/anti-rewind behavior. The
 owner-authorized 2026-12-12 fresh-history transition keeps the previous live
 stores and n8n executions in a private archive; dated genuine-run evidence and
 GitHub issue/PR links remain historical evidence, not entries in the fresh store.
+
+## Record consolidation review — 2026-12-14
+
+Keep the two current formats for now. Moving tables into one file would remove
+one database path, but would leave both state machines, validators and recovery
+rules. No current operator action is removed: `manage.py inspect` already joins
+their meaning into a bounded diagnostic view. The earlier full-history polling
+problem was addressed by keeping read observations in a bounded cache; it is not
+evidence that these two remaining stores must be merged.
+
+One task explains the apparent repetition. Before the agent can launch, the worker
+records its execution reference in the attempt (`Worker.run`'s registration
+callback, then `Ledger.phase`). `StageExecution._stage` subsequently uploads input,
+registers the job and asks the local execution adapter to start it. The registry
+records the actual container lifecycle. If interrupted between these steps, the
+runner must distinguish a recorded intent from an actual launch. The reference
+in both stores provides that comparison; copying fewer fields alone would not
+remove the uncertain-launch problem.
+
+After tests, the ledger retains which exact candidate was verified and whether
+push/comment/PR effects were confirmed. The registry retains job identities and
+stopped proofs. Task release checks all registered stopped proofs and confirmed
+effects. The retention notifier then conveys that durable release to the job
+module; a lost acknowledgement is read back before retrying. This is an ownership
+handoff, not a second decision that a task is Done.
+
+| Candidate | Concrete reduction | Remaining cost / current decision |
+| --- | --- | --- |
+| Put existing tables in one SQLite file | One fewer path/connection target | Both schemas and rules remain; current exact-schema checks and retained identity/fence bindings need migration. No demonstrated operator benefit. |
+| Remove attempt execution references | Fewer repeated IDs | Loses the attempt's pre-launch intent and exact stopped-job comparison; not an equivalent replacement. |
+| Share one transaction across job and attempt state | Could combine some local writes | Does not make Docker or GitHub effects atomic; launch/write intents, reconciliation and recovery still exist. Requires a specific redesigned handoff, not just moving files. |
+| Keep formats with one diagnostic view | Existing `manage.py inspect` answers the operator's questions | Already implemented; no migration or extra store. Retain while a measurable duplication is absent. |
+
+Reopen consolidation when a specific duplicate validator/write path or operator
+step can be removed with an explicit preservation strategy for completed attempts,
+unknown effects, stopped proofs and the history fence. This is a bounded current
+decision, not a claim that the overall factory cannot be simplified further.
+
+The review found one smaller actionable defect: a scan-level retention failure
+used an undefined `job` variable in its background exception handler. Source now
+logs that failure and waits for the next sweep without inventing a job-specific
+backoff. Per-job deferral, durable acknowledgement and eligibility rules remain.
+See [retention retry validation](../evidence/retention-scan-retry.json). This fix
+requires package adoption; the review did not modify operational state or history.
