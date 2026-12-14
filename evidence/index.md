@@ -1,5 +1,10 @@
 # Software Factory evidence index
 
+**Qualification reuse — source ready, adoption pending, 2026-12-14:**
+[Validation evidence](qualification-reuse.json) separates isolated regression and
+installed-helper checks from the pending full-then-reuse owner deployment trial.
+No prior native observations or acceptance timestamps are refreshed.
+
 **Current-saved maintenance — adopted, 2026-12-14:**
 [Validation evidence](current-saved-maintenance.json) records the owner-authorized
 active-subset/current-saved publication contract, 16 passing regression groups,

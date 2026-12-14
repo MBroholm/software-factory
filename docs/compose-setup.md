@@ -305,3 +305,12 @@ Other historical lifecycle/isolation acceptance items are not closed
 by the clean trial. Current source updates preserve existing named volumes; they
 do not migrate or replace a retired deployment. Follow
 [the working plan](simplification-plan.md) for further simplification.
+
+## Qualification reuse — source ready, adoption pending (2026-12-14)
+
+After installing this change, the first `manage.py qualify` runs full native probes
+because older evidence does not bind private inputs. While still paused, repeat
+qualify: unchanged accepted evidence should report `native_evidence_reused: true`
+and `new_model_calls: 0`, retaining collection/timestamps. Then preview/apply resume.
+No workflow import is needed. See [operations](operations.md#qualification-reuse--source-ready-adoption-pending-2026-12-14)
+for invalidation and checks; live adoption has not yet been verified.

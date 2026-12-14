@@ -1,3 +1,19 @@
+# Qualification reuse implemented locally; adoption pending — 2026-12-14
+
+The owner authorized the bounded follow-up below. `manage.py qualify` now checks
+existing protected native acceptance and matching recorded private inputs before
+launching full probes. Pause/drain/free-guard/empty-slot and stopped-job checks
+remain mandatory. Reuse preserves collection and timestamps and performs no new
+model call or service restart. Legacy evidence requires one full qualification;
+only a completed full run records input binding after workspace return. Full runs
+reload gateway credentials before model observations. No live service, graph,
+guard or scheduling state was changed in this increment.
+
+See [validation evidence](qualification-reuse.json). Owner adoption: pause, rebuild,
+qualify fully, repeat qualify while paused to verify reuse and unchanged identity,
+then resume preview/apply. No workflow import is needed. The overall simplification
+plan remains open; this is not genuine issue-driven task evidence.
+
 # Current-saved maintenance adopted; qualification reuse reviewed — 2026-12-14
 
 Owner deployed `77486f1` through pause/build/native qualify/resume. All native
@@ -1079,3 +1095,5 @@ active n8n executions, eight empty quota slots and all four workflows unpublishe
 Owner may publish all four without reimport. Source/evidence remain uncommitted;
 commit before another ordinary build. Historical runs are not retrospectively
 reverified. See [the evidence](node-product-verification.json).
+
+Validation for qualification reuse: all 16 offline groups passed, with 555 passing events and 12 new reuse/refusal tests. Installed helper hash matched and missing deployment configuration safely refused reuse. Live adoption remains pending.

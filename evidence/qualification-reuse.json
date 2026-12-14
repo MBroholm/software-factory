@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-14",
+  "status": "source validated; operational adoption pending",
+  "purpose": "Reuse exact existing owner-accepted native evidence for unchanged execution and private inputs without renewing observations or acceptance.",
+  "source": {
+    "factory/setup/qualification.py": "8335ffc43e61991516b112b9f5bdf7e0dbe674799d3a9ec4f3a9a748c0af31b8",
+    "factory/scripts/qualify-test.py": "eaf05fd467f92ae5574854b47dd7be42019428169a906284fcd495cef9882502",
+    "factory/executor/tests/test_qualification_reuse.py": "c338285ede75969ef76176870961dcf8855e9c6d4087340256ef46610fafb00f"
+  },
+  "behavior": {
+    "prerequisites": [
+      "reviewed workflow bindings, all unpublished and drained",
+      "free refinement guard",
+      "paused runner with empty unheld slot",
+      "no running managed job containers",
+      "reconciled stopped/not-started jobs without output hold",
+      "current protected native preflight and original exact owner acceptance",
+      "matching full-run private auth/bootstrap input binding"
+    ],
+    "reused_identity": [
+      "collection_id",
+      "package_hash",
+      "boot_id",
+      "evidence_hash",
+      "checked_at",
+      "qualified_at"
+    ],
+    "reuse_new_model_calls": 0,
+    "reuse_service_restarts": 0,
+    "new_owner_acceptance": false,
+    "refreshes_timestamps": false,
+    "legacy_evidence": "Full probes required; never retroactively bind old proof.",
+    "full_path": "Retains existing native stages, sealing, owner acceptance, readiness, canary cleanup and workspace acknowledgement. Reload gateway credentials before fresh observations; bind only after workspace return and unchanged inputs."
+  },
+  "validation": {
+    "installed_helper": {
+      "sha256": "8335ffc43e61991516b112b9f5bdf7e0dbe674799d3a9ec4f3a9a748c0af31b8",
+      "isolated_no_network_or_operational_mounts": true,
+      "absent_config_result": {
+        "reusable": false,
+        "reason": "FileNotFoundError"
+      }
+    },
+    "native_pipeline_ast_unchanged": true,
+    "initial_attempt": "One new fixture attempted deletion of immutable acceptance events and was correctly rejected. Corrected to construct an unqualified fixture; immutable storage rules unchanged. Host Python also lacked jsonschema; host attempt is not passing evidence.",
+    "regression": {
+      "groups": 16,
+      "failed_groups": 0,
+      "outcomes": {
+        "passed": 555
+      },
+      "new_reuse_tests": [
+        {
+          "id": "executor.test_qualification_reuse.AcceptedNative.test_changed_boot_profile_or_receipt_refuses",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.AcceptedNative.test_missing_owner_acceptance_never_reuses_even_fresh_observations",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.AcceptedNative.test_owner_accepted_expired_window_reuses_without_new_acceptance_or_timestamps",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.AcceptedNative.test_unreconciled_running_or_held_output_jobs_refuse",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_auth_gateway_and_bootstrap_input_changes_force_full_path",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_bound_proof_returns_original_identity_without_changing_proof",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_current_collection_mismatch_or_refusal_never_uses_old_binding",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_host_pause_and_guard_requirements_still_precede_reuse",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_host_reuse_path_does_not_stop_restart_or_launch_any_container",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_inputs_changed_while_checking_are_refused",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_legacy_full_path_reloads_gateway_before_any_native_probe",
+          "outcome": "passed"
+        },
+        {
+          "id": "executor.test_qualification_reuse.BoundInputs.test_legacy_or_failed_proof_never_assumes_unchanged_inputs",
+          "outcome": "passed"
+        }
+      ],
+      "report_sha256": "7f6b9066c511c32d66741fc0f7ee0776bcd5132aa8b033da35cf916966888eaa",
+      "environment": "Unique isolated verifier image; clean source snapshot read-only; UID 1000, no network, no capabilities, read-only filesystem, bounded tmpfs; no deployment mounts."
+    }
+  },
+  "adoption": {
+    "verified": false,
+    "live_changes_this_increment": false,
+    "workflow_import_required": false,
+    "steps": [
+      "manage.py pause",
+      "docker --context factory-isolated compose up -d --build",
+      "manage.py qualify (full legacy run)",
+      "manage.py qualify (still paused; expect reused=true, zero model calls, same collection/timestamps)",
+      "manage.py resume (review preview)",
+      "manage.py resume --apply"
+    ],
+    "limits": [
+      "Isolated fixtures and installed-helper refusal are not live kernel/model/network reuse evidence.",
+      "No scheduling, task approval, guard release, history deletion, ordinary task execution or merge performed.",
+      "Overall simplification remains open."
+    ]
+  }
+}

@@ -161,12 +161,35 @@ receipt collection, canary cleanup, stopped proofs and workspace acknowledgement
   and focused refusal/equivalence tests.
 - [x] Complete owner native adoption of the explicit controller; record actual
   kernel/model/network stages and stopped-workspace returns.
-- [ ] Only after those changes, review whether a routine control-code update can
-  reuse unchanged qualified isolation evidence. Preserve package/boot/session and
-  unknown-work invalidation; no automatic reuse is implemented by this review.
+- [x] Review reuse and implement a bounded qualify path after explicit-controller
+  adoption. Preserve package/boot/session, private-input and unknown-work checks.
+- [ ] Verify the full-then-reuse owner deployment trial; source checks alone do not
+  establish operational reuse.
 
 Affected files for the first increment: Compose Dockerfile, image/configuration
 checks, dependency packaging if required, and current operations/evidence docs.
 No database migration, workflow import, credential change or history deletion is
 proposed. The current deployment remains usable; no adoption action is required
 for this documentation review.
+
+## Qualification reuse — source ready, adoption pending (2026-12-14)
+
+`manage.py qualify` first checks that workflows are unpublished and drained, the
+Refine guard is free, the runner is paused with an empty unheld slot, and managed
+jobs are stopped. It can then reuse the exact existing owner-accepted native
+collection when current preflight and recorded private inputs still match.
+Reuse preserves the original observation/acceptance times; it performs no model
+call, container launch or service restart. Resume preview/apply remains separate.
+
+The first qualification after installing this change runs the full probes:
+legacy evidence has no private-input binding. Successful full qualification adds
+that binding to its existing private evidence file only after workspace return.
+Changed sign-in/bootstrap inputs or invalid native identity require full probes;
+uncertain work still blocks progress. Full probes reload the gateway credentials
+before observing model access. No old evidence is retroactively bound or renewed.
+
+Use the existing pause/build/qualify/resume sequence. For adoption, keep workflows
+paused after the first successful full qualification and run `manage.py qualify`
+again. Expect `native_evidence_reused: true`, `new_model_calls: 0` and unchanged
+collection/timestamps, then run resume preview and explicit apply. No workflow
+import is needed. This source change has not yet been verified on the live stack.

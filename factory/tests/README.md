@@ -280,3 +280,12 @@ foreign-guard tests remain. Its separate pinned-n8n VM check now supplies the
 broker body pagination context (parameters and per-page request ID) and keeps the
 legacy negative-run-index regression. Native parameter checks use synthetic data;
 they do not import or execute the operational graph.
+
+
+Qualification reuse tests in `executor/tests/test_qualification_reuse.py` use
+synthetic private inputs and an actual SQLite owner-acceptance fixture. They check
+unchanged timestamps/acceptance count, missing acceptance, changed native/private
+inputs, held work, host pause/guard refusal, no launches on reuse, and gateway
+reload before fresh probes. They do not prove a live native reuse cycle. The first
+owner deployment must qualify fully, repeat while paused and then preview/apply
+resume; no operational graph import is part of this source change.

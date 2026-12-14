@@ -662,14 +662,12 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   already accepts exact owner-qualified evidence after the initial five minutes;
   three recent collections share the same execution identity. See
   [review evidence](../evidence/qualification-reuse-review.json).
-- [ ] Separate necessary native isolation checks from deployment ceremony.
-  The current `qualify-test.py` checks verifier boundaries, a real model edit and
-  agent network denial. Keep them until a reviewed smaller startup/update path
-  provides equivalent evidence. No qualification procedure has been removed.
-  The next candidate is an early reuse decision inside qualify using existing
-  protected acceptance, current quiescence and unchanged relevant private inputs.
-  Input binding and legacy-proof handling must be reviewed/tested before any
-  shortcut; no new qualification behavior was implemented by this review.
+- [x] Implement the bounded reuse decision inside qualify using existing protected
+  acceptance, paused/drained/quiescent checks and private-input binding. Legacy
+  proofs require one full run; no acceptance or timestamp is refreshed.
+- [ ] Adopt qualification reuse: first run full probes, then repeat qualify while
+  still paused and verify the same collection/timestamps with zero model calls.
+  Resume only after preview. Native checks remain available for changed inputs.
 - [x] Review startup services, wrappers and helper scripts. The
   [startup/qualification review](startup-qualification-review.md) traces callers,
   necessary responsibilities, image coupling and the probe source rewriting.
@@ -772,8 +770,8 @@ No owner action is needed for local guidance edits, code inspection or isolated
 offline checks. Before operational changes, the agent must present the exact
 package, validation results and manual steps. Initial/manual graph import and
 publication, task approval and PR merge remain owner actions. Explicit regular
-pause/resume may unpublish and restore only the recorded workflow versions under
-the owner's 2026-12-13 authorization; this grants no new graph or task approval. This checklist does not authorize
+pause/resume may unpublish the recorded active subset and explicitly publish its
+current saved owner-reviewed versions under the owner's 2026-12-14 authorization; this grants no new graph or task approval. This checklist does not authorize
 volume deletion, evidence removal, ordinary task approval or an operational cutover.
 
 ## Baseline checks — 2026-12-07
@@ -791,3 +789,15 @@ failures. No production service was changed. Equipped-run reports are temporary
 local files at `/tmp/factory-simplification-baseline-equipped-report.json` and
 `/tmp/factory-simplification-baseline-equipped-summary.json`; they are not required
 for reading this summary and will not persist across machine cleanup.
+
+## Qualification reuse increment — 2026-12-14
+
+Purpose: avoid recollecting unchanged, already accepted isolation observations.
+Affected source: `factory/setup/qualification.py`, `factory/scripts/qualify-test.py`
+and focused executor tests. A task still passes through owner approval, singleton
+reservation, isolated execution/testing and owner merge; this change only reduces
+repeated operator checks before admission. No new store, service or mode is added.
+Checks and limits: see [qualification reuse evidence](../evidence/qualification-reuse.json).
+Owner adoption remains the full-then-reuse trial described in operations.
+
+Validation for qualification reuse: all 16 offline groups passed, with 555 passing events and 12 new reuse/refusal tests. Installed helper hash matched and missing deployment configuration safely refused reuse. Live adoption remains pending.
