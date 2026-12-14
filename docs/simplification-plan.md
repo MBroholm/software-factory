@@ -29,6 +29,11 @@ core improvement; reporting remains parked.
   versus owner-answer route.
 - [x] Remove Track's three redundant single-input snapshot copies, preserving the
   authenticated predecessor and redirecting all consumers, including broker writes.
+- [x] Independently trace Collect's successful-build path after the owner deferred
+  the joint walkthrough. Remove its redundant second closure test of the same
+  initial snapshot, retain all fresh reads, clarify successful-build versus issue
+  Done, and split warning/PR/comment/QA/release into named bands. See
+  `docs/collect-success-path.md` and `evidence/collect-success-path.json`.
 - [ ] Owner reviews the resulting canvas clarity before manual operational import.
 - [ ] Select the next concrete workflow reduction after that review; keep the
   largest Collect path and the read-only empty Refine exit as explicit candidates.

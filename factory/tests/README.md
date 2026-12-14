@@ -310,3 +310,10 @@ and pinned n8n VM checks passed. The native broker fixtures use
 IDs; the refinement-only evaluator is not interchangeable. See
 [workflow clarity evidence](../../evidence/workflow-clarity.json). Actual n8n canvas
 review and owner import remain separate from these synthetic checks.
+
+
+Collect's successful-build follow-up adds two generated-graph closure scenarios:
+an initially closed issue with stopped work, and closure after its initial read
+before publication. The latter must be detected by fresh pre-write evidence.
+See `evidence/collect-success-path.json` and `docs/collect-success-path.md`. These
+fixtures do not operate n8n or prove new live cancellation/termination behavior.

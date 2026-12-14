@@ -120,6 +120,23 @@ for(const uncertain of [false,true]){
  }finally{fs.rmSync(w.root,{recursive:true,force:true});}
 }
 
+// A stopped result is cancelled before planning if the initial issue is closed.
+// Closure after that read must be caught by a fresh pre-write read, not by
+// re-testing the old snapshot in another branch.
+for(const closeAfterRead of [false,true]){
+ const w=world();try{
+  if(!closeAfterRead)w.issue.state='closed';
+  const responses=closeAfterRead?{'Read result issue':r=>{w.issue.state='closed';return r;}}:{};
+  const error=run(w,{responses,at:'Record closure cancellation',before:()=>{throw Error('closure reached');}});
+  assert.match(String(error),/closure reached/);
+  assert.equal(w.writes.length,0,'Closure must precede GitHub publication');
+  assert.equal(w.trace.includes('Plan collection'),closeAfterRead);
+  assert(!w.trace.includes('Create review PR')&&!w.trace.includes('Post result marker')&&!w.trace.includes('Add Your QA'));
+  assert.equal(w.row.execution_id,'refine-failed');
+  console.log('PASS stopped collector closure '+(closeAfterRead?'after initial snapshot is caught by fresh pre-write read':'is routed before collection planning'));
+ }finally{fs.rmSync(w.root,{recursive:true,force:true});}
+}
+
 for(const bad of [{statusCode:503},{body:{number:24,user:{id:202449424},state:'open'}},{body:{number:23,user:{id:7},state:'open'}}]){
  const w=world();try{
   const error=run(w,{responses:{'Read result issue':r=>({...r,...bad})}});

@@ -36,7 +36,7 @@ route is separate from the ordinary refinement route.
 | --- | --- | --- |
 | Refine | Check hold and discover → claim guard → choose revision → recheck → Gemini or existing output → publish Ready → verify/release guard | Waiting tasks use the owner-answer band. Failure after acquisition keeps the hold; discovery failure occurs before acquisition. Completion releases this refinement guard, not a build reservation. |
 | Reserve | Check runner slot → choose Approved task → freeze input/reserve → publish Building and attempt marker → recheck/start worker | An occupied slot permits only exact interrupted-submission recovery. Completion acknowledges submission; the task is still running. |
-| Collect | Read reserved attempt → inspect stopped outcome → publish verified work, question or failure → confirm/release task | Running work ends the poll and keeps the slot. Closure records cancellation; cancellation acknowledgement alone is not stopped proof. The six bands represent alternative outcomes, not six stages every task visits. |
+| Collect | Read reserved attempt → inspect stopped outcome → publish verified work, question or failure → confirm/release task | Running work ends the poll and keeps the slot. Closure records cancellation; cancellation acknowledgement alone is not stopped proof. The question/failure/closure bands are alternative outcomes, not later steps of every task. The successful path now has separate warning, PR, comment, QA and release bands; see the follow-up below. |
 | Track | Choose tracked issue → read current result → recheck planned write → publish marker/state → verify final result | Unchanged results end without write rechecks. Closed issues first request cancellation. Owner merge of the verified PR is required for Done; Track never merges. |
 
 Reserve and Track now have named bands for their recovery/cancellation paths and
@@ -67,7 +67,7 @@ with runner validation. Refine's acquisition/release refers to its separate row.
   authenticated snapshot. The three copies are removed and their consumers,
   including broker expressions, reference those predecessors directly.
 - Executable node counts: Refine 106 unchanged; Reserve 58 unchanged; Collect 167
-  unchanged; Track 79 → 76. Stage notes are additional visual guides, not execution
+  unchanged in the first canvas pass (166 after the follow-up below); Track 79 → 76. Stage notes are additional visual guides, not execution
   nodes. Counts alone do not measure understandability.
 
 This is a first concrete canvas improvement, not a claim that every remaining
@@ -97,3 +97,13 @@ Owner review should decide whether the new bands are easier to follow before any
 operational import. No workflow was imported, published or manually run in this
 increment. Use the existing manual mapping/import procedure after review; keeping
 the existing workflow IDs preserves maintenance bindings.
+
+
+## Collect successful-build follow-up
+
+The owner had no time for a joint walkthrough and authorized independent review.
+`docs/collect-success-path.md` traces one successful task through the revised bands.
+One redundant closure branch was removed; fresh reads and all write/receipt/release
+checks remain. `Done ready` is now `Successful build ready`. Collect's local source
+has 166 executable nodes and ten numbered bands. Operational import still awaits
+the owner's available time; no immediate owner action is required.

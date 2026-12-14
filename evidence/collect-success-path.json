@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-14",
+  "source_base_commit": "c83c37f",
+  "status": "validated local Collect follow-up; owner import deferred",
+  "purpose": "Independently review and explain successful-build collection while the owner has no time for a joint walkthrough.",
+  "changes": [
+    "Remove Issue closed after Plan collection: it retested the same initial issue body already routed by Closed at Read result issue; it did not observe a new closure.",
+    "Rename Done ready to Successful build ready without changing its predicate, distinguishing internal successful build from issue Done after owner merge.",
+    "Split successful collection into Flagged warning, PR, result comment, Your QA and task-release bands; questions, failures and closure remain separate alternatives.",
+    "Clarify true/false branch notes, machine-readable result marker meaning, acknowledged task release and fresh closure checks."
+  ],
+  "execution_comparison": {
+    "baseline": "c83c37f",
+    "executable_nodes_before": 167,
+    "executable_nodes_after": 166,
+    "removed_node": "Issue closed",
+    "renamed_node": {
+      "from": "Done ready",
+      "to": "Successful build ready"
+    },
+    "all_other_execution_fields_and_connections_equal": true,
+    "graph_sha256": "cf2fb6af483fff4a274e601dd793571d96eaf02a94298cc4a15e91aebadaa627"
+  },
+  "preserved": [
+    "all fresh issue reads and closure gates before writes",
+    "every publication intent, HTTP write, receipt, readback and confirmation",
+    "Flagged preservation, verified candidate identity, owner review/merge, singleton ownership and all-job stopped proofs",
+    "question, failure and cancellation validators/release rules",
+    "operational graphs, bindings, scheduling, credentials and history"
+  ],
+  "checks": {
+    "all_four_generator_checks": "passed on final artifacts",
+    "isolated_regression": {
+      "groups": 16,
+      "failed_groups": 0,
+      "outcomes": {
+        "passed": 556
+      },
+      "report_sha256": "92331ad6d111e227e991b187f900a2faecd6c6a9a54981fa5b1d4b273743dba6",
+      "summary_sha256": "4fbb4f26e6e040d44c8da1788ef1dbbfa13cd06829f0c702c86e55ef10d79d54"
+    },
+    "new_collector_journey_scenarios": [
+      "Initially closed issue with a stopped result routes to cancellation before collection planning or GitHub publication.",
+      "Issue closes after initial issue response: fresh pre-write read routes to cancellation before PR/comment/QA writes. The old snapshot is not treated as fresh evidence."
+    ],
+    "journey_method": "Generated graph interpreter, synthetic GitHub responses and real seeded SQLite/API bridge. New cancellation-route tests stop at the cancellation request; they do not claim new live termination evidence.",
+    "native_vm": {
+      "baseline": "pinned n8n 2.48.8, VM engine",
+      "collect_checks_passed": 184,
+      "synthetic_only": true,
+      "network": "none",
+      "imports": false,
+      "credentials": false
+    },
+    "final_notes": "Late notes-only clarification was regenerated and executable comparison passed; it did not alter tested parameters or connections."
+  },
+  "adoption": {
+    "performed": false,
+    "owner_action_now": "None. Review/import can wait until the owner has time.",
+    "manual_import_required_for_live_changes": true,
+    "runner_code_changed": false,
+    "schema_migration_required": false
+  },
+  "review_material": {
+    "guide": "docs/collect-success-path.md",
+    "updated_preview": "factory/local/workflow-clarity-20261214/review.html",
+    "preview_is_not_live_n8n": true
+  },
+  "limits": [
+    "No operational service or scheduling change, workflow import, task approval, guard release, history deletion, GitHub mutation or merge performed.",
+    "Synthetic scenarios and VM parameter evaluation are not a live workflow end-to-end execution or another genuine task.",
+    "Further reductions remain open; repeated steps with distinct failure responsibilities were retained."
+  ]
+}

@@ -26,7 +26,7 @@ function layoutStages(w,kind,stages){
   const nodes=[...ordered[i].filter(trigger),...ordered[i].filter(n=>!trigger(n))];
   const height=200+Math.ceil(nodes.length/4)*240;
   nodes.forEach((n,j)=>{const row=Math.floor(j/4),col=row%2?3-j%4:j%4;n.position=[100+col*360,y+200+row*240];});
-  w.nodes.push({id:kind+'-stage-'+(i+1),name:s.title,type:'n8n-nodes-base.stickyNote',typeVersion:1,position:[0,y],parameters:{content:'## '+s.title+'\n\n'+s.summary,width:1600,height,color:[4,5,3,6,2,7,4][i]}});
+  w.nodes.push({id:kind+'-stage-'+(i+1),name:s.title,type:'n8n-nodes-base.stickyNote',typeVersion:1,position:[0,y],parameters:{content:'## '+s.title+'\n\n'+s.summary,width:1600,height,color:[4,5,3,6,2,7,4][i%7]}});
   y+=height+160;
  });
 }

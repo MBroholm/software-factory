@@ -1,3 +1,26 @@
+# Collect successful-build review saved locally — 2026-12-14
+
+The owner had no time for a joint canvas walkthrough and authorized independent
+review. Collect's successful path now has separate warning, PR, result comment,
+QA and task-release bands. `Done ready` is named `Successful build ready`. The
+second `Issue closed` branch retested the already checked initial snapshot and
+was removed; all fresh reads, write intents, receipts and release predicates
+remain. Collect decreases from 167 to 166 executable nodes, with ten stage notes.
+
+All sixteen isolated regression groups passed, plus 184 pinned-n8n VM checks.
+Two new generated-graph scenarios cover initially closed stopped work and closure
+after the initial response; fresh pre-write evidence routes cancellation before
+GitHub publication. Structural comparison allows only the removed branch and
+condition rename, ignoring presentation. Late notes-only edits passed regeneration
+and executable comparison. Question/failure/cancellation execution rules are unchanged.
+
+Read `docs/collect-success-path.md` and `evidence/collect-success-path.json`.
+The local preview `factory/local/workflow-clarity-20261214/review.html` was updated.
+No owner action is needed immediately; manual review/import waits for their time.
+No operational changes were made. Use plain project-relative paths in chat: file
+links open a raw side panel, which the owner does not prefer. Overall workflow
+comprehension and further justified reductions remain the focus; reporting is parked.
+
 # Workflow comprehension increment ready for owner review — 2026-12-14
 
 The owner selected unnecessary workflow elements, naming, layout and notes as the

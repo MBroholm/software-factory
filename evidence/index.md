@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Collect successful-build path — local follow-up ready, 2026-12-14:**
+`docs/collect-success-path.md` and `evidence/collect-success-path.json` trace the
+path, remove one duplicate closure test and clarify build success versus issue
+Done. Collect has 166 executable nodes in ten explanatory bands. All 16 groups
+and 184 pinned-n8n VM checks passed. Owner import is deferred; live graphs unchanged.
+
 **Workflow comprehension — local source ready, 2026-12-14:**
 [Review guide](../docs/workflow-review.md) and [validation](workflow-clarity.json)
 record purpose-based canvas bands, clearer stage names/notes and removal of three
