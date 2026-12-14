@@ -1,3 +1,32 @@
+# Current-saved maintenance adopted; qualification reuse reviewed — 2026-12-14
+
+Owner deployed `77486f1` through pause/build/native qualify/resume. All native
+stages and workspace returns passed; current-saved preview/apply restored all four
+previously active workflows. Readback matched installed maintenance/inspection
+hashes, complete receipt targets, resumed empty runner, free guard and all four
+successful polls after owner resume. See
+[adoption evidence](current-saved-maintenance-adoption.json). The live deployment
+did not manufacture a draft edit; that case passed the isolated API trial.
+
+The qualification review found existing reuse in preflight: current accepted
+observations were about 1267 seconds old, past their initial five-minute window,
+with exact owner qualification still matching and timestamps unchanged. The last
+three qualified collections share the same execution-package hash and boot.
+Resume already validates such evidence; qualify currently always recollects.
+
+No new qualification behavior was implemented. The bounded follow-up is to review
+an early reuse path in qualify using the existing protected acceptance, paused/
+drained/quiescent prerequisites and unchanged relevant model/auth inputs. The
+broader initializer private-input identity must be considered; an unchanged
+execution hash alone is not blanket evidence for every kind of update. Legacy
+proofs must not be treated as binding inputs they did not record. Keep the current
+update procedure pending that review/validation. See
+[review evidence](qualification-reuse-review.json).
+
+Readback/review did not pause/resume, publish, restart, launch native jobs, renew
+qualification, approve tasks or write GitHub. Reporting remains parked; the overall
+simplification and record review remain open.
+
 # Current-saved pause/resume — source ready, adoption pending, 2026-12-14
 
 Owner explicitly selected replacing exact-version restoration with active-subset

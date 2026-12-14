@@ -12,8 +12,8 @@ host commands `python3 factory/scripts/manage.py pause`, `resume` and
 `resume --apply`. Pause manages both workflow scheduling and runner admission;
 resume preview lists current saved versions; apply publishes them for the subset
 that was active before pause. Imports remain manual and inactive workflows stay
-inactive. `pause --plan` previews. This current-saved contract is source-ready;
-see the operations guide for adoption status.
+inactive. `pause --plan` previews. This current-saved contract was adopted on
+2026-12-14; see the operations guide for dated adoption evidence.
 
 Host `manage.py inspect` combines read-only retained ledger/job snapshots with
 service, n8n and pause-receipt diagnostics, including when this container is stopped.

@@ -1,0 +1,100 @@
+{
+  "observed_at": "2026-12-14T12:25:44.856708+00:00",
+  "source_commit": "77486f1",
+  "status": "adopted-with-publication-and-poll-readback",
+  "installed_source_hashes": {
+    "/opt/factory/app/factory/setup/maintenance.py": "66c12169e26bea05afe8cae24a884106405451e34aefdc18d08c27233b061388",
+    "/opt/factory/app/factory/setup/inspection.py": "49756c18b5786412875b0dbbc4f072d4063a9da6a80db5d5ccbf2caa443c2a7c"
+  },
+  "installed_sources_match": true,
+  "previously_active": {
+    "collect": true,
+    "refine": true,
+    "reserve": true,
+    "track": true
+  },
+  "confirmed_apply_targets": {
+    "collect": "12ebba2c-45d7-49ca-8993-957f8bc7bb49",
+    "refine": "6d847cfb-2c66-4e68-9a8b-89ee0a25f4ae",
+    "reserve": "96e1c68d-960f-402d-be61-d5777e252f9e",
+    "track": "0fe0a6e6-0973-4e72-8cf5-9a55aafc2f77"
+  },
+  "publication_matches_targets": true,
+  "maintenance_phase": "complete",
+  "receipt_id": "5cce1fab264442f8a6b210a08adc7e66",
+  "owner_reported_qualification": {
+    "stages": [
+      "boundary",
+      "agent",
+      "agent-boundary"
+    ],
+    "all_passed": true,
+    "workspace_returns": [
+      "0eb4c01f-b861-4538-9d6b-7b7bc5030568",
+      "a5c324d2-90d5-4fe2-8f1a-2ec7cb7e47df",
+      "ba3143a5-dd85-41e2-882f-204145e1d614"
+    ]
+  },
+  "runner_paused": false,
+  "slot_empty": true,
+  "guard": [
+    {
+      "key": "global",
+      "busy": 0,
+      "execution_id": "14372",
+      "issue_number": null,
+      "started_at": "2026-12-14T12:24:54.741Z"
+    }
+  ],
+  "active_executions": [],
+  "latest_finished_with_times": [
+    {
+      "id": 14372,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-14 12:24:54.019",
+      "stoppedAt": "2026-12-14 12:24:55.050"
+    },
+    {
+      "id": 14373,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-14 12:24:55.082",
+      "stoppedAt": "2026-12-14 12:24:55.951"
+    },
+    {
+      "id": 14374,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-14 12:24:56.002",
+      "stoppedAt": "2026-12-14 12:24:56.134"
+    },
+    {
+      "id": 14375,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-14 12:24:56.189",
+      "stoppedAt": "2026-12-14 12:24:57.161"
+    }
+  ],
+  "all_four_successful_polls_after_owner_resume": true,
+  "existing_native_acceptance": {
+    "preflight_accepted": true,
+    "exact_execution_package_matches": true,
+    "owner_qualification_matches": true,
+    "checked_at": 1797249876.7410338,
+    "expires_at": 1797250176.7410338,
+    "qualified_at": 1797249905.2098057,
+    "age_seconds": 1267.3370232582092,
+    "fresh_observation_window": false,
+    "evidence_hash": "84e7e4addd8d8a16f966690af133a82e278bf59bfd22e1cba39746c2f8237d09",
+    "collection_id": "81bb13f8-327f-4a5a-8547-e9e9bff282f7"
+  },
+  "limits": [
+    "Owner performed operational pause/build/full native qualification/resume apply; follow-up verified installed source, publication receipts and normal polls.",
+    "The new contract was also tested with edited saved versions on isolated n8n; operational adoption did not deliberately change a live workflow to manufacture a trial.",
+    "Native follow-up only checks existing protected evidence and live preflight; it does not collect probes, renew timestamps or append another owner qualification.",
+    "No scheduling, workflow graph/publication, task approval, guard, history or GitHub mutation was performed by this readback.",
+    "Short adoption readback is not another genuine product task or new multi-hour stability window."
+  ]
+}

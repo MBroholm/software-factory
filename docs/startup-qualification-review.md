@@ -36,6 +36,40 @@ No qualification stage, receipt, stopped-proof or workspace-return requirement
 has been removed. The
 original review below describes the pre-change baseline and its reasoning.
 
+## Qualification reuse review — 2026-12-14
+
+The current-saved maintenance deployment is verified in
+[adoption evidence](../evidence/current-saved-maintenance-adoption.json). The
+[reuse review](../evidence/qualification-reuse-review.json) found that reuse is
+already part of the execution preflight. Existing owner-qualified evidence was
+accepted about 1267 seconds after collection, beyond its original five-minute
+window, with unchanged evidence/qualification timestamps. This is existing
+behavior, not a new lifetime extension. Three recent collections have the same
+execution-package hash and boot despite different collection IDs.
+
+| Current path | What the source establishes | Implication |
+| --- | --- | --- |
+| `resume-operational.py` | Calls actual execution preflight and checks reconciled inventory, paused slot, inactive workflows and free guard; it does not rely on the host native_qualified flag. | An unchanged restart already has a validated reuse path through resume. |
+| `preflight.check` / `qualification_matches` | After the initial five minutes, requires exact owner acceptance of the original evidence, package, boot and confirmed collection. Live daemon/gateway and proof checks remain. | Age alone does not require another model/probe run; edited or mismatched evidence does not qualify. |
+| `readiness.qualify` | Requires fresh complete native observations before writing an owner qualification record. | Keep this acceptance rule; do not renew old observations or invent timestamps. |
+| `bootstrap.package` | Includes broader control image/workflow and private input identities than the execution fingerprint. | A changed runner image is not sufficient reason to recollect, but an unchanged execution hash is not proof that every relevant private input stayed unchanged. |
+| `qualify-test.py` | Always stops the paused runner and collects new fixed native stages. | This is the remaining procedural opportunity, rather than a need for a second readiness mechanism. |
+
+The next bounded candidate is an early reuse decision in the existing qualify
+command, with no new flag or service. It would keep all current paused/drained/
+quiescent checks, verify an already owner-accepted exact collection and unchanged
+relevant model/auth inputs, report its original identity/timestamps and avoid
+launching new probes. If those facts cannot be established, the full existing
+probe path remains. Legacy evidence must not be assumed to bind private inputs
+that were not recorded. That input-binding review and source implementation are
+still open; this review changes no qualification or admission rule.
+
+Keep the current update procedure until that candidate is validated. Existing
+unchanged-restart resume is already supported. Do not interpret a healthy HTTP
+response, host flag or unchanged runner tag as permission to skip qualification.
+Changed execution code, protected profiles/policies, boot/session, gateway or
+execution authority still invalidates evidence. Unknown old work remains a hold.
+
 ## Follow one task through maintenance
 
 Before a new approved issue can be reserved, regular `manage.py pause` saves and

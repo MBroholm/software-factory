@@ -167,7 +167,7 @@
   },
   "adoption_followup": {
     "record": "discovery-before-guard-adoption.json",
-    "status": "runner-resumed-reviewed-refine-imported-awaiting-owner-publication",
-    "full_adoption_complete": false
+    "status": "adopted-with-publication-and-poll-readback",
+    "full_adoption_complete": true
   }
 }

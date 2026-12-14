@@ -66,5 +66,13 @@
     "Only the confirmed paused publication receipt was privately renamed under the documented graph-change procedure; original bytes/hash are preserved. No uncertainty or failed publication was bypassed.",
     "Runner resume apply was completed under the owner explicit attempted command authorization after successful review/preview. No task approval or workflow publication was performed.",
     "Owner must manually publish the four reviewed versions. Fresh scheduled polling and full graph adoption remain unverified until then."
-  ]
+  ],
+  "publication_followup": {
+    "observed_at": "2026-12-14T12:25:44.856708+00:00",
+    "published_reviewed_refine_version": "6d847cfb-2c66-4e68-9a8b-89ee0a25f4ae",
+    "all_four_fresh_successful_polls": true,
+    "record": "current-saved-maintenance-adoption.json",
+    "full_adoption_complete": true,
+    "earlier_fields_are_the_pre_publication_snapshot": true
+  }
 }

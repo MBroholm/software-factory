@@ -179,10 +179,10 @@ publish those owner-reviewed versions for the previously active subset. Imports
 remain manual. No task approval or merge is granted. This replaces the earlier
 exact-version restoration contract; the `maintenance` prefix remains an alias.
 
-This simplified contract is source-ready and awaits owner use/deployment. The
-previous version-pinned operational implementation needs the earlier manual
-receipt retirement until this source is adopted; historical evidence retains
-that procedure and its outcomes.
+The owner deployed this contract on 2026-12-14. Installed source, completed
+publication targets and fresh successful polls were independently read back in
+[adoption evidence](../evidence/current-saved-maintenance-adoption.json).
+Historical evidence retains the earlier version-pinned procedure and outcomes.
 
 Create an owner n8n API key through Settings → n8n API, with workflow read,
 publish/activate and unpublish/deactivate permissions. Save it privately to
@@ -638,9 +638,9 @@ load trial or proof of general unattended reliability. The original unconfirmed
 read/error path remains unexplained. No automatic release, qualification shortcut,
 additional history clearing or runtime change follows from this assessment.
 
-## Discovery-read failure fix — source ready, adoption pending
+## Discovery-read failure fix — adopted 2026-12-14
 
-The proposed Refine graph now checks the existing row, skips a held row, then
+The adopted Refine graph checks the existing row, skips a held row, then
 reads and validates the initial issue pages before acquiring ownership. A timeout,
 HTTP error, malformed/incomplete page or conflicting candidate state stops at
 that point with the original idle row unchanged. A later fresh poll may attempt
@@ -658,12 +658,11 @@ results remain durable. Malformed read pages yield an explicit failed-read recei
 rather than an unhandled server exception. No write retry or automatic guard
 reset is added.
 
-This source change is not deployed. Review `factory/workflows/refine.json`, then
-use [intentional workflow adoption](#intentional-workflow-changes), replacing only
-Refine's existing graph with the mapped `factory/local/mapped/operational/refine.json`.
-The other three workflow graphs are unchanged. Keep all four unpublished through
-qualification. With the new current-saved maintenance implementation, review the
-resume preview and apply to restore the previous active subset; no receipt
-retirement or manual republishing is needed. The earlier discovery-fix adoption
-used the old version-pinned procedure, as recorded in its dated evidence. No
-credential/table/workflow ID, storage or history migration is required.
+The owner manually imported Refine under its existing ID and mappings, qualified
+and resumed the runner, then published the reviewed graph. Current publication
+and fresh polls confirm that the previously reviewed saved Refine version remains
+active. See [adoption evidence](../evidence/discovery-before-guard-adoption.json).
+No deliberate live failure was injected; failure cases remain isolated-test
+evidence. The other three graphs were unchanged. Future reviewed updates use the
+current-saved [pause/import/resume procedure](#intentional-workflow-changes); the
+earlier one-off paused-receipt archival is retained only as dated adoption history.

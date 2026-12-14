@@ -185,7 +185,7 @@ maintenance tests and owner guidance. The receipt is needed because n8n clears
 activeVersionId when unpublishing; it cannot otherwise tell resume which reviewed
 versions to restore or whether an API acknowledgement was lost.
 
-### Current source: publish saved workflows on owner resume — 2026-12-14
+### Publish saved workflows on owner resume — adopted 2026-12-14
 
 Owner replaced the exact-version restoration promise with a simpler one: pause
 remembers the active subset; preview lists saved publication versions; explicit
@@ -202,15 +202,18 @@ apply publishes currently saved owner-reviewed workflows for that subset.
   isolated n8n edit-while-paused preview/publication with inactive preservation.
   Update current instructions/agent boundaries; preserve dated historical evidence.
   See [source validation](../evidence/current-saved-maintenance.json).
-- [ ] Owner adoption with the ordinary idle pause/build/qualify/resume sequence.
-  No workflow graph import, receipt retirement or new credential is needed for
-  this control-code change. Source availability is not a live publication trial.
+- [x] Owner adoption with ordinary pause/build/full qualify/resume passed. Readback
+  matched installed control sources, completed publication targets and all four
+  fresh successful polls; runner resumed with an empty slot and free guard.
+  See [adoption evidence](../evidence/current-saved-maintenance-adoption.json).
+  No operational draft edit was manufactured; edited-import publication was
+  exercised by the isolated real API fixture.
 
 Affected files: maintenance owner control, inspection, CLI help, tests/native API
 fixture and current docs. No new service, state store, mode switch or approval flag.
 Version IDs remain only as API/publication-attempt data, not a previous-graph pin.
 
-### Current source: discovery before refinement ownership — 2026-12-14
+### Discovery before refinement ownership — adopted 2026-12-14
 
 Purpose: prevent the demonstrated initial discovery-read failure from stranding
 an idle refinement guard, and retain bounded useful diagnostics. No automatic
@@ -227,14 +230,14 @@ reset or new cleanup/retry mechanism is introduced.
   generator consistency and 388 pinned-n8n expression/pagination/timer checks.
   See [source evidence](../evidence/discovery-before-guard.json) for exact counts,
   synthetic/live limits, concurrency/write refusals and manual adoption steps.
-- [ ] Owner review and adoption: rebuild the runner, map/import the reviewed Refine
-  under its existing ID while unpublished, preserve/retire the confirmed paused
-  receipt via the documented graph-change procedure, qualify/resume and manually
-  publish. This is a workflow change; routine automatic restoration is unsuitable.
-  Owner imported Refine and native qualification passed. The confirmed paused
-  receipt was archived after graph/default review; runner resume passed. All four
-  workflows remain unpublished, so manual publication and fresh poll readback are
-  still pending. See [adoption progress](../evidence/discovery-before-guard-adoption.json).
+- [x] Owner reviewed/imported Refine under its existing ID, rebuilt and passed
+  native qualification/resume. The fully confirmed paused old receipt was archived
+  under the then-current version-pinned procedure. Owner publishing and fresh
+  polls were verified; current saved-subset maintenance readback confirms the
+  same reviewed Refine version is published. See
+  [adoption evidence](../evidence/discovery-before-guard-adoption.json).
+  This is normal polling evidence, not deliberate live failure injection. New
+  workflow updates now use the simplified current-saved procedure above.
 
 Affected files: broker read/dispatch, Refine builder/notes/JSON, affected tests and
 current docs. No new service, credential, state format, generic guard reset or
@@ -655,10 +658,18 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   their distinct original validators. Reboot recovery and read-only inspection
   remain separate because their purposes differ. No automatic replay, busy reset
   or generic repair was introduced. Further recovery work needs a concrete problem.
+- [x] Review existing qualification reuse and invalidation. The deployed preflight
+  already accepts exact owner-qualified evidence after the initial five minutes;
+  three recent collections share the same execution identity. See
+  [review evidence](../evidence/qualification-reuse-review.json).
 - [ ] Separate necessary native isolation checks from deployment ceremony.
   The current `qualify-test.py` checks verifier boundaries, a real model edit and
   agent network denial. Keep them until a reviewed smaller startup/update path
   provides equivalent evidence. No qualification procedure has been removed.
+  The next candidate is an early reuse decision inside qualify using existing
+  protected acceptance, current quiescence and unchanged relevant private inputs.
+  Input binding and legacy-proof handling must be reviewed/tested before any
+  shortcut; no new qualification behavior was implemented by this review.
 - [x] Review startup services, wrappers and helper scripts. The
   [startup/qualification review](startup-qualification-review.md) traces callers,
   necessary responsibilities, image coupling and the probe source rewriting.

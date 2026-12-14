@@ -161,5 +161,11 @@
     "Per-attempt version IDs remain necessary API/audit data. They no longer pin a pre-pause graph or prevent a reviewed import.",
     "Initial adoption without a pause receipt still needs manual publication. This avoids inferring or activating a previously inactive workflow.",
     "The real API test validates n8n publication/version behavior with inert fixtures, not a live factory task or independent native qualification. Existing runtime qualification requirements remain."
-  ]
+  ],
+  "adoption_followup": {
+    "date": "2026-12-14",
+    "operational_adopted": true,
+    "record": "current-saved-maintenance-adoption.json",
+    "source_validation_above_is_the_pre_adoption_snapshot": true
+  }
 }

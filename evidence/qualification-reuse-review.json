@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-14",
+  "status": "review-complete-no-qualification-rule-or-runtime-change",
+  "purpose": "Identify redundant native recollection while preserving the deployed protected acceptance and invalidation rules.",
+  "adoption_readback": "current-saved-maintenance-adoption.json",
+  "existing_native_acceptance": {
+    "preflight_accepted": true,
+    "exact_execution_package_matches": true,
+    "owner_qualification_matches": true,
+    "checked_at": 1797249876.7410338,
+    "expires_at": 1797250176.7410338,
+    "qualified_at": 1797249905.2098057,
+    "age_seconds": 1267.3370232582092,
+    "fresh_observation_window": false,
+    "evidence_hash": "84e7e4addd8d8a16f966690af133a82e278bf59bfd22e1cba39746c2f8237d09",
+    "collection_id": "81bb13f8-327f-4a5a-8547-e9e9bff282f7"
+  },
+  "recent_qualified_collections": {
+    "latest_qualifications": [
+      {
+        "collection_id": "81bb13f8-327f-4a5a-8547-e9e9bff282f7",
+        "package_hash": "fc5262d30b7e9ac041b2dc4740c176b137e3b1320f9686f3348898a1398b34a1",
+        "qualified_at": 1797249905.2098057
+      },
+      {
+        "collection_id": "7c6fd40f-365a-47ee-85e2-6d49e2372de7",
+        "package_hash": "fc5262d30b7e9ac041b2dc4740c176b137e3b1320f9686f3348898a1398b34a1",
+        "qualified_at": 1797241305.3048916
+      },
+      {
+        "collection_id": "d219db90-4895-4eec-b409-2117e63fcb1d",
+        "package_hash": "fc5262d30b7e9ac041b2dc4740c176b137e3b1320f9686f3348898a1398b34a1",
+        "qualified_at": 1797170396.0118792
+      }
+    ],
+    "latest_two_same_execution_package": true,
+    "latest_two_same_boot": true
+  },
+  "source_findings": {
+    "resume_uses_existing_preflight": "factory/scripts/resume-operational.py checks actual Runtime.preflight.check, not only host native_qualified flag.",
+    "expired_initial_window": "Preflight.check accepts the original evidence after five minutes only when exact owner qualification_matches succeeds; timestamps are not renewed.",
+    "strict_freshness_still_required": "readiness.qualify calls require_fresh=True before recording acceptance.",
+    "execution_identity": "preflight.package_identity binds executor code, protected profiles/launch policies, execution directories, daemon/session, gateway and related config; boot and collection checked separately.",
+    "broader_initializer_inputs": "bootstrap.package also includes runner image, workflow artifacts and private input identity. A control-package change is not automatically an execution-boundary change; unchanged execution hash alone does not establish that every broader input is unchanged.",
+    "qualify_always_recollects": "qualify-test.py currently stops the runner and runs fresh native stages rather than asking whether an already accepted exact collection can be reused."
+  },
+  "recommendation": {
+    "unchanged_restart": "Use the existing normal resume checks. Existing docs already distinguish unchanged restart from changed boot/gateway/package; no new native check is needed just because the process restarted.",
+    "bounded_followup": "Review a no-new-mode early path in qualify that returns existing accepted identity/collection/timestamps only after all current paused/drained/quiescent and unchanged model/auth input requirements hold; otherwise retain the full probe path.",
+    "do_not_change_yet": [
+      "No blanket skip for all runner/control updates",
+      "No cached metadata flag or runner image comparison as authority",
+      "No renewed timestamps or acceptance fabricated from old observations",
+      "No dropping daemon/boot/gateway/profile/quota/unknown-work checks"
+    ],
+    "input_review_required": "Protected owner qualification binds execution identity; a reuse decision for a broader update must also account for relevant model/sign-in input changes. Existing legacy records must not be silently treated as evidence of inputs they did not bind."
+  },
+  "limits": [
+    "Live check verified existing acceptance only: no qualification, probe, restart, pause/resume apply, workflow publication, task approval or GitHub mutation was performed.",
+    "Three latest records share the same execution package hash and boot; this demonstrates repeated recollection of that identity, not proof that all initializer/private inputs were identical.",
+    "Existing isolated preflight tests cover same-identity acceptance past the initial window and invalidation; no new shortcut was implemented or deployed."
+  ],
+  "isolated_checks": {
+    "existing_preflight_tests_passed": 8,
+    "scope": "Same-identity acceptance beyond initial window, preserved original timestamps, fresh-only acceptance and changed proof/boot/daemon/gateway/profile refusal.",
+    "log_sha256": "c5d6c690fc8c752fbf3334f6cd9bf84a14b8b8dd3b64ac21581aff2dcf9078fd"
+  }
+}

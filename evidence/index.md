@@ -1,17 +1,23 @@
 # Software Factory evidence index
 
-**Current-saved maintenance — source ready, adoption pending, 2026-12-14:**
+**Current-saved maintenance — adopted, 2026-12-14:**
 [Validation evidence](current-saved-maintenance.json) records the owner-authorized
 active-subset/current-saved publication contract, 16 passing regression groups,
 46 final affected tests and a real isolated n8n API edit-while-paused trial. Legacy
-receipts and uncertain outcomes stay protected; no operational scheduling changed.
+receipts and uncertain outcomes stay protected. [Adoption readback](current-saved-maintenance-adoption.json)
+confirmed installed sources, completed publication and fresh polls. The
+[qualification review](qualification-reuse-review.json) records existing protected
+reuse, repeated identical execution identities and the remaining input/ceremony
+review; no shortcut or fresh native run was introduced by that review.
 
-**Discovery before guard — source ready, adoption pending, 2026-12-14:**
+**Discovery before guard — adopted, 2026-12-14:**
 [Validation evidence](discovery-before-guard.json) records initial discovery before
 conditional Refine acquisition, bounded read diagnostics, 38 local scenarios,
 all 16 offline regression groups and 388 pinned-n8n expression/pagination/timer
-checks. Existing/competing holds and uncertain writes remain protected. No live
-workflow was changed; owner manual Refine adoption is required.
+checks. Existing/competing holds and uncertain writes remain protected.
+[Adoption follow-up](discovery-before-guard-adoption.json) confirms owner import,
+publication of the reviewed saved version and fresh polls. Deliberate failure
+cases remain isolated evidence; no live failure was injected.
 
 **Explicit native controller — adopted, 2026-12-13:**
 [Validation evidence](explicit-native-controller.json) records the installed shared
