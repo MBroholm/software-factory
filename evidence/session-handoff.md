@@ -1,3 +1,35 @@
+# All pending workflow changes and staged prompt package adopted — 2026-12-15
+
+The time-pressed owner explicitly asked to import everything and rebuild, noting
+existing staged changes. Those seventeen staged files extract coding instructions
+into an image-owned prompt, share the loader with native verification, package the
+artifact and include its bytes in readiness identity. All 16 isolated regression
+groups passed (557 passing events). The original staging diff is preserved exactly;
+implementation changes remain staged and uncommitted.
+
+Regular pause unpublished/drained all four workflows. Compose rebuilt the current
+working package; mapping generation/check passed. One owner-authorized local API
+batch updated all four existing IDs and saved them inactive, with private backups
+and graph/credential-ID readback. Read-only API fields were omitted after a rejected
+request left all versions unchanged. Credential display names and the fixed Wait
+node's generated UUID were the only node-field normalizations. Already saved PUTs
+were not repeated on readback differences. No general importer was added.
+
+Full native qualification passed boundary, real model and agent-network stages;
+all three workspaces returned. Preview/apply published the four new saved versions.
+Installed prompt/loader/runtime/native-issuer/preflight hashes matched staged source,
+and the prompt file is read-only. Protected readiness passed; inspection found no
+blockers with resumed empty unheld runner. Fresh scheduled poll and read-only empty
+Refine path both passed: all four polls succeeded, and the empty Refine execution
+visited neither acquisition nor release. Details are recorded in the JSON evidence.
+
+Read `docs/adoption-2026-12-15.md` and
+`evidence/workflow-and-prompt-adoption-2026-12-15.json`. These supersede earlier
+pending-adoption paragraphs, including pre-cutover wording in the unchanged staged
+documentation. Future imports retain owner review. No task approval, merge, history
+deletion or guard reset occurred. Reporting remains parked; overall simplification
+remains open. Use plain project-relative paths in chat.
+
 # Remaining local workflow work complete — 2026-12-14
 
 The owner asked to finish what can be done without their joint walkthrough.

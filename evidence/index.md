@@ -1,5 +1,12 @@
 # Software Factory evidence index
 
+**Workflow and staged coding-prompt adoption — 2026-12-15:**
+`docs/adoption-2026-12-15.md` and
+`evidence/workflow-and-prompt-adoption-2026-12-15.json` record the owner-authorized
+existing-ID imports, Compose rebuild, 557 passing regression events, full native
+qualification and explicit resume. The original staged changes remain staged.
+This adoption supersedes earlier pending-import/source-only status records.
+
 **Remaining workflow paths — local planned work complete, 2026-12-14:**
 `docs/collect-other-paths.md`, `docs/refine-empty-poll.md` and
 `evidence/workflow-remaining-paths.json` record retained Collect responsibilities
