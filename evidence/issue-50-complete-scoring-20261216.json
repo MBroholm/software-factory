@@ -384,5 +384,6 @@
     "deployed_runner": "inspected GitHub.verify; original question guard present, no building exclusion in that guard",
     "fixed": false,
     "prior_resolution": "Owner manually changed #49 to Waiting; Collect verified and released it. The later unrelated #57 Gemini guard was recovered separately. Neither was a source fix."
-  }
+  },
+  "subsequent_local_fix": "Owner requested the question-publication source fix after this checkpoint. It is implemented and isolated-tested, not deployed; see question-publication-fix.json. Earlier source/installed observations above retain their dated scope."
 }

@@ -127,7 +127,13 @@ class BrokerPolicy:
                         if path==f"issues/{a['issue_number']}":value['labels']=[{'name':'Approved'}]
                         return value
                     github.read=approved_read;github.verify(a['payload'],building=False)
-                else:github.verify(a['payload'],building=True,require_marker=kind!='attempt')
+                else:
+                    options={}
+                    if (kind=='state' and x.get('to_state')=='Waiting for you' and a['status']=='terminal'
+                        and (a['result'] or {}).get('outcome')=='question'):
+                        from .questions import question_body
+                        options['published_question']=question_body(a)
+                    github.verify(a['payload'],building=True,require_marker=kind!='attempt',**options)
             if op=='complete_answer':
                 with self.ledger.connect() as c:
                     rows=c.execute("SELECT identity,body FROM advanced_events WHERE kind='broker_request' AND json_extract(body,'$.operation')='resume_answer' AND json_extract(body,'$.state')='confirmed'").fetchall()

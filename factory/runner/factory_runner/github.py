@@ -50,7 +50,7 @@ class GitHub:
                 return result
         raise ValueError('incomplete GitHub pagination')
 
-    def verify(self, p, building=True, marker_id=None, state_override=None, require_marker=True):
+    def verify(self, p, building=True, marker_id=None, state_override=None, require_marker=True, published_question=None):
         if p['repository'] != self.config.repository or p['owner_author_id'] != self.config.owner_id:
             raise ValueError('target mismatch')
         number = p['issue_number']
@@ -123,8 +123,15 @@ class GitHub:
         if not refinements:
             raise ValueError('missing refinement')
         c, meta, text = max(refinements, key=lambda x: x[0]['id'])
-        if state_override is None and auth['kind'] == 'initial' and any((re.match('^<!-- factory:question:v[23] ', x['body']) and timestamp(x['created_at']) > timestamp(c['created_at']) for x in comments)):
-            raise ValueError('question continuation cannot be inferred as initial approval')
+        if state_override is None and auth['kind'] == 'initial':
+            later_questions=[x for x in comments if re.match('^<!-- factory:question:v[23] ', x['body']) and timestamp(x['created_at'])>timestamp(c['created_at'])]
+            # Only the trusted broker's exact current terminal question may finish
+            # publication. New admission and ordinary worker checks get no exception.
+            own_publication=(building and require_marker and published_question is not None and len(later_questions)==1
+                and later_questions[0]['body']==published_question and later_questions[0]['user']['id']==self.config.owner_id
+                and later_questions[0]['created_at']==later_questions[0]['updated_at'])
+            if later_questions and not own_publication:
+                raise ValueError('question continuation cannot be inferred as initial approval')
         src = p['source']
         if c['id'] != src['refinement_comment_id'] or digest(c['body']) != src['refinement_body_sha256'] or text != p['specification'] or (digest(text) != src['specification_digest']) or (timestamp(c['updated_at']) >= timestamp(event['created_at'])):
             raise ValueError('approved specification changed')

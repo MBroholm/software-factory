@@ -27,8 +27,11 @@ These are open work, not implemented corrections; see
   guard's busy flag, and restore the original workflow publications.
 - [ ] Address exhausted Gemini 503 retries leaving a global hold that blocks
   unrelated issue answers. Preserve safety for ambiguous writes and active runs.
-- [ ] Fix initial-authorization question detection blocking the same attempt's
-  own Waiting for you publication; preserve refusal of inferred initial restarts.
+- [x] Fix initial-authorization question detection locally for the same terminal
+  attempt's exact question; retain initial-admission, source and marker checks.
+  See `docs/question-publication-fix.md` and `evidence/question-publication-fix.json`.
+- [ ] Adopt the question-publication correction through normal idle maintenance;
+  no workflow import required. Source validation does not imply live adoption.
 - [x] Verify #49 reached Ready for approval with ENABLE file, updated-main and
   source/licence constraints; fresh run 19253 retried 503 twice, then succeeded.
 - [x] Owner reviewed and approved #49, retried the safely stopped verifier failure,

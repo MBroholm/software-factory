@@ -51,11 +51,13 @@ Likely affected files: `factory/scripts/refinement-runtime.cjs`,
 checks. Keep one task at a time, owner approval and merge, and normal history.
 Do not add another service, store or mode merely to retry a provider request.
 
-## Question publication authorization — still unfixed
+## Question publication authorization — fixed locally, adoption pending
 
-Source and installed-runner inspection after #50 completed confirmed the original
-guard is still present. No source correction was deployed; #49 used a manual
-Waiting-label workaround.
+Inspection after #50 completed confirmed the original guard in source and the
+installed runner. The owner then requested the source fix: it is now implemented
+and regression-tested locally, but not deployed. #49 used a manual Waiting-label
+workaround. See `docs/question-publication-fix.md` and
+`evidence/question-publication-fix.json`.
 
 A separate source bug blocked issue #49's Building → Waiting for you transition:
 `factory/runner/factory_runner/github.py` rejects initial authorization whenever
@@ -64,10 +66,10 @@ same already-running attempt. Read-only reproduction passed the trusted Node
 planner but failed this Python check. The owner manually set Waiting for you;
 Collect independently read it back and released the stopped attempt.
 
-- [ ] Narrow the initial-approval guard without permitting a fresh initial task
+- [x] Narrow the initial-approval guard without permitting a fresh initial task
   to masquerade as an unanswered continuation. Recheck exact question/attempt
   identity, owner, body and current approval/marker lineage.
-- [ ] Add a full broker question-publication and Waiting-transition regression,
+- [x] Add a full broker question-publication and Waiting-transition regression,
   plus negative tests for stale/foreign questions, source changes and renewed
   initial approval. Do not waive source validation for all publication writes.
 - [ ] Deploy through the normal owner-approved maintenance process.

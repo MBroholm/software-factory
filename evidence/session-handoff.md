@@ -1,5 +1,14 @@
 # Current handoff — 2026-12-16
 
+Latest local work: the owner-requested question-publication authorization fix is
+implemented and regression-tested, not deployed. The broker derives the exact
+current terminal question body for Waiting publication; new admission, source,
+owner/approval lineage and immutable marker checks remain enforced. See
+`docs/question-publication-fix.md` and `evidence/question-publication-fix.json`.
+Next adoption step is idle maintenance pause/rebuild/qualify/resume; no graph
+import or existing-history repair is required. Gemini 503 and failure-log
+retention follow-ups remain separate open work.
+
 Current completion: #50 / PR #62 is owner-merged as eb71850 and labelled Done.
 Its single attempt 725f394a-3768-5fae-a920-cf9e0390ff1f passed 596 independent
 checks and published exact candidate b914bb0. It is safely released with all
@@ -9,11 +18,12 @@ successful and current inspection has no blockers, occupied coding slot or
 unresolved effects/writes. This operational correction is not a code fix for
 generic unknown historical attempts.
 
-The question-publication bug remains unfixed in source and deployed runner.
+At the #50 recording checkpoint the question-publication bug was still unfixed
+in source and deployed runner; the subsequent local correction is recorded above.
 We manually recovered #49's Waiting transition; that workaround and separate
 Gemini guard recovery did not change github.py's broad initial-question guard.
-The next recommended factory correction is the focused authorization fix and
-regressions recorded in `docs/refinement-reliability-follow-ups.md`. Gemini 503
+The focused authorization source correction is now complete locally and awaits
+adoption, as recorded above. Gemini 503
 exhaustion/global holds and failure-log retention also remain open. No new task
 approval or live mutation was performed during this evidence collection.
 

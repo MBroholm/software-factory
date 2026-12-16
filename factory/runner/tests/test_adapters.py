@@ -51,6 +51,43 @@ class GitHubContract(unittest.TestCase):
         p=payload(); p['authorization']['id']='another-id'
         with self.assertRaises(ValueError): validate('reservation',p)
 
+    def _posted_current_question(self):
+        from factory_runner.questions import question_body
+        id=attempt_uuid(self.p)
+        a={'id':id,'payload':self.p,'result':{'id':id+'-result','question':{'text':'Which format?','context':'Approved format only.'}}}
+        body=question_body(a)
+        q={'id':80,'body':body,'user':{'id':7},'created_at':'2026-11-27T11:30:00Z','updated_at':'2026-11-27T11:30:00Z'}
+        self.data['issues/1/comments?per_page=100&page=1'].append(q)
+        return q,body
+
+    def test_current_question_publication_still_requires_exact_attempt_marker(self):
+        q,body=self._posted_current_question()
+        with self.assertRaises(ValueError):self.gh.verify(self.p)
+        self.assertTrue(self.gh.verify(self.p,published_question=body))
+        with self.assertRaises(ValueError):self.gh.verify(self.p,published_question=body,require_marker=False)
+        self.data['issues/1/comments?per_page=100&page=1'].pop(1)
+        with self.assertRaises(ValueError):self.gh.verify(self.p,published_question=body)
+
+    def test_initial_admission_cannot_use_publication_exception(self):
+        q,body=self._posted_current_question()
+        self.data['issues/1']['labels']=[{'name':'Approved'}]
+        self.data['issues/1/events?per_page=100&page=1'].pop()
+        with self.assertRaisesRegex(ValueError,'question continuation'):
+            self.gh.verify(self.p,building=False,published_question=body)
+
+    def test_foreign_edited_duplicate_question_or_changed_source_refuses_publication(self):
+        from copy import deepcopy
+        for problem in ('foreign','edited','duplicate','other_attempt','source','approval'):
+            with self.subTest(problem=problem):
+                self.setUp();q,body=self._posted_current_question()
+                if problem=='foreign':q['user']['id']=8
+                elif problem=='edited':q['updated_at']='2026-11-27T11:31:00Z'
+                elif problem=='duplicate':self.data['issues/1/comments?per_page=100&page=1'].append({**deepcopy(q),'id':81})
+                elif problem=='other_attempt':q['body']=q['body'].replace(attempt_uuid(self.p),'f'*36)
+                elif problem=='source':self.data['issues/1']['body']='Changed source'
+                else:self.data['issues/1/events?per_page=100&page=1'][0]['actor']['id']=8
+                with self.assertRaises(ValueError):self.gh.verify(self.p,published_question=body)
+
     def test_derived_launch_rechecks_original_approval_and_exact_consumed_answer(self):
         from copy import deepcopy
         from factory_runner.questions import answer_claim, question_body

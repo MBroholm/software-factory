@@ -41,7 +41,7 @@ class World:
             name=unquote(path.rsplit('/',1)[-1]);self.events.append({'id':max([e['id'] for e in self.events]+[0])+1,'event':'unlabeled','label':{'name':name},'actor':self.issue['user'],'created_at':'2026-11-27T13:00:00Z'});self.issue['labels']=[l for l in self.issue['labels'] if l['name']!=name]
             return 200,copy.deepcopy(self.issue['labels'])
         if path.endswith('/comments'):
-            c={'id':max([c['id'] for c in self.comments]+[0])+1,'user':{'id':7},'body':body['body'],'created_at':'2026-01-02T00:00:00Z','updated_at':'2026-01-02T00:00:00Z'}
+            c={'id':max([c['id'] for c in self.comments]+[0])+1,'user':{'id':7},'body':body['body'],'created_at':getattr(self,'comment_time','2026-01-02T00:00:00Z'),'updated_at':getattr(self,'comment_time','2026-01-02T00:00:00Z')}
             c['user']['id']=self.issue['user']['id'];self.comments.append(c);return 201,copy.deepcopy(c)
         raise AssertionError('unknown synthetic write')
 
@@ -213,6 +213,7 @@ class LivePolicy(unittest.TestCase):
         self.ledger=f.ledger;self.world.issue={**fixture['issue'],'labels':[{'name':'Building'}]}
         self.world.comments=[fixture['comment'],{'id':77,'user':{'id':f.p['owner_author_id']},'body':'<!-- factory:attempt:v3 '+json.dumps(metadata(a),separators=(',',':'))+' -->\nExisting attempt', 'created_at':'2026-11-27T11:00:00Z','updated_at':'2026-11-27T11:00:00Z'}]
         self.world.events=fixture['events']+[{'id':43,'event':'unlabeled','label':{'name':'Approved'},'actor':{'id':f.p['owner_author_id']},'created_at':'2026-11-27T10:30:00Z'}]
+        self.world.comment_time='2026-11-27T11:30:00Z'
         self.world.repository=f.p['repository'];self.world.pushed_sha=a['result']['pushed_sha']
         self.policy=BrokerPolicy(f.ledger,f.p['repository'],f.p['owner_author_id'],self.world,script=str(Path('factory/scripts/broker-policy.cjs').resolve()),node=shutil.which('node'))
         from factory_runner.github import ScopedGitHub
@@ -318,6 +319,9 @@ class LivePolicy(unittest.TestCase):
         f.ledger.effect(f.id,'comment',{'phase':'intent','content':{'body':body},'external':None})
         result=self.broker.execute(request('post_comment',{'issue_number':23,'purpose':'question','body':body}),role='orchestrator')
         self.assertEqual(result['state'],'confirmed');f.ledger.effect(f.id,'comment',{'phase':'confirmed','content':{'body':body},'external':{'comment_id':result['data']['id']}})
+        # Regression: the question must really postdate the approved refinement.
+        posted=next(c for c in self.world.comments if c['body']==body)
+        self.assertGreater(posted['created_at'],self.world.comments[0]['created_at'])
         f.ledger.effect(f.id,'state',{'phase':'intent','content':{'state':'Waiting for you'},'external':None})
         for op in ('add_state','remove_state'):self.assertEqual(self.broker.execute(request(op,{'issue_number':23,'from_state':'Building','to_state':'Waiting for you'}),role='orchestrator')['state'],'confirmed')
         f.ledger.effect(f.id,'state',{'phase':'confirmed','content':{'state':'Waiting for you'},'external':{'issue_number':23,'state':'Waiting for you'}})

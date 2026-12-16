@@ -735,3 +735,13 @@ source matching and all four fresh polls successful. See
 `evidence/completed-task-restart-adoption-2026-12-16.json`. No workflow import
 was needed. Unpublished
 workflows do not run, and the correction never resumes admission automatically.
+
+
+## Question publication correction — local source, not deployed
+
+`docs/question-publication-fix.md` describes the narrow authorization correction
+for a terminal task publishing its own Waiting question. It keeps normal source,
+approval, marker, effect and stopped-proof checks; no new task is admitted or
+approved. The source change is isolated-tested and awaits owner-authorized idle
+pause/rebuild/qualify/resume adoption. No workflow graph import is needed, and
+old denied requests are not automatically replayed.
