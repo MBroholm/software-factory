@@ -21,29 +21,21 @@ test('turn preview follows placements and undo without changing player totals', 
   assert.equal(turnScore(game), 2);
 });
 
-test('ending awards the preview and resets it for each player, including passes', () => {
+test('ending valid words awards the preview and resets it, including passes', () => {
   const game = newGame();
-  game.racks = [['A', 'Q', 'D'], ['Z', 'K']];
+  game.racks = [['A', 'T', 'L'], ['E', 'R']];
   game.bag = [];
-  placeTile(game, 0, 112);
-  placeTile(game, 0, 113);
-  const firstPreview = turnScore(game);
-  endTurn(game);
-  assert.equal(turnScore(game), 0);
-  assert.deepEqual(game.scores, [firstPreview, 0]);
-  placeTile(game, 0, 114);
-  assert.equal(turnScore(game), 10);
-  placeTile(game, 0, 115);
-  assert.equal(turnScore(game), 15);
-  endTurn(game);
-  assert.equal(turnScore(game), 0);
-  assert.deepEqual(game.scores, [11, 15]);
-  placeTile(game, 0, 116);
-  assert.equal(turnScore(game), 2);
-  endTurn(game);
-  assert.equal(turnScore(game), 0);
-  assert.deepEqual(game.scores, [13, 15]);
-  endTurn(game);
-  assert.equal(turnScore(game), 0);
-  assert.deepEqual(game.scores, [13, 15]);
+  for (const [cells, scores] of [[[112, 113], [2, 0]], [[114], [2, 1]], [[111], [3, 1]], [[115], [3, 2]]]) {
+    for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);
+    const preview = turnScore(game);
+    const previous = game.scores[game.player];
+    const player = game.player;
+    assert.equal(endTurn(game), null);
+    assert.equal(game.scores[player], previous + preview);
+    assert.equal(turnScore(game), 0);
+    assert.deepEqual(game.scores, scores);
+    assert.deepEqual(game.pending, []);
+  }
+  assert.equal(endTurn(game), null);
+  assert.deepEqual(game.scores, [3, 2]);
 });

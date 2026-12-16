@@ -1,3 +1,5 @@
+import { isWord } from './dictionary.mjs';
+
 export const SIZE = 15;
 export const LETTER_VALUES = Object.freeze({
   A: 1, B: 3, C: 3, D: 2, E: 1, F: 4, G: 2, H: 4, I: 1,
@@ -90,8 +92,39 @@ export function placementError(game) {
   return null;
 }
 
+// Only words touching a newly placed tile are formed by this move.
+export function wordError(game) {
+  const words = new Set();
+  for (const { cell } of game.pending) {
+    let hasWord = false;
+    for (const step of [1, SIZE]) {
+      const neighbour = (position, direction) => {
+        const next = position + direction * step;
+        if (next < 0 || next >= SIZE * SIZE ||
+            (step === 1 && Math.floor(next / SIZE) !== Math.floor(position / SIZE))) return null;
+        return game.board[next] === null ? null : next;
+      };
+      let start = cell;
+      while (neighbour(start, -1) !== null) start = neighbour(start, -1);
+      let word = game.board[start];
+      let position = start;
+      while (neighbour(position, 1) !== null) {
+        position = neighbour(position, 1);
+        word += game.board[position];
+      }
+      if (word.length > 1) {
+        words.add(word);
+        hasWord = true;
+      }
+    }
+    if (!hasWord) words.add(game.board[cell]);
+  }
+  const invalid = [...words].filter(word => !isWord(word));
+  return invalid.length ? `Not in the dictionary: ${invalid.join(', ')}. Add tiles or use Undo this turn to rearrange them.` : null;
+}
+
 export function endTurn(game) {
-  const error = placementError(game);
+  const error = placementError(game) || wordError(game);
   if (error) return error;
   game.scores[game.player] += turnScore(game);
   refill(game, game.player);

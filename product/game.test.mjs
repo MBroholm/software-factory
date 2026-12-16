@@ -12,30 +12,18 @@ test('all English letters have their standard tile values', () => {
   }
 });
 
-test('scores accumulate for each player only when new tiles are committed', () => {
+test('valid turns award only new tiles, reset previews and preserve totals on pass', () => {
   const game = newGame();
-  assert.deepEqual(game.scores, [0, 0]);
-  game.racks = [['A', 'Q', 'D'], ['Z', 'K']];
+  game.racks = [['A', 'T', 'L'], ['E', 'R']];
   game.bag = [];
-  placeTile(game, 0, 112);
-  placeTile(game, 0, 113);
-  assert.deepEqual(game.scores, [0, 0]);
-  endTurn(game);
-  assert.deepEqual(game.scores, [11, 0]);
-  placeTile(game, 0, 114);
-  undoTurn(game);
-  endTurn(game);
-  assert.deepEqual(game.scores, [11, 0]);
-  placeTile(game, 0, 114);
-  endTurn(game);
-  assert.deepEqual(game.scores, [13, 0]);
-  placeTile(game, 0, 115);
-  placeTile(game, 0, 116);
-  endTurn(game);
-  assert.deepEqual(game.scores, [13, 15]);
-  endTurn(game);
-  assert.deepEqual(game.scores, [13, 15]);
-  assert.deepEqual(newGame().scores, [0, 0]);
+  for (const [cells, scores] of [[[112, 113], [2, 0]], [[114], [2, 1]], [[111], [3, 1]], [[115], [3, 2]]]) {
+    for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);
+    assert.equal(endTurn(game), null);
+    assert.deepEqual(game.scores, scores);
+    assert.deepEqual(game.pending, []);
+  }
+  assert.equal(endTurn(game), null);
+  assert.deepEqual(game.scores, [3, 2]);
 });
 
 test('starts with an empty 15×15 board and two seven-letter racks', () => {
@@ -63,19 +51,22 @@ test('placement consumes the selected tile and rejects overwrites or invalid inp
 test('two players alternate; committed tiles survive undo on a later turn', () => {
   const game = newGame();
   const playerTwoRack = [...game.racks[1]];
+  game.racks[0][0] = 'A';
+  game.racks[0][1] = 'T';
+  placeTile(game, 0, 113);
   placeTile(game, 0, 112);
   const committed = game.board[112];
   endTurn(game);
   assert.equal(game.player, 1);
   assert.equal(game.turn, 2);
   assert.equal(game.racks[0].length, 7);
-  assert.equal(game.bag.length, 83);
+  assert.equal(game.bag.length, 82);
   assert.deepEqual(game.racks[1], playerTwoRack);
-  placeTile(game, 0, 113);
+  placeTile(game, 0, 115);
   placeTile(game, 0, 114);
   undoTurn(game);
   assert.equal(game.board[112], committed);
-  assert.equal(game.board[113], null);
+  assert.equal(game.board[113], 'A');
   assert.equal(game.board[114], null);
   assert.equal(sorted(game.racks[1]), sorted(playerTwoRack));
   assert.deepEqual(game.pending, []);
@@ -91,7 +82,8 @@ test('passing preserves tiles and empty bag permits turns without undefined draw
   assert.equal(JSON.stringify(game.racks), racks);
   assert.equal(game.bag.length, 84);
   game.bag = [];
-  while (game.racks[1].length) placeTile(game, 0, 111 + game.racks[1].length);
+  game.racks[1] = [...'TRAINED'];
+  while (game.racks[1].length) placeTile(game, 0, 118 - game.racks[1].length);
   endTurn(game);
   assert.equal(game.racks[1].length, 0);
   assert.ok(game.board.every(cell => cell === null || /^[A-Z]$/.test(cell)));
