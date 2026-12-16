@@ -18,6 +18,7 @@ function rejectsWithoutMutation(game, explanation) {
 test('opening covers the centre, even after a pass; invalid tiles can be undone', () => {
   const game = newGame();
   endTurn(game);
+  game.racks[game.player] = ['A', 'T'];
   placeTile(game, 0, 111);
   rejectsWithoutMutation(game, /centre star/);
   placeTile(game, 0, 112);
@@ -32,7 +33,7 @@ test('opening covers the centre, even after a pass; invalid tiles can be undone'
 
 test('horizontal and vertical openings can be placed in any order', () => {
   for (const cells of [[113, 111, 112], [127, 97, 112], [112]]) {
-    assert.equal(endTurn(stage(cells)), null);
+    assert.equal(placementError(stage(cells)), null);
   }
 });
 
@@ -46,19 +47,19 @@ test('gaps must be filled, including vertically; committed tiles may bridge them
     const game = stage(cells);
     rejectsWithoutMutation(game, /Fill every gap/);
     placeTile(game, 0, 112);
-    assert.equal(endTurn(game), null);
-    assert.equal(endTurn(stage(cells, [112])), null);
+    assert.equal(placementError(game), null);
+    assert.equal(placementError(stage(cells, [112])), null);
   }
 });
 
 test('later moves need an orthogonal connection, with no row wrapping', () => {
   for (const cell of [97, 111, 113, 127]) {
-    assert.equal(endTurn(stage([cell], [112])), null);
+    assert.equal(placementError(stage([cell], [112])), null);
   }
   for (const [cells, committed] of [[[0], [112]], [[128], [112]], [[15], [14]], [[14], [15]]]) {
     rejectsWithoutMutation(stage(cells, committed), /Connect your move/);
   }
-  assert.equal(endTurn(stage([114, 113], [112])), null);
+  assert.equal(placementError(stage([114, 113], [112])), null);
 });
 
 test('passing remains valid on empty and occupied boards', () => {

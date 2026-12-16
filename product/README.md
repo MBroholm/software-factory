@@ -1,7 +1,7 @@
 # Letter Table
 
 A small Scrabble-style browser prototype for two people sharing one computer.
-No dependencies or word checking.
+No runtime dependencies. Words are checked against the bundled ENABLE dictionary.
 
 Both players' running scores remain visible, including during handoff. Ending a
 turn adds the English Scrabble values of that turn's placed letters to its
@@ -21,7 +21,7 @@ opening the HTML as a local file.
 
 1. Player 1 selects one of seven tiles, then an empty board square.
 2. Place more tiles if desired. **Undo this turn** returns all uncommitted tiles.
-3. **End turn** checks placement, keeps valid placed tiles and replenishes the rack. **Pass turn** also
+3. **End turn** checks placement and every word formed, keeps valid placed tiles and replenishes the rack. **Pass turn** also
    switches players without placing tiles.
 4. Pass the computer. Player 2 presses **I'm ready** to reveal their rack.
 
@@ -32,6 +32,11 @@ Tiles can be staged in any order. If **End turn** rejects a move, the status
 explains how to correct it; tiles stay staged and scores, racks, and the active
 player are not advanced. Add missing tiles or use **Undo this turn** to rearrange.
 Passing with no staged tiles is allowed, including before the opening move.
+Every horizontal and vertical word touching a new tile must appear in the word
+list, including cross words and extensions through existing tiles. Lookup ignores
+case. An isolated opening letter is also checked; ENABLE has no one-letter words,
+so the opening needs at least two letters. Invalid words are named in the status
+message and do not consume the turn or change scores, bag, racks or staged tiles.
 
 The 15×15 board starts empty. Both players draw from a shuffled bag of 98 English
 letter tiles (no blanks). Tiles cannot overwrite occupied squares. When the bag
@@ -44,8 +49,12 @@ no automatic winner or game-over rule. Refresh starts over; nothing is saved.
 to native buttons: selecting a rack tile and a board square calls `placeTile`;
 rendering reads `turnScore` from the pending tiles, using the same calculation
 as `endTurn` to keep the preview and awarded points consistent;
-ending the turn calls `endTurn`, which uses `placementError` before changing any
-state. The app displays a returned explanation or hides the next rack until the
+ending the turn calls `endTurn`, which uses `placementError` and then `wordError` before changing any
+state. `wordError` walks both board directions through each pending tile and
+checks the complete words against `dictionary.mjs`. That module loads the bundled
+text once (HTTP in the browser, filesystem in Node) into a lookup set. Dictionary
+loading must succeed before the game module becomes available; it never silently
+accepts words if loading fails. The app displays a returned explanation or hides the next rack until the
 handoff is done after a valid turn.
 `style.css` provides the layout; narrow screens can scroll the board horizontally.
 
@@ -55,3 +64,16 @@ keyboard selection, undo, and horizontal board scrolling on a narrow screen.
 Check that the turn preview changes after each placement, clears on undo and
 handoff, and leaves both players' totals visible.
 Owner review is required before merge; no deployment or service changes are needed.
+
+## Dictionary source and licence
+
+`data/enable1.txt` is the ENABLE (Enhanced North American Benchmark Lexicon)
+English word list, compiled by M. Cooper and Alan Beale. The bundled file was
+provided in the repository by commit `08f0375` and is used without modification.
+The upstream distribution is mirrored at
+https://github.com/dolph/dictionary/blob/master/enable1.txt;
+its public-domain notice is at
+https://github.com/dolph/dictionary/blob/master/README.md.
+ENABLE is released into the **public domain**, with no copyright restrictions
+on using, modifying or redistributing the list. This notice applies to the word
+list, independently of any licence for the application code.
