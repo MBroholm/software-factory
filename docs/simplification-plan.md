@@ -75,8 +75,12 @@ Items below distinguish completed adoption from observations still pending; see
 - [x] Record #50 / PR #62 through owner merge eb71850 and Done: one released
   attempt, 596 passing independent checks. See
   `evidence/issue-50-complete-scoring-20261216.json`.
-- Product sequence: #51's prerequisites (#49 and #50) are merged. No task approval
-  is granted by recording this observation.
+- [x] Record #51 / PR #64 Add blank tiles: one released coding attempt, 601
+  independent passing checks, verified candidate 2412104, owner merge e7a6098
+  and Done with Flagged retained. See `evidence/issue-51-blank-tiles-20261216.json`.
+- At that final inspection #52 was already running; recording #51 grants no task
+  approval and does not change current work. Live fallback and occupied-restart
+  observations remain separate outstanding checks.
 
 ## Latest product-load observations — 2026-12-16
 

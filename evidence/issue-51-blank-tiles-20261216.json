@@ -1,0 +1,432 @@
+{
+  "observed_at": "2026-12-16T18:54:35.609397+00:00",
+  "status": "issue51_owner_merged_and_Done",
+  "tasks": [
+    {
+      "issue": 51,
+      "attempts": [
+        {
+          "attempt": "88e58a99-1a6f-549d-bcfc-efc47ccbcaf7",
+          "predecessor": null,
+          "status": "released",
+          "authorization": {
+            "approved_entered_at": "2026-12-16T18:37:18Z",
+            "id": "initial:51:39620096640",
+            "initial_approval_event": 39620096640,
+            "kind": "initial",
+            "references": [
+              39620096640
+            ]
+          },
+          "base_sha": "eb71850caf7850936b6fe174a6940b4c9100763b",
+          "branch": "issue-51",
+          "source": {
+            "captured_comment_ids": [],
+            "refinement_body_sha256": "9a37f477898be3f93acf17c00b89088818c4cfec64fad7aa98d7481c48e85f02",
+            "refinement_comment_id": 7775501008,
+            "source_digest": "7b94a9d41dca8be7b8644ef41fde3cafe25720b6b7e5846b1869c6a3f0e96d3c",
+            "specification_digest": "75df0d39600abb698328fa48df59fade33e320ef5d41bb17815396333e42e23b"
+          },
+          "review_feedback": [],
+          "outcome": "done",
+          "stuck_reason": null,
+          "pushed_sha": "2412104f95e6eeeb30472cc998271f85bed0528e",
+          "verification": {
+            "candidate_sha": "2412104f95e6eeeb30472cc998271f85bed0528e",
+            "content_hash": "6d1bb5ea83c5ff0045e601aade03a0a1388e391c24ae16afed95b59a27cd641b",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "2e71aa1a-f5b6-490a-a675-cfd4febf132d"
+          },
+          "runner_verdict": "passed",
+          "suite_counts": [
+            {
+              "discovered": 601,
+              "errored": 0,
+              "executed": 601,
+              "failed": 0,
+              "passed": 601,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Implemented two blanks, letter selection on placement, distinct styling and accessible labels, and permanent zero-value scoring. Undo restores unassigned blanks. Updated documentation and tests. No commits, pushes, PRs, or service changes; no generated caches remain.",
+          "unchecked_criteria": [
+            "Browser verification of blank styling and letter-selection prompt interaction remains for independent review."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7781632181
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 51,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7781798093
+              }
+            },
+            {
+              "kind": "flagged",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 51,
+                "label": "Flagged"
+              }
+            },
+            {
+              "kind": "pr",
+              "status": "confirmed",
+              "external": {
+                "number": 64,
+                "sha": "2412104f95e6eeeb30472cc998271f85bed0528e"
+              }
+            },
+            {
+              "kind": "push",
+              "status": "confirmed",
+              "external": {
+                "sha": "2412104f95e6eeeb30472cc998271f85bed0528e"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 51,
+                "state": "Your QA"
+              }
+            }
+          ],
+          "release": {
+            "generation": 12,
+            "publication": {
+              "pr_number": 64,
+              "state": "Your QA"
+            }
+          }
+        }
+      ],
+      "title": "Add blank tiles",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/51",
+      "issue_state": "OPEN",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": {
+        "baseRefName": "main",
+        "files": [
+          {
+            "path": "product/README.md",
+            "additions": 7,
+            "deletions": 6,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/app.mjs",
+            "additions": 21,
+            "deletions": 9,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/blanks.test.mjs",
+            "additions": 68,
+            "deletions": 0,
+            "changeType": "ADDED"
+          },
+          {
+            "path": "product/game.mjs",
+            "additions": 12,
+            "deletions": 6,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/game.test.mjs",
+            "additions": 4,
+            "deletions": 3,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/placement.test.mjs",
+            "additions": 1,
+            "deletions": 0,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/style.css",
+            "additions": 2,
+            "deletions": 0,
+            "changeType": "MODIFIED"
+          }
+        ],
+        "headRefName": "issue-51",
+        "headRefOid": "2412104f95e6eeeb30472cc998271f85bed0528e",
+        "mergeCommit": {
+          "oid": "e7a60981dcc98fb39475f22782b27a156d54b342"
+        },
+        "mergedAt": "2026-12-16T18:50:51Z",
+        "mergedBy": {
+          "id": "U_kgDODBEiEA",
+          "is_bot": false,
+          "login": "MBroholm",
+          "name": "Mikkel N. Broholm"
+        },
+        "number": 64,
+        "state": "MERGED",
+        "title": "Issue #51: verified agent result",
+        "url": "https://github.com/MBroholm/software-factory/pull/64"
+      },
+      "timeline": [
+        {
+          "id": 39595630727,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:08:31Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595948583,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:10:59Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595958985,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:11:03Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39596011268,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T15:11:27Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39596019299,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:11:31Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39620096313,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T18:37:18Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39620096640,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-16T18:37:18Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39620121972,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-16T18:37:29Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39620130942,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-16T18:37:33Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39620843013,
+          "event": "labeled",
+          "label": "Flagged",
+          "at": "2026-12-16T18:43:21Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39620876879,
+          "event": "labeled",
+          "label": "Your QA",
+          "at": "2026-12-16T18:43:39Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39620888008,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-16T18:43:45Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39621839511,
+          "event": "labeled",
+          "label": "Done",
+          "at": "2026-12-16T18:52:22Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39621848635,
+          "event": "unlabeled",
+          "label": "Your QA",
+          "at": "2026-12-16T18:52:27Z",
+          "actor": "MBroholm"
+        }
+      ],
+      "public_comments": [
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/51#issuecomment-7775501008",
+          "created_at": "2026-12-16T15:11:23Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/51#issuecomment-7781632181",
+          "created_at": "2026-12-16T18:37:39Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/51#issuecomment-7781798093",
+          "created_at": "2026-12-16T18:43:33Z",
+          "kind": "factory_marker",
+          "body": null
+        }
+      ]
+    }
+  ],
+  "current_inspection": {
+    "findings": [
+      {
+        "code": "task_owned",
+        "message": "Runner retains work: 16a56f59-818c-5b71-8971-2e7b8081f042 (issue #52)",
+        "next_action": "If progressing, let the task finish and collect. Otherwise inspect its original jobs/effects; do not rebuild or clear the slot."
+      },
+      {
+        "code": "job_unreconciled",
+        "message": "agent job 22e728c5-17ab-4652-8e7f-64a27dfe8c18 for attempt 16a56f59-818c-5b71-8971-2e7b8081f042 is running.",
+        "next_action": "Inspect the original job; live work may need to finish, or stopped output may need collection. Do not remove unconfirmed output."
+      }
+    ],
+    "ledger": {
+      "paused": false,
+      "schema_version": 2,
+      "slot": {
+        "attempt_id": "16a56f59-818c-5b71-8971-2e7b8081f042",
+        "generation": 13,
+        "hold_reason": null
+      },
+      "unreleased_attempts": [
+        {
+          "id": "16a56f59-818c-5b71-8971-2e7b8081f042",
+          "issue_number": 52,
+          "branch": "issue-52",
+          "status": "running",
+          "deadline": 1797449025.0174482
+        }
+      ],
+      "unreleased_count": 1,
+      "unresolved_effects": [],
+      "unresolved_effect_count": 0,
+      "unresolved_writes": [],
+      "unresolved_write_count": 0,
+      "active_issue_leases": [],
+      "active_issue_lease_count": 0
+    },
+    "n8n": {
+      "workflows": [
+        {
+          "id": "8jcFVWeKV2qoqzCh",
+          "active": 1,
+          "versionId": "201b3727-3a7e-4507-8650-94b11d8c169b",
+          "activeVersionId": "201b3727-3a7e-4507-8650-94b11d8c169b"
+        },
+        {
+          "id": "5XGHsvt7GPIeMx8S",
+          "active": 1,
+          "versionId": "e3bc4b26-848b-43b0-b2b0-fda4156096f0",
+          "activeVersionId": "e3bc4b26-848b-43b0-b2b0-fda4156096f0"
+        },
+        {
+          "id": "bedFRxpAiNZpAxcu",
+          "active": 1,
+          "versionId": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+          "activeVersionId": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f"
+        },
+        {
+          "id": "GW6jFFDL9X0gkIlM",
+          "active": 1,
+          "versionId": "27ecdc1a-4b49-47c9-b427-88c0ae06edda",
+          "activeVersionId": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+        }
+      ],
+      "guard": [
+        {
+          "key": "global",
+          "busy": 0,
+          "execution_id": "19788",
+          "issue_number": null,
+          "started_at": "2026-12-16T18:54:04.962Z"
+        }
+      ],
+      "active": [],
+      "latest_finished": [
+        {
+          "id": 19788,
+          "workflowId": "5XGHsvt7GPIeMx8S",
+          "status": "success"
+        },
+        {
+          "id": 19789,
+          "workflowId": "GW6jFFDL9X0gkIlM",
+          "status": "success"
+        },
+        {
+          "id": 19790,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "success"
+        },
+        {
+          "id": 19791,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "success"
+        }
+      ],
+      "active_count": 0,
+      "active_counts": {},
+      "guard_owner_active": false
+    }
+  },
+  "prior_evidence": [
+    "issue-50-complete-scoring-20261216.json",
+    "gemini-refinement-adoption-2026-12-16.json"
+  ],
+  "methods": "Read-only retained runner attempt/verification/publication/stop-proof records plus GitHub issue/PR/merge/events. Samples are separate observations, not an atomic admission-readiness proof. No task approval, merge or operational workflow change performed.",
+  "limits": [
+    "One genuine issue-driven task across one recorded coding attempt; initial owner approval and merge retained.",
+    "601 checks passed independently against exact pushed/PR head 2412104f95e6eeeb30472cc998271f85bed0528e; recording did not rerun tests or conduct a new code/browser review.",
+    "Flagged remains because existing product tests changed, including product/game.test.mjs and product/placement.test.mjs. Owner merge does not erase the warning.",
+    "The agent noted browser blank styling and letter-selection interaction as unchecked. This collection does not independently establish browser acceptance.",
+    "No live fallback, four-503 recovery or occupied restart observation is established by this task recording.",
+    "Issue remains open on GitHub with the factory Done label.",
+    "At final inspection issue #52 owned the runner slot with its agent job running. Those task_owned/job_unreconciled findings refer to the next task, not unreleased issue #51 work; no intervention was performed."
+  ]
+}

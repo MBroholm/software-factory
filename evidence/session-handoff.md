@@ -22,13 +22,23 @@ or live question were injected. The 297 runner regressions cover the handoff.
 The Gemini correction was subsequently adopted as recorded above; its live fallback
 observation and failure-log retention remain separate open work. No task approval, merge, history deletion or failed-request replay occurred.
 
-Current completion: #50 / PR #62 is owner-merged as eb71850 and labelled Done.
+Current completion: #51 Add blank tiles / PR #64 is owner-merged as e7a6098 and
+labelled Done. One released attempt 88e58a99-1a6f-549d-bcfc-efc47ccbcaf7 passed
+601 independent checks (no failures/errors/skips) and published exact candidate
+2412104. Both job stop proofs and all publication effects are confirmed. Flagged
+remains for existing-test changes; no new code/browser review was performed.
+See `evidence/issue-51-blank-tiles-20261216.json`. At final inspection the runner
+was already working on #52 (attempt 16a56f59-818c-5b71-8971-2e7b8081f042,
+agent running); this is separate current work, not an issue #51 hold. No new task
+approval or operational change was granted by recording these observations.
+
+Earlier completion: #50 / PR #62 is owner-merged as eb71850 and labelled Done.
 Its single attempt 725f394a-3768-5fae-a920-cf9e0390ff1f passed 596 independent
 checks and published exact candidate b914bb0. It is safely released with all
 effects confirmed. See `evidence/issue-50-complete-scoring-20261216.json`.
-The owner moved closed historical #35 to Done; latest Track execution 19527 is
-successful and current inspection has no blockers, occupied coding slot or
-unresolved effects/writes. This operational correction is not a code fix for
+The owner moved closed historical #35 to Done; at that recording checkpoint,
+Track execution 19527 was successful and inspection found no blockers, occupied
+coding slot or unresolved effects/writes. This operational correction is not a code fix for
 generic unknown historical attempts.
 
 At the #50 recording checkpoint the question-publication bug was still unfixed
@@ -45,8 +55,8 @@ performed no live mutation; the later authorized deployments are recorded above.
 #49 is one genuine task across four attempts; the original failure and recovery
 records remain preserved. See `evidence/issues-48-49-completion-20261216.json`.
 
-Product #51's prerequisites (#49 and #50) are merged, but no new task approval is
-granted here.
+Product #51 subsequently completed as recorded above; its prerequisites #49 and
+#50 remain owner-merged.
 The Gemini and question-publication corrections are adopted. Live fallback
 observation and failure-log retention remain open; occupied-restart observation stays
 deferred until a natural occurrence. The following dated recovery account retains
