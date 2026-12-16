@@ -61,7 +61,7 @@ test('a rejected word can be extended and submitted again in the same turn', () 
   assert.equal(endTurn(game), null);
   assert.equal(game.player, 1);
   assert.equal(game.turn, 2);
-  assert.deepEqual(game.scores, [5, 0]);
+  assert.deepEqual(game.scores, [10, 0]);
 });
 
 test('every cross word is checked even when the main word and another cross are valid', () => {

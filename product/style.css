@@ -68,3 +68,8 @@ footer { line-height: 1.6; }
   footer { line-height: 1.4; }
   footer p { margin: 8px 0; }
 }
+
+.square.DL { background: #b6dce9; }
+.square.TL { background: #79b5d5; }
+.square.DW { background: #f0c2c2; }
+.square.TW { background: #df9292; }
