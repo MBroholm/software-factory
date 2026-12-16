@@ -78,7 +78,11 @@ el('undo').addEventListener('click', () => {
   render('This turn’s tiles returned to your rack.');
 });
 el('end').addEventListener('click', () => {
-  endTurn(game);
+  const error = endTurn(game);
+  if (error) {
+    el('status').textContent = error;
+    return;
+  }
   selected = null;
   handingOff = true;
   render('Turn finished. Pass the computer to the next player.');

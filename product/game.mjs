@@ -50,10 +50,53 @@ export function turnScore(game) {
   return game.pending.reduce((sum, { letter }) => sum + LETTER_VALUES[letter], 0);
 }
 
+// Pending tiles may be arranged in any order; validate the completed move.
+// Return an actionable explanation, or null when the turn can be committed.
+export function placementError(game) {
+  if (!game.pending.length) return null; // Passing remains legal.
+  const cells = game.pending.map(tile => tile.cell);
+  const pending = new Set(cells);
+  const sameRow = cells.every(cell => Math.floor(cell / SIZE) === Math.floor(cells[0] / SIZE));
+  const sameColumn = cells.every(cell => cell % SIZE === cells[0] % SIZE);
+  if (!sameRow && !sameColumn) {
+    return 'Place all new tiles in one row or one column. Use Undo this turn to rearrange them.';
+  }
+  const step = sameRow ? 1 : SIZE;
+  for (let cell = Math.min(...cells); cell <= Math.max(...cells); cell += step) {
+    if (game.board[cell] === null) {
+      return 'Fill every gap between your tiles in that row or column, or use Undo this turn to rearrange them.';
+    }
+  }
+  const hasCommittedTiles = game.board.some((letter, cell) => letter !== null && !pending.has(cell));
+  if (!hasCommittedTiles) {
+    if (!pending.has(Math.floor(SIZE * SIZE / 2))) {
+      return 'The opening move must cover the centre star. Add a tile there or use Undo this turn to start again.';
+    }
+  } else {
+    const connected = cells.some(cell => {
+      const row = Math.floor(cell / SIZE);
+      const column = cell % SIZE;
+      const neighbours = [];
+      if (row > 0) neighbours.push(cell - SIZE);
+      if (row < SIZE - 1) neighbours.push(cell + SIZE);
+      if (column > 0) neighbours.push(cell - 1);
+      if (column < SIZE - 1) neighbours.push(cell + 1);
+      return neighbours.some(other => game.board[other] !== null && !pending.has(other));
+    });
+    if (!connected) {
+      return 'Connect your move to an existing tile directly above, below, left or right. Use Undo this turn to rearrange it.';
+    }
+  }
+  return null;
+}
+
 export function endTurn(game) {
+  const error = placementError(game);
+  if (error) return error;
   game.scores[game.player] += turnScore(game);
   refill(game, game.player);
   game.pending = [];
   game.player = 1 - game.player;
   game.turn++;
+  return null;
 }
