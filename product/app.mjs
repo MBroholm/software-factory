@@ -7,8 +7,10 @@ let handingOff = false;
 
 function render(message = 'Select a letter from your rack, then an empty square.') {
   el('turn').textContent = `Player ${game.player + 1} · Turn ${game.turn}`;
+  const bagTileCount = game.bag.length;
+  el('bag').textContent = bagTileCount === 0 ? 'Bag empty' : `${bagTileCount} ${bagTileCount === 1 ? 'tile' : 'tiles'} in bag`;
   const rackTileCount = game.racks.reduce((total, rack) => total + rack.length, 0);
-  el('bag').textContent = `${rackTileCount} ${rackTileCount === 1 ? 'tile' : 'tiles'} on racks`;
+  el('rack-count').textContent = `${rackTileCount} ${rackTileCount === 1 ? 'tile' : 'tiles'} on racks`;
   game.scores.forEach((score, player) => {
     el(`score-${player}`).textContent = `Player ${player + 1}: ${score} points`;
   });

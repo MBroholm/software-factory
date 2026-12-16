@@ -9,7 +9,7 @@ header p { margin: 8px 0 20px; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
 .game { background: white; border: 1px solid #d5ddd5; border-radius: 16px; padding: 20px; }
 .turn-bar, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-#bag, footer { font-size: .875rem; }
+#bag, #rack-count, footer { font-size: .875rem; }
 #status { min-height: 2.5em; }
 .board-scroll { overflow-x: auto; padding: 3px; }
 .board { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; min-width: 465px; padding: 7px; background: #315a4b; border-radius: 6px; }
