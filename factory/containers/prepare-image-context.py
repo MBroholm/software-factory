@@ -80,6 +80,7 @@ def main():
     )
     for package in (
         "executor",
+        "prompts",
         "gateway",
         "verification",
         "runner/factory_runner",
@@ -90,7 +91,7 @@ def main():
         for source in (ROOT / "factory" / package).rglob("*"):
             if (
                 not source.is_file()
-                or source.suffix not in (".py", ".json", ".cjs")
+                or source.suffix not in (".py", ".json", ".cjs", ".md")
                 or set(source.parts) & {"tests", "__pycache__", "build", "dist"}
             ):
                 continue

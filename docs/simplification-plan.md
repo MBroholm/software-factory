@@ -852,3 +852,20 @@ this increment's numbered routes and notes before manual import, then choose a
 specific remaining path to simplify, with Collect the largest candidate. Keep
 report writing parked. Passing checks and one canvas increment do not close the
 overall simplification plan.
+
+## Prompt source extraction (2026-12-15)
+
+- [x] Move the unchanged coding instructions into `factory/prompts/coding-agent.md`;
+  keep refinement instructions in the existing `factory/prompts/refinement.md`.
+- [x] Share coding prompt assembly between execution and native verification;
+  package the prompt with the runner and include its bytes in package identity.
+- Checks passed: all 235 executor unit tests, refinement generator consistency,
+  unchanged coding instruction bytes and `git diff --check`.
+- [x] Owner-authorized adoption completed on 2026-12-15: Compose rebuild, full
+  native qualification, installed-source readback and resume passed. Pending
+  workflow updates were imported in the same batch, and all four fresh polls
+  succeeded. See `docs/adoption-2026-12-15.md`.
+
+One task flows from its approved payload to the executor, which reads the coding
+instructions, appends the payload JSON and sends the combined text to the coding
+launcher. The approved payload and independent verification boundaries are unchanged.

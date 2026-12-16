@@ -57,6 +57,24 @@ The main implementation is `factory/runner/factory_runner/worker.py`. Its
 That directory name is retained for now; it no longer means another service.
 See [the source walkthrough](simplification-plan.md) for workflow entry points.
 
+## Model instructions
+
+In current source, `factory/executor/prompts.py` reads
+[`factory/prompts/coding-agent.md`](../factory/prompts/coding-agent.md), appends
+canonical approved-task JSON and supplies the combined text through standard
+input to `agent_launcher.py`. The native model issuer uses the same assembly.
+The runner image contains the prompt, and its bytes contribute to executor
+package identity, so editing it invalidates previous package-bound readiness.
+This extraction was deployed and fully native-qualified on 2026-12-15. Installed
+source hashes matched; see `docs/adoption-2026-12-15.md` for the adoption record.
+
+Refine's builder embeds [`factory/prompts/refinement.md`](../factory/prompts/refinement.md)
+in generated workflow JSON. Its request builder adds the trusted task layout,
+untrusted-input framing and output schema. The coding launcher also supplies
+Codex settings and a result schema; repository `AGENTS.md` guidance is not
+loaded automatically because it uses `--ignore-rules` and `--ignore-user-config`.
+See the [prompt editing guide](../factory/prompts/README.md) for adoption steps.
+
 ## Owner decisions along that path
 
 Keep one managed state label on the issue; retain unrelated labels such as

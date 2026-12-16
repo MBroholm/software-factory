@@ -13,6 +13,7 @@ from pathlib import Path
 import tempfile
 import time
 from .contracts import validate, strict_json
+from .prompts import coding_prompt
 from .identity import digest, canonical
 from .preflight import package_identity
 from .readiness import observations, ReadinessProducer, native_collection
@@ -888,10 +889,7 @@ class NativeReceiptIssuer:
         ):
             raise Held("exact inert native model source required")
         context = strict_json(files["context.json"])
-        prompt = (
-            "Implement only the approved task below. Do not push, commit, create PRs, merge or manage services. Return structured question/stuck if scope is unclear or permission blocks work. Leave only requested source changes in /workspace for independent verification; remove generated cache artifacts.\n"
-            + canonical(APPROVED_PAYLOAD)
-        )
+        prompt = coding_prompt(APPROVED_PAYLOAD)
         if (
             digest(context) != job["registration"]["configuration"]["context_ref"]
             or context.get("coding_model") != MODEL

@@ -21,6 +21,9 @@ Data Table nodes. Owner publishing and fresh scheduled polls passed for all four
 healthy and idle; only Refine accessed the table in those traces. See
 [the package and manual steps](docs/operations.md#runner-coordination-update--2026-12-09).
 
+The main model instructions live in [`factory/prompts/`](factory/prompts/README.md).
+The editing guide explains how changes reach the runner or Refine workflow.
+
 **Current work:** keep the documentation aligned with the code and continue
 simplifying the factory. Consolidation, shared snapshots, guarded reboot recovery
 and Node product-test discovery are implemented. State, recovery and startup

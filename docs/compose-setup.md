@@ -210,6 +210,12 @@ gateway identity, executor code and execution policy retain their admission chec
 and fresh polls were read back. See [validation evidence](../evidence/independent-image-inputs.json)
 and [adoption evidence](../evidence/independent-image-inputs-adoption.json).
 
+The adopted 2026-12-15 prompt extraction adds `factory/prompts/` to the trusted
+runner/initializer image inputs, including the packaged runner build context.
+Coding instructions are read from that image, not from the task checkout. This
+change passed the Compose rebuild, installed-source readback and full native
+qualification. See `docs/adoption-2026-12-15.md`.
+
 ## Updating code later
 
 Let any owned task finish normally; do not rebuild during an active task.

@@ -6,6 +6,7 @@ select commands, environment, host paths, gateway identities or daemon sockets.
 
 import os
 from pathlib import Path
+from .prompts import coding_prompt
 from .identity import canonical
 from .registry import Registry, Held
 from .profiles import Profiles
@@ -202,10 +203,7 @@ class Runtime:
                 } or not isinstance(context.get("approved_payload"), dict):
                     raise Held("reviewed agent context required")
                 network = self.network.policy(job)
-                prompt = (
-                    "Implement only the approved task below. Do not push, commit, create PRs, merge or manage services. Return structured question/stuck if scope is unclear or permission blocks work. Leave only requested source changes in /workspace for independent verification; remove generated cache artifacts.\n"
-                    + canonical(context["approved_payload"])
-                )
+                prompt = coding_prompt(context["approved_payload"])
                 if len(prompt.encode()) > 131072:
                     raise Held("bounded approved task input required")
                 return {

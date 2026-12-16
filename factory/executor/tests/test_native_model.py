@@ -9,6 +9,7 @@ from unittest.mock import patch
 from factory.executor.tests import test_native_issuer as fixtures
 from factory.executor.native_issuer import NativeReceiptIssuer
 from factory.executor.native_templates import MODEL,APPROVED_PAYLOAD,README,EDIT
+from factory.executor.prompts import coding_prompt
 from factory.executor.identity import digest,canonical
 from factory.executor.storage import write_private,private_json
 from factory.executor.task_files import export_bundle
@@ -28,7 +29,7 @@ class NativeModel(unittest.TestCase):
         self.job['registration']['configuration']['context_ref']=digest(self.context)
         self.control={'command':['/usr/local/bin/python','-I','/opt/factory/agent_launcher.py','192.168.1.2','8080'],
             'cwd':'/workspace','network_policy':{'gateway_ipv4':'192.168.1.2'},
-            'stdin':'Implement only the approved task below. Do not push, commit, create PRs, merge or manage services. Return structured question/stuck if scope is unclear or permission blocks work. Leave only requested source changes in /workspace for independent verification; remove generated cache artifacts.\n'+canonical(APPROVED_PAYLOAD)}
+            'stdin':coding_prompt(APPROVED_PAYLOAD)}
         self.input=self.bundle({'context.json':canonical(self.context).encode(),'task/README.txt':README})
         self.report={'outcome':'done','summary':'synthetic edit','question':None,'stuck_reason':None,'checks':[],'unchecked_criteria':[]}
         self.output=self.bundle({'task/README.txt':README,'task/native-proof.txt':EDIT,'report/agent-result.json':canonical(self.report).encode()})

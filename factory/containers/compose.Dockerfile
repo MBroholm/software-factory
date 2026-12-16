@@ -17,6 +17,7 @@ FROM runtime-base AS source
 # Copy source explicitly; never copy local inputs or the whole checkout.
 COPY factory/runner/factory_runner/*.py /opt/factory/app/factory_runner/
 COPY factory/runner/factory_runner/agent-result.json factory/runner/factory_runner/execution-contracts.json /opt/factory/app/factory_runner/
+COPY factory/prompts/ /opt/factory/app/factory/prompts/
 COPY factory/executor/*.py /opt/factory/app/factory/executor/
 COPY factory/executor/execution-contracts.json factory/executor/native-agent-result.json /opt/factory/app/factory/executor/
 COPY factory/gateway/*.py /opt/factory/app/factory/gateway/

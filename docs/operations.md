@@ -214,6 +214,16 @@ intents are saved before POST; lost acknowledgements require exact readback.
 Unknown writes are not blindly repeated. Authentication/authorization refusals
 may be explicitly retried after correcting the key.
 
+Coding prompt edits in `factory/prompts/coding-agent.md` follow this same runtime
+update procedure. The prompt is packaged in the runner image and included in
+executor package identity; changed bytes require fresh qualification rather than
+reuse of old package-bound evidence. A coding-only prompt edit requires no n8n
+workflow import. Refinement prompt edits instead require regenerating and checking
+`factory/workflows/refine.json`, then owner review/manual import. See the
+[prompt editing guide](../factory/prompts/README.md). The 2026-12-15 coding prompt
+extraction was deployed with full native qualification and successful fresh polls;
+see `docs/adoption-2026-12-15.md`.
+
 After a successful pause, rebuild and qualify as below, then resume:
 
 ```sh

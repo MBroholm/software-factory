@@ -50,6 +50,14 @@ No live recovery was exercised by deployment. See
 verifies by default and is not a general retry. Do not use `down -v` to update or
 troubleshoot the factory.
 
+## Editing model prompts
+
+The main prompt sources are [coding-agent.md](prompts/coding-agent.md) and
+[refinement.md](prompts/refinement.md). See the [prompt editing guide](prompts/README.md)
+for assembly, checks and adoption steps. The coding prompt extraction was deployed
+and fully native-qualified on 2026-12-15; see `docs/adoption-2026-12-15.md`. Editing
+these files alone does not update the running factory.
+
 ## Development checks
 
 ```sh

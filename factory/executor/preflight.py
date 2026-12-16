@@ -34,7 +34,12 @@ def executor_code_identity():
     paths = sorted([*root.glob("*.py"), *root.glob("*.json")])
     if any(p.is_symlink() or not p.is_file() for p in paths):
         raise Held("fixed executor code artifacts required")
-    return digest({p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
+    artifacts = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    from .prompts import CODING_PROMPT
+    if CODING_PROMPT.is_symlink() or not CODING_PROMPT.is_file():
+        raise Held("fixed coding prompt artifact required")
+    artifacts["prompts/coding-agent.md"] = hashlib.sha256(CODING_PROMPT.read_bytes()).hexdigest()
+    return digest(artifacts)
 
 
 def authority_identity(config):
