@@ -72,6 +72,7 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
         else if(url.includes('generativelanguage')) {
           const index=calls.filter(c=>c.name==='Gemini generateContent').length-1;
           const supplied=generationResponses?.[index];
+          if(supplied?.throw)throw Error('Generation connection lost');
           if(supplied){statusCode=supplied.statusCode;headers=clone(supplied.headers??{});data=clone(supplied.body);}
           else data=clone(response);
         }
@@ -301,10 +302,51 @@ test('two explicit 503 responses wait 10s/30s, third success reuses identical pa
   assert.equal(r.calls.filter(c=>c.name==='Gemini countTokens').length,1);
   assert.equal(r.comments[1].length,1);assert.equal(r.outputs.get('Report completion')[0].json.generation.attempt_count,3);
 });
-test('three unavailable responses exhaust exactly three attempts and retain hold',()=>{
-  const r=run({generationResponses:[unavailable(),unavailable(),unavailable()]});held(r);
-  assert.deepEqual(r.waits.map(w=>w.seconds),[10,30]);assert.equal(r.calls.filter(c=>c.name==='Gemini generateContent').length,3);
-  assert(!r.trace.includes('Post refinement'));assert.equal(R.state(r.issues[0]),'Refining');
+test('three primary 503s count fallback separately and publish only its validated result',()=>{
+  const r=run({generationResponses:[unavailable(),unavailable(),unavailable(),accepted()],nativeLabel:'fallback-success'});good(r);
+  assert.deepEqual(r.waits.map(w=>w.seconds),[10,30,30]);
+  const requests=r.calls.filter(c=>c.name==='Gemini generateContent');assert.equal(requests.length,4);
+  assert(requests.slice(0,3).every(c=>c.url.includes('gemini-3.5-flash-lite')));
+  assert(requests[3].url.includes('gemini-3.1-flash-lite'));
+  assert(requests.every(c=>JSON.stringify(c.body)===JSON.stringify(requests[0].body)));
+  assert.equal(r.calls.filter(c=>c.name==='Gemini fallback countTokens').length,1);
+  assert.equal(r.calls.filter(c=>c.name==='Post refinement').length,1);
+  assert.equal(r.outputs.get('Report completion')[0].json.generation.attempts[3].model,'gemini-3.1-flash-lite');
+});
+test('four unavailable responses complete Stuck and release without refinement or automatic replay',()=>{
+  const r=run({generationResponses:Array.from({length:4},()=>unavailable()),nativeLabel:'fallback-exhausted'});good(r);
+  assert.deepEqual(r.waits.map(w=>w.seconds),[10,30,30]);assert.equal(r.calls.filter(c=>c.name==='Gemini generateContent').length,4);
+  assert(!r.trace.includes('Post refinement'));assert.equal(R.state(r.issues[0]),'Stuck');
+  assert.equal(r.comments[1].length,1);assert(R.factoryComment(r.comments[1][0]));
+  assert.equal(r.outputs.get('Report completion')[0].json.outcome,'provider_unavailable');
+  const later=run({issues:r.issues,comments:r.comments,events:r.events,row:r.row});good(later);assert(!later.trace.includes('Gemini generateContent'));
+  const other=run({issues:[...r.issues,issue(2)],comments:r.comments,events:r.events,row:r.row});good(other);assert(other.trace.includes('Post refinement'));
+});
+test('fallback counting failure or oversized budget makes no fallback generation call',()=>{
+  for(const body of [{}, {totalTokens:10000}]){
+    const r=run({generationResponses:Array.from({length:3},()=>unavailable()),fault:{at:'Gemini fallback countTokens',result:()=>[{json:{statusCode:200,body}}]}});held(r);
+    assert.equal(r.calls.filter(c=>c.name==='Gemini generateContent').length,3);assert(!r.trace.includes('Post refinement failure'));
+  }
+});
+test('changed source or uncertain failure writes retain the hold after exhaustion',()=>{
+  for(const fault of [
+    {at:'Read failed refinement issue',before:x=>{x.issues[0].body='Changed';}},
+    {at:'Post refinement failure',after:true}, {at:'Add refinement Stuck',after:true},
+    {at:'Remove refinement Stuck source',after:true},
+    {at:'Read exhausted final issue',before:x=>{x.issues[0].body='Changed';}},
+    {at:'Read exhausted final comments',before:x=>{x.comments[1][0].body='Edited';}},
+  ])held(run({generationResponses:Array.from({length:4},()=>unavailable()),fault}));
+});
+test('fallback count HTTP failure and last-backoff source change retain ownership',()=>{
+  const r=run({generationResponses:Array.from({length:3},()=>unavailable()),fault:{at:'Gemini fallback countTokens',result:()=>[{json:{statusCode:503,body:{error:{status:'UNAVAILABLE'}}}}]}});held(r);
+  assert.equal(r.calls.filter(c=>c.name==='Gemini generateContent').length,3);
+  let waits=0;const changed=run({generationResponses:Array.from({length:3},()=>unavailable()),fault:{at:'Retry backoff',before:x=>{if(++waits===3)x.issues[0].body='Changed before fallback';}}});held(changed);
+  assert.equal(changed.calls.filter(c=>c.name==='Gemini generateContent').length,3);assert(!changed.trace.includes('Gemini fallback countTokens'));
+});
+test('fallback timeout, malformed output and non-503 failures retain the guard',()=>{
+  for(const response of [{throw:true},{statusCode:400,body:{}},{statusCode:200,body:{}},{statusCode:503,body:{error:{status:'OTHER'}}}]){
+    const r=run({generationResponses:[unavailable(),unavailable(),unavailable(),response]});held(r);assert(!r.trace.includes('Post refinement failure'));
+  }
 });
 test('other statuses, non-UNAVAILABLE 503s, and malformed output are never retried',()=>{
   for(const response of [{statusCode:503,body:{error:{status:'OTHER'}}},{statusCode:429,body:{error:{status:'RESOURCE_EXHAUSTED'}}},{statusCode:400,body:{}},{statusCode:401,body:{}},{statusCode:500,body:{}},{statusCode:200,body:{}}]) {

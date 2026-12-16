@@ -32,21 +32,27 @@ correction, and merged final PR #61; Done is verified. See
 `evidence/issues-48-49-completion-20261216.json`.
 #57 also subsequently reached Ready for approval in a later ordinary cycle.
 
-Next implementation checklist:
+Local implementation update — 2026-12-16: the owner selected a single fallback
+after the three primary calls, plus checked failure completion. Implemented and
+isolated-tested; not yet deployed. See `docs/gemini-fallback.md` and
+`evidence/gemini-fallback-validation.json`.
 
-- [ ] Review the existing three-attempt 503 policy and backoff with observed data.
-  Increasing retries alone leaves the eventual global-blocking failure unresolved.
-- [ ] Decide with the owner how a proven unpublished transient failure should be
-  surfaced and recovered without blocking unrelated questions indefinitely.
-- [ ] Keep ambiguous GitHub writes, changed source, active executions, conflicting
-  ownership and published-output cases held for explicit reconciliation.
-- [ ] Test retry exhaustion, long Retry-After, malformed/non-503 errors, source
-  changes during retry, uncertain writes, and subsequent unrelated question handling.
-- [ ] Update affected node notes/layout and documentation in generator sources;
-  run generator checks and pinned-n8n parameter/timer checks before adoption.
-- [ ] Owner review/import and controlled observation of the chosen behavior.
+- [x] Retain 10/30-second primary backoff and add one fixed Gemini 3.1 Flash-Lite
+  attempt after a further 30 seconds, with a separate token count.
+- [x] Four confirmed generation 503s post an exact failure notice and finish Stuck
+  before completing the lease and normally releasing the owned table guard.
+- [x] Keep changed source, conflicting ownership, prior publication, unresolved
+  effects, timeouts and uncertain state writes held. No generic reset or replay.
+- [x] Cover fallback success/exhaustion, long Retry-After, malformed/non-503 errors,
+  source changes during backoff, counting failures and uncertain writes; verify
+  later polls skip Stuck and can process unrelated work.
+- [x] Update generated node notes/layout; check generator consistency and pinned
+  native n8n expressions and in-process Wait behavior.
+- [ ] Owner review/import, rebuild/qualification/resume and recorded readback.
+- [ ] Observe a controlled or natural fallback response with the deployed credential;
+  synthetic tests do not establish live model access or fallback refinement quality.
 
-Likely affected files: `factory/scripts/refinement-runtime.cjs`,
+Affected files: `factory/scripts/refinement-runtime.cjs`,
 `factory/scripts/build-refine.cjs`, `factory/scripts/refinement-notes.cjs`,
 `factory/runner/factory_runner/broker_policy.py`, and existing refinement/broker
 checks. Keep one task at a time, owner approval and merge, and normal history.

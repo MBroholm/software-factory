@@ -18,15 +18,17 @@ independently discover the Node game tests. See [current architecture](architect
 ## Outstanding reliability follow-ups — 2026-12-16
 
 The owner explicitly requested retaining the Gemini 503 problem for follow-up.
-These are open work, not implemented corrections; see
+Items below distinguish implemented source from adoption still pending; see
 `docs/refinement-reliability-follow-ups.md`.
 
 - [x] Owner-authorized recovery of exact failed Refine execution 18964 / issue #57:
   unpublish/drain, verify stopped unpublished ownership and confirmed writes,
   return the stranded issue to Ideas, retire only that lease, change only its
   guard's busy flag, and restore the original workflow publications.
-- [ ] Address exhausted Gemini 503 retries leaving a global hold that blocks
-  unrelated issue answers. Preserve safety for ambiguous writes and active runs.
+- [x] Implement bounded Gemini fallback and checked four-503 failure completion,
+  retaining holds for uncertainty. See `docs/gemini-fallback.md`.
+- [ ] Adopt the Gemini fallback workflow/runner update and observe live behavior;
+  local tests do not establish deployment or fallback model quality.
 - [x] Fix initial-authorization question detection locally for the same terminal
   attempt's exact question; retain initial-admission, source and marker checks.
   See `docs/question-publication-fix.md` and `evidence/question-publication-fix.json`.

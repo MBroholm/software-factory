@@ -1,5 +1,10 @@
 # Software Factory
 
+**Local source update, not deployed — 2026-12-16:** bounded Gemini fallback and
+checked provider-exhaustion completion need a runner rebuild and reviewed Refine
+import. See `../docs/gemini-fallback.md`; existing deployed behavior remains until
+adoption.
+
 **QA feedback adopted — 2026-12-16:** owner issue comments plus fresh Approved
 authorization continue the same branch and PR. Rebuild, existing-ID imports, full
 native qualification and resume passed under explicit owner authorization. See

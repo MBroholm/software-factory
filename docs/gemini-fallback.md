@@ -1,0 +1,64 @@
+# Refinement provider fallback — 2026-12-16
+
+Implemented and isolated-tested locally; not deployed or imported. This addresses
+execution 18964's confirmed generation-503 exhaustion, without replaying that old
+execution or clearing any existing guard. Deployment remains on the previously
+adopted workflow until the owner imports this reviewed update.
+
+## One task through the change
+
+Refine acquires its existing table guard and enters Refining through the runner.
+It counts input, then tries Gemini 3.5 Flash-Lite up to three times. Explicit
+503 UNAVAILABLE responses wait 10 and 30 seconds; three such failures wait another
+30 seconds, count input with Gemini 3.1 Flash-Lite, and try that model once.
+The prompt, JSON schema, output validation and 4096-token ceiling are unchanged.
+Each attempt records the requested model, budget, status and delay; successful
+output still records the returned model version and actual usage.
+
+If all four calls return confirmed 503s, Refine verifies that source and prior
+refinement history are unchanged and no current output was reused. It posts a
+fixed failure notice, confirms its receipt, then changes Refining to Stuck.
+The runner independently checks exact lease ownership, confirmed entry writes,
+unchanged source/history, no started output publication and no unresolved prior
+write from that execution. A confirmed Stuck removal completes that issue lease.
+Final issue/notice readback and normal table ownership checks precede guard release.
+Later polls skip this Stuck issue and can process other work. The owner returns
+it to Ideas for a new refinement request; approval is still a separate decision.
+
+Only this proven provider-failure route acknowledges completion. Count failures,
+other HTTP errors, malformed output, long/invalid Retry-After, network failures,
+changed source, partial state changes, conflicting ownership and uncertain writes
+keep the hold for inspection. No exception handler resets a guard. A fallback can
+also fail; it is bounded to one call and cannot extend into an unbounded retry loop.
+
+## Change checklist
+
+- Purpose: reduce transient model failures and stop confirmed exhaustion from
+  blocking unrelated work indefinitely.
+- Source: `factory/scripts/refinement-runtime.cjs`, `build-refine.cjs`,
+  `refinement-notes.cjs`, `broker-policy.cjs`, `broker-workflows.cjs`, and runner
+  `broker_policy.py` / `github_broker.py`.
+- Packaged artifact: inactive `factory/workflows/refine.json`; other workflow
+  artifacts remain unchanged.
+- Checks and source hashes: `evidence/gemini-fallback-validation.json`.
+- Owner adoption: review the generated Refine workflow, pause/drain while idle,
+  rebuild services, map/import the reviewed Refine artifact into its existing bound
+  workflow ID while unpublished, qualify, preview resume, then explicitly apply
+  resume. Preserve the existing runner/Gemini credentials and table mapping.
+  Imports remain manual unless separately authorized for this deployment.
+- After adoption: check fresh polls and record installed source/publication readback.
+  A controlled provider fixture or natural issue-driven fallback must establish live
+  provider compatibility; offline fixtures are not a real Gemini response or genuine task.
+
+## Model choice and evidence limits
+
+Google lists Gemini 3.1 Flash-Lite as a stable model with structured output and
+thinking support: https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.
+Its bounded retry guidance is https://aistudio.google.com/docs/troubleshooting#retry-strategy.
+The fallback is a fixed source choice, not a caller-selected model or provider framework.
+Current credential access, live capacity and refinement quality on this fallback
+have not been measured. Existing primary-model quality evidence does not establish
+fallback quality; every produced refinement still requires owner review.
+
+No operational workflows, task approvals, credentials, history or old holds were
+changed by implementation/testing. The separate missing failure-log issue remains open.

@@ -95,10 +95,35 @@ class BrokerPolicy:
     def authorize_terminal_tracking(self,request):
         return self(request,terminal_only=True)
 
+    def _refinement_failure_ready(self,request):
+        """Only a current lease with confirmed prior effects may finish failure."""
+        effect=request['effect'];owner=effect['guard_execution_id']
+        lease=self._latest('broker_guard_lease',self.repository+':'+str(request['arguments']['issue_number']))
+        if not lease or lease.get('state')!='active' or lease.get('owner')!=owner:
+            raise Forbidden('active refinement ownership required')
+        with self.ledger.tx() as c:
+            rows=c.execute("SELECT body FROM advanced_events WHERE kind='broker_intent' ORDER BY sequence").fetchall()
+        prior=[]
+        for row in rows:
+            old=json.loads(row[0])['request']
+            if old['request_id']==request['request_id'] or old['effect'].get('guard_execution_id')!=owner:continue
+            receipt=self._latest('broker_request',old['request_id'])
+            if not receipt or receipt.get('state')!='confirmed':raise Forbidden('unresolved refinement effect; retain ownership')
+            op=old['operation'];args=old['arguments']
+            entry=op in ('add_state','remove_state') and args.get('to_state')=='Refining'
+            failure=op=='post_comment' and args.get('purpose')=='failure' or op in ('add_state','remove_state') and args.get('to_state')=='Stuck'
+            if not (entry or failure):raise Forbidden('refinement publication already started')
+            prior.append(old)
+        if not all(any(v['operation']==op and v['arguments'].get('to_state')=='Refining' for v in prior) for op in ('add_state','remove_state')):
+            raise Forbidden('confirmed Refining entry required')
+
     def __call__(self,request,*,terminal_only=False):
         op=request['operation'];x=request['arguments'];effect=request['effect'];a=None;kind=None;guard=None
         if 'attempt_id' in effect:a=self._attempt(request)
-        else:guard=self._latest('broker_guard',effect['guard_execution_id'])
+        else:
+            guard=self._latest('broker_guard',effect['guard_execution_id'])
+            if effect['guard_execution_id'].startswith('refine:') and (x.get('purpose')=='failure' or x.get('to_state')=='Stuck'):
+                self._refinement_failure_ready(request)
         with self.transport.bounded(time.monotonic()+8):snapshot=self._snapshot(x['issue_number'])
         if a:
             if op in ('resume_answer','complete_answer'):kind='answer'

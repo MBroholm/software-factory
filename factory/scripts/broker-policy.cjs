@@ -61,7 +61,15 @@ if(a){
   }
   demand(guard.kind===kind && guard.source_digest===r.effect.source_digest,'Guard source changed');
   const p=guard.plan;unchanged(p,normalized('Refining'),s.comments,'Refining');
-  if(op==='post_comment'){
+  if(x.purpose==='failure' || x.to_state==='Stuck'){
+   unpublished(p,normalized('Refining'),s.comments);
+   const notices=s.comments.filter(c=>c.body===refinementFailure(p));
+   if(op==='post_comment')demand(x.purpose==='failure' && state(live)==='Refining' && x.body===refinementFailure(p) && notices.length===0,'Exact new provider failure notice required');
+   else{
+    demand(['add_state','remove_state'].includes(op) && x.from_state==='Refining' && x.to_state==='Stuck','Exact refinement failure transition required');pair('Refining','Stuck');
+    demand(notices.length===1 && notices[0].user?.id===OWNER_ID && notices[0].created_at===notices[0].updated_at,'Exact unchanged failure notice required');finish=op==='remove_state';
+   }
+  }else if(op==='post_comment'){
    demand(x.purpose==='refinement' && state(live)==='Refining' && !p.existing,'New refinement publication required');
    const candidate={id:Math.max(0,...s.comments.map(c=>c.id))+1,body:x.body,user:{id:OWNER_ID},created_at:'2026-01-01T00:00:00Z',updated_at:'2026-01-01T00:00:00Z'};
    demand(bytes(x.body).length<=20000 && x.body.includes('Issue: https://github.com/'+REPOSITORY+'/issues/'+live.number+'\\n') && x.body.includes('Input digest: '+p.meta.source_digest+'\\n'),'Trusted source layout required');

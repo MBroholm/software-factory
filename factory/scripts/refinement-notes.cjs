@@ -3,7 +3,7 @@
 module.exports = [
   {
     title: '1. Acquire the refinement guard',
-    summary: 'Both triggers enter here. Read the refinement control row and claim busy before refinement writes or model requests. Reserve, Collect and Track use runner coordination and do not read this row. An existing hold exits unchanged. An invalid row or uncertain acquisition stops processing. The final release is in stage 7.',
+    summary: 'Both triggers enter here. Read the refinement control row and claim busy before refinement writes or model requests. Reserve, Collect and Track use runner coordination and do not read this row. An existing hold exits unchanged. An invalid row or uncertain acquisition stops processing. The final release is in stage 8.',
     color: 4,
     nodes: [
       ['Manual isolated test', 'Starts a whole-workflow test manually. Use only while all factory schedules are paused and executions have drained; manual runs are outside production serialization.'],
@@ -55,7 +55,7 @@ module.exports = [
   },
   {
     title: '4. Reuse output or ask Gemini',
-    summary: 'Reuse an exact revision or count the prepared request once. Generation may retry explicit 503/UNAVAILABLE twice, after 10s/30s, under the same held guard. Recheck guard and source before every attempt. Other failures/exhaustion stop for manual recovery. Only validated output proceeds to publication.',
+    summary: 'Reuse an exact revision or count the prepared request once. Generation may retry explicit 503/UNAVAILABLE twice, after 10s/30s, under the same held guard. Recheck guard and source before every attempt. After three primary 503s, count and try Gemini 3.1 Flash-Lite once. Four confirmed 503s route through a checked failure notice and Stuck transition before normal release. Other failures stop for manual recovery. Only validated output proceeds to publication.',
     color: 6,
     nodes: [
       ['Read Refining issue', 'Fetches the issue after the label transition. The next validation requires it to remain open, owner-authored and solely Refining.'],
@@ -65,21 +65,45 @@ module.exports = [
       ['Gemini countTokens', 'Sends the complete prepared generateContentRequest to the same model\'s countTokens endpoint using the saved Gemini header credential. Counts input without generating a refinement. Errors/timeouts hold the guard; no retry or fallback.'],
       ['Check token budget', 'Requires a positive integer provider count. Reserves fixed schema allowance, 768 output tokens and 256 overhead within 4096 total. Oversize/invalid counts stop before inference. Passes the identical counted payload to generation and retains budget/digest evidence.'],
       ['Initialize generation attempts', 'Creates attempt 1 with empty history after counting. No persistent retry ledger or external work occurs here. The counter and original payload stay inside this execution.'],
-      ['Generation state', 'Validates attempt 1–3, prior explicit-503 history, permitted 0/10/30s delay and unchanged counted payload/budget. Both initial and post-backoff paths enter here; invalid state stops without release.'],
+      ['Generation state', 'Validates attempt 1–4, fixed primary/fallback models, prior explicit-503 history, permitted 0/10/30/30s delay and unchanged counted payload/budget. Both initial and post-backoff paths enter here; invalid state stops without release.'],
       ['Read generation guard', 'Rereads the singleton control table before every generation attempt, including retries. This node must map to the same control table as all other guard nodes.'],
       ['Verify generation guard', 'Requires busy and this execution\'s row/start/selected-issue context. Stops if ownership changed while waiting; never releases a changed or foreign hold.'],
       ['Read before generation', 'Fetches current issue content/status/labels before each model attempt. Together with the next comment read, detects owner changes during backoff.'],
       ['Comments before generation', 'Runs once per activation despite upstream page items, then reads all current discussion before each model attempt, so captured edits/deletions, new owner instructions and changed refinement history stop a retry.'],
       ['Prepare generation attempt', 'Requires the original source, intact revision history and an open owner-authored Refining issue. Revalidates the exact counted request before sending it; changed source during backoff stops before another model call.'],
-      ['Gemini generateContent', 'One HTTP attempt; selective 503 retry is controlled by the following nodes.', true],
-      ['Evaluate generation attempt', 'Records status/attempt/delay. Only explicit HTTP 503 with UNAVAILABLE can retry, at most twice. Honors Retry-After within the bounded delay or stops for manual recovery. HTTP 200 goes to schema validation; other errors or exhaustion hold the guard.'],
-      ['Retry unavailable', 'True: take the bounded backoff. False: validate successful output.', true],
-      ['Retry backoff', 'Waits 10s then 30s only, within the live execution; busy stays held. No resume webhook, durable offload or automatic restart recovery. After waiting, guard/source checks run again. An interruption keeps the hold for manual recovery.'],
+      ['Gemini generateContent', 'One HTTP attempt on the fixed primary model for attempts 1–3, or Gemini 3.1 Flash-Lite for attempt 4. The fallback uses separately counted input and the identical prompt/schema; no arbitrary model or URL is accepted.', true],
+      ['Evaluate generation attempt', 'Records status, fixed model, token budget and delay for each attempt. Explicit 503/UNAVAILABLE permits two primary retries and one fallback. Honors Retry-After within the next delay; longer/invalid values retain the hold. Four confirmed 503s produce an exhausted result; other errors hold. HTTP 200 goes to unchanged output validation.'],
+      ['Retry unavailable', 'True: take the bounded backoff. False: distinguish confirmed exhaustion from successful output.', true],
+      ['Retry backoff', 'Waits 10s, 30s, then 30s before fallback, within the live execution; busy stays held. No resume webhook, durable offload or automatic restart recovery. After waiting, guard/source checks run again. An interruption keeps the hold for manual recovery.'],
+      ['Fallback input count', 'Attempt 4: count the fallback model input separately. Earlier attempts go straight to the counted generation state.', true],
+      ['Gemini fallback countTokens', 'Counts the identical prepared payload with the fixed fallback Gemini 3.1 Flash-Lite model. A failed count retains the hold and makes no fallback generation call.'],
+      ['Check fallback budget', 'Applies the same 4096-token budget and allowances to the fallback count. Invalid or oversized input holds; no truncation.'],
+      ['Counted generation attempt', 'Joins primary and separately counted fallback state. The evaluator records this exact budget for the ensuing call.'],
+      ['Generation exhausted', 'True only after four confirmed 503/UNAVAILABLE responses: enter checked failure completion. False: validate HTTP 200 output. Timeouts and other errors never enter completion.', true],
       ['Validate and render', 'Requires one STOP candidate, valid final JSON/schema, acceptable size, actual token counts and model version. Excludes thought content and escapes model text into fixed Markdown with workflow-generated source metadata.'],
     ],
   },
   {
-    title: '5. Publish and return to Ready',
+    title: '5. Finish confirmed provider exhaustion',
+    summary: 'Only four explicit generation 503s enter here. Recheck unchanged source and absence of new refinement, post an exact failure notice, then confirm Stuck before normal guard release. Lost responses, changed source, conflicting ownership or uncertain writes keep the hold. The owner returns Stuck to Ideas for fresh refinement; no automatic replay or approval.',
+    color: 3,
+    nodes: [
+      ['Read failed refinement issue', 'Reads the issue after provider exhaustion; it must still be solely Refining.'],
+      ['Read failed refinement comments', 'Reads complete discussion to prove captured source and prior output history stayed unchanged.'],
+      ['Validate exhausted refinement', 'Requires four confirmed 503s, unchanged source, no reused output and identical prior refinement history. Builds the fixed notice without provider error text.'],
+      ['Post refinement failure', 'GitHub write: posts the exact source-linked provider failure notice once. A lost acknowledgement holds; never replay blindly.'],
+      ['Check refinement failure receipt', 'Requires HTTP 201, owner author, comment ID and exact notice body before changing state.'],
+      ['Add refinement Stuck', 'GitHub write: adds Stuck only after the failure notice is confirmed. Refining remains until acknowledged removal.'],
+      ['Check added refinement Stuck', 'Requires exactly the Refining/Stuck pair; an uncertain or changed response retains the hold.'],
+      ['Remove refinement Stuck source', 'GitHub write: removes only Refining after Stuck was acknowledged. Independent broker readback completes this issue lease.'],
+      ['Check removed refinement Stuck', 'Requires Stuck as the sole managed state before final reads.'],
+      ['Read exhausted final issue', 'Reads final Stuck state before acknowledging provider failure completion.'],
+      ['Read exhausted final comments', 'Rereads discussion and the failure notice before releasing the workflow guard.'],
+      ['Exhausted refinement complete', 'Confirms unchanged source/history, sole Stuck state and the exact unedited owner-authored notice ID. Acknowledges provider_unavailable for the existing ownership-checked release path; does not reset a foreign guard.'],
+    ],
+  },
+  {
+    title: '6. Publish and return to Ready',
     summary: 'Check the source after inference before posting. Verify the comment receipt or reused output, then add Ready and remove Refining. This refinement path never grants initial approval; scoped answer continuation uses the separate durable-claim stage. Source changes, uncertain writes or inconsistent evidence retain busy for manual recovery.',
     color: 7,
     nodes: [
@@ -101,14 +125,14 @@ module.exports = [
     ],
   },
   {
-    title: '6. Release only acknowledged work',
+    title: '7. Release only acknowledged work',
     summary: 'Successful work and ordinary no-work join here. Check guard ownership, clear busy, verify the update receipt and reread the row. Failures never flow through an unconditional cleanup; an uncertain release requires inspection even if the update may have committed.',
     color: 4,
     nodes: [
-      ['Require acknowledged completion', 'Accepts only one acknowledged success/no-work result. Unexpected failures never enter normal release; missing acknowledgement stops here with the guard held.'],
+      ['Require acknowledged completion', 'Accepts one acknowledged success, no-work or checked provider_unavailable result. Unexpected failures never enter normal release; missing acknowledgement stops here with the guard held.'],
       ['Read before release', 'Reads the singleton control table before release to verify this execution still owns the hold.'],
       ['Verify release ownership', 'Requires the row, busy flag, execution ID, start time and expected issue context to match this run. Refuses to release a changed or foreign hold.'],
-      ['Release control', 'Clears busy only after acknowledged success/no-work and ownership checks.', true],
+      ['Release control', 'Clears busy only after acknowledged completion and ownership checks.', true],
       ['Check release receipt', 'Requires the update response to show this execution\'s row with busy=false and unchanged context. An uncertain receipt cannot be reported as idle; inspect the actual row before recovery.'],
       ['Read released control', 'Reads the table after release to independently confirm persisted idle state. No new remote task work follows.'],
       ['Confirm idle', 'Requires one persisted idle row with the expected execution/start/issue context. Failure does not claim completion or assume a safe reset.'],
@@ -188,12 +212,13 @@ const answers=module.exports.splice(2,1)[0];
 const questionGate=answers.nodes.find(e=>e[0]==='Question revision');
 answers.nodes=answers.nodes.filter(e=>e!==questionGate);
 module.exports[1].nodes.push(questionGate);
-module.exports.splice(5,0,answers);
+module.exports.splice(6,0,answers);
 const headings=[
  'Check the hold, discover tasks and claim the guard',
  'Choose a task or route an owner answer',
  'Recheck the task and enter Refining',
  'Reuse a refinement or ask Gemini',
+ 'Finish confirmed provider exhaustion',
  'Publish the refinement and return to Ready',
  'Continue an approved task after an owner answer',
  'Verify completion and release this guard',

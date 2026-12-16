@@ -38,7 +38,7 @@ Native saved-credential/node verification and live owner review remain pending i
 `factory/workflows/refine.json`. `--check` detects stale packaged sources without changing them.
 There is no server-side file/template loader, module allowlist expansion or tool-enabled model.
 `factory/scripts/refinement-notes.cjs` supplies owner-facing notes for every operational node,
-selected short canvas subtitles and six numbered stage summaries. The builder preserves this
+selected short canvas subtitles and eight numbered stage summaries. The builder preserves this
 documentation when regenerating JSON and groups the node layout by stage. Notes explain each
 node's purpose, relevant branch/write behavior and failure implications; they do not alter execution.
 Native validation exposed a compatibility issue in n8n 2.48.8: `.first(1, -1)` returned
@@ -47,15 +47,30 @@ references now use `.first(1)`, whose default is the latest run. The native expr
 explicitly initializes VM evaluation and checks URL/body/table/branch expressions before another
 owner-import attempt; it does not execute nodes or substitute for full live workflow tests.
 HTTP Request nodes alone perform authenticated API calls, with generic retry/redirects disabled.
-The owner-approved generation-only exception handles explicit 503 UNAVAILABLE with at most two
-additional attempts after 10/30-second in-process waits. It preserves counted payload/budget and
-rechecks guard ownership and captured source before every attempt. Other failures and exhaustion
-hold; malformed successful output is never retried. Retry-After longer than the bounded delay or
-invalid stops for manual recovery. This is a loop within the same live guarded execution, with
-no durable/external resume, failed-execution replay or GitHub write retry. Successful completion
-includes sanitized attempt statuses/delays. The native checker verifies VM parameters, installed
-Wait arguments and the zero-duration core in-process path; actual delayed live execution,
-cancellation and restart remain owner-import acceptance work.
+The current deployed workflow retains the earlier three-attempt primary policy.
+The 2026-12-16 source update (not yet imported/deployed) adds one fixed fallback:
+Gemini 3.5 Flash-Lite attempts 1–3 wait 10/30 seconds between calls, then Gemini
+3.1 Flash-Lite gets one attempt after another 30-second in-process wait. The
+fallback input is counted separately against the same 4096-token budget. Prompt,
+template, schema and generation payload remain identical. Every attempt rechecks
+guard ownership and source; model/status/budget/delay are recorded per attempt.
+
+Four explicit 503 UNAVAILABLE responses enter a checked failure route: verify
+unchanged source and output history, post an exact source-linked failure notice,
+add Stuck, remove Refining, and read back the final issue and unedited notice.
+The runner independently requires an active exact issue lease, confirmed entry
+writes, no unresolved prior effect and no started refinement publication. Confirmed
+Stuck completes that lease. Only then does the workflow acknowledge completion
+and release its own table guard through the existing ownership/readback checks.
+The issue stays Stuck until the owner returns it to Ideas for fresh refinement;
+it cannot loop automatically or grant approval. No new service or store is needed.
+
+Other errors, count failures, malformed output, timeouts, changed source, unknown
+writes and lost acknowledgements still hold. Retry-After longer than the next
+bounded delay, or invalid, stops for inspection; it is never bypassed by switching
+models. This is a loop in one live execution, with no durable/external resume,
+automatic guard reset, failed-execution replay or GitHub write retry.
+See `docs/gemini-fallback.md` for checks, limits and adoption.
 
 On 2026-11-25 the owner approved replacing the conservative byte-as-token runtime screen with
 one provider countTokens preflight. The exact unchanged generation payload is wrapped as

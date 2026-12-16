@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Gemini fallback — local source, not adopted, 2026-12-16:**
+`gemini-fallback-validation.json` records isolated workflow, runner/broker and
+native n8n checks of three primary calls plus one separately counted fallback,
+then checked Stuck completion on four confirmed 503s. No live model call, workflow
+import, old guard recovery or additional genuine task is claimed.
+
 **Question-publication correction — adopted, 2026-12-16:**
 [Validation evidence](question-publication-fix.json) records an old-code failure
 with corrected question/refinement chronology and a narrow exact-terminal-question

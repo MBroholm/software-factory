@@ -1,5 +1,12 @@
 # Current handoff — 2026-12-16
 
+Latest local work: Gemini fallback and checked provider-exhaustion completion are
+implemented and isolated-tested, not deployed. See `docs/gemini-fallback.md` and
+`evidence/gemini-fallback-validation.json`. Adoption needs a runner rebuild and
+existing-ID Refine import, qualification and explicit resume. No operational
+workflow, live guard, history or task approval was changed. Live fallback model
+access/quality remain unobserved; failure-log retention remains separate open work.
+
 Latest adoption: question-publication correction 925b1a1 is deployed under explicit
 owner authorization. Idle maintenance pause/drain, rebuild, qualification, resume,
 installed-source verification and fresh scheduled polls passed. The same four
@@ -8,8 +15,8 @@ for this deployment. See `docs/question-publication-fix.md` and
 `evidence/question-publication-adoption-2026-12-16.json`.
 Native reuse was validated for the unchanged execution package; no new model calls
 or live question were injected. The 297 runner regressions cover the handoff.
-Gemini 503 exhaustion/global holds and failure-log retention remain separate open
-work. No task approval, merge, history deletion or failed-request replay occurred.
+Gemini 503 adoption (local correction above) and failure-log retention remain
+separate open work. No task approval, merge, history deletion or failed-request replay occurred.
 
 Current completion: #50 / PR #62 is owner-merged as eb71850 and labelled Done.
 Its single attempt 725f394a-3768-5fae-a920-cf9e0390ff1f passed 596 independent

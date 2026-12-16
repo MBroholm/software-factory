@@ -19,6 +19,7 @@ function scope(kind,name){
   if(kind==='refine')extra={from_state:"'Waiting for you'",to_state:"'Ideas'",special:JSON.stringify(name==='Add answered Approved'?'resume_answer':name==='Remove answered Waiting'?'complete_answer':null)};
   return `(()=>{const a=${a};return {effect:{attempt_id:a.id,generation:${generation},source_digest:a.payload.source.source_digest},${Object.entries(extra).map(([k,v])=>k+':'+v).join(',')}};})()`;
  }
+ if(kind==='refine' && /refinement (failure|Stuck)|refinement Stuck source/.test(name))return `{effect:{guard_execution_id:'refine:'+String($execution.id),source_digest:$('Plan revision').first().json.meta.source_digest},purpose:'failure',from_state:'Refining',to_state:'Stuck'}`;
  if(kind==='refine')return `{effect:{guard_execution_id:'refine:'+String($execution.id),source_digest:$('Plan revision').first().json.meta.source_digest},purpose:'refinement',from_state:${name==='Add Refining'?"$('Plan revision').first().json.original_state":"'Refining'"},to_state:${name==='Remove Refining source'?"'Refining'":"'Ready for approval'"}}`;
  if(kind==='track')return `(()=>{const s=$('Read attach ledger').first().json,p=$('Compare snapshot').first().json;return {effect:{guard_execution_id:'track:'+String($execution.id),source_digest:brokerSourceDigest(s.issue,s.comments)},purpose:'handoff',from_state:p.from,to_state:p.target};})()`;
  throw Error('Missing write scope '+kind+':'+name);

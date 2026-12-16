@@ -115,7 +115,7 @@ for(const kind of ['refine','reserve','collect','track']){
  const merged={};for(const f of original.fixtures)Object.assign(merged,f.runData);
  const run=value=>[{data:{main:[[{json:value}]]}}];
  for(const node of graph.nodes.filter(n=>n.parameters.url?.endsWith('/v2/github/dispatch')&&!covered.has(n.name))){
-  const f=structuredClone(original.fixtures.at(-1));f.runData=structuredClone(merged);f.input=[{json:{number:23,body:'Synthetic parameter-only comment',source:node.name.includes('Ready')?'Refining':'Ideas'}}];
+  const f=structuredClone(original.fixtures.at(-1));f.runData=structuredClone(merged);f.input=[{json:{number:23,body:'Synthetic parameter-only comment',source:(/Ready|refinement Stuck/.test(node.name))?'Refining':'Ideas'}}];
   if(kind==='refine')f.runData['Plan revision']=run({issue:{number:23},original_state:'Ideas',meta:{source_digest:'a'.repeat(64)}});
   if(kind==='collect'){
    f.runData['Plan collection']=run({body:'Synthetic parameter-only failure'});f.runData['Failure transition']=run({current:'Building'});

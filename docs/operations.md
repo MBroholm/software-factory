@@ -746,3 +746,15 @@ approved. The source change passed 297 runner tests and owner-authorized idle
 pause/rebuild/qualify/resume adoption, installed-source readback and fresh polls.
 See `evidence/question-publication-adoption-2026-12-16.json`. No graph import was
 needed, and old denied requests are not automatically replayed.
+
+
+## Gemini refinement fallback — source update pending adoption
+
+`docs/gemini-fallback.md` describes the reviewed local update; it is not deployed.
+After three primary generation 503s, it counts and tries Gemini 3.1 Flash-Lite once.
+Four confirmed 503s publish a fixed notice and finish Stuck before checked guard
+release. Return that issue to Ideas to request fresh refinement. Do not approve
+an unrefined failure or replay the failed execution. Unknown writes, changed source,
+counting failures, long Retry-After and other errors still require inspection.
+Adoption needs the updated runner and existing-ID Refine import before qualification
+and resume; this is not a Compose-only update.

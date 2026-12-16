@@ -159,8 +159,10 @@ function request(plan, prompt, template, schema) {
   demand(bytes(JSON.stringify(payload)).length <= 32768, 'Request exceeds 32 KiB transport cap; owner must shorten/split, no truncation');
   return payload;
 }
-function countRequest(payload) {
-  return {generateContentRequest:{model:'models/gemini-3.5-flash-lite',...payload}};
+const GENERATION_MODELS = ['gemini-3.5-flash-lite','gemini-3.5-flash-lite','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
+function countRequest(payload, model=GENERATION_MODELS[0]) {
+  demand(GENERATION_MODELS.includes(model),'Unreviewed counting model');
+  return {generateContentRequest:{model:'models/'+model,...payload}};
 }
 function checkTokenBudget(response, payload) {
   demand(Number.isSafeInteger(response?.totalTokens) && response.totalTokens > 0, 'Invalid or missing provider token count; no inference');
@@ -175,12 +177,12 @@ function checkTokenBudget(response, payload) {
   return budget;
 }
 function generationState(state) {
-  demand(state && Number.isInteger(state.attempt) && state.attempt >= 1 && state.attempt <= 3
+  demand(state && Number.isInteger(state.attempt) && state.attempt >= 1 && state.attempt <= 4
     && Array.isArray(state.attempts) && state.attempts.length === state.attempt-1,
   'Invalid generation attempt state; retain guard');
-  demand(state.wait_before_seconds === [0,10,30][state.attempt-1]
-    && state.attempts.every((entry,i) => entry.attempt === i+1 && entry.http_status === 503
-      && entry.provider_status === 'UNAVAILABLE' && entry.wait_before_seconds === [0,10,30][i]),
+  demand(state.wait_before_seconds === [0,10,30,30][state.attempt-1]
+    && state.attempts.every((entry,i) => entry.attempt === i+1 && entry.model === GENERATION_MODELS[i] && entry.http_status === 503
+      && entry.provider_status === 'UNAVAILABLE' && entry.wait_before_seconds === [0,10,30,30][i]),
   'Invalid generation retry history; retain guard');
   const expected = checkTokenBudget({totalTokens:state.budget?.counted_input_tokens},state.payload);
   demand(Object.keys(expected).length === Object.keys(state.budget).length
@@ -208,16 +210,24 @@ function generationResult(response, original, now=Date.now()) {
   demand(Number.isInteger(response?.statusCode) && response.statusCode >= 100 && response.statusCode <= 599,
     'Missing/invalid generation HTTP status; no automatic retry');
   const unavailable = response.statusCode === 503 && response.body?.error?.status === 'UNAVAILABLE';
-  const entry = {attempt:state.attempt,http_status:response.statusCode,provider_status:unavailable?'UNAVAILABLE':null,
+  const entry = {attempt:state.attempt,model:GENERATION_MODELS[state.attempt-1],budget:state.budget,http_status:response.statusCode,provider_status:unavailable?'UNAVAILABLE':null,
     wait_before_seconds:state.wait_before_seconds};
   const attempts = [...state.attempts,entry];
   if (response.statusCode === 200) return {...response,retry:false,generation:{attempt_count:state.attempt,attempts}};
   demand(unavailable,`Gemini HTTP ${response.statusCode}; no automatic retry; retain guard`);
-  demand(state.attempt < 3,'Gemini HTTP 503 UNAVAILABLE after 3 attempts; retries exhausted; retain guard');
-  const delay = [10,30][state.attempt-1];
+  if (state.attempt === 4) return {retry:false,exhausted:true,generation:{attempt_count:4,attempts}};
+  const delay = [10,30,30][state.attempt-1];
   demand(retryAfterSeconds(response.headers,now) <= delay,'Retry-After exceeds bounded retry delay; manual recovery required');
   return {retry:true,payload:state.payload,budget:state.budget,attempt:state.attempt+1,
     attempts,wait_before_seconds:delay,retry_delay_seconds:delay};
+}
+function refinementFailure(plan) {
+  return `<!-- factory:refinement-failure:v1 ${plan.meta.source_key} -->\nRefinement could not complete: Gemini returned 503 UNAVAILABLE on all three primary attempts and the single fallback attempt. No refinement was published.\n\nThe task is Stuck. Return it to Ideas to request fresh refinement; initial task approval remains yours.\n\nRefinement source: ${plan.meta.source_key}`;
+}
+function unpublished(plan,issue,comments,expectedState='Refining') {
+  unchanged(plan,issue,comments,expectedState);
+  demand(!plan.existing && JSON.stringify(history(comments,issue).map(r=>({id:r.comment.id,body:r.comment.body,updated_at:r.comment.updated_at})))===plan.history_snapshot,
+    'Refinement output/history changed; retain guard');
 }
 function validateOutput(response) {
   demand(Array.isArray(response.candidates) && response.candidates.length === 1, 'Expected one candidate');
@@ -275,4 +285,4 @@ function pages(items) {
   demand(!/rel="next"/.test(last.headers?.link ?? '') && last.body.length < 100, 'Incomplete pagination');
   return result;
 }
-module.exports = {OWNER_ID,REPOSITORY,STATES,PROMPT_VERSION,TEMPLATE_VERSION,lf,bytes,sha256,demand,state,eligible,discover,factoryComment,canonical,source,history,analyze,unchanged,request,countRequest,checkTokenBudget,generationState,retryAfterSeconds,generationResult,validateOutput,render,pages};
+module.exports = {OWNER_ID,REPOSITORY,STATES,PROMPT_VERSION,TEMPLATE_VERSION,lf,bytes,sha256,demand,state,eligible,discover,factoryComment,canonical,source,history,analyze,unchanged,request,GENERATION_MODELS,refinementFailure,unpublished,countRequest,checkTokenBudget,generationState,retryAfterSeconds,generationResult,validateOutput,render,pages};

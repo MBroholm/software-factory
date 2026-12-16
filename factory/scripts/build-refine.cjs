@@ -21,6 +21,9 @@ for (const name of ['Verify release ownership','Check release receipt','Confirm 
   const n = workflow.nodes.find(n => n.name === name);
   n.parameters.jsCode = n.parameters.jsCode.replace('row.issue_number !== expected.issue_number', "row.issue_number !== $('Require acknowledged completion').first().json.issue_number");
 }
+// A proven provider-only failure is a completed outcome, not a generic error reset.
+workflow.nodes.find(n=>n.name==='Require acknowledged completion').parameters.jsCode =
+  "const items=$input.all();if(items.length!==1 || items[0].json.acknowledged!==true || !['success','no_work','provider_unavailable'].includes(items[0].json.outcome))throw Error('Work incomplete or uncertain; retain guard');return items;";
 function add(name,type,parameters,extra={}) {
   const n = {id:hash('refine:'+name).slice(0,32),name,type:`n8n-nodes-base.${type}`,typeVersion:{code:2,if:2.2,httpRequest:4.2,splitInBatches:3,stickyNote:1,dataTable:1.1,wait:1.1}[type],position:[2000+workflow.nodes.length*200,0],parameters,...extra};
   workflow.nodes.push(n); return n;
@@ -115,9 +118,14 @@ code('Verify generation guard',`const rows=$input.all().map(i=>i.json), expected
 http('Read before generation',`={{ ${issueURL} }}`);
 http('Comments before generation',`={{ ${issueURL} + '/comments' }}`,{paginated:true});
 code('Prepare generation attempt',`demand($('Read before generation').first().json.statusCode===200,'Generation source read failed; retain guard');\nconst p=${plan}, issue=${body('Read before generation')}, comments=${values('Comments before generation')};\nunchanged(p,issue,comments,'Refining');\ndemand(JSON.stringify(history(comments,issue).map(r=>({id:r.comment.id,body:r.comment.body,updated_at:r.comment.updated_at})))===p.history_snapshot,'Refinement history changed before generation');\nreturn [{json:generationState($('Generation state').first().json)}];`);
-http('Gemini generateContent','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{method:'POST',body:'={{ $json.payload }}',gemini:true});
-code('Evaluate generation attempt',`return [{json:generationResult($input.first().json,$('Generation state').first().json)}];`);
-gate('Retry unavailable','$json.retry');
+gate('Fallback input count','$json.attempt === 4');
+http('Gemini fallback countTokens','https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:countTokens',{method:'POST',body:"={{ {generateContentRequest:{model:'models/gemini-3.1-flash-lite',...$json.payload}} }}",gemini:true});
+code('Check fallback budget',`const r=$input.first().json;demand(r.statusCode===200 && !r.body?.error,'Fallback token count failed; retain guard');const state=$('Prepare generation attempt').first().json;return [{json:generationState({...state,budget:checkTokenBudget(r.body,state.payload)})}];`);
+code('Counted generation attempt',`return [{json:generationState($input.first().json)}];`);
+http('Gemini generateContent',"={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + ['gemini-3.5-flash-lite','gemini-3.5-flash-lite','gemini-3.5-flash-lite','gemini-3.1-flash-lite'][$json.attempt-1] + ':generateContent' }}",{method:'POST',body:'={{ $json.payload }}',gemini:true});
+code('Evaluate generation attempt',`return [{json:generationResult($input.first().json,$('Counted generation attempt').first().json)}];`);
+gate('Retry unavailable','$json.retry === true');
+gate('Generation exhausted','$json.exhausted === true');
 add('Retry backoff','wait',{resume:'timeInterval',amount:'={{ $json.retry_delay_seconds }}',unit:'seconds'});
 code('Validate and render',`const r=$input.first().json; demand(r.statusCode===200,'Generation response not successful; retain guard');\nconst result=validateOutput(r.body);\nreturn [{json:{body:render(${plan},result,${JSON.stringify(template)}),model_version:result.model_version,usage:result.usage}}];`);
 http('Read before comment',`={{ ${issueURL} }}`);
@@ -132,6 +140,15 @@ transition('Ready','Ready for approval',"'Refining'");
 http('Read final issue',`={{ ${issueURL} }}`);
 http('Read final comments',`={{ ${issueURL} + '/comments' }}`,{paginated:true});
 code('Success',`demand($('Read final issue').first().json.statusCode===200,'Final issue read failed');\nconst p=${plan}, issue=${body('Read final issue')}, comments=${values('Read final comments')};\nunchanged(p,issue,comments,'Ready for approval');\nconst matches=history(comments,issue).filter(r=>r.meta.source_key===p.meta.source_key); demand(matches.length===1,'Final refinement missing');\nconst budget=p.existing?null:$('Check token budget').first().json.budget;\nconst generation=p.existing?null:$('Evaluate generation attempt').first().json.generation;\nreturn [{json:{outcome:'success',acknowledged:true,issue_number:p.issue.number,source_key:p.meta.source_key,refinement_comment_id:matches[0].comment.id,budget,generation}}];`);
+http('Read failed refinement issue',`={{ ${issueURL} }}`);
+http('Read failed refinement comments',`={{ ${issueURL} + '/comments' }}`,{paginated:true});
+code('Validate exhausted refinement',`demand($('Read failed refinement issue').first().json.statusCode===200,'Failure source read failed');const p=${plan};unpublished(p,${body('Read failed refinement issue')},${values('Read failed refinement comments')});const g=$('Evaluate generation attempt').first().json;demand(g.exhausted===true && g.generation.attempt_count===4,'Confirmed generation exhaustion required');return [{json:{body:refinementFailure(p)}}];`);
+http('Post refinement failure',`={{ ${issueURL} + '/comments' }}`,{method:'POST',body:'={{ {body:$json.body} }}'});
+code('Check refinement failure receipt',`const r=$input.first().json;demand(r.statusCode===201 && r.body?.id && r.body.user?.id===OWNER_ID && r.body.body===refinementFailure(${plan}),'Failure notice unconfirmed; retain guard');return [{json:{acknowledged:true}}];`);
+transition('refinement Stuck','Stuck',"'Refining'");
+http('Read exhausted final issue',`={{ ${issueURL} }}`);
+http('Read exhausted final comments',`={{ ${issueURL} + '/comments' }}`,{paginated:true});
+code('Exhausted refinement complete',`demand($('Read exhausted final issue').first().json.statusCode===200,'Failure final read failed');const p=${plan}, comments=${values('Read exhausted final comments')};unpublished(p,${body('Read exhausted final issue')},comments,'Stuck');const matches=comments.filter(c=>c.body===refinementFailure(p));demand(matches.length===1 && matches[0].id===$('Post refinement failure').first().json.body.id && matches[0].user?.id===OWNER_ID && matches[0].created_at===matches[0].updated_at,'Failure notice changed');return [{json:{outcome:'provider_unavailable',acknowledged:true,issue_number:p.issue.number,generation:$('Evaluate generation attempt').first().json.generation}}];`);
 gate('Question revision',"$json.question_mode === true || $('Plan revision').first().json.question_mode === true");
 http('Read question registry','http://RUNNER_PRIVATE_HOST:8787/v2/questions',{runner:true});
 http('Read Waiting issue',`={{ ${issueURL} }}`);
@@ -171,7 +188,7 @@ code('Complete changed scope',`demand($input.first().json.statusCode===200,'Chan
 chain('Read question registry','Read Waiting issue','Read Waiting comments','Plan owner answer','Have scoped answer');connect('Have scoped answer','Persist scoped answer');connect('Have scoped answer','Changed answer scope',1);connect('Changed answer scope','Journal changed scope');connect('Changed answer scope','Report unanswered question',1);connect('Report unanswered question','Require acknowledged completion');
 chain('Persist scoped answer','Verify answer claim','Recheck answered issue','Recheck answered comments','Validate before derived approval','Add answered Approved','Check answered Approved','Remove answered Waiting','Check answered Waiting removal','Read answered final issue','Read answered final comments','Read answered final events','Verify answered approval','Require acknowledged completion');
 chain('Journal changed scope','Verify changed scope intent','Recheck changed scope issue','Recheck changed scope comments','Validate changed scope routing','Add changed scope Ideas','Check changed scope Ideas','Remove changed scope Waiting','Check changed scope removal','Read changed scope final issue','Verify changed scope state','Confirm changed scope','Complete changed scope','Require acknowledged completion');
-workflow.nodes.find(n=>n.name==='Report completion').parameters.jsCode="const work=$('Require acknowledged completion').first().json;\nreturn [{json:{status:'released',outcome:work.outcome,question_decision:work.question_decision??null,message:work.message??null,authorization_id:work.authorization_id??null,...(work.outcome==='success'?{issue_number:work.issue_number,source_key:work.source_key,refinement_comment_id:work.refinement_comment_id,budget:work.budget,generation:work.generation}:{}),control:$input.first().json}}];";
+workflow.nodes.find(n=>n.name==='Report completion').parameters.jsCode="const work=$('Require acknowledged completion').first().json;\nreturn [{json:{status:'released',outcome:work.outcome,question_decision:work.question_decision??null,message:work.message??null,authorization_id:work.authorization_id??null,generation:work.generation??null,...(work.outcome==='success'?{issue_number:work.issue_number,source_key:work.source_key,refinement_comment_id:work.refinement_comment_id,budget:work.budget,generation:work.generation}:{}),control:$input.first().json}}];";
 connect('Already held','Discover issues',1);
 chain('Discover issues','Discover candidates','Have candidates');
 connect('Have candidates','Prepare acquisition');
@@ -183,14 +200,19 @@ connect('New revision','Set issue context',0); connect('New revision','Each cand
 chain('Set issue context','Check issue context','Question revision');connect('Question revision','Read question registry');connect('Question revision','Reread source issue',1);chain('Reread source issue','Reread stage events','Reread source comments','Validate before Refining','Add Refining');
 chain('Check removed Refining','Read Refining issue','Read Refining comments','Prepare Gemini','Reuse marked output');
 connect('Reuse marked output','Read before Ready',0); connect('Reuse marked output','Gemini countTokens',1);
-chain('Gemini countTokens','Check token budget','Initialize generation attempts','Generation state','Read generation guard','Verify generation guard','Read before generation','Comments before generation','Prepare generation attempt','Gemini generateContent','Evaluate generation attempt','Retry unavailable');
-connect('Retry unavailable','Retry backoff',0);connect('Retry unavailable','Validate and render',1);
+chain('Gemini countTokens','Check token budget','Initialize generation attempts','Generation state','Read generation guard','Verify generation guard','Read before generation','Comments before generation','Prepare generation attempt','Fallback input count');
+connect('Fallback input count','Gemini fallback countTokens');connect('Fallback input count','Counted generation attempt',1);
+chain('Gemini fallback countTokens','Check fallback budget','Counted generation attempt','Gemini generateContent','Evaluate generation attempt','Retry unavailable');
+connect('Retry unavailable','Retry backoff',0);connect('Retry unavailable','Generation exhausted',1);
+connect('Generation exhausted','Read failed refinement issue');connect('Generation exhausted','Validate and render',1);
+chain('Read failed refinement issue','Read failed refinement comments','Validate exhausted refinement','Post refinement failure','Check refinement failure receipt','Add refinement Stuck');
+chain('Check removed refinement Stuck','Read exhausted final issue','Read exhausted final comments','Exhausted refinement complete','Require acknowledged completion');
 connect('Retry backoff','Generation state');
 chain('Validate and render','Read before comment','Comments before post','Validate before comment','Post refinement','Check comment receipt','Read before Ready');
 chain('Read before Ready','Comments before Ready','Validate before Ready','Add Ready');
 chain('Check removed Ready','Read final issue','Read final comments','Success','Require acknowledged completion');
 connect('No work','Require acknowledged completion');
-add('Review and isolated testing only','stickyNote',{content:'## Refine — make a task ready for owner review\n\nOrdinary route: stages 1–5, then stage 7. Waiting tasks branch from stage 2 to the owner-answer route in stage 6. Initial task approval always belongs to the owner.\n\nFollow the connections within each numbered stage. Errors after guard acquisition keep the hold for inspection; there is no automatic reset.\n\nImport remains inactive. Map all Data Table nodes to the same intended control table, plus Gemini and private runner credentials. GitHub operations go through the runner. Manual executions are for isolated testing with schedules paused and drained.',height:340,width:750});
+add('Review and isolated testing only','stickyNote',{content:'## Refine — make a task ready for owner review\n\nOrdinary route: stages 1–4, then stages 6 and 8. Waiting tasks branch from stage 2 to the owner-answer route in stage 7. Initial task approval always belongs to the owner.\n\nFollow the connections within each numbered stage. Confirmed four-call provider exhaustion posts a failure notice and completes Stuck before normal guard release. Other errors after acquisition keep the hold for inspection; there is no automatic reset.\n\nImport remains inactive. Map all Data Table nodes to the same intended control table, plus Gemini and private runner credentials. GitHub operations go through the runner. Manual executions are for isolated testing with schedules paused and drained.',height:340,width:750});
 workflow.name='Factory Refine'; workflow.active=false; workflow.pinData={};
 // Document each operational node and group the canvas by purpose. No execution changes.
 const stages = require('./refinement-notes.cjs');
