@@ -221,6 +221,24 @@ class LivePolicy(unittest.TestCase):
         self.broker=Broker(f.ledger,f.p['repository'],f.p['owner_author_id'],self.world,authorize=self.policy,write_ready=lambda:True,github=github)
         return f
 
+    def test_large_verification_publishes_without_duplicating_attempt_context(self):
+        # Real tasks carry hundreds of named test outcomes. One complete attempt
+        # fits the policy ceiling; a redundant tracking copy must not consume it.
+        original=self._approved_fixture
+        def large_fixture(*args,**kwargs):
+            f=original(*args,**kwargs);a=f.ledger.get(f.id)
+            ids=['synthetic-suite.'+str(i)+'.'+'named-test-'*8 for i in range(1400)]
+            counts=a['result']['runner_checks']['suites'][0]['counts']
+            counts.update(discovered=len(ids),executed=len(ids),passed=len(ids),failed=0,errored=0,skipped=0,test_ids=ids,skipped_test_ids=[])
+            from factory_runner.contracts import canonical,MAX_BODY
+            self.assertLess(len(canonical(a).encode()),MAX_BODY)
+            self.assertGreater(len(canonical({'attempt':a,'tracked_attempt':a}).encode()),MAX_BODY)
+            with f.ledger.tx() as c:
+                c.execute('UPDATE attempts SET result=? WHERE id=?',(canonical(a['result']),f.id))
+            return f
+        self._approved_fixture=large_fixture
+        self.test_verified_publication_and_merged_tracking_use_exact_durable_receipts()
+
     def test_verified_publication_and_merged_tracking_use_exact_durable_receipts(self):
         import subprocess
         f=self._approved_fixture();a=f.ledger.get(f.id)

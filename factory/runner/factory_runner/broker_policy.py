@@ -154,8 +154,10 @@ class BrokerPolicy:
                 raise Forbidden('released factory QA tracking required')
             from .effects import require_verification
             with self.ledger.tx() as c:require_verification(c,tracked,(tracked.get('result') or {}).get('pushed_sha'))
+        # Attempt-scoped publication already carries the complete attempt.
+        # Tracking needs its own record only for guard-scoped requests.
         data={'owner_id':self.owner_id,'repository':self.repository,'request':request,'snapshot':snapshot,'attempt':a,
-              'effect_kind':kind,'guard':guard,'tracked_attempt':tracked}
+              'effect_kind':kind,'guard':guard,'tracked_attempt':tracked if a is None else None}
         raw=canonical(data).encode()
         if len(raw)>MAX_BODY:raise Forbidden('bounded independent policy snapshot required')
         result=subprocess.run([self.node,str(self.script)],input=raw,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,

@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "issue": "https://github.com/MBroholm/software-factory/issues/42",
+  "pr": "https://github.com/MBroholm/software-factory/pull/43",
+  "attempt": "2926bd69-e928-576e-bf68-18fba40d08f9",
+  "predecessor": "6bae03f3-1afd-5a4a-b87e-ed86dca6332a",
+  "previous_head": "7fed23646e92a2a32f59e61f90171186650b6141",
+  "verified_pushed_head": "21e9ec422d22db351ba927298ebd299d7f1c20f5",
+  "state": "Code and independent verification completed; publication blocked, task retained in Building. Recovery not performed in this record.",
+  "observations": {
+    "first_failed_collect_execution": "18454",
+    "failure_node": "Check result marker receipt",
+    "broker_http_status": 403,
+    "dispatch": "Independent policy authorization refused before upstream GitHub POST.",
+    "later_poll": "18470 refused Unknown prior comment write; no repeat POST.",
+    "jobs": "All jobs stopped; no live task containers or unresolved dispatched writes observed.",
+    "pending_effect": "Only result comment pending; push and existing PR association confirmed.",
+    "independent_github_verification": "passed in read-only reproduction",
+    "original_policy_bytes": 272509,
+    "policy_ceiling": 262144,
+    "proposed_policy_bytes": 192996,
+    "proposed_planner_result": "allowed=true in read-only reproduction, no external write issued"
+  },
+  "cause": "Broker policy carried the same full attempt as both attempt and tracked_attempt, exceeding its closed-input budget on a real QA return with large verification results.",
+  "source_fix": "Keep the complete attempt once for attempt-scoped operations; retain tracked_attempt for guard-scoped tracking. No ceiling increase or authority change.",
+  "checks": {
+    "offline_broker_policy_tests_passed": 15,
+    "new_regression": "A complete large verification fits the ceiling while two copies exceed it; real Node publication and merged tracking pass with the fix.",
+    "host_test_limitation": "Initial host test could not import jsonschema; the complete suite subsequently passed in the offline verifier container."
+  },
+  "remaining": [
+    "Deploy the reviewed runner fix without discarding the retained attempt or its candidate.",
+    "Reconcile the exact definitive denial and current GitHub comments before any result-comment publication.",
+    "Finish normal comment/QA readback and stopped-proof release; do not rerun coding or blindly replay failed n8n executions.",
+    "Record final genuine QA-return completion only after recovery succeeds."
+  ]
+}

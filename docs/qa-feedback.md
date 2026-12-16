@@ -96,3 +96,16 @@ correction and reapprove, verify the same branch/PR receives the tested change,
 then perform owner review/merge. Record issue/PR links, both attempt IDs, old/new
 verified heads, the captured feedback and any intervention. Claim the extension
 as demonstrated only after that run; repeated attempts are not additional tasks.
+
+## First genuine QA return: publication incident (2026-12-16)
+
+Issue #42 / PR #43 captured the owner's feedback and produced an independently
+verified descendant on the same branch and PR. Collect then stopped: the broker
+serialized the full attempt twice, exceeding its 256 KiB policy-input limit.
+The request was denied before GitHub dispatch. Later polls correctly retained the
+pending comment rather than blindly repeating it. The source fix removes only the
+redundant tracking copy for attempt-scoped writes; guard-scoped tracking still gets
+its record. Fifteen offline broker tests and read-only reproduction against the
+real attempt passed. This fix is not yet deployed and the attempt remains held;
+see `evidence/qa-feedback-publication-incident-2026-12-16.json`. Do not describe this
+as a completed QA-return demonstration until publication and release are confirmed.
