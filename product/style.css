@@ -18,7 +18,8 @@ button:focus-visible { outline: 3px solid #b55215; outline-offset: 2px; }
 button:disabled { cursor: default; }
 .square { aspect-ratio: 1; padding: 0; min-width: 0; border: 0; border-radius: 2px; background: #dce8dd; font-weight: 700; font-size: clamp(.85rem, 2.3vw, 1.3rem); }
 .square:not(:disabled):hover { background: #fff7da; }
-.square.tile, .rack-tile { background: #f6dfaa; color: #382b15; box-shadow: 0 2px 0 #b89a5c; }
+.square.tile, .rack-tile { position: relative; background: #f6dfaa; color: #382b15; box-shadow: 0 2px 0 #b89a5c; }
+.tile-value { position: absolute; right: 2px; bottom: 2px; font-size: .5em; line-height: 1; pointer-events: none; }
 .square.pending { outline: 2px solid #bd5b12; outline-offset: -2px; }
 .rack-area { text-align: center; }
 .rack { display: flex; justify-content: center; gap: 7px; min-height: 50px; flex-wrap: wrap; margin-bottom: 24px; }
