@@ -1,9 +1,17 @@
-import { SIZE, newGame, placeTile, undoTurn, endTurn, turnScore } from './game.mjs';
+import { SIZE, LETTER_VALUES, newGame, placeTile, undoTurn, endTurn, turnScore } from './game.mjs';
 
 const game = newGame();
 const el = id => document.getElementById(id);
 let selected = null;
 let handingOff = false;
+
+function addTileValue(button, letter) {
+  const value = document.createElement('span');
+  value.className = 'tile-value';
+  value.textContent = LETTER_VALUES[letter];
+  value.setAttribute('aria-hidden', 'true');
+  button.append(value);
+}
 
 function render(message = 'Select a letter from your rack, then an empty square.') {
   el('turn').textContent = `Player ${game.player + 1} · Turn ${game.turn}`;
@@ -24,7 +32,8 @@ function render(message = 'Select a letter from your rack, then an empty square.
     if (letter) button.classList.add('tile');
     if (game.pending.some(tile => tile.cell === cell)) button.classList.add('pending');
     button.textContent = letter || (cell === 112 ? '☆' : '');
-    button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter || 'empty'}`);
+    if (letter) addTileValue(button, letter);
+    button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter ? `${letter}, ${LETTER_VALUES[letter]} points` : 'empty'}`);
     button.disabled = handingOff || letter !== null;
     button.addEventListener('click', () => {
       if (selected === null) {
@@ -44,7 +53,8 @@ function render(message = 'Select a letter from your rack, then an empty square.
     button.type = 'button';
     button.className = 'rack-tile';
     button.textContent = letter;
-    button.setAttribute('aria-label', `Tile ${index + 1}: ${letter}`);
+    addTileValue(button, letter);
+    button.setAttribute('aria-label', `Tile ${index + 1}: ${letter}, ${LETTER_VALUES[letter]} points`);
     button.setAttribute('aria-pressed', String(selected === index));
     button.addEventListener('click', () => {
       selected = selected === index ? null : index;
