@@ -28,7 +28,8 @@ opening the HTML as a local file.
 3. Place more tiles if desired. **Undo this turn** returns all uncommitted tiles.
 4. **End turn** checks placement and every word formed, keeps valid placed tiles and replenishes the rack. **Pass turn** also
    switches players without placing tiles.
-5. Pass the computer. Player 2 presses **I'm ready** to reveal their rack.
+5. To exchange instead of playing, first undo any staged tiles. Choose **Exchange tiles**, toggle one or more rack tiles, then **Confirm exchange**. **Cancel exchange** keeps the rack and turn unchanged. Exchange requires at least seven tiles in the bag, replaces only the selected tiles (including blanks), earns no points, and ends the turn. Replacements are drawn before the returned tiles are shuffled into the bag.
+6. Pass the computer. Player 2 presses **I'm ready** to reveal their rack.
 
 The opening move must cover the centre star. Later moves must touch an existing
 committed tile above, below, left or right. All new tiles must lie in one row or
@@ -54,6 +55,7 @@ no automatic winner or game-over rule. Refresh starts over; nothing is saved.
 to native buttons: selecting a rack tile and a board square calls `placeTile`;
 rendering reads `turnScore` from all words touching pending tiles, using the same calculation
 as `endTurn` to keep the preview and awarded points consistent;
+exchange mode collects rack indices and calls `exchangeTiles`, which validates the bag threshold, selection and absence of staged placements before replacing tiles and switching players;
 ending the turn calls `endTurn`, which uses `placementError` and then `wordError` before changing any
 state. The shared `formedWords` traversal walks both board directions through each pending tile,
 keeps distinct board positions, and supplies both scoring and validation. `wordError`
@@ -66,7 +68,7 @@ handoff is done after a valid turn.
 
 Run the logic checks with `node --test product/*.test.mjs`.
 For browser review, check two consecutive turns, hidden racks during handoff,
-keyboard selection, undo, and horizontal board scrolling on a narrow screen.
+keyboard selection, undo, exchange selection/cancellation/confirmation, and horizontal board scrolling on a narrow screen.
 Check that the turn preview changes after each placement, clears on undo and
 handoff, and leaves both players' totals visible.
 Owner review is required before merge; no deployment or service changes are needed.
