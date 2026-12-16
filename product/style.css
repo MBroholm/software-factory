@@ -30,3 +30,40 @@ button:disabled { cursor: default; }
 [hidden] { display: none !important; }
 footer { line-height: 1.6; }
 @media (max-width: 520px) { main { padding: 18px 10px; } .game { padding: 12px; } }
+
+/* Keep the board and every turn control together in a desktop viewport.
+   Smaller screens retain the stacked layout and horizontal board scrolling. */
+@media (min-width: 900px) {
+  main { max-width: 1120px; padding: 12px 20px; }
+  h1 { font-size: 2rem; }
+  header p { margin: 4px 0 8px; }
+  .game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    column-gap: 20px;
+    grid-template-rows: repeat(6, min-content) auto;
+    padding: 12px;
+  }
+  .game > * { grid-column: 2; }
+  .game > .board-scroll { grid-column: 1; grid-row: 1 / span 7; }
+  .board {
+    width: min(100%, calc(100dvh - 220px));
+    min-width: 0;
+    margin: auto;
+    gap: 2px;
+    padding: 5px;
+  }
+  .square { font-size: clamp(.75rem, 2vh, 1.3rem); }
+  .turn-bar { gap: 8px; }
+  .turn-bar p, #turn-score { margin: 8px 0; }
+  #status { margin: 8px 0; }
+  .rack-area h3 { margin: 12px 0; }
+  .rack { gap: 5px; margin-bottom: 12px; }
+  .rack:empty { min-height: 0; margin-bottom: 0; }
+  .rack-tile { width: 38px; height: 42px; }
+  .handoff { margin-top: 12px; padding: 10px; }
+  .handoff h3, .handoff p { margin: 0 0 8px; }
+  footer { line-height: 1.4; }
+  footer p { margin: 8px 0; }
+}
