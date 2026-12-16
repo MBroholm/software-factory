@@ -1,5 +1,11 @@
 # Software Factory evidence index
 
+**Completed-task shutdown correction — local source only, 2026-12-16:**
+`completed-task-restart.json` records completed-result preservation, all-job stop
+proof checks and narrowly gated publication while new admission remains paused.
+No live adoption or actual occupied-container restart is claimed. The motivating
+incident remains in `qa-feedback-recovery-2026-12-16.json`.
+
 **QA feedback extension — adopted, 2026-12-16:**
 `qa-feedback-extension.json` records 16 passing isolated groups / 565 events;
 individual outcomes are in `qa-feedback-regression.json`. The subsequent owner-

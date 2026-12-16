@@ -126,3 +126,8 @@ explains question/failure/closure responsibilities, and `docs/refine-empty-poll.
 explains the read-only empty discovery exit. These changes were adopted on
 2026-12-15, including live verification of empty Refine without guard updates.
 See `docs/adoption-2026-12-15.md`. Further visual feedback can follow when convenient.
+
+
+The completed-task shutdown correction is local source only; see
+`../docs/completed-task-restart.md` for paused-admission versus completion
+publication behavior and adoption. No workflow import is required for that change.

@@ -221,6 +221,31 @@ class LivePolicy(unittest.TestCase):
         self.broker=Broker(f.ledger,f.p['repository'],f.p['owner_author_id'],self.world,authorize=self.policy,write_ready=lambda:True,github=github)
         return f
 
+    def test_paused_completed_collection_publishes_then_releases_without_new_admission(self):
+        from factory_runner.lifecycle import pause,collection_available
+        from types import SimpleNamespace
+        original=self._approved_fixture
+        def paused_fixture(*args,**kwargs):
+            f=original(*args,**kwargs);a=f.ledger.get(f.id);pause(f.ledger)
+            services=SimpleNamespace(deadline=None,active=lambda id:False,
+                observe=lambda id:{'all_stopped':True,'active':False,'proofs':a['result']['stopped_proofs']})
+            self.broker.write_ready=lambda:False
+            self.broker.collection_ready=lambda req:collection_available(f.ledger,services,req,lambda:True)
+            return f
+        self._approved_fixture=paused_fixture
+        self.test_verified_publication_and_merged_tracking_use_exact_durable_receipts()
+        self.assertIsNone(self.ledger.slot()['attempt_id'])
+        with self.ledger.connect() as c:self.assertTrue(c.execute('SELECT paused FROM control WHERE id=1').fetchone()[0])
+
+    def test_completed_collection_shape_never_opens_approval_or_refinement(self):
+        self.broker.collection_ready=lambda request:True
+        cases=[('post_comment',{'purpose':'attempt'}),('post_comment',{'purpose':'refinement'}),
+            ('add_state',{'from_state':'Your QA','to_state':'Done'}),
+            ('add_state',{'from_state':'Waiting for you','to_state':'Approved'}),('resume_answer',{})]
+        for op,args in cases:
+            self.assertFalse(self.broker.completed_collection_available({'operation':op,'arguments':args,'effect':{'attempt_id':'fixture'}}))
+        self.assertFalse(self.broker.completed_collection_available({'operation':'post_comment','arguments':{'purpose':'result'},'effect':{'guard_execution_id':'refine:fixture'}}))
+
     def test_large_verification_publishes_without_duplicating_attempt_context(self):
         # Real tasks carry hundreds of named test outcomes. One complete attempt
         # fits the policy ceiling; a redundant tracking copy must not consume it.

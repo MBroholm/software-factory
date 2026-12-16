@@ -38,6 +38,110 @@ class ContainerLifecycle(unittest.TestCase):
         self.assertEqual(result['slot']['attempt_id'],id)
         self.assertIn('unresolved',result['slot']['hold_reason'])
 
+    def _finished_runner(self,outcome='done'):
+        import test_worker as journeys
+        from factory_runner.services import DockerServices
+        from factory_runner.reconciler import Reconciler
+        f=journeys.FactoryJourney();f.setUp();self.addCleanup(f.doCleanups)
+        if outcome=='question':
+            f.execution.agent_result={**f.execution.agent_result,'outcome':'question','question':{'text':'Which format?','context':'Approved format only.'}}
+        elif outcome=='stuck':f.execution.empty=True
+        elif outcome=='not-dispatched':f.github.valid=False
+        a=f.run_attempt();self.assertEqual(a['result']['outcome'],'stuck' if outcome=='not-dispatched' else outcome)
+        from contextlib import nullcontext
+        proofs={p['execution']['job_id']:p for p in a['result']['stopped_proofs']}
+        client=SimpleNamespace(bounded=lambda deadline:nullcontext(),
+            status=lambda ref,deadline:{'execution':ref,'state':'stopped','stopped_proof':proofs[ref['job_id']]})
+        services=DockerServices(f.ledger,client)
+        runner=SimpleNamespace(ledger=f.ledger,services=services,reconciler=Reconciler(f.ledger,services),dispatch=SimpleNamespace(close=lambda timeout:True))
+        return f,a,runner
+
+    def test_completed_results_keep_identity_and_reopen_collectable_after_shutdown(self):
+        for outcome in ('done','question','stuck','not-dispatched'):
+            with self.subTest(outcome=outcome):
+                f,a,runner=self._finished_runner(outcome)
+                result=shutdown(runner)
+                self.assertTrue(result['paused'])
+                self.assertIsNone(result['attempt']['cancellation'])
+                self.assertEqual(result['attempt']['result'],a['result'])
+                self.assertEqual(result['attempt']['payload'],a['payload'])
+                self.assertEqual(result['attempt']['effects'],a['effects'])
+                self.assertEqual(result['slot']['attempt_id'],f.id)
+                self.assertIsNone(result['slot']['hold_reason'])
+                reopened=Ledger(f.ledger.path)
+                self.assertIsNone(reopened.get(f.id)['cancellation'])
+                self.assertEqual(reopened.get(f.id)['result'],a['result'])
+                self.assertEqual(f.push.calls,[a['result']['pushed_sha']] if outcome=='done' else [])
+
+    def test_completed_owner_cancellation_is_preserved(self):
+        f,a,runner=self._finished_runner()
+        cancelled={'reason':'Owner closed issue','closure_reference':'issue:1:closed'}
+        f.ledger.cancel(f.id,cancelled)
+        result=shutdown(runner)
+        self.assertEqual(result['attempt']['cancellation'],cancelled)
+        self.assertEqual(result['attempt']['result'],a['result'])
+
+    def test_completed_unknown_changed_or_incomplete_proofs_hold_without_cancellation(self):
+        for problem in ('unknown','changed','incomplete','controller'):
+            with self.subTest(problem=problem):
+                f,a,runner=self._finished_runner()
+                if problem=='unknown':
+                    def observe(id):raise TimeoutError('No fresh observation')
+                    runner.services.observe=observe
+                elif problem=='changed':
+                    import copy
+                    proofs=copy.deepcopy(a['result']['stopped_proofs']);proofs[0]['inspection']['sha256']='f'*64
+                    runner.services.observe=lambda id:{'all_stopped':True,'active':False,'proofs':proofs}
+                elif problem=='incomplete':
+                    import json
+                    bad={**a['result'],'stopped_proofs':a['result']['stopped_proofs'][:1]}
+                    with f.ledger.tx() as c:c.execute('UPDATE attempts SET result=? WHERE id=?',(json.dumps(bad),f.id))
+                else:runner.dispatch.close=lambda timeout:False
+                result=shutdown(runner)
+                self.assertEqual(result['slot']['attempt_id'],f.id)
+                self.assertIn('unresolved',result['slot']['hold_reason'])
+                self.assertIsNone(result['attempt']['cancellation'])
+                self.assertIsNone(runner.services.deadline)
+
+    def test_paused_collection_requires_readiness_exact_owner_and_fresh_stop_proofs(self):
+        from factory_runner.lifecycle import collection_available
+        f,a,runner=self._finished_runner();pause(f.ledger)
+        request={'effect':{'attempt_id':f.id,'generation':1}}
+        self.assertTrue(collection_available(f.ledger,runner.services,request,lambda:True))
+        self.assertFalse(collection_available(f.ledger,runner.services,request,lambda:False))
+        self.assertFalse(collection_available(f.ledger,runner.services,{'effect':{'attempt_id':f.id,'generation':2}},lambda:True))
+        runner.services.is_active=lambda id:True
+        self.assertFalse(collection_available(f.ledger,runner.services,request,lambda:True))
+        runner.services.is_active=lambda id:False
+        observe=runner.services.observe
+        runner.services.observe=lambda id:{'all_stopped':False,'active':True,'proofs':[]}
+        self.assertFalse(collection_available(f.ledger,runner.services,request,lambda:True))
+        self.assertIsNone(runner.services.deadline)
+        runner.services.observe=observe
+        f.ledger.hold(f.id,'Uncertain publication')
+        self.assertFalse(collection_available(f.ledger,runner.services,request,lambda:True))
+
+    def test_runner_collection_wiring_requires_current_deployment_lease(self):
+        from factory_runner.worker import Runner
+        f,a,runner=self._finished_runner();pause(f.ledger)
+        controller=SimpleNamespace(ledger=f.ledger,client=runner.services.client,
+            dispatch=SimpleNamespace(active=lambda id:False),
+            deployment_ownership=SimpleNamespace(valid=lambda:True))
+        request={'effect':{'attempt_id':f.id,'generation':1}}
+        self.assertTrue(Runner._collection_available(controller,request,lambda:True))
+        controller.deployment_ownership=SimpleNamespace(valid=lambda:False)
+        self.assertFalse(Runner._collection_available(controller,request,lambda:True))
+
+    def test_paused_collection_refuses_owner_cancellation_and_unfinished_task(self):
+        from factory_runner.lifecycle import collection_available
+        f,a,runner=self._finished_runner();pause(f.ledger)
+        request={'effect':{'attempt_id':f.id,'generation':1}}
+        f.ledger.cancel(f.id,{'reason':'closed','closure_reference':'issue:1:closed'})
+        self.assertFalse(collection_available(f.ledger,runner.services,request,lambda:True))
+        from factory_runner.contracts import attempt_uuid
+        p=payload();p['contract_version']=2;id=attempt_uuid(p);self.ledger.reserve(id,p);pause(self.ledger)
+        self.assertFalse(collection_available(self.ledger,runner.services,{'effect':{'attempt_id':id,'generation':1}},lambda:True))
+
     def test_dispatch_shutdown_is_bounded_and_fences_new_work(self):
         entered=threading.Event();release=threading.Event()
         worker=SimpleNamespace(dispatch=lambda id:None,run=lambda id:(entered.set(),release.wait(2)))

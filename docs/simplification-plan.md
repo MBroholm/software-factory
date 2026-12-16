@@ -69,10 +69,14 @@ See `docs/qa-feedback.md`.
   See `evidence/qa-feedback-adoption-2026-12-16.json`.
 - [x] Record a genuine QA revision on issue #42 / PR #43 through Your QA, with
   supervised publication recovery; see `evidence/qa-feedback-recovery-2026-12-16.json`.
-- [ ] Owner visual QA and merge of PR #43.
-- [ ] Review shutdown handling of already-terminal attempts: runner restart marked
-  the completed revision cancelled and paused admission; exact supervised recovery
-  was necessary. No automatic retry or generic cancellation clearing is introduced.
+- [x] Owner merged the corrected PR #43 as `3440d59`; the final revision preserves
+  the bag display and adds the separate rack count. Behavioral rendering checks
+  passed; no browser visual check is claimed.
+- [x] Implement completed-result preservation at shutdown and narrowly gated Collect
+  publication while admission stays paused. Running work still cancels/stops;
+  readiness loss, owner cancellation and unknown proofs remain blocking.
+  See `docs/completed-task-restart.md`.
+- [ ] Adopt the completed-task restart correction; local source and tests only.
 
 The broader simplification plan stays open. This selected extension supersedes the
 previous statement that no further implementation was selected; reporting is parked.
@@ -881,7 +885,8 @@ Validation for qualification reuse: all 16 offline groups passed, with 555 passi
 The selected workflow changes were imported and verified on 2026-12-15; the
 prompt extraction was committed and pushed as `c5b9d1e` on 2026-12-16. The selected QA-feedback extension is adopted with full native qualification;
 a genuine QA revision reached Your QA with supervised recovery. Owner review/merge
-and the completed-attempt shutdown follow-up remain. See the checklist above.
+and adoption of the locally tested completed-attempt shutdown correction remain.
+See the checklist above.
 Reporting remains parked; overall simplification stays open.
 
 ## Prompt source extraction (2026-12-15)

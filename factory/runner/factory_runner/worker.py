@@ -538,6 +538,7 @@ class Runner:
                 write_ready=available,
                 github=Answers(),
                 terminal_ready=terminal_available,
+                collection_ready=lambda request: self._collection_available(request, ready),
             )
         self.broker = broker
         from .retention import RetentionNotifier
@@ -587,6 +588,13 @@ class Runner:
             except Exception:
                 self.close(timeout=0)
                 raise
+
+    def _collection_available(self, request, ready):
+        if self.deployment_ownership is None or not self.deployment_ownership.valid():return False
+        from .lifecycle import collection_available
+        from .services import DockerServices
+        services=DockerServices(self.ledger,self.client,active=self.dispatch.active)
+        return collection_available(self.ledger,services,request,ready)
 
     def close(self, timeout=10):
         import os

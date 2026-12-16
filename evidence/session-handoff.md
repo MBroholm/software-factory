@@ -1,5 +1,19 @@
 # Current handoff — 2026-12-16
 
+Latest selected work: the completed-task restart correction is implemented locally
+and awaits adoption. It preserves terminal results at shutdown and permits only
+normal completion publication of the exact stopped owned task while admission
+stays paused. Running/uncertain work and owner cancellation remain blocked. See
+`docs/completed-task-restart.md` and `evidence/completed-task-restart.json`.
+No live deployment or graph import was performed for this correction.
+
+The owner subsequently sent the clarified bag-plus-rack feedback through another
+factory QA revision, merged PR #43 as `3440d59` and returned to main. Readback
+confirmed final head `3789d4a`, independent verification passed, task released,
+issue label Done and no inspection blockers. Local rendering checks verified both
+indicators, empty-bag text, placement, undo/refill and singular/zero counts. This
+later revision supersedes the earlier pending-owner-merge status below.
+
 Issue #42 / PR #43 now reached Your QA after its genuine owner-feedback revision
 and supervised publication recovery. The verified head remains
 `21e9ec422d22db351ba927298ebd299d7f1c20f5`; exact comment `7769885587` was posted
@@ -9,8 +23,8 @@ resume and exact-version restoration. See `evidence/qa-feedback-recovery-2026-12
 No coding rerun, task approval or merge occurred. Owner visual QA/merge remain.
 
 The original denied request and service-shutdown cancellation are preserved in
-audit evidence. Broker fix `bbc83fe` is deployed. A remaining follow-up is shutdown
-handling of already-completed attempts: restarting the runner marked this one
+audit evidence. Broker fix `bbc83fe` is deployed. The follow-up shutdown
+correction is now local source only: restarting the earlier runner marked this one
 cancelled and paused admission, requiring narrow owner-authorized reconciliation.
 The dated helper under `evidence/recovery/` is not an automatic retry mechanism.
 

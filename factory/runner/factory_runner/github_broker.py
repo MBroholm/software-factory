@@ -76,11 +76,11 @@ READ_CACHE_ENTRIES = 256
 
 
 class Broker:
-    def __init__(self,ledger,repository,owner_id,transport,*,authorize=None,write_ready=None,github=None,terminal_ready=None):
+    def __init__(self,ledger,repository,owner_id,transport,*,authorize=None,write_ready=None,github=None,terminal_ready=None,collection_ready=None):
         if not isinstance(repository,str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+',repository):raise ValueError('fixed repository required')
         positive(owner_id)
         self.ledger=ledger;self.repository=repository;self.owner_id=owner_id;self.transport=transport
-        self.authorize=authorize;self.write_ready=write_ready;self.github=github;self.terminal_ready=terminal_ready
+        self.authorize=authorize;self.write_ready=write_ready;self.github=github;self.terminal_ready=terminal_ready;self.collection_ready=collection_ready
         self._reads = OrderedDict()
         self._read_bytes = 0
         self._read_lock = threading.RLock()
@@ -134,6 +134,14 @@ class Broker:
                 self._reads[id] = (time.monotonic() + READ_TTL_SECONDS, encoded)
                 self._read_bytes += len(encoded)
             return result
+
+    def completed_collection_available(self,request):
+        """Admission pause may drain only an already stopped owned result."""
+        args=request.get('arguments',{});effect=request.get('effect') or {};op=request.get('operation')
+        shape=(op=='create_pr' or op=='add_flagged' or
+            op=='post_comment' and args.get('purpose') in ('result','question','failure') or
+            op in ('add_state','remove_state') and args.get('from_state')=='Building' and args.get('to_state') in ('Your QA','Waiting for you','Stuck'))
+        return bool(shape and 'attempt_id' in effect and self.collection_ready is not None and self.collection_ready(request))
 
     def terminal_tracking_available(self,request):
         """Only a merged QA label transition may bypass task admission readiness.
@@ -224,9 +232,10 @@ class Broker:
         token=self.ledger.broker_readiness_context.set(request['request_id'])
         try:
             available=self.write_ready is not None and self.write_ready()
-            terminal=not available and self.terminal_tracking_available(request)
+            collection=not available and self.completed_collection_available(request)
+            terminal=not available and not collection and self.terminal_tracking_available(request)
         finally:self.ledger.broker_readiness_context.reset(token)
-        if (not available and not terminal) or self.authorize is None:raise Forbidden('broker writes unavailable')
+        if (not available and not collection and not terminal) or self.authorize is None:raise Forbidden('broker writes unavailable')
         op=request['operation']
         if op in ('resume_answer','complete_answer'):
             effect=request['effect']

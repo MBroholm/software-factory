@@ -720,3 +720,16 @@ changed branch heads, missing feedback or changed task source stop processing.
 The owner authorized this separate import/rebuild batch on 2026-12-16; full native
 qualification and resume passed. See `evidence/qa-feedback-adoption-2026-12-16.json`.
 A genuine QA-return demonstration remains. No task approval is implicit.
+
+
+## Completed-result shutdown correction — local source, not adopted
+
+`docs/completed-task-restart.md` describes the correction selected after issue
+#42 / PR #43 recovery. Terminal results retain their outcome and publication
+state at shutdown; fresh all-job stop proofs are still required. After startup,
+new admission remains paused, but existing Collect publication may drain that
+exact completed result if ownership, package readiness and independent GitHub
+policy all pass. Owner cancellations, holds and uncertain writes remain blocking.
+This local implementation has not changed the running factory. Normal idle
+pause/rebuild/qualify/resume adoption needs no workflow import. Unpublished
+workflows do not run, and the correction never resumes admission automatically.
