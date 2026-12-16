@@ -31,12 +31,13 @@ test('starts with an empty 15×15 board and two seven-letter racks', () => {
   assert.equal(game.board.length, 225);
   assert.ok(game.board.every(cell => cell === null));
   assert.deepEqual(game.racks.map(rack => rack.length), [7, 7]);
-  assert.equal(game.bag.length, 84);
+  assert.equal(game.bag.length, 86);
   assert.equal(game.player, 0);
 });
 
 test('placement consumes the selected tile and rejects overwrites or invalid input', () => {
   const game = newGame();
+  game.racks[0][2] = 'A';
   const letter = game.racks[0][2];
   assert.equal(placeTile(game, 2, 112), true);
   assert.equal(game.board[112], letter);
@@ -60,7 +61,7 @@ test('two players alternate; committed tiles survive undo on a later turn', () =
   assert.equal(game.player, 1);
   assert.equal(game.turn, 2);
   assert.equal(game.racks[0].length, 7);
-  assert.equal(game.bag.length, 82);
+  assert.equal(game.bag.length, 84);
   assert.deepEqual(game.racks[1], playerTwoRack);
   placeTile(game, 0, 115);
   placeTile(game, 0, 114);
@@ -80,7 +81,7 @@ test('passing preserves tiles and empty bag permits turns without undefined draw
   const racks = JSON.stringify(game.racks);
   endTurn(game);
   assert.equal(JSON.stringify(game.racks), racks);
-  assert.equal(game.bag.length, 84);
+  assert.equal(game.bag.length, 86);
   game.bag = [];
   game.racks[1] = [...'TRAINED'];
   while (game.racks[1].length) placeTile(game, 0, 118 - game.racks[1].length);

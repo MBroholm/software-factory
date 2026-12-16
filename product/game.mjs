@@ -28,13 +28,13 @@ export const PREMIUMS = Object.freeze([
 const LETTERS = 'AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ';
 
 export function newGame(random = Math.random) {
-  const bag = [...LETTERS];
+  const bag = [...LETTERS, '?', '?'];
   for (let i = bag.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [bag[i], bag[j]] = [bag[j], bag[i]];
   }
   const game = {
-    board: Array(SIZE * SIZE).fill(null), bag, racks: [[], []],
+    board: Array(SIZE * SIZE).fill(null), blankCells: [], bag, racks: [[], []],
     player: 0, turn: 1, pending: [], scores: [0, 0],
   };
   refill(game, 0);
@@ -48,12 +48,16 @@ function refill(game, player) {
   }
 }
 
-export function placeTile(game, rackIndex, cell) {
+export function placeTile(game, rackIndex, cell, chosenLetter) {
   const rack = game.racks[game.player];
   if (!Number.isInteger(cell) || cell < 0 || cell >= game.board.length ||
       game.board[cell] !== null || !Number.isInteger(rackIndex) ||
       rackIndex < 0 || rackIndex >= rack.length) return false;
-  const [letter] = rack.splice(rackIndex, 1);
+  const blank = rack[rackIndex] === '?';
+  if (blank && (typeof chosenLetter !== 'string' || !/^[A-Za-z]$/.test(chosenLetter))) return false;
+  const [tile] = rack.splice(rackIndex, 1);
+  const letter = blank ? chosenLetter.toUpperCase() : tile;
+  if (blank) game.blankCells.push(cell);
   game.board[cell] = letter;
   game.pending.push({ cell, letter });
   return true;
@@ -62,7 +66,9 @@ export function placeTile(game, rackIndex, cell) {
 export function undoTurn(game) {
   for (const { cell, letter } of game.pending) {
     game.board[cell] = null;
-    game.racks[game.player].push(letter);
+    const blank = game.blankCells.includes(cell);
+    game.racks[game.player].push(blank ? '?' : letter);
+    game.blankCells = game.blankCells.filter(other => other !== cell);
   }
   game.pending = [];
 }
@@ -75,7 +81,7 @@ export function turnScore(game) {
     let multiplier = 1;
     for (const cell of cells) {
       const premium = pending.has(cell) ? PREMIUMS[cell] : '..';
-      letters += LETTER_VALUES[game.board[cell]] * (premium === 'DL' ? 2 : premium === 'TL' ? 3 : 1);
+      letters += (game.blankCells.includes(cell) ? 0 : LETTER_VALUES[game.board[cell]]) * (premium === 'DL' ? 2 : premium === 'TL' ? 3 : 1);
       multiplier *= premium === 'DW' ? 2 : premium === 'TW' ? 3 : 1;
     }
     total += letters * multiplier;
