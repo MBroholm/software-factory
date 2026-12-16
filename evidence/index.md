@@ -4,26 +4,30 @@
 `docs/adoption-2026-12-15.md` and
 `evidence/workflow-and-prompt-adoption-2026-12-15.json` record the owner-authorized
 existing-ID imports, Compose rebuild, 557 passing regression events, full native
-qualification and explicit resume. The original staged changes remain staged.
+qualification and explicit resume. The original staged changes were subsequently
+committed and pushed as `c5b9d1e` on 2026-12-16.
 This adoption supersedes earlier pending-import/source-only status records.
 
 **Remaining workflow paths — local planned work complete, 2026-12-14:**
 `docs/collect-other-paths.md`, `docs/refine-empty-poll.md` and
 `evidence/workflow-remaining-paths.json` record retained Collect responsibilities
 and the read-only empty Refine exit. All 16 regression groups, 40 final refinement
-scenario groups and pinned-n8n VM checks passed. Owner review/import is deferred.
+scenario groups and pinned-n8n VM checks passed. Import was deferred at this
+source checkpoint and completed in the 2026-12-15 adoption above.
 
 **Collect successful-build path — local follow-up ready, 2026-12-14:**
 `docs/collect-success-path.md` and `evidence/collect-success-path.json` trace the
 path, remove one duplicate closure test and clarify build success versus issue
 Done. Collect has 166 executable nodes in ten explanatory bands. All 16 groups
-and 184 pinned-n8n VM checks passed. Owner import is deferred; live graphs unchanged.
+and 184 pinned-n8n VM checks passed. This source checkpoint preceded the
+2026-12-15 import and verified deployment above.
 
 **Workflow comprehension — local source ready, 2026-12-14:**
 [Review guide](../docs/workflow-review.md) and [validation](workflow-clarity.json)
 record purpose-based canvas bands, clearer stage names/notes and removal of three
 Track copy nodes. All 16 groups / 556 events and pinned-n8n VM checks passed.
-Owner visual review and manual import remain pending; live graphs are unchanged.
+Owner review/import was pending at this source checkpoint; the 2026-12-15
+authorized import and adoption above supersede that status.
 
 **Record review and retention scan retry — adopted, 2026-12-14:**
 [Review and validation](retention-scan-retry.json) records the current decision to

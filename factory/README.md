@@ -110,11 +110,12 @@ for the verified full-then-reuse deployment trial; no workflow import is needed.
 
 For the owner's current canvas-comprehension work, see the
 [workflow reading/review guide](../docs/workflow-review.md). The new purpose bands
-and Track's three removed copy nodes are local source awaiting owner review and
-manual import; they are not yet the operational graphs.
+and Track's three removed copy nodes were imported on 2026-12-15 under the owner's
+explicit authorization. Existing workflow IDs were preserved; fresh polls passed.
 
 
 The remaining local workflow review is complete: `docs/collect-other-paths.md`
 explains question/failure/closure responsibilities, and `docs/refine-empty-poll.md`
-explains the new read-only empty discovery exit. These graph changes remain
-unimported; review and adoption can wait for the owner.
+explains the read-only empty discovery exit. These changes were adopted on
+2026-12-15, including live verification of empty Refine without guard updates.
+See `docs/adoption-2026-12-15.md`. Further visual feedback can follow when convenient.

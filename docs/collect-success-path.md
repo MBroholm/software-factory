@@ -1,6 +1,7 @@
 # Collect: from a verified build to owner review
 
-This is the local source review after `c83c37f`, not an operational import.
+This source review followed `c83c37f`; the reviewed graph was subsequently imported
+and verified on 2026-12-15. See `docs/adoption-2026-12-15.md`.
 Collect reads a task the runner already owns. The coding and independent tests
 have finished before successful publication starts. Collect does not run those
 tests, approve the task, merge the PR or decide that the issue is Done.
@@ -55,10 +56,11 @@ No additional node was removed merely because it looks repetitive. Planning,
 write intent, response acknowledgement, independent readback and runner release
 still have different failure responsibilities. Hiding them in one large Code
 node would make the canvas smaller without making the task easier to explain.
-Question/failure/cancellation routes remain separate review candidates; this
-increment changes none of their validation or release rules.
+Question/failure/cancellation routes were subsequently reviewed in
+`docs/collect-other-paths.md`; their validation and release rules were retained.
 
 See `evidence/collect-success-path.json` for isolated and pinned-n8n checks.
-Operational graphs remain unchanged. The local canvas preview at
+The reviewed graph is adopted; dated isolated evidence remains distinct from the
+2026-12-15 deployment record. The local canvas preview at
 `factory/local/workflow-clarity-20261214/review.html` includes this follow-up;
 it is a source review aid with straight-line edges, not the live n8n canvas.

@@ -3,7 +3,8 @@
 The local source now checks validated discovery before acquisition. An empty
 queue ends as acknowledged read-only no-work. Candidate work retains conditional
 acquisition, persisted ownership checks, source rechecks and normal guarded release.
-Operational import is deferred; the live workflow has not changed.
+The graph was imported and verified on 2026-12-15. A fresh empty poll visited
+neither acquisition nor release. See `docs/adoption-2026-12-15.md`.
 
 ## The two no-work paths
 
@@ -46,7 +47,7 @@ queues, ignored issue types, malformed rows, existing holds and competing
 acquisition are covered. Discovery failures, source changes, unknown writes,
 held failures and unchanged-candidate release remain covered by existing scenarios.
 
-These are synthetic checks, not a live workflow or multi-execution n8n test.
-The owner can review/import when time permits; no operational pause or publication
-was performed for this source increment. Existing workflow IDs and the same Refine
-control row must remain bound when the reviewed mapped graph is imported.
+The source-validation checks were synthetic. The later 2026-12-15 adoption also
+verified a live scheduled empty poll; no competing execution or failure was
+deliberately injected operationally. The import preserved the existing workflow
+ID and Refine control row. Future imports must preserve those bindings.

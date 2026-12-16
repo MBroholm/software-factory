@@ -41,8 +41,10 @@ core improvement; reporting remains parked.
   retain owned no-work release for inspected candidates, held-row semantics,
   discovery validation and conditional competing acquisition. See
   `docs/refine-empty-poll.md` and `evidence/workflow-remaining-paths.json`.
-- [ ] Owner accepts the revised understanding/canvases and manually imports the
-  reviewed mapped graphs when time permits; verify fresh polls afterward.
+- [x] Owner authorized the batch import on 2026-12-15. All four existing IDs
+  were preserved, rebuild/full native qualification/resume passed, and fresh
+  polls plus the read-only empty Refine path were verified. See
+  `docs/adoption-2026-12-15.md`. Visual feedback can follow when the owner has time.
 - [ ] Choose any further simplification from owner feedback or a demonstrated
   problem. No additional speculative workflow reduction is currently selected.
 
@@ -847,11 +849,11 @@ Validation for qualification reuse: all 16 offline groups passed, with 555 passi
 
 ## Next owner checkpoint
 
-The owner selected workflow comprehension as the next core improvement. Review
-this increment's numbered routes and notes before manual import, then choose a
-specific remaining path to simplify, with Collect the largest candidate. Keep
-report writing parked. Passing checks and one canvas increment do not close the
-overall simplification plan.
+The selected workflow changes were imported and verified on 2026-12-15; the
+prompt extraction was committed and pushed as `c5b9d1e` on 2026-12-16. No selected
+implementation or deployment task remains from this batch. The next checkpoint
+is owner feedback on workflow clarity or a demonstrated problem before selecting
+another refactor. Reporting remains parked; overall simplification stays open.
 
 ## Prompt source extraction (2026-12-15)
 

@@ -1,8 +1,9 @@
 # Reading the four workflows
 
 This 2026-12-14 review addresses the owner's current priority: understanding the
-n8n canvases. The revised graphs are local, inactive source artifacts awaiting
-owner review and manual import. They have not replaced the operational graphs.
+n8n canvases. The revised graphs were imported under owner authorization on
+2026-12-15, rebuilt/qualified and resumed with successful fresh polls. Exported
+source artifacts remain inactive by default. See `docs/adoption-2026-12-15.md`.
 
 Each workflow performs one part of a task. A scheduled poll may find nothing;
 that is a normal end, not a completed product task.
@@ -34,7 +35,7 @@ route is separate from the ordinary refinement route.
 
 | Workflow | Main route | Separate branches / meaning of completion |
 | --- | --- | --- |
-| Refine | Check hold and discover → claim guard → choose revision → recheck → Gemini or existing output → publish Ready → verify/release guard | Waiting tasks use the owner-answer band. Failure after acquisition keeps the hold; discovery failure occurs before acquisition. Completion releases this refinement guard, not a build reservation. |
+| Refine | Check hold and discover → claim guard → choose revision → recheck → Gemini or existing output → publish Ready → verify/release guard | Waiting tasks use the owner-answer band. Failure after acquisition keeps the hold; discovery failure occurs before acquisition. Empty discovery ends read-only; completion of owned work releases this refinement guard, not a build reservation. |
 | Reserve | Check runner slot → choose Approved task → freeze input/reserve → publish Building and attempt marker → recheck/start worker | An occupied slot permits only exact interrupted-submission recovery. Completion acknowledges submission; the task is still running. |
 | Collect | Read reserved attempt → inspect stopped outcome → publish verified work, question or failure → confirm/release task | Running work ends the poll and keeps the slot. Closure records cancellation; cancellation acknowledgement alone is not stopped proof. The question/failure/closure bands are alternative outcomes, not later steps of every task. The successful path now has separate warning, PR, comment, QA and release bands; see the follow-up below. |
 | Track | Choose tracked issue → read current result → recheck planned write → publish marker/state → verify final result | Unchanged results end without write rechecks. Closed issues first request cancellation. Owner merge of the verified PR is required for Done; Track never merges. |
@@ -82,10 +83,10 @@ canvas is Collect; its verified-work path and alternate question/failure paths
 are a useful next discussion. Moving them into a single large Code node would
 hide the writes and checks rather than explain them.
 
-The empty Refine follow-up is now implemented locally: validated empty discovery
-ends read-only, while candidates still acquire the guard before inspection.
+The adopted empty Refine follow-up lets validated empty discovery
+end read-only, while candidates still acquire the guard before inspection.
 `docs/refine-empty-poll.md` explains the separate no-work paths and concurrency
-checks. It is not yet imported operationally.
+checks. A fresh operational poll verified this read-only path on 2026-12-15.
 
 ## Review and adoption
 
@@ -93,10 +94,11 @@ See [validation evidence](../evidence/workflow-clarity.json). Generator checks,
 executable comparison, isolated regression and pinned-n8n VM expression checks
 are distinct from visual acceptance in n8n and live workflow execution. The local
 HTML canvas preview is a review aid; its straight-line edges are not n8n routing.
-Owner review should decide whether the new bands are easier to follow before any
-operational import. No workflow was imported, published or manually run in this
-increment. Use the existing manual mapping/import procedure after review; keeping
-the existing workflow IDs preserves maintenance bindings.
+The initial source-review increment made no operational changes. The owner later
+authorized the 2026-12-15 API import batch; existing workflow IDs and bindings
+were preserved. Full native qualification, publication and fresh polling passed.
+Future graph changes retain owner review/import authorization. Visual feedback on
+the new bands remains welcome and is not an outstanding deployment gate.
 
 
 ## Collect successful-build follow-up
@@ -105,8 +107,8 @@ The owner had no time for a joint walkthrough and authorized independent review.
 `docs/collect-success-path.md` traces one successful task through the revised bands.
 One redundant closure branch was removed; fresh reads and all write/receipt/release
 checks remain. `Done ready` is now `Successful build ready`. Collect's local source
-has 166 executable nodes and ten numbered bands. Operational import still awaits
-the owner's available time; no immediate owner action is required.
+has 166 executable nodes and ten numbered bands. Import and post-import polling
+were completed on 2026-12-15; no immediate owner action is required.
 
 
 ## Remaining-path review completed locally
@@ -116,5 +118,6 @@ execution paths are unchanged; their checks have distinct responsibilities and
 notes now explain them. Closure Done records an owner-closed, stopped/reconciled
 task; it is not proof of a merged successful build. Refine now has 107 executable
 nodes because its explicit read-only terminal replaces the empty poll's guard
-operations; Collect remains 166. Local planned reviews are complete. Owner visual
-review, manual import and post-import polling readback remain deferred.
+operations; Collect remains 166. Local planned reviews, import and post-import
+polling verification are complete. Owner feedback may identify further work; no
+further reduction is currently selected.

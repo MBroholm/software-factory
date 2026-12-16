@@ -2,8 +2,8 @@
 
 This completes the local source review of Collect's alternative outcomes after
 `docs/collect-success-path.md`. Execution rules in these paths are unchanged;
-notes now explain the branches and retained evidence more directly. Operational
-import remains deferred until the owner has time.
+notes now explain the branches and retained evidence more directly. The graph
+was imported and verified on 2026-12-15; see `docs/adoption-2026-12-15.md`.
 
 ## A stopped question
 

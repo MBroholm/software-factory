@@ -1,11 +1,28 @@
-# All pending workflow changes and staged prompt package adopted — 2026-12-15
+# Current handoff — 2026-12-16
+
+The selected workflow and coding-prompt work is implemented, adopted, committed
+and pushed. The prompt extraction and corrected adoption documentation are in
+`c5b9d1e`; the separate deployment record is in `d70b617`. The last verified
+operational observation is 2026-12-15: all four imported versions published,
+full native qualification passed, workspaces returned, fresh polls succeeded and
+empty Refine made no guard updates. This documentation cleanup is not a new
+live health check.
+
+The current plan and workflow guides now reflect completed imports and adoption.
+No selected code or deployment task remains from this batch. Owner feedback on
+clarity can inform another bounded change when convenient; none is currently
+selected. Report writing remains parked and overall simplification stays open.
+Dated evidence and the checkpoint below retain their original deployment context.
+Use plain project-relative paths in chat, as requested by the owner.
+
+# Historical deployment checkpoint — 2026-12-15
 
 The time-pressed owner explicitly asked to import everything and rebuild, noting
 existing staged changes. Those seventeen staged files extract coding instructions
 into an image-owned prompt, share the loader with native verification, package the
 artifact and include its bytes in readiness identity. All 16 isolated regression
 groups passed (557 passing events). The original staging diff is preserved exactly;
-implementation changes remain staged and uncommitted.
+implementation changes were still staged and uncommitted at this checkpoint.
 
 Regular pause unpublished/drained all four workflows. Compose rebuilt the current
 working package; mapping generation/check passed. One owner-authorized local API
