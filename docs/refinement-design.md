@@ -47,8 +47,8 @@ references now use `.first(1)`, whose default is the latest run. The native expr
 explicitly initializes VM evaluation and checks URL/body/table/branch expressions before another
 owner-import attempt; it does not execute nodes or substitute for full live workflow tests.
 HTTP Request nodes alone perform authenticated API calls, with generic retry/redirects disabled.
-The current deployed workflow retains the earlier three-attempt primary policy.
-The 2026-12-16 source update (not yet imported/deployed) adds one fixed fallback:
+The owner-authorized 2026-12-16 deployment adds one fixed fallback; see
+`evidence/gemini-refinement-adoption-2026-12-16.json`:
 Gemini 3.5 Flash-Lite attempts 1–3 wait 10/30 seconds between calls, then Gemini
 3.1 Flash-Lite gets one attempt after another 30-second in-process wait. The
 fallback input is counted separately against the same 4096-token budget. Prompt,

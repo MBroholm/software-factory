@@ -1,0 +1,115 @@
+{
+  "observed_at": "2026-12-16T18:29:52.114666+00:00",
+  "source_commit": "21eb516",
+  "authorization": "Owner requested deployment of the Gemini fallback and Ideas-return update. Necessary import changed only the existing bound Refine workflow; pause/resume restored the previously active subset. No task approval or merge.",
+  "status": "deployed_qualified_and_resumed",
+  "procedure": "Idle pause/drain; Compose rebuild; generate/check mappings; existing-ID inactive Refine import with exact graph/credential readback and unchanged other versions; qualification; resume preview/apply; installed-source/publication and fresh-poll readback.",
+  "installed": {
+    "native": {
+      "reusable": true,
+      "collection_id": "69271769-d5f3-4191-9bf7-c171b87a79cb",
+      "package_hash": "7bc10902e41800ec8db7a34afeb62cfa699959e049ef46706dbae516ca3b27a0",
+      "boot_id": "43324980-b244-40f4-ac5c-9cbff16e8c00",
+      "evidence_hash": "dc201d20c06555dd12ef2b26ffe3845a721e8ba75d9d45e06bdd23b08dd2a242",
+      "checked_at": 1797418900.4603589,
+      "qualified_at": 1797418931.397629
+    },
+    "source_hashes": {
+      "app/factory_runner/broker_policy.py": "d914aff05552eeedbe8e8aa40d8d5e02444ee84956c7a63ef07b8650ef0fdee3",
+      "app/factory_runner/github_broker.py": "1524e6b4c4372b90a9cbc7254a12a2d3935cc5422e0f21c79bbf1226ae7ebdea",
+      "scripts/refinement-runtime.cjs": "9267e886fa11a6ded7eb756e8d059c4309b88790379adacb1fa3b86392c32226",
+      "scripts/broker-policy.cjs": "42e8ff2c3a1ea3c674c63825b42131b9c3ff967e388739693d01728b66e3f175",
+      "scripts/broker-workflows.cjs": "1341acf6986b4a342123dfcd308b8d173c03afc187edb1e09b2ef70d3b582457",
+      "workflows/refine.json": "45b246d5cd9cbbe9873250c80af4effd4b542b41e0b07fb857790ac2b18e99ec"
+    }
+  },
+  "qualification": [
+    {
+      "native_evidence_reused": true,
+      "collection_id": "69271769-d5f3-4191-9bf7-c171b87a79cb",
+      "checked_at": 1797418900.4603589,
+      "qualified_at": 1797418931.397629,
+      "new_model_calls": 0
+    },
+    {
+      "qualified_for_current_package_and_boot": true,
+      "runner_paused": true,
+      "workflows_active": false
+    }
+  ],
+  "publication": {
+    "versions": {
+      "refine": "e3bc4b26-848b-43b0-b2b0-fda4156096f0",
+      "reserve": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+      "collect": "201b3727-3a7e-4507-8650-94b11d8c169b",
+      "track": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+    },
+    "graph_import_performed": true,
+    "imported_workflows": [
+      "refine"
+    ],
+    "previous_refine_version": "33d61791-a174-400a-bfee-7f1e3cf45470",
+    "current_refine_version": "e3bc4b26-848b-43b0-b2b0-fda4156096f0",
+    "other_workflow_versions_unchanged": true,
+    "exact_refine_graph_readback": true,
+    "credential_ids_preserved": true,
+    "maintenance_phase": "complete",
+    "receipt_id": "9b57cce0118e4e2abe66166880bc0812"
+  },
+  "runner": {
+    "paused": false,
+    "slot": {
+      "attempt_id": null,
+      "generation": 11,
+      "hold_reason": null
+    },
+    "attempt": null
+  },
+  "guard": [
+    {
+      "key": "global",
+      "busy": 0,
+      "execution_id": "19688",
+      "issue_number": null,
+      "started_at": "2026-12-16T18:29:05.117Z"
+    }
+  ],
+  "latest_finished_polls": [
+    {
+      "id": 19688,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-16 18:29:04.129",
+      "stoppedAt": "2026-12-16 18:29:15.530"
+    },
+    {
+      "id": 19689,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-16 18:29:15.592",
+      "stoppedAt": "2026-12-16 18:29:16.687"
+    },
+    {
+      "id": 19690,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-16 18:29:16.726",
+      "stoppedAt": "2026-12-16 18:29:16.877"
+    },
+    {
+      "id": 19691,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-16 18:29:16.958",
+      "stoppedAt": "2026-12-16 18:29:18.325"
+    }
+  ],
+  "all_four_fresh_successful_polls": true,
+  "inspection_findings": [],
+  "limits": [
+    "No live fallback model call or four-503 cycle was injected during idle deployment. Credential access, fallback quality and natural recovery behavior remain unobserved on a genuine task.",
+    "Qualification reused accepted native execution-boundary evidence with current-package/boot checks; no new native model observations were collected.",
+    "303 isolated runner tests, 45 workflow scenario groups and pinned native n8n checks remain behavior evidence; maintenance and polls are not new genuine task evidence.",
+    "No guard reset, old execution replay, history deletion, task approval or merge. Restored scheduling may perform ordinary authorized work."
+  ]
+}

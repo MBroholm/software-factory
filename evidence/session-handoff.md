@@ -1,15 +1,17 @@
 # Current handoff — 2026-12-16
 
-Latest local work: Gemini fallback and checked provider-exhaustion completion are
-implemented and isolated-tested, not deployed. The owner selected Ideas return
-with normal scheduled retries, replacing the unadopted Stuck design. See
-`docs/gemini-fallback.md` and
-`evidence/gemini-refinement-retry-validation.json`. Adoption needs a runner rebuild
-and existing-ID Refine import, qualification and explicit resume. No operational
-workflow, live guard, history or task approval was changed. Live fallback model
-access/quality remain unobserved; failure-log retention remains separate open work.
+Latest adoption: Gemini fallback and checked provider-exhaustion Ideas return
+are deployed as source `21eb516` under owner authorization. Idle pause/drain,
+runner rebuild, mapped existing-ID Refine import, qualification, resume, installed
+source/graph/credential readback and four fresh successful polls passed. The other
+three workflow versions stayed unchanged and inspection has no findings. See
+`docs/gemini-fallback.md` and `evidence/gemini-refinement-adoption-2026-12-16.json`.
+Qualification reused accepted native execution-boundary evidence; no new native
+model observations or live fallback cycle were injected. Live fallback provider
+access/quality remain unobserved. No guard reset, replay, history deletion, task
+approval or merge occurred. Failure-log retention remains separate open work.
 
-Latest adoption: question-publication correction 925b1a1 is deployed under explicit
+Earlier adoption: question-publication correction 925b1a1 is deployed under explicit
 owner authorization. Idle maintenance pause/drain, rebuild, qualification, resume,
 installed-source verification and fresh scheduled polls passed. The same four
 workflow versions were restored; no graph import was needed despite authorization
@@ -17,8 +19,8 @@ for this deployment. See `docs/question-publication-fix.md` and
 `evidence/question-publication-adoption-2026-12-16.json`.
 Native reuse was validated for the unchanged execution package; no new model calls
 or live question were injected. The 297 runner regressions cover the handoff.
-Gemini 503 adoption (local correction above) and failure-log retention remain
-separate open work. No task approval, merge, history deletion or failed-request replay occurred.
+The Gemini correction was subsequently adopted as recorded above; its live fallback
+observation and failure-log retention remain separate open work. No task approval, merge, history deletion or failed-request replay occurred.
 
 Current completion: #50 / PR #62 is owner-merged as eb71850 and labelled Done.
 Its single attempt 725f394a-3768-5fae-a920-cf9e0390ff1f passed 596 independent

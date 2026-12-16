@@ -748,9 +748,12 @@ See `evidence/question-publication-adoption-2026-12-16.json`. No graph import wa
 needed, and old denied requests are not automatically replayed.
 
 
-## Gemini refinement fallback — source update pending adoption
+## Gemini refinement fallback — adopted 2026-12-16
 
-`docs/gemini-fallback.md` describes the reviewed local update; it is not deployed.
+`docs/gemini-fallback.md` describes the adopted update. Runner rebuild, existing-ID
+Refine import, qualification, resume, source/graph readback and fresh polls passed;
+see `evidence/gemini-refinement-adoption-2026-12-16.json`. No live fallback call
+was injected; qualification reused accepted native evidence.
 After three primary generation 503s, it counts and tries Gemini 3.1 Flash-Lite once.
 Four confirmed 503s publish an execution-specific notice and return the issue to
 Ideas before checked guard release. A later scheduled poll may retry normally,

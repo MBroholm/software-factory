@@ -1,11 +1,13 @@
 # Software Factory evidence index
 
-**Gemini fallback — local source, not adopted, 2026-12-16:**
+**Gemini fallback — adopted, 2026-12-16:**
 `gemini-refinement-retry-validation.json` records isolated workflow, runner/broker
 and native n8n checks of three primary calls plus one separately counted fallback,
 then checked Ideas return on four confirmed 503s. Later polls retry normally.
-This supersedes the unadopted Stuck design in `gemini-fallback-validation.json`. No live model call, workflow
-import, old guard recovery or additional genuine task is claimed.
+This supersedes the unadopted Stuck design in `gemini-fallback-validation.json`.
+`gemini-refinement-adoption-2026-12-16.json` records owner-authorized existing-ID
+Refine import, installed source/graph readback, qualification/resume and fresh polls.
+No live fallback call, old guard recovery or additional genuine task is claimed.
 
 **Question-publication correction — adopted, 2026-12-16:**
 [Validation evidence](question-publication-fix.json) records an old-code failure

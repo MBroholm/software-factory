@@ -391,5 +391,6 @@
     "No genuine issue-driven task added; no task approval, merge, history deletion, guard reset or failed-execution replay.",
     "A prolonged outage can produce repeated calls and comments. Existing Refine issue ordering is unchanged and no fairness guarantee is added."
   ],
-  "supersedes": "Unadopted Stuck design in source 2acb234, recorded in gemini-fallback-validation.json."
+  "supersedes": "Unadopted Stuck design in source 2acb234, recorded in gemini-fallback-validation.json.",
+  "subsequent_adoption": "Owner-authorized deployment completed on 2026-12-16; see gemini-refinement-adoption-2026-12-16.json. Local validation status/limits retain their earlier scope; no live fallback cycle was injected."
 }

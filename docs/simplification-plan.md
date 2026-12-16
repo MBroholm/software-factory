@@ -18,7 +18,7 @@ independently discover the Node game tests. See [current architecture](architect
 ## Outstanding reliability follow-ups — 2026-12-16
 
 The owner explicitly requested retaining the Gemini 503 problem for follow-up.
-Items below distinguish implemented source from adoption still pending; see
+Items below distinguish completed adoption from observations still pending; see
 `docs/refinement-reliability-follow-ups.md`.
 
 - [x] Owner-authorized recovery of exact failed Refine execution 18964 / issue #57:
@@ -28,8 +28,11 @@ Items below distinguish implemented source from adoption still pending; see
 - [x] Implement bounded Gemini fallback and checked four-503 failure completion,
   returning to Ideas for normal scheduled retries while retaining holds for
   uncertainty. See `docs/gemini-fallback.md`.
-- [ ] Adopt the Gemini fallback workflow/runner update and observe live behavior;
-  local tests do not establish deployment or fallback model quality.
+- [x] Adopt Gemini source `21eb516`: runner rebuild, existing-ID Refine import,
+  qualification/resume and fresh polls verified. See
+  `evidence/gemini-refinement-adoption-2026-12-16.json`.
+- [ ] Observe a live fallback response; deployment/readback and offline checks do
+  not establish fallback credential access or semantic quality.
 - [x] Fix initial-authorization question detection locally for the same terminal
   attempt's exact question; retain initial-admission, source and marker checks.
   See `docs/question-publication-fix.md` and `evidence/question-publication-fix.json`.

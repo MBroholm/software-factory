@@ -1,9 +1,12 @@
 # Refinement provider fallback — 2026-12-16
 
-Implemented and isolated-tested locally; not deployed or imported. This addresses
-execution 18964's confirmed generation-503 exhaustion, without replaying that old
-execution or clearing any existing guard. Deployment remains on the previously
-adopted workflow until the owner imports this reviewed update.
+Deployed under owner authorization on 2026-12-16 as source `21eb516`.
+Idle pause/drain, runner rebuild, mapped existing-ID Refine import, qualification,
+resume and fresh polls passed. Saved graph, credential IDs and installed source
+were read back; the other three workflow versions stayed unchanged. See
+`evidence/gemini-refinement-adoption-2026-12-16.json`. No old execution was replayed
+or existing guard reset. Qualification validated reuse of accepted native evidence;
+no new native model observations were collected.
 
 The owner subsequently selected Ideas return with ordinary scheduled retries,
 replacing the unadopted Stuck design in source commit `2acb234`. The project brief
@@ -47,12 +50,13 @@ also fail; it is bounded to one call and cannot extend into an unbounded retry l
 - Packaged artifact: inactive `factory/workflows/refine.json`; other workflow
   artifacts remain unchanged.
 - Checks and source hashes: `evidence/gemini-refinement-retry-validation.json`.
-- Owner adoption: review the generated Refine workflow, pause/drain while idle,
+- Adoption (completed; procedure for future reviewed changes): review the generated
+  Refine workflow, pause/drain while idle,
   rebuild services, map/import the reviewed Refine artifact into its existing bound
   workflow ID while unpublished, qualify, preview resume, then explicitly apply
   resume. Preserve the existing runner/Gemini credentials and table mapping.
   Imports remain manual unless separately authorized for this deployment.
-- After adoption: check fresh polls and record installed source/publication readback.
+- [x] Adoption readback: fresh polls and installed source/publications verified.
   A controlled provider fixture or natural issue-driven fallback must establish live
   provider compatibility; offline fixtures are not a real Gemini response or genuine task.
 
@@ -75,5 +79,6 @@ Current credential access, live capacity and refinement quality on this fallback
 have not been measured. Existing primary-model quality evidence does not establish
 fallback quality; every produced refinement still requires owner review.
 
-No operational workflows, task approvals, credentials, history or old holds were
-changed by implementation/testing. The separate missing failure-log issue remains open.
+Deployment updated only the bound Refine graph and restored the previously active
+workflow subset. No task approval, credential change, history deletion or old-hold
+repair occurred. The separate missing failure-log issue remains open.

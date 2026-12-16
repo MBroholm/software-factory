@@ -33,8 +33,9 @@ correction, and merged final PR #61; Done is verified. See
 #57 also subsequently reached Ready for approval in a later ordinary cycle.
 
 Local implementation update — 2026-12-16: the owner selected a single fallback
-after the three primary calls, plus checked failure completion. Implemented and
-isolated-tested; not yet deployed. See `docs/gemini-fallback.md` and
+after the three primary calls, plus checked failure completion returning to Ideas.
+Implemented, isolated-tested and adopted under owner authorization; see
+`evidence/gemini-refinement-adoption-2026-12-16.json`. See `docs/gemini-fallback.md` and
 `evidence/gemini-refinement-retry-validation.json`.
 
 - [x] Retain 10/30-second primary backoff and add one fixed Gemini 3.1 Flash-Lite
@@ -48,7 +49,8 @@ isolated-tested; not yet deployed. See `docs/gemini-fallback.md` and
   later polls can retry Ideas normally, including repeated exhaustion then success.
 - [x] Update generated node notes/layout; check generator consistency and pinned
   native n8n expressions and in-process Wait behavior.
-- [ ] Owner review/import, rebuild/qualification/resume and recorded readback.
+- [x] Owner-authorized existing-ID Refine import, rebuild/qualification/resume,
+  installed-source and graph readback, and all four fresh successful polls.
 - [ ] Observe a controlled or natural fallback response with the deployed credential;
   synthetic tests do not establish live model access or fallback refinement quality.
 
