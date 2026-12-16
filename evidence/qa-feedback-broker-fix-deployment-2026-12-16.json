@@ -1,0 +1,67 @@
+{
+  "source_sha256": "dda0efa2552a88f0ad9ccf50a5d549acd66e123252af9d07f5e5337d12d3c876",
+  "preflight_occupied": {
+    "ok": true,
+    "errors": [],
+    "target": "operational",
+    "deployment_id": "532e4ce3-3e53-4955-a556-166f4e5407f8",
+    "executor_package_hash": "7bc10902e41800ec8db7a34afeb62cfa699959e049ef46706dbae516ca3b27a0"
+  },
+  "slot": {
+    "id": 1,
+    "attempt_id": "2926bd69-e928-576e-bf68-18fba40d08f9",
+    "generation": 2,
+    "reserved_at": 1797420933.037687,
+    "hold_reason": null,
+    "release_evidence": null
+  },
+  "attempt_status": "terminal",
+  "pushed_sha": "21e9ec422d22db351ba927298ebd299d7f1c20f5",
+  "effects": [
+    {
+      "kind": "attempt",
+      "status": "confirmed",
+      "external": {
+        "comment_id": 7769203971
+      }
+    },
+    {
+      "kind": "building",
+      "status": "confirmed",
+      "external": {
+        "issue_number": 42,
+        "state": "Building"
+      }
+    },
+    {
+      "kind": "comment",
+      "status": "pending",
+      "external": null
+    },
+    {
+      "kind": "pr",
+      "status": "confirmed",
+      "external": {
+        "number": 43,
+        "sha": "21e9ec422d22db351ba927298ebd299d7f1c20f5"
+      }
+    },
+    {
+      "kind": "push",
+      "status": "confirmed",
+      "external": {
+        "sha": "21e9ec422d22db351ba927298ebd299d7f1c20f5"
+      }
+    }
+  ],
+  "observed_at": "2026-12-16T11:50:55.915014+00:00",
+  "source_commit": "bbc83fe",
+  "authorization": "Owner: okay please deploy the fix",
+  "method": "Rebuild and replace runner only using compose up -d --no-deps runner. Preserve initialized configuration, executor package, workflows and occupied task.",
+  "status": "Broker correction deployed and occupied preflight passed. Pending result publication not recovered.",
+  "limits": [
+    "No task execution, task approval, comment publication, label transition, slot reset or graph import performed.",
+    "Execution package unchanged and preflight passed; no new native qualification was collected while the original task owns the slot.",
+    "Original definitive denial and pending comment retained. Normal Collect polls still refuse blind publication replay."
+  ]
+}

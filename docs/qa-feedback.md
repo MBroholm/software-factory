@@ -106,6 +106,8 @@ The request was denied before GitHub dispatch. Later polls correctly retained th
 pending comment rather than blindly repeating it. The source fix removes only the
 redundant tracking copy for attempt-scoped writes; guard-scoped tracking still gets
 its record. Fifteen offline broker tests and read-only reproduction against the
-real attempt passed. This fix is not yet deployed and the attempt remains held;
+real attempt passed. The runner fix was subsequently deployed under owner authorization, and occupied
+preflight passed with the unchanged executor package. The attempt remains held;
 see `evidence/qa-feedback-publication-incident-2026-12-16.json`. Do not describe this
 as a completed QA-return demonstration until publication and release are confirmed.
+Deployment readback: `evidence/qa-feedback-broker-fix-deployment-2026-12-16.json`.
