@@ -1,14 +1,24 @@
 # Software Factory evidence index
 
-**Latest completed product tasks — #48 and #49, 2026-12-16:**
+**Latest completed task — #50 / PR #62, 2026-12-16:**
+[Scoring task evidence](issue-50-complete-scoring-20261216.json) records one
+successful attempt, 596 passing independent checks, owner merge eb71850 and Done.
+The retained Flagged warning reflects existing-test changes; no new code/browser
+review is claimed by this recording. The owner also moved closed historical #35
+to Done; Track subsequently succeeds and current inspection has no blockers.
+The question-publication authorization bug is explicitly still unfixed in both
+source and installed runner; prior #49 recovery was a workaround.
+
+**Earlier completed product tasks — #48 and #49, 2026-12-16:**
 [Final completion evidence](issues-48-49-completion-20261216.json) verifies
 [PR #60](https://github.com/MBroholm/software-factory/pull/60) placement validation
 (580 passing checks), and [PR #61](https://github.com/MBroholm/software-factory/pull/61)
 dictionary validation plus its documentation QA correction (587 passing checks).
 Both were owner-merged and reached Done. #49 is one genuine task across four
 attempts; its question recovery and failed verifier remain intervention evidence.
-The current inspection also found a separate Track error on historical closed
-#35 / unknown archived attempt (HTTP 404); it is recorded as open follow-up.
+That recording found a separate Track error on historical closed #35 / unknown
+archived attempt (HTTP 404). The owner later moved #35 to Done and Track recovered;
+see the newer #50 record. Generic archived-task handling remains an open review.
 
 **Issue #49 verification error — diagnostic, 2026-12-16:**
 [The retained failure and rerun](issue-49-verification-error-20261216.json)

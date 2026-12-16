@@ -58,12 +58,13 @@ These are open work, not implemented corrections; see
   failed verification, successful retry and documentation QA return. Owner merged
   final head 5bf1727 as 687f7c8; Done verified. One genuine task across four attempts.
 - Evidence: `evidence/issues-48-49-completion-20261216.json`.
-- [ ] Reconcile historical closed #35 (still Stuck): Track execution 19451 failed
-  at Read attach ledger with HTTP 404 for the old referenced attempt. Preserve
-  archived evidence and verify old stop/effect state before any label/recovery
-  action. This separate tracking blocker was observed while recording completion;
-  it is not a failure of #49's final revision.
-- Product sequence: #50's prerequisites (#48 and #49) are merged. No task approval
+- [x] Observe owner state correction of closed #35 to Done: Track recovered and
+  current inspection is clear. No code change or archived-proof reconstruction
+  was performed; generic archived-task handling remains a review item.
+- [x] Record #50 / PR #62 through owner merge eb71850 and Done: one released
+  attempt, 596 passing independent checks. See
+  `evidence/issue-50-complete-scoring-20261216.json`.
+- Product sequence: #51's prerequisites (#49 and #50) are merged. No task approval
   is granted by recording this observation.
 
 ## Latest product-load observations — 2026-12-16

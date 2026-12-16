@@ -1,0 +1,388 @@
+{
+  "observed_at": "2026-12-16T17:43:23.381935+00:00",
+  "status": "issue50_owner_merged_and_Done",
+  "tasks": [
+    {
+      "issue": 50,
+      "attempts": [
+        {
+          "attempt": "725f394a-3768-5fae-a920-cf9e0390ff1f",
+          "predecessor": null,
+          "status": "released",
+          "authorization": {
+            "approved_entered_at": "2026-12-16T17:26:00Z",
+            "id": "initial:50:39612244402",
+            "initial_approval_event": 39612244402,
+            "kind": "initial",
+            "references": [
+              39612244402
+            ]
+          },
+          "base_sha": "687f7c8277e743b9b4eada467977a329634f687f",
+          "branch": "issue-50",
+          "source": {
+            "captured_comment_ids": [],
+            "refinement_body_sha256": "7bf154a2f56f0d9c95f0c97aa2d6259342e2298a2db31e791daa229afe973f8b",
+            "refinement_comment_id": 7775463825,
+            "source_digest": "ab4ce8466aeb8cfb58ca0c41055ec0bc41ce21d15495afb235ad16491d3b8285",
+            "specification_digest": "39099f23c89ebb148266faa37f0020852e997fd99a6d8434d422a23330ab50ba"
+          },
+          "review_feedback": [],
+          "outcome": "done",
+          "stuck_reason": null,
+          "pushed_sha": "b914bb0f4be4de18fd4735d1b4a2658f2ba7b0d8",
+          "verification": {
+            "candidate_sha": "b914bb0f4be4de18fd4735d1b4a2658f2ba7b0d8",
+            "content_hash": "cfa7841cf6413f31ff9014dd58278de4efdfb463cb638221db57c3ffb0301536",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "d9434e8a-2b59-44ea-9c64-9653317ae2fa"
+          },
+          "runner_verdict": "passed",
+          "suite_counts": [
+            {
+              "discovered": 596,
+              "errored": 0,
+              "executed": 596,
+              "failed": 0,
+              "passed": 596,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Implemented complete word and crossword scoring, first-use letter/word premiums, and the 50-point seven-tile bonus. Updated board labels, documentation, and tests. Existing test expectations changed for the new scoring rules. No commits, pushes, PRs, or service changes; no generated caches found.",
+          "unchecked_criteria": [
+            "Browser visual review and independent runner verification remain pending."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7779655371
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 50,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7779822765
+              }
+            },
+            {
+              "kind": "flagged",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 50,
+                "label": "Flagged"
+              }
+            },
+            {
+              "kind": "pr",
+              "status": "confirmed",
+              "external": {
+                "number": 62,
+                "sha": "b914bb0f4be4de18fd4735d1b4a2658f2ba7b0d8"
+              }
+            },
+            {
+              "kind": "push",
+              "status": "confirmed",
+              "external": {
+                "sha": "b914bb0f4be4de18fd4735d1b4a2658f2ba7b0d8"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 50,
+                "state": "Your QA"
+              }
+            }
+          ],
+          "release": {
+            "generation": 11,
+            "publication": {
+              "pr_number": 62,
+              "state": "Your QA"
+            }
+          }
+        }
+      ],
+      "title": "Implement complete Scrabble scoring",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/50",
+      "issue_state": "OPEN",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": {
+        "files": [
+          {
+            "path": "product/README.md",
+            "additions": 12,
+            "deletions": 7,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/app.mjs",
+            "additions": 5,
+            "deletions": 3,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/dictionary.test.mjs",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/game.mjs",
+            "additions": 44,
+            "deletions": 8,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/game.test.mjs",
+            "additions": 3,
+            "deletions": 3,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/index.html",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/scoring.test.mjs",
+            "additions": 77,
+            "deletions": 0,
+            "changeType": "ADDED"
+          },
+          {
+            "path": "product/style.css",
+            "additions": 5,
+            "deletions": 0,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/turn-score.test.mjs",
+            "additions": 5,
+            "deletions": 5,
+            "changeType": "MODIFIED"
+          }
+        ],
+        "headRefOid": "b914bb0f4be4de18fd4735d1b4a2658f2ba7b0d8",
+        "mergeCommit": {
+          "oid": "eb71850caf7850936b6fe174a6940b4c9100763b"
+        },
+        "mergedAt": "2026-12-16T17:37:35Z",
+        "mergedBy": {
+          "id": "U_kgDODBEiEA",
+          "is_bot": false,
+          "login": "MBroholm",
+          "name": "Mikkel N. Broholm"
+        },
+        "number": 62,
+        "state": "MERGED",
+        "url": "https://github.com/MBroholm/software-factory/pull/62"
+      },
+      "timeline": [
+        {
+          "id": 39595522793,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:07:41Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595820437,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:09:59Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595827995,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:10:02Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595869666,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T15:10:22Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595877457,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:10:26Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39612222311,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T17:25:48Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39612222420,
+          "event": "labeled",
+          "label": "Done",
+          "at": "2026-12-16T17:25:48Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39612244290,
+          "event": "unlabeled",
+          "label": "Done",
+          "at": "2026-12-16T17:26:00Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39612244402,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-16T17:26:00Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39612330453,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-16T17:26:46Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39612337095,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-16T17:26:50Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39612975360,
+          "event": "labeled",
+          "label": "Flagged",
+          "at": "2026-12-16T17:32:30Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39613009619,
+          "event": "labeled",
+          "label": "Your QA",
+          "at": "2026-12-16T17:32:48Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39613019655,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-16T17:32:53Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39613564336,
+          "event": "labeled",
+          "label": "Done",
+          "at": "2026-12-16T17:37:47Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39613571650,
+          "event": "unlabeled",
+          "label": "Your QA",
+          "at": "2026-12-16T17:37:51Z",
+          "actor": "MBroholm"
+        }
+      ],
+      "public_comments": [
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/50#issuecomment-7775463825",
+          "created_at": "2026-12-16T15:10:18Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/50#issuecomment-7779655371",
+          "created_at": "2026-12-16T17:26:56Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/50#issuecomment-7779822765",
+          "created_at": "2026-12-16T17:32:42Z",
+          "kind": "factory_marker",
+          "body": null
+        }
+      ]
+    }
+  ],
+  "current_inspection": {
+    "findings": [],
+    "ledger": {
+      "paused": false,
+      "schema_version": 2,
+      "slot": {
+        "attempt_id": null,
+        "generation": 11,
+        "hold_reason": null
+      },
+      "unreleased_attempts": [],
+      "unreleased_count": 0,
+      "unresolved_effects": [],
+      "unresolved_effect_count": 0,
+      "unresolved_writes": [],
+      "unresolved_write_count": 0,
+      "active_issue_leases": [],
+      "active_issue_lease_count": 0
+    }
+  },
+  "prior_evidence": [
+    "issues-48-49-completion-20261216.json"
+  ],
+  "methods": "Read-only GitHub merge/labels/comments/events and runner attempt/verification/publication/stop-proof records. No task approval, merge or workflow change performed.",
+  "limits": [
+    "One genuine issue-driven task; human approval and merge retained.",
+    "Flagged is retained because existing tests were changed; this record captures passing verification and owner merge, not a new independent code or browser review.",
+    "Exact original question-publication bug remains unfixed in source; earlier #49 transition was a workaround.",
+    "Occupied-restart observation remains deferred; this task did not exercise it.",
+    "Issue remains open on GitHub with the factory Done label."
+  ],
+  "historical_issue35_tracking_resolution": {
+    "owner_report": "Owner moved issue 35 to Done to address the Track problem.",
+    "github_state": "closed",
+    "label": "Done",
+    "done_event": {
+      "id": 39612556473,
+      "at": "2026-12-16T17:28:47Z",
+      "actor": "MBroholm"
+    },
+    "current_track": "Latest completed Track execution 19527 is success; current inspection has no findings.",
+    "limitation": "Operational symptom cleared by owner state correction; no source fix for unknown archived attempts or archive stop/effect reconstruction performed."
+  },
+  "question_publication_bug_status": {
+    "source": "original broad question guard still present in factory/runner/factory_runner/github.py",
+    "deployed_runner": "inspected GitHub.verify; original question guard present, no building exclusion in that guard",
+    "fixed": false,
+    "prior_resolution": "Owner manually changed #49 to Waiting; Collect verified and released it. The later unrelated #57 Gemini guard was recovered separately. Neither was a source fix."
+  }
+}

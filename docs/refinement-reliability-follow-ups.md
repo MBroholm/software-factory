@@ -51,7 +51,11 @@ Likely affected files: `factory/scripts/refinement-runtime.cjs`,
 checks. Keep one task at a time, owner approval and merge, and normal history.
 Do not add another service, store or mode merely to retry a provider request.
 
-## Question publication authorization
+## Question publication authorization — still unfixed
+
+Source and installed-runner inspection after #50 completed confirmed the original
+guard is still present. No source correction was deployed; #49 used a manual
+Waiting-label workaround.
 
 A separate source bug blocked issue #49's Building → Waiting for you transition:
 `factory/runner/factory_runner/github.py` rejects initial authorization whenever
@@ -106,10 +110,13 @@ need for better failure diagnostics.
 ## Historical closed-task tracking — newly observed
 
 Track execution 19451 failed at Read attach ledger while processing closed issue
-#35, still labelled Stuck. Its historical referenced attempt returned HTTP 404 /
-unknown attempt from the current ledger. This is separate from completed #49.
+#35, then labelled Stuck. Its historical referenced attempt returned HTTP 404 /
+unknown attempt from the current ledger. The owner subsequently moved #35 to Done;
+Track execution 19527 succeeded and inspection was clear after #50 completed.
+This operational symptom is resolved; generic archived-task handling remains open.
 
-- [ ] Correlate #35 with archived stop/effect evidence before changing its state.
+- [x] Owner moved closed #35 to Done; latest Track poll succeeded and inspection
+  became clear. No archive reconstruction or generic source fix is claimed.
 - [ ] Review how tracking should handle explicitly archived historical tasks
   without silently forgetting uncertain ownership or blocking unrelated tracking.
 - [ ] Record any owner-approved reconciliation; no automatic deletion, fabricated
