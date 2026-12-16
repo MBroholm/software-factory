@@ -175,3 +175,24 @@ export function endTurn(game) {
   game.turn++;
   return null;
 }
+
+// Draw replacements before returning tiles so none can be redrawn immediately.
+export function exchangeTiles(game, indices, random = Math.random) {
+  if (game.pending.length) return 'Undo this turn before exchanging tiles.';
+  if (game.bag.length < 7) return 'At least seven tiles must remain in the bag to exchange.';
+  const rack = game.racks[game.player];
+  if (!Array.isArray(indices) || !indices.length || new Set(indices).size !== indices.length ||
+      indices.some(index => !Number.isInteger(index) || index < 0 || index >= rack.length)) {
+    return 'Select at least one rack tile to exchange.';
+  }
+  const returned = indices.map(index => rack[index]);
+  for (const index of indices) rack[index] = game.bag.pop();
+  game.bag.push(...returned);
+  for (let i = game.bag.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [game.bag[i], game.bag[j]] = [game.bag[j], game.bag[i]];
+  }
+  game.player = 1 - game.player;
+  game.turn++;
+  return null;
+}
