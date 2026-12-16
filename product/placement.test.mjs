@@ -4,6 +4,7 @@ import { newGame, placeTile, endTurn, undoTurn, placementError } from './game.mj
 
 function stage(cells, committed = []) {
   const game = newGame();
+  game.racks[0] = [...'AAAAAAA'];
   for (const cell of committed) game.board[cell] = 'A';
   for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);
   return game;

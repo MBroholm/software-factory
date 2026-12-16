@@ -24,10 +24,11 @@ then open http://localhost:8000. JavaScript modules require HTTP rather than
 opening the HTML as a local file.
 
 1. Player 1 selects one of seven tiles, then an empty board square.
-2. Place more tiles if desired. **Undo this turn** returns all uncommitted tiles.
-3. **End turn** checks placement and every word formed, keeps valid placed tiles and replenishes the rack. **Pass turn** also
+2. Blanks show ◇ on the rack. When placing one, enter a letter A–Z in the prompt; cancel leaves it on the rack. Blanks have a purple, dashed appearance and always score zero, even on letter premiums or in later words. Word premiums still apply to the word. Undo returns an unassigned blank so you can choose again.
+3. Place more tiles if desired. **Undo this turn** returns all uncommitted tiles.
+4. **End turn** checks placement and every word formed, keeps valid placed tiles and replenishes the rack. **Pass turn** also
    switches players without placing tiles.
-4. Pass the computer. Player 2 presses **I'm ready** to reveal their rack.
+5. Pass the computer. Player 2 presses **I'm ready** to reveal their rack.
 
 The opening move must cover the centre star. Later moves must touch an existing
 committed tile above, below, left or right. All new tiles must lie in one row or
@@ -42,14 +43,14 @@ case. An isolated opening letter is also checked; ENABLE has no one-letter words
 so the opening needs at least two letters. Invalid words are named in the status
 message and do not consume the turn or change scores, bag, racks or staged tiles.
 
-The 15×15 board starts empty. Both players draw from a shuffled bag of 98 English
-letter tiles (no blanks). Tiles cannot overwrite occupied squares. When the bag
+The 15×15 board starts empty. Both players draw from a shuffled bag of 100 tiles: 98 English
+letter tiles and two blanks. Tiles cannot overwrite occupied squares. When the bag
 is empty, play can continue with remaining tiles or players can pass. There is
 no automatic winner or game-over rule. Refresh starts over; nothing is saved.
 
 ## Code and checks
 
-`game.mjs` holds the board, racks, bag, and turn actions. `app.mjs` connects these
+`game.mjs` holds the board, racks, bag, and turn actions. Rack/bag blanks use `?`; placing one stores its chosen letter and records its position in `blankCells` for rendering, zero scoring, and undo. `app.mjs` connects these
 to native buttons: selecting a rack tile and a board square calls `placeTile`;
 rendering reads `turnScore` from all words touching pending tiles, using the same calculation
 as `endTurn` to keep the preview and awarded points consistent;

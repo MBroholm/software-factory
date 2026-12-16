@@ -73,3 +73,5 @@ footer { line-height: 1.6; }
 .square.TL { background: #79b5d5; }
 .square.DW { background: #f0c2c2; }
 .square.TW { background: #df9292; }
+
+.square.tile.blank, .rack-tile.blank { background: #e7e0f4; font-style: italic; border: 2px dashed #695184; }

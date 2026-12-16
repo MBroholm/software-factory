@@ -5,10 +5,10 @@ const el = id => document.getElementById(id);
 let selected = null;
 let handingOff = false;
 
-function addTileValue(button, letter) {
+function addTileValue(button, letter, blank = false) {
   const value = document.createElement('span');
   value.className = 'tile-value';
-  value.textContent = LETTER_VALUES[letter];
+  value.textContent = blank || letter === '?' ? 0 : LETTER_VALUES[letter];
   value.setAttribute('aria-hidden', 'true');
   button.append(value);
 }
@@ -29,20 +29,32 @@ function render(message = 'Select a letter from your rack, then an empty square.
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'square';
+    const blank = game.blankCells.includes(cell);
+    if (blank) button.classList.add('blank');
     if (letter) button.classList.add('tile');
     if (game.pending.some(tile => tile.cell === cell)) button.classList.add('pending');
     const premium = PREMIUMS[cell];
     if (!letter && premium !== '..') button.classList.add(premium);
     button.textContent = letter || (cell === 112 ? '☆' : premium === '..' ? '' : premium);
-    if (letter) addTileValue(button, letter);
-    button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter ? `${letter}, ${LETTER_VALUES[letter]} points` : `empty${premium === '..' ? '' : `, ${premium}`}`}`);
+    if (letter) addTileValue(button, letter, blank);
+    button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter ? `${blank ? `Blank as ${letter}` : letter}, ${blank ? 0 : LETTER_VALUES[letter]} points` : `empty${premium === '..' ? '' : `, ${premium}`}`}`);
     button.disabled = handingOff || letter !== null;
     button.addEventListener('click', () => {
       if (selected === null) {
         el('status').textContent = 'Select a letter from your rack first.';
         return;
       }
-      if (placeTile(game, selected, cell)) {
+      let chosenLetter;
+      if (game.racks[game.player][selected] === '?') {
+        const answer = window.prompt('Choose a letter for this blank (A–Z):');
+        if (answer === null) return;
+        chosenLetter = answer.trim();
+        if (!/^[A-Za-z]$/.test(chosenLetter)) {
+          el('status').textContent = 'Enter one letter from A to Z for the blank. Select an empty square to try again.';
+          return;
+        }
+      }
+      if (placeTile(game, selected, cell, chosenLetter)) {
         selected = null;
         render('Tile placed. Select another letter or end your turn.');
       }
@@ -53,16 +65,16 @@ function render(message = 'Select a letter from your rack, then an empty square.
   if (!handingOff) game.racks[game.player].forEach((letter, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'rack-tile';
-    button.textContent = letter;
+    button.className = letter === '?' ? 'rack-tile blank' : 'rack-tile';
+    button.textContent = letter === '?' ? '◇' : letter;
     addTileValue(button, letter);
-    button.setAttribute('aria-label', `Tile ${index + 1}: ${letter}, ${LETTER_VALUES[letter]} points`);
+    button.setAttribute('aria-label', `Tile ${index + 1}: ${letter === '?' ? 'Blank' : letter}, ${letter === '?' ? 0 : LETTER_VALUES[letter]} points`);
     button.setAttribute('aria-pressed', String(selected === index));
     button.addEventListener('click', () => {
       selected = selected === index ? null : index;
       // Keep focus on the rack button while updating selection.
       [...el('rack').children].forEach((tile, i) => tile.setAttribute('aria-pressed', String(i === selected)));
-      el('status').textContent = selected === null ? 'Selection cleared.' : `${letter} selected. Choose an empty square.`;
+      el('status').textContent = selected === null ? 'Selection cleared.' : `${letter === '?' ? 'Blank' : letter} selected. Choose an empty square.`;
     });
     el('rack').append(button);
   });
