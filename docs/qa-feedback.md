@@ -1,7 +1,9 @@
 # Returning a QA task to the agent
 
-This extension is implemented in local source and awaits deployment and a genuine
-owner-driven demonstration. The currently running factory has not been changed.
+The extension was adopted under explicit owner authorization on 2026-12-16.
+Rebuild, existing-ID workflow imports, full native qualification and resume passed;
+see `evidence/qa-feedback-adoption-2026-12-16.json`. A genuine owner-driven
+QA-return demonstration remains.
 
 ## Owner steps after adoption
 
@@ -83,11 +85,11 @@ remotes, generated workflow journeys and pinned-n8n parameter evaluation. Fake
 execution/GitHub responses in journeys are explicitly fixtures; they are not a real
 model implementing a user's review or another genuine task.
 
-After owner authorization: pause/drain, rebuild the runner, map/check and import the
+For future owner-authorized updates: pause/drain, rebuild the runner, map/check and import the
 four updated graphs under their existing IDs, qualify and preview/apply resume.
 The coding instructions changed and are part of execution identity, so expect full
 native qualification for this package. Existing volumes, task records and branch
-history are preserved. No adoption was performed during implementation.
+history are preserved. The implementation and adoption are separately recorded in the evidence files.
 
 Finally exercise one genuine task: let it reach Your QA, post a small observable
 correction and reapprove, verify the same branch/PR receives the tested change,

@@ -1,0 +1,184 @@
+{
+  "observed_at": "2026-12-16T11:05:03.073017+00:00",
+  "source_commit": "e291ca1",
+  "status": "imported_rebuilt_full_native_qualified_and_resumed",
+  "authorization": "Owner explicitly authorized import and adoption of the QA-feedback workflows in this session. This is one batch, not general automatic import permission.",
+  "import": {
+    "existing_ids_preserved": true,
+    "saved": {
+      "collect": {
+        "confirmed": true,
+        "credential_display_names_normalized_by_server": true,
+        "id": "8jcFVWeKV2qoqzCh",
+        "intent": true,
+        "node_count": 178,
+        "payload_sha256": "209bc1b706c9e1157b03c12be4c6dc9208df4de47d90ea2c67438d678d5b6128",
+        "previous_version": "354a9b21-b9a9-485c-afda-85d5b6712ffd",
+        "saved_version": "201b3727-3a7e-4507-8650-94b11d8c169b"
+      },
+      "refine": {
+        "confirmed": true,
+        "credential_display_names_normalized_by_server": true,
+        "id": "5XGHsvt7GPIeMx8S",
+        "intent": true,
+        "node_count": 115,
+        "payload_sha256": "708443b234710b2a7ebbe94929aaf7ccfbcd757a1794cbeb1a4801f8337a07fb",
+        "previous_version": "6a88e7b3-1339-43d1-b6da-4c06050efafa",
+        "saved_version": "33d61791-a174-400a-bfee-7f1e3cf45470"
+      },
+      "reserve": {
+        "confirmed": true,
+        "credential_display_names_normalized_by_server": true,
+        "id": "bedFRxpAiNZpAxcu",
+        "intent": true,
+        "node_count": 67,
+        "payload_sha256": "55b36415918f2b1b9cae6b5f68ac009c183e3a4ce43561a7936b035f9e9a152f",
+        "previous_version": "76390bc8-27a3-464f-b20a-c686a846a9d2",
+        "saved_version": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f"
+      },
+      "track": {
+        "confirmed": true,
+        "credential_display_names_normalized_by_server": true,
+        "id": "GW6jFFDL9X0gkIlM",
+        "intent": true,
+        "node_count": 83,
+        "payload_sha256": "8b9459457cbf3eefd60f2b435727afd9e8998e38d6caa46f61e2e98e967667bc",
+        "previous_version": "0b1c839b-0713-4dad-bd55-776cef36b989",
+        "saved_version": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+      }
+    },
+    "inactive_during_import": true,
+    "private_snapshots": "factory/local/operational/workflow-adoption-20261216-qa-feedback-d31b5e2462064c0ba9f597b59c5bdf49",
+    "readback": "Exact graph/notes/layout/parameters/settings/credential IDs; canonical credential display names and fixed in-process Wait UUID normalized. Server metadata retained."
+  },
+  "qualification": [
+    {
+      "native_stage": "boundary",
+      "passed": true
+    },
+    {
+      "native_stage": "agent",
+      "passed": true
+    },
+    {
+      "native_stage": "agent-boundary",
+      "passed": true
+    },
+    {
+      "current_package_readiness": true,
+      "admission_still_disabled": true
+    },
+    {
+      "workspace_returned": true,
+      "job_id": "d31d1df5-22a0-4af4-b354-ada403552c25",
+      "immutable_output_verified": true
+    },
+    {
+      "workspace_returned": true,
+      "job_id": "023a231b-9400-49fd-8b3d-a2419360dd1c",
+      "immutable_output_verified": true
+    },
+    {
+      "workspace_returned": true,
+      "job_id": "b973c63c-c5d5-4756-9606-4bbb0369869f",
+      "immutable_output_verified": true
+    },
+    {
+      "qualified_for_current_package_and_boot": true,
+      "runner_paused": true,
+      "workflows_active": false
+    }
+  ],
+  "installed": {
+    "native": {
+      "reusable": true,
+      "collection_id": "69271769-d5f3-4191-9bf7-c171b87a79cb",
+      "package_hash": "7bc10902e41800ec8db7a34afeb62cfa699959e049ef46706dbae516ca3b27a0",
+      "boot_id": "43324980-b244-40f4-ac5c-9cbff16e8c00",
+      "evidence_hash": "dc201d20c06555dd12ef2b26ffe3845a721e8ba75d9d45e06bdd23b08dd2a242",
+      "checked_at": 1797418900.4603589,
+      "qualified_at": 1797418931.397629
+    },
+    "source_hashes": {
+      "factory/runner/factory_runner/rework.py": "4525ed5c6508fb3c34d0453a150c88de074ab5511c12bd1615ad4a64d0526303",
+      "factory/runner/factory_runner/contracts.py": "ec4b2f0ddf68bf69fac77360524245bc53ed6f8c1f5e55cded288120df7cd405",
+      "factory/runner/factory_runner/ledger.py": "4331c6560b6f988f7f75d00174c03677e440dde8ba372d1c94cb251cd9461102",
+      "factory/runner/factory_runner/worker.py": "5e2eed39a378ff6aa26b062a30ad60bd22e311b02dded85bb033f10b6ab3af8e",
+      "factory/runner/factory_runner/github.py": "683dbf1bc8fbdf44f044b268b1e6054819ca2c756a1ad8ee80f582c33f10316c",
+      "factory/runner/factory_runner/git.py": "e681ad6b080ed0793666aafbcd4d95a2ae370d1fa3b085c0b4df13b30fe23ec5",
+      "factory/runner/factory_runner/api.py": "0db3a330a81f99fbb802685c47e82925de114c15b632ee1bffa4230ba83a0bb5",
+      "factory/runner/factory_runner/effects.py": "f0f45c2fe397e86a8003184a3e70801fd6c1ce9196cf52258b4cbeda24da2153",
+      "factory/prompts/coding-agent.md": "b9cfeddf1df06b0545cd153ea801a2585b31a316b784e12319fcb7351cf7c8b5"
+    }
+  },
+  "resume": {
+    "versions": {
+      "refine": "33d61791-a174-400a-bfee-7f1e3cf45470",
+      "reserve": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+      "collect": "201b3727-3a7e-4507-8650-94b11d8c169b",
+      "track": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+    },
+    "published_readback_matches": true,
+    "owner_resumed_at": 1797419000.7450845
+  },
+  "runner": {
+    "paused": false,
+    "schema_version": 2,
+    "slot": {
+      "id": 1,
+      "attempt_id": null,
+      "generation": 0,
+      "reserved_at": null,
+      "hold_reason": null,
+      "release_evidence": null
+    },
+    "attempt": null
+  },
+  "guard": [
+    {
+      "key": "global",
+      "busy": 0,
+      "execution_id": "16052",
+      "issue_number": null,
+      "started_at": "2026-12-15T13:52:41.012Z"
+    }
+  ],
+  "active_executions": [],
+  "latest_finished_polls": [
+    {
+      "id": 18312,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-16 11:04:22.543",
+      "stoppedAt": "2026-12-16 11:04:23.379"
+    },
+    {
+      "id": 18313,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-16 11:04:23.420",
+      "stoppedAt": "2026-12-16 11:04:24.518"
+    },
+    {
+      "id": 18314,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-16 11:04:24.568",
+      "stoppedAt": "2026-12-16 11:04:24.703"
+    },
+    {
+      "id": 18315,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-16 11:04:24.767",
+      "stoppedAt": "2026-12-16 11:04:26.038"
+    }
+  ],
+  "all_four_fresh_successful_polls": true,
+  "inspection_findings": [],
+  "limits": [
+    "No task approval, merge, history deletion or guard reset. Restored scheduling may perform ordinary authorized work.",
+    "Native qualification and scheduled empty polls are maintenance evidence, not genuine issue-driven task completion.",
+    "The QA-return extension still needs genuine owner issue feedback, fresh approval and same-PR result demonstration."
+  ]
+}

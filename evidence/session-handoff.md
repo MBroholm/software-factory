@@ -1,13 +1,13 @@
 # Current handoff — 2026-12-16
 
-The owner-selected QA-feedback extension is implemented and isolated-validated
-on 2026-12-16 (16 groups, 565 passing events). It is **not deployed**. Owner issue
-comments followed by fresh Your QA → Approved authorization continue the same
-branch and PR. See `docs/qa-feedback.md` and `evidence/qa-feedback-extension.json`.
-Next: owner-authorized adoption/import, full native qualification and one genuine
-QA-return demonstration. No operational change was made during this implementation.
+The owner-selected QA-feedback extension is implemented and adopted on 2026-12-16.
+Source `e291ca1` passed 16 isolated groups / 565 events; the owner then authorized
+this workflow import/rebuild batch. All four existing IDs were preserved, full
+native qualification and explicit resume passed. See `docs/qa-feedback.md` and
+`evidence/qa-feedback-adoption-2026-12-16.json` for readback and limits.
+A genuine QA-return demonstration still needs owner issue feedback and fresh
+approval; no task approval or merge was performed during adoption.
 
-The last verified operational deployment remains the 2026-12-15 batch below.
 Report writing remains parked; overall simplification stays open. Use plain
 project-relative paths in chat, as requested by the owner.
 

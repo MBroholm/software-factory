@@ -45,8 +45,8 @@ changes follow the [maintenance update procedure](../../docs/operations.md);
 preserve existing volumes and history.
 
 
-The local QA-feedback extension adds a coding instruction for `review.feedback`:
+The QA-feedback extension adds a coding instruction for `review.feedback`:
 continue the supplied workspace, apply the captured approved corrections, preserve
 the task constraints and ask a structured question if scope conflicts. This later
-prompt change is not part of the 2026-12-15 adoption and requires qualification
-when deployed. See `docs/qa-feedback.md` and `evidence/qa-feedback-extension.json`.
+prompt change was adopted separately on 2026-12-16 with full native qualification.
+See `docs/qa-feedback.md` and `evidence/qa-feedback-adoption-2026-12-16.json`.

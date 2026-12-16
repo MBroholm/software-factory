@@ -1,10 +1,11 @@
 # Software Factory evidence index
 
-**QA feedback extension — source validated, not adopted, 2026-12-16:**
-`qa-feedback-extension.json` records 16 passing isolated groups, 565 passing events,
-real disposable Git publication checks and native VM parameter checks. Individual
-regression outcomes are retained in `qa-feedback-regression.json`. No real QA-return
-run is claimed; owner adoption and demonstration remain.
+**QA feedback extension — adopted, 2026-12-16:**
+`qa-feedback-extension.json` records 16 passing isolated groups / 565 events;
+individual outcomes are in `qa-feedback-regression.json`. The subsequent owner-
+authorized import/rebuild, full native qualification and resume are recorded in
+`qa-feedback-adoption-2026-12-16.json`. A genuine owner QA-return cycle remains;
+maintenance checks do not count as another task.
 
 **Workflow and staged coding-prompt adoption — 2026-12-15:**
 `docs/adoption-2026-12-15.md` and

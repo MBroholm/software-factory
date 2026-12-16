@@ -64,8 +64,9 @@ See `docs/qa-feedback.md`.
 - [x] Reconcile the existing PR and publish a new result comment with current evidence.
 - [x] Complete final isolated regression (16 groups / 565 passing events), native VM
   and installed-image checks; see `evidence/qa-feedback-extension.json`.
-- [ ] Owner authorizes adoption/import of this new package; this is separate from
-  the explicitly authorized 2026-12-15 batch.
+- [x] Owner authorized adoption/import of this new package on 2026-12-16; rebuild,
+  existing-ID imports, full native qualification and explicit resume passed.
+  See `evidence/qa-feedback-adoption-2026-12-16.json`.
 - [ ] Demonstrate a genuine owner QA-return cycle on one issue/PR and record evidence.
 
 The broader simplification plan stays open. This selected extension supersedes the
@@ -873,8 +874,8 @@ Validation for qualification reuse: all 16 offline groups passed, with 555 passi
 ## Next owner checkpoint
 
 The selected workflow changes were imported and verified on 2026-12-15; the
-prompt extraction was committed and pushed as `c5b9d1e` on 2026-12-16. The selected QA-feedback extension is now locally validated and awaits owner
-adoption and a genuine QA-return demonstration; see the extension checklist above.
+prompt extraction was committed and pushed as `c5b9d1e` on 2026-12-16. The selected QA-feedback extension is adopted with full native qualification; a
+genuine QA-return demonstration remains. See the extension checklist above.
 Reporting remains parked; overall simplification stays open.
 
 ## Prompt source extraction (2026-12-15)

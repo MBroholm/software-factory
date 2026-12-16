@@ -1,10 +1,10 @@
 # Software Factory architecture
 
-**Source extension pending adoption — 2026-12-16:** owner issue comments plus fresh Approved
-authorization now have a local implementation that continues the same branch and
-PR. See `qa-feedback.md`. Isolated checks passed; operational import and
-a genuine owner-driven demonstration remain. Existing deployment observations
-below describe the earlier adopted package.
+**QA feedback adopted — 2026-12-16:** owner issue comments plus fresh Approved
+authorization continue the same branch and PR. Rebuild, existing-ID imports, full
+native qualification and resume passed under explicit owner authorization. See
+`qa-feedback.md` and `evidence/qa-feedback-adoption-2026-12-16.json`. A genuine
+owner QA-return demonstration remains; older observations below retain their dates.
 
 The source now uses three long-running services: n8n, runner and model gateway.
 The executor is a Python module inside the runner, rather than a separate service.
