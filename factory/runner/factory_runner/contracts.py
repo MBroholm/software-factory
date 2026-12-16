@@ -29,10 +29,11 @@ MANIFEST=obj({'task':obj({'repository':string(200),'issue_number':INT}),'predece
 CONTINUATION=obj({'question':obj({'id':string(40),'text':string(4096),'context':string(4096),'comment_id':INT,'body_sha256':HASH,'created_at':{'type':'string','format':'date-time'}}),
  'answer':obj({'id':INT,'body':string(32768),'text':string(8192),'body_sha256':HASH,'created_at':{'type':'string','format':'date-time'},'updated_at':{'type':'string','format':'date-time'}})})
 CLAIM=obj({'authorization_id':string(160),'predecessor':string(36),'initial_approval_event':INT,'source':SOURCE,'continuation':CONTINUATION})
+REVIEW=obj({'pr_number':INT,'pr_body':string(131072),'pr_title':string(200),'head_sha':SHA,'qa_event_id':INT,'qa_entered_at':string(64),'approval_event_id':INT,'approved_at':string(64),'feedback':array(obj({'id':INT,'body':string(32768),'body_sha256':HASH,'created_at':string(64),'updated_at':string(64)}),20)})
 RESERVATION=obj({'contract_version':{'const':2},'repository':string(200),'issue_number':INT,
  'owner_author_id':INT,'authorization':AUTH,'source':SOURCE,'specification':string(131072),
  'discussion':array(DISCUSSION),'predecessor':NULLABLE(string(36)),'manifest':NULLABLE(MANIFEST),
- 'branch':string(100),'base_sha':SHA,'model_config':string(100),'continuation':CONTINUATION,'history':array(CONTINUATION,100)},['contract_version','repository','issue_number','owner_author_id','authorization','source','specification','discussion','predecessor','manifest','branch','base_sha','model_config'])
+ 'branch':string(100),'base_sha':SHA,'model_config':string(100),'review':REVIEW,'continuation':CONTINUATION,'history':array(CONTINUATION,100)},['contract_version','repository','issue_number','owner_author_id','authorization','source','specification','discussion','predecessor','manifest','branch','base_sha','model_config'])
 START=obj({'generation':INT,'building':obj({'issue_number':INT,'state':{'const':'Building'},'source_digest':HASH,'marker_comment_id':INT})})
 CANCELLATION=obj({'reason':string(512),'closure_reference':string(512)})
 # External references are typed/allowlisted per effect rather than arbitrary unbounded objects.
@@ -64,7 +65,14 @@ def validate(kind, value):
             elif a['kind']=='retry':
                 if not value['predecessor'] or not a.get('approval_event') or a['id']!=f"retry:{value['predecessor']}:{a['approval_event']}" or a['references']!=[a['initial_approval_event'],a['approval_event']] or 'continuation' in value:
                     raise ValueError('retry lineage mismatch')
+            elif a['kind']=='rework':
+                review=value['review']
+                if not value['predecessor'] or not value['manifest'] or a.get('approval_event')!=review['approval_event_id'] or a['approved_entered_at']!=review['approved_at'] or a['id']!=f"rework:{value['predecessor']}:{a['approval_event']}" or a['references']!=[a['initial_approval_event'],a['approval_event']] or 'continuation' in value:
+                    raise ValueError('review lineage mismatch')
             else: raise ValueError('unsupported authorization kind')
+            if a['kind']=='initial' and 'review' in value:raise ValueError('initial approval cannot carry review')
+            if 'review' in value:
+                if not value['review']['feedback'] or any(digest(c['body'])!=c['body_sha256'] for c in value['review']['feedback']):raise ValueError('invalid review feedback hash')
             if value['branch']!=f"issue-{value['issue_number']}": raise ValueError('branch mismatch')
             if digest(value['specification'])!=value['source']['specification_digest']: raise ValueError('specification digest mismatch')
             for c in value['discussion']:

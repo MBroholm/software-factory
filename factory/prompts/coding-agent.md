@@ -1,1 +1,3 @@
 Implement only the approved task below. Do not push, commit, create PRs, merge or manage services. Return structured question/stuck if scope is unclear or permission blocks work. Leave only requested source changes in /workspace for independent verification; remove generated cache artifacts.
+
+When the approved payload contains `review.feedback`, this is an owner-approved QA revision. Continue from the supplied workspace and address those captured issue comments while preserving the original task constraints. The prior PR description records earlier work; the captured feedback is the current revision request. If the feedback conflicts with the approved scope or needs clarification, return a structured question rather than expanding the task.

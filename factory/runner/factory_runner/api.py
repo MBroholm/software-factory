@@ -2,6 +2,7 @@
 
 import hmac
 import json
+import time
 import uuid
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -246,6 +247,17 @@ def create_app(
             or p["model_config"] not in models
         ):
             raise ValueError("target/model not allowed")
+        if p['authorization']['kind']=='rework':
+            try:existing=ledger.get(id)
+            except Missing:existing=None
+            if existing is None:
+                if github is None:raise Conflict('independent review verifier unavailable')
+                previous_deadline=getattr(github,'deadline',None)
+                github.deadline=time.monotonic()+8
+                try:
+                    github.verify(p,building=False)
+                    github.verify_review_head(p)
+                finally:github.deadline=previous_deadline
         status, a = ledger.reserve(id, p)
         return response(status, {**a, "generation": ledger.slot()["generation"]})
 
@@ -356,6 +368,13 @@ def create_app(
         return [
             a for a in ledger.questions() if a["payload"].get("contract_version") == 2
         ]
+
+    @app.get("/v2/issues/{issue_number}/qa-predecessor")
+    async def qa_predecessor(issue_number: int):
+        if issue_number<1:raise ValueError('positive issue number required')
+        a=ledger.current_task(repository,issue_number)
+        eligible=a and a['payload'].get('contract_version')==2 and a['status']=='released' and not a['cancellation'] and (a['result'] or {}).get('outcome')=='done'
+        return {'attempt':a if eligible else None}
 
     @app.get("/v2/retries")
     async def factory_retries():

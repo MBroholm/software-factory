@@ -49,10 +49,13 @@ def journal(ledger, id, kind, b):
             if kind == 'pr' and (not a['result'] or a['result']['outcome'] != 'done' or a['result']['pushed_sha'] != record['candidate_sha']):
                 raise Conflict('verified pushed result required for PR')
             if (a.get('result') or {}).get('flagged'):
-                if kind == 'pr' and WARNING not in b['content'].get('body', ''):
+                if kind == 'pr' and not a['payload'].get('review') and WARNING not in b['content'].get('body', ''):
                     raise Conflict('verified test-change warning required')
                 if kind == 'state' and (not any((e['kind'] == 'flagged' and e['status'] == 'confirmed' for e in a['effects']))):
                     raise Conflict('Flagged readback must precede QA transition')
+        if kind=='pr' and a['payload'].get('review'):
+            review=a['payload']['review']
+            if b['content']!={'body':review['pr_body'],'title':review['pr_title'],'head':a['payload']['branch'],'base':'main'}:raise Conflict('existing review PR content changed')
         if kind == 'closure_state' and (not a['cancellation'] or b['content'] != {'state': 'Done'}):
             raise Conflict('closure state requires cancelled attempt and Done intent')
         old = next((e for e in a['effects'] if e['kind'] == kind), None)
@@ -143,7 +146,7 @@ def release(ledger, id, b):
             if r.get('flagged'):
                 if effects.get('flagged', {}).get('external') != {'issue_number': a['issue_number'], 'label': 'Flagged'}:
                     raise Conflict('Flagged must be confirmed before QA')
-                if WARNING not in effects.get('pr', {}).get('content', {}).get('body', ''):
+                if WARNING not in effects.get('comment' if a['payload'].get('review') else 'pr', {}).get('content', {}).get('body', ''):
                     raise Conflict('PR warning missing')
             pr = effects.get('pr', {}).get('external', {})
             push = effects.get('push', {}).get('external', {})

@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 request=json.load(sys.stdin)
 ledger=Ledger(Path(sys.argv[1])); bearer='fixture-only-bearer-not-a-real-secret'
-if request.get('action')=='seed_task':
+if request.get('action') in ('seed_task','seed_rework'):
     # Disposable acceptance fixtures only: real local Git/SQLite, fake execution
     # and push. This entry point never contacts Docker, GitHub or a model.
     import subprocess
@@ -24,18 +24,23 @@ if request.get('action')=='seed_task':
     from factory.executor.task_files import export_bundle
     root=Path(sys.argv[1]).parent
     repo=root/'candidates';subprocess.run(['git','init','--bare',str(repo)],check=True,capture_output=True)
-    candidates=CandidateRepository(repo);p=request['payload'];p['contract_version']=2;p['base_sha']=candidates.empty_base()
+    candidates=CandidateRepository(repo);p=request['payload'];p['contract_version']=2
+    if request['action']=='seed_task':p['base_sha']=candidates.empty_base()
     if request.get('flagged'):
         baseline=root/'baseline';(baseline/'tests').mkdir(parents=True);(baseline/'tests/test_old.py').write_text('old\n')
         bundle,receipt=export_bundle(baseline)
         p['base_sha']=candidates.candidate(p['base_sha'],bundle,receipt,attempt='baseline-fixture',
             repository=p['repository'],issue=p['issue_number'],predecessor=None)['candidate_sha']
     id=attempt_uuid(p);ledger.reserve(id,p)
-    ledger.accept(id,{'generation':1,'building':{'issue_number':p['issue_number'],'state':'Building',
+    ledger.accept(id,{'generation':ledger.slot()['generation'],'building':{'issue_number':p['issue_number'],'state':'Building',
         'source_digest':p['source']['source_digest'],'marker_comment_id':55}})
     policy_data=policy();policy_data['repository']=p['repository'];approved=Policy.from_mapping(policy_data)
     execution=Execution(root,ledger);verifier=VerificationService(ledger,execution,ledger.clock)
-    worker=Worker(ledger,GitHub(p),candidates,execution,verifier,approved,Push())
+    github=GitHub(p)
+    if request['action']=='seed_rework':
+        github.verify_review_head=lambda _:None  # Actual remote-head checks have separate real-Git and GitHub-read tests.
+        assert p['review']['feedback'] and p['manifest']['head_sha']==p['review']['head_sha']
+    worker=Worker(ledger,github,candidates,execution,verifier,approved,Push())
     worker.dispatch(id);worker.run(id);print(json.dumps(ledger.get(id)))
 else:
     world=request.get('github')

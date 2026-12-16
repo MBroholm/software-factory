@@ -1,5 +1,11 @@
 # Reading the four workflows
 
+**New QA-return path pending adoption — 2026-12-16:** owner issue comments plus fresh Approved
+authorization now have a local implementation that continues the same branch and
+PR. See `qa-feedback.md`. Isolated checks passed; operational import and
+a genuine owner-driven demonstration remain. Existing deployment observations
+below describe the earlier adopted package.
+
 This 2026-12-14 review addresses the owner's current priority: understanding the
 n8n canvases. The revised graphs were imported under owner authorization on
 2026-12-15, rebuilt/qualified and resumed with successful fresh polls. Exported

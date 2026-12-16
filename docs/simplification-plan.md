@@ -48,6 +48,29 @@ core improvement; reporting remains parked.
 - [ ] Choose any further simplification from owner feedback or a demonstrated
   problem. No additional speculative workflow reduction is currently selected.
 
+## Owner-selected extension — QA feedback (2026-12-16)
+
+The owner selected the brief's review-comments extension under time pressure.
+Scope: owner issue comments followed by fresh Your QA → Approved authorization;
+same verified branch and PR, with changed/closed PR or external branch updates
+refused. Inline PR comments, automatic approval and rebasing remain outside scope.
+See `docs/qa-feedback.md`.
+
+- [x] Bind fresh owner approval and captured feedback to the current safely released
+  QA predecessor; preserve source, history, stopped proofs and immutable attempts.
+- [x] Use a bounded per-issue predecessor lookup, preserving the existing retry queue.
+- [x] Continue from the verified snapshot and publish only a proven descendant with
+  an exact remote-head lease; retain independent tests and Flagged warnings.
+- [x] Reconcile the existing PR and publish a new result comment with current evidence.
+- [x] Complete final isolated regression (16 groups / 565 passing events), native VM
+  and installed-image checks; see `evidence/qa-feedback-extension.json`.
+- [ ] Owner authorizes adoption/import of this new package; this is separate from
+  the explicitly authorized 2026-12-15 batch.
+- [ ] Demonstrate a genuine owner QA-return cycle on one issue/PR and record evidence.
+
+The broader simplification plan stays open. This selected extension supersedes the
+previous statement that no further implementation was selected; reporting is parked.
+
 ## Next simplification increments
 
 The previous closeout recommendation was premature. Owner direction keeps this
@@ -850,10 +873,9 @@ Validation for qualification reuse: all 16 offline groups passed, with 555 passi
 ## Next owner checkpoint
 
 The selected workflow changes were imported and verified on 2026-12-15; the
-prompt extraction was committed and pushed as `c5b9d1e` on 2026-12-16. No selected
-implementation or deployment task remains from this batch. The next checkpoint
-is owner feedback on workflow clarity or a demonstrated problem before selecting
-another refactor. Reporting remains parked; overall simplification stays open.
+prompt extraction was committed and pushed as `c5b9d1e` on 2026-12-16. The selected QA-feedback extension is now locally validated and awaits owner
+adoption and a genuine QA-return demonstration; see the extension checklist above.
+Reporting remains parked; overall simplification stays open.
 
 ## Prompt source extraction (2026-12-15)
 

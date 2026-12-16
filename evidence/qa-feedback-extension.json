@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-16",
+  "source_base": "1793fb5",
+  "status": "implemented and isolated-validated; not operationally adopted or genuinely demonstrated",
+  "scope": "Owner issue comments between Your QA and fresh Approved; same branch and existing PR. Original task scope unchanged.",
+  "validation": {
+    "regression_groups": 16,
+    "passing_events": 565,
+    "failed_events": 0,
+    "new_focused_tests": 8,
+    "native_VM_checks": {
+      "refinement": 381,
+      "typed_broker": {
+        "refine": 142,
+        "reserve": 54,
+        "collect": 184,
+        "track": 95
+      }
+    },
+    "installed_image": {
+      "rework_module": "4525ed5c6508fb3c34d0453a150c88de074ab5511c12bd1615ad4a64d0526303",
+      "review_contract_packaged": true,
+      "prompt_mentions_review": true
+    },
+    "methods": [
+      "Offline verifier harness against a clean read-only source snapshot; network disabled, non-root and capabilities dropped.",
+      "Real disposable bare Git remotes prove descendant update, changed-head rejection, sibling rejection and atomic lease refusal on concurrent rewind.",
+      "Generated Reserve/Collect/Track journey uses real SQLite ledger and candidate commits, fake agent execution/push and fake GitHub responses. It captures feedback, refuses changed/deleted feedback, reuses one PR, posts revised evidence, tolerates repeated polls and tracks owner merge.",
+      "Pinned n8n VM evaluates synthetic parameter contexts; this does not execute operational scheduling or credentials."
+    ],
+    "earlier_failures": "Earlier snapshots exposed test fixture mistakes (missing bootstrap, incorrect owner, fake PR title, API bearer/route). They were corrected before this final passing run; earlier logs are not passing evidence."
+  },
+  "implementation": {
+    "lookup": "Authenticated bounded per-issue current-attempt lookup; completed history not added to retry polling.",
+    "authorization": "Independent approval/feedback/PR readback plus exact safely released predecessor validation.",
+    "publication": "Candidate ancestry mandatory; explicit expected-head lease; same PR association journal. Original PR description retained; latest issue result comment contains current verification and Flagged warning.",
+    "boundaries": "Singleton admission, immutable attempts, model-only agent, independent container verification, owner approval and merge retained; no database migration."
+  },
+  "limits": [
+    "No operational imports, scheduling changes, deployment or history deletion performed.",
+    "Fixtures are not model completion or genuine-run evidence.",
+    "Owner adoption/import, full native qualification for changed prompt and genuine owner QA-return cycle remain."
+  ]
+}

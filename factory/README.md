@@ -1,5 +1,11 @@
 # Software Factory
 
+**QA feedback extension — 2026-12-16:** owner issue comments plus fresh Approved
+authorization now have a local implementation that continues the same branch and
+PR. See `../docs/qa-feedback.md`. Isolated checks passed; operational import and
+a genuine owner-driven demonstration remain. Existing deployment observations
+below describe the earlier adopted package.
+
 Root `compose.yml` builds the factory images and runs n8n, the combined runner and
 model gateway. Agent/verifier image jobs prepare task images; initialization
 creates missing settings once in persistent volumes. There is one factory codebase. Docker job management lives inside the runner;

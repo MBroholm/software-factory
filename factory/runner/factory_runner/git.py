@@ -1,4 +1,4 @@
-"""Attributable worktrees and non-forced transport. Never discard unknown work."""
+"""Attributable candidates and verified fast-forward transport with exact leases."""
 import hashlib
 import json
 import os
@@ -41,12 +41,21 @@ class Git:
               '-c','protocol.ext.allow=never']
         observed=subprocess.run([*args,'ls-remote','--heads',remote,'refs/heads/'+p['branch']],
             env=env,capture_output=True,timeout=self.remaining(),check=True)
-        if observed.stdout:raise ValueError('existing remote branch requires attribution; no overwrite')
+        review=p.get('review')
+        lease=[]
+        if review:
+            expected=review['head_sha']
+            if observed.stdout.decode().split()!=[expected,'refs/heads/'+p['branch']]:raise ValueError('review branch changed; no overwrite')
+            store.run(['merge-base','--is-ancestor',expected,head])
+            # The lease enforces compare-and-swap, including remote rewinds.
+            # Proven ancestry above means the permitted update cannot rewrite history.
+            lease=['--force-with-lease=refs/heads/'+p['branch']+':'+expected]
+        elif observed.stdout:raise ValueError('existing remote branch requires attribution; no overwrite')
         store.require_exact(candidate)
         with dispatch() as allowed:
             if not allowed:return None
             budget=self.remaining()
-            process=subprocess.Popen([*args,'push',remote,head+':refs/heads/'+p['branch']],env=env,
+            process=subprocess.Popen([*args,'push',*lease,remote,head+':refs/heads/'+p['branch']],env=env,
                 stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
         try:
             if process.wait(timeout=budget)!=0:raise RuntimeError('candidate push failed')
@@ -125,7 +134,7 @@ class CandidateRepository:
             raise ValueError('committed candidate changed after verification')
         return sha
 
-    def candidate(self,base_sha,bundle,receipt,*,attempt,repository,issue,predecessor):
+    def candidate(self,base_sha,bundle,receipt,*,attempt,repository,issue,predecessor,parent_sha=None):
         self._sha(base_sha)
         entries=validate_bundle(bundle,receipt)
         original=self.manifest(base_sha)
@@ -143,7 +152,9 @@ class CandidateRepository:
                 records.append((mode+' '+kind+' '+oid+'\t'+leaf).encode()+b'\0')
             return self.run(['mktree','-z'],b''.join(records)).decode().strip()
         tree_id=tree()
-        sha=self.run(['commit-tree',tree_id,'-p',base_sha],('Approved task #'+str(issue)+'\n').encode()).decode().strip()
+        if parent_sha is not None:
+            self._sha(parent_sha);self.run(['merge-base','--is-ancestor',base_sha,parent_sha])
+        sha=self.run(['commit-tree',tree_id,'-p',parent_sha or base_sha],('Approved task #'+str(issue)+'\n').encode()).decode().strip()
         # Keep immutable candidates reachable across ordinary Git maintenance.
         # The opaque ref name cannot be selected by task-provided branch syntax.
         self.run(['update-ref','refs/factory/candidates/'+digest(attempt),sha,'0'*40])

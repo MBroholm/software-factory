@@ -4,8 +4,8 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),vm=r
 const assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const fixture=require('../task-fixture.cjs');
 const python=process.env.FACTORY_TEST_PYTHON||'python3',clone=x=>JSON.parse(JSON.stringify(x));
-const runtime=['refinement-runtime','reservation-runtime','attempt-protocol'].map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\n');
-const protocol=vm.runInNewContext(`(()=>{${runtime};return {attemptBody};})()`);
+const runtime=['refinement-runtime','reservation-runtime','attempt-protocol','question-runtime','publication-runtime'].map(n=>fs.readFileSync('factory/scripts/'+n+'.cjs','utf8').split('module.exports =')[0]).join('\n');
+const protocol=vm.runInNewContext(`(()=>{${runtime};return {attemptBody,factoryRetryPayload,trackingV3Plan};})()`);
 function bridge(w,request){
  return JSON.parse(execFileSync(python,['factory/runner/tests/api_bridge.py',w.db],
   {input:JSON.stringify(request),encoding:'utf8',timeout:15000,maxBuffer:2*1024*1024}));
@@ -47,7 +47,7 @@ function run(w,fault=null){
     let data,statusCode=200;
     if(url.includes('/pulls?'))data=w.pulls;
     else if(url.endsWith('/pulls') && method==='POST'){
-     data={number:1,user:{id:202449424},body:body.body,head:{ref:body.head,sha:w.a.result.pushed_sha,repo:{full_name:w.a.payload.repository}},
+     data={number:1,user:{id:202449424},body:body.body,title:body.title,head:{ref:body.head,sha:w.a.result.pushed_sha,repo:{full_name:w.a.payload.repository}},
       base:{ref:'main',repo:{full_name:w.a.payload.repository}},state:'open',merged:false};w.pulls.push(data);statusCode=201;
     }else if(url.endsWith('/comments') && method==='GET')data=w.comments;
     else if(url.endsWith('/comments')){
@@ -67,6 +67,7 @@ function run(w,fault=null){
   outputs.set(name,clone(result));input=result;name=graph.connections[name]?.main?.[branch]?.[0]?.node;
  }return null;}catch(e){return e;}
 }
+if(!process.argv.includes('--qa-only')){
 for(const lost of [null,'Add Flagged','Create review PR']){
  const w=world();try{
   const first=run(w,lost?{at:lost,after:true}:null);
@@ -146,3 +147,38 @@ for(const bad of [{statusCode:503},{body:{number:24,user:{id:202449424},state:'o
  }finally{fs.rmSync(w.root,{recursive:true,force:true});}
 }
 console.log('PASS invalid issue evidence stops publication without changing refinement guard');
+
+
+}
+
+// A real released SQLite attempt is returned from QA with frozen issue feedback.
+// Fake execution/push are explicit; real transport ancestry/races are tested separately.
+{
+ const w=world();try{
+  assert.equal(run(w),null);const old=bridge(w,{method:'GET',path:'/v2/attempts/'+w.a.id}).body,pr=w.pulls[0];
+  const qa={id:100,event:'labeled',label:{name:'Your QA'},actor:{id:202449424},created_at:'2026-12-01T10:00:00Z'};
+  const approved={id:101,event:'labeled',label:{name:'Approved'},actor:{id:202449424},created_at:'2026-12-01T10:02:00Z'};
+  const feedback={id:500,user:{id:202449424},body:'Please handle empty input.',created_at:'2026-12-01T10:01:00Z',updated_at:'2026-12-01T10:01:00Z'};
+  w.comments.push(feedback);w.issue.labels=w.issue.labels.filter(l=>l.name!=='Your QA');w.issue.labels.push({name:'Approved'});
+  const events=[...clone(fixture.events),qa,approved],frozen=protocol.factoryRetryPayload(w.issue,w.comments,events,old,old.payload.base_sha,old.payload.model_config);
+  assert.equal(frozen.payload.authorization.kind,'rework');assert.equal(frozen.payload.review.feedback[0].body,feedback.body);assert.equal(frozen.payload.branch,old.payload.branch);
+  for(const bad of [{...feedback,body:'edited',updated_at:'2026-12-01T10:03:00Z'},null]){
+   const comments=w.comments.filter(c=>c.id!==feedback.id);if(bad)comments.push(bad);
+   assert.throws(()=>protocol.factoryRetryPayload(w.issue,comments,events,old,old.payload.base_sha,old.payload.model_config),/feedback|comments|Feedback|comment/);
+  }
+  w.issue.labels=w.issue.labels.filter(l=>l.name!=='Approved');w.issue.labels.push({name:'Building'});
+  events.push({id:102,event:'unlabeled',label:{name:'Approved'},actor:{id:202449424},created_at:'2026-12-01T10:03:00Z'});
+  w.a=bridge(w,{action:'seed_rework',payload:JSON.parse(JSON.stringify(frozen.payload))});assert.equal(w.a.result.outcome,'done',w.a.result.stuck_reason);
+  w.comments.push({id:501,user:{id:202449424},body:protocol.attemptBody(w.a),created_at:'2026-12-01T10:03:00Z',updated_at:'2026-12-01T10:03:00Z'});
+  pr.head.sha=w.a.result.pushed_sha;assert.notEqual(pr.head.sha,old.result.pushed_sha);
+  const originalBody=pr.body;assert.equal(run(w),null);
+  assert.equal(w.pulls.length,1);assert.equal(pr.body,originalBody);assert.equal(w.writes.filter(x=>x.name==='Create review PR').length,1);
+  assert.equal(w.writes.filter(x=>x.name==='Post result marker').length,2);
+  const completed=bridge(w,{method:'GET',path:'/v2/attempts/'+w.a.id}).body;assert.equal(completed.status,'released');assert.equal(completed.effects.find(e=>e.kind==='pr').external.number,pr.number);
+  assert(w.comments.at(-1).body.includes(w.a.result.pushed_sha),'Latest result carries current verification');
+  assert.equal(run(w),null);assert.equal(w.writes.filter(x=>x.name==='Post result marker').length,2);
+  pr.state='closed';pr.merged=true;pr.merged_at='2026-12-01T10:10:00Z';
+  assert.equal(protocol.trackingV3Plan(w.issue,w.comments,events, w.pulls,completed).target,'Done');
+  console.log('PASS QA feedback: new verified attempt, same branch/PR, latest result comment, repeated poll and owner-merge tracking');
+ }finally{fs.rmSync(w.root,{recursive:true,force:true});}
+}

@@ -1,19 +1,15 @@
 # Current handoff — 2026-12-16
 
-The selected workflow and coding-prompt work is implemented, adopted, committed
-and pushed. The prompt extraction and corrected adoption documentation are in
-`c5b9d1e`; the separate deployment record is in `d70b617`. The last verified
-operational observation is 2026-12-15: all four imported versions published,
-full native qualification passed, workspaces returned, fresh polls succeeded and
-empty Refine made no guard updates. This documentation cleanup is not a new
-live health check.
+The owner-selected QA-feedback extension is implemented and isolated-validated
+on 2026-12-16 (16 groups, 565 passing events). It is **not deployed**. Owner issue
+comments followed by fresh Your QA → Approved authorization continue the same
+branch and PR. See `docs/qa-feedback.md` and `evidence/qa-feedback-extension.json`.
+Next: owner-authorized adoption/import, full native qualification and one genuine
+QA-return demonstration. No operational change was made during this implementation.
 
-The current plan and workflow guides now reflect completed imports and adoption.
-No selected code or deployment task remains from this batch. Owner feedback on
-clarity can inform another bounded change when convenient; none is currently
-selected. Report writing remains parked and overall simplification stays open.
-Dated evidence and the checkpoint below retain their original deployment context.
-Use plain project-relative paths in chat, as requested by the owner.
+The last verified operational deployment remains the 2026-12-15 batch below.
+Report writing remains parked; overall simplification stays open. Use plain
+project-relative paths in chat, as requested by the owner.
 
 # Historical deployment checkpoint — 2026-12-15
 

@@ -64,7 +64,7 @@ class GitHub:
         comments = self.pages(f'issues/{number}/comments')
         events = self.pages(f'issues/{number}/events')
         auth = p['authorization']
-        if auth['kind'] not in {'initial', 'answer', 'retry'}:
+        if auth['kind'] not in {'initial', 'answer', 'retry', 'rework'}:
             raise ValueError('unsupported authorization')
         approved = sorted((e for e in events if e.get('label', {}).get('name') == 'Approved' and e['event'] in {'labeled', 'unlabeled'}), key=lambda e: e['id'])
         if building:
@@ -89,6 +89,9 @@ class GitHub:
                     raise ValueError('consumed answer/question edited, deleted or ambiguous')
             if auth['kind'] == 'answer' and actual['authorization_id'] != auth['id']:
                 raise ValueError('answer authorization mismatch')
+        if 'review' in p:
+            from .rework import verify_feedback
+            verify_feedback(p, comments, events, self.config.owner_id)
         if auth['kind'] == 'retry':
             failures = []
             for comment in comments:
@@ -171,6 +174,15 @@ class GitHub:
             return True
         finally:
             self.deadline = None
+
+    def verify_review_head(self, p):
+        review=p['review'];pr=self.read(f"pulls/{review['pr_number']}")
+        if (pr.get('state')!='open' or pr.get('merged') is not False or pr.get('user',{}).get('id')!=self.config.owner_id
+            or pr.get('body')!=review['pr_body'] or pr.get('title')!=review['pr_title']
+            or pr.get('head',{}).get('sha')!=review['head_sha'] or pr['head'].get('ref')!=p['branch']
+            or pr['head'].get('repo',{}).get('full_name')!=p['repository']
+            or pr.get('base',{}).get('ref')!='main' or pr['base'].get('repo',{}).get('full_name')!=p['repository']):
+            raise ValueError('review PR closed, edited or branch changed')
 
     def verify_retry(self, predecessor, p):
         effect = next((e for e in predecessor['effects'] if e['kind'] == 'comment' and e['status'] == 'confirmed'), None)

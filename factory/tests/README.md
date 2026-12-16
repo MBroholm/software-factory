@@ -326,3 +326,13 @@ owned release for unchanged candidates. Collect's other-path follow-up changes
 notes only. See `evidence/workflow-remaining-paths.json`. Native VM counts fall for
 the empty path because it no longer visits guard-update/readback expressions;
 this is not reduced coverage of those nodes on candidate-work paths.
+
+
+QA-return tests in `runner/tests/test_rework.py` exercise immutable authorization,
+feedback edits/deletions, predecessor/PR identity and reservation replay. The
+`test_rework_git.py` tests use real disposable bare Git remotes to prove descendant
+publication and refusal of foreign heads, sibling commits and a rewind during the
+push guard. `integration/check-collector-journey.cjs` adds a two-attempt same-PR
+journey with real SQLite/candidates and explicit fake execution/push; `--qa-only`
+is a focused test entry, not a workflow operating mode. No test approves a real task
+or contacts GitHub. Adoption and a genuine review-comment run remain separate.

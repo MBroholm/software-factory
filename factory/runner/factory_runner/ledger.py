@@ -182,6 +182,13 @@ class Ledger:
                 raise Conflict('authorization consumed')
             if auth['kind'] == 'answer':
                 self._check_continuation(c, p)
+            if auth['kind'] == 'rework':
+                previous=self._get(c,p['predecessor'])
+                current=c.execute('SELECT current_attempt FROM tasks WHERE repository=? AND issue_number=?',(p['repository'],p['issue_number'])).fetchone()
+                if not current or current[0]!=previous['id']:raise Conflict('stale review predecessor')
+                from .rework import require_predecessor
+                try:require_predecessor(previous,p)
+                except ValueError as error:raise Conflict(str(error)) from None
             if auth['kind'] == 'retry':
                 self._check_retry(c, p)
             c.execute('INSERT INTO tasks VALUES(?,?,?,?,?,?) ON CONFLICT(repository,issue_number) DO UPDATE SET current_attempt=excluded.current_attempt', (p['repository'], p['issue_number'], p['owner_author_id'], p['branch'], id, None))
@@ -376,6 +383,7 @@ class Ledger:
 
     def _check_continuation(self, c, p):
         a = self._get(c, p['predecessor'])
+        if p.get('review') != a['payload'].get('review'):raise Conflict('retained review changed')
         q = a['question']
         old = a['payload']
         if a['status'] != 'released' or a['cancellation'] or (not q) or (not q['claim']) or q['consumed_by_attempt']:
@@ -414,12 +422,18 @@ class Ledger:
         validate('release', b)
         return release(self, id, b)
 
+    def current_task(self, repository, issue_number):
+        with self.connect() as c:
+            row=c.execute('SELECT current_attempt FROM tasks WHERE repository=? AND issue_number=?',(repository,issue_number)).fetchone()
+            return self._get(c,row[0]) if row and row[0] else None
+
     def retries(self):
         with self.connect() as c:
             return [self._get(c, r[0]) for r in c.execute("SELECT a.id FROM attempts a JOIN tasks t ON t.current_attempt=a.id WHERE a.status='released' AND a.cancellation IS NULL AND json_extract(a.result,'$.outcome')='stuck' ORDER BY a.id")]
 
     def _check_retry(self, c, p):
         a = self._get(c, p['predecessor'])
+        if p.get('review') != a['payload'].get('review'):raise Conflict('retained review changed')
         old = a['payload']
         current = c.execute('SELECT current_attempt FROM tasks WHERE repository=? AND issue_number=?', (p['repository'], p['issue_number'])).fetchone()
         if not current or current[0] != a['id'] or a['status'] != 'released' or a['cancellation'] or (a['result']['outcome'] != 'stuck') or (not (a['result']['stopped_proof'] or (True and a['result'].get('not_dispatched') and (not a['executions'])))) or any((e['status'] != 'confirmed' for e in a['effects'])):

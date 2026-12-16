@@ -708,3 +708,14 @@ again. Expect `native_evidence_reused: true`, `new_model_calls: 0` and unchanged
 collection/timestamps, then run resume preview and explicit apply. No workflow
 import is needed. The full-then-reuse deployment trial passed; see
 [adoption evidence](../evidence/qualification-reuse-adoption.json).
+
+
+## QA feedback extension — source ready, adoption pending (2026-12-16)
+
+`docs/qa-feedback.md` describes the selected issue-comment version. After adoption,
+the owner posts corrections on a Your QA issue before replacing Your QA with
+Approved. A fresh approved revision reuses the verified branch and PR; current
+verification is published in a new issue result comment. Closed/edited PRs,
+changed branch heads, missing feedback or changed task source stop processing.
+This extension is not yet deployed. Its adoption and genuine QA-return demonstration
+are separate from the successful 2026-12-15 deployment. No task approval is implicit.

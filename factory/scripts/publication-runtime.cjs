@@ -87,11 +87,12 @@ function validateV3Association(issue,comments,pulls,a) {
  const metadata=factoryResultMetadata(a);delete metadata.pr_number;
  const marker=`<!-- factory:pr:v3 ${JSON.stringify(metadata)} -->`;
  const branch=pulls.filter(pr=>pr.head?.repo?.full_name===REPOSITORY && pr.head.ref===a.payload.branch);
- demand(branch.length<=1 && branch.every(pr=>pr.body?.startsWith(marker+'\n')),'Unrelated/ambiguous factory PR');
+ demand(branch.length<=1 && branch.every(pr=>a.payload.review ? pr.number===a.payload.review.pr_number && pr.body===a.payload.review.pr_body && pr.title===a.payload.review.pr_title && pr.user?.id===OWNER_ID : pr.body?.startsWith(marker+'\n')),'Unrelated/ambiguous factory PR');
+ if(a.payload.review)demand(branch.length===1,'Existing review PR missing; never create a replacement');
  if(branch.length){const pr=branch[0];demand(pr.base?.repo?.full_name===REPOSITORY && pr.base.ref==='main' && pr.head.sha===a.result.pushed_sha,'Factory PR SHA/base changed');}
  const results=v3marked(comments,'result',issue.number).filter(m=>m.meta.attempt===a.id);
  demand(results.length<=1 && (!results.length || branch.length===1 && sortedJSON(results[0].meta)===sortedJSON(factoryResultMetadata(a,branch[0].number))),'Existing factory result marker/PR conflict');
- return {pr:branch[0]??null,marker};
+ return {pr:branch[0]??null,marker:a.payload.review?a.payload.review.pr_body.split('\n')[0]:marker};
 }
 function factoryCollectionPlan(issue,comments,pulls,a) {
  demand(a.payload.repository===REPOSITORY && a.payload.issue_number===issue.number && issue.user?.id===OWNER_ID,'Wrong factory publication target');
@@ -107,16 +108,17 @@ function factoryCollectionPlan(issue,comments,pulls,a) {
  const captured=p.source.captured_comment_ids.map(id=>{const c=comments.find(c=>c.id===id && c.user?.id===OWNER_ID && !factoryComment(c));demand(c,'Captured source missing');return c;});
  demand(source(issue,captured).source_digest===p.source.source_digest,'Approved source changed');
  const {pr,marker}=validateV3Association(issue,comments,pulls,a),r=a.result;
+ if(p.review)demand(pr.state==='open' && !pr.merged_at,'Review PR closed before collection');
  const prior=a.effects.find(e=>e.kind==='pr');
- const body=prior?.content.body??`${marker}\nRefs #${issue.number}\n\n## Change summary\n${publicText(r.summary)}\n\n${factoryVerificationSection(r.runner_checks)}\n## Agent-reported checks\n${r.agent_reported_checks.map(c=>'- '+publicText(c.command)+': '+publicText(c.outcome)).join('\n')||'None reported.'}\n\n## Unchecked criteria\n${r.unchecked_criteria.map(c=>'- '+publicText(c)).join('\n')||'None reported.'}\n\nOwner decides review and merge.\n`;
- const content={body,head:p.branch,base:'main',title:`Issue #${issue.number}: verified agent result`};
+ const body=prior?.content.body??p.review?.pr_body??`${marker}\nRefs #${issue.number}\n\n## Change summary\n${publicText(r.summary)}\n\n${factoryVerificationSection(r.runner_checks)}\n## Agent-reported checks\n${r.agent_reported_checks.map(c=>'- '+publicText(c.command)+': '+publicText(c.outcome)).join('\n')||'None reported.'}\n\n## Unchecked criteria\n${r.unchecked_criteria.map(c=>'- '+publicText(c)).join('\n')||'None reported.'}\n\nOwner decides review and merge.\n`;
+ const content={body,head:p.branch,base:'main',title:p.review?.pr_title??`Issue #${issue.number}: verified agent result`};
  if(prior)demand(sortedJSON(prior.content)===sortedJSON(content) && body.startsWith(marker+'\nRefs #'+issue.number+'\n'),'Factory PR intent changed');
  if(pr)demand(pr.user?.id===OWNER_ID && pr.body===body,'Factory PR actor/body changed');
  demand(pr || !prior,'Unknown factory PR write; no blind POST retry');
  const flag=a.effects.find(e=>e.kind==='flagged'),hasFlag=issue.labels.some(l=>(typeof l==='string'?l:l.name)==='Flagged');
  demand(!r.flagged || hasFlag || !flag,'Flagged acknowledgement absent; hold for readback');
  const resultMeta=factoryResultMetadata(a,pr?.number??null),priorComment=a.effects.find(e=>e.kind==='comment');
- const resultBody=priorComment?.content.body??`<!-- factory:result:v3 ${JSON.stringify(resultMeta)} -->\nResult ready for owner review. Runner verification and agent-reported checks are separate.\n`;
+ const resultBody=priorComment?.content.body??`<!-- factory:result:v3 ${JSON.stringify(resultMeta)} -->\nResult ready for owner review. Runner verification and agent-reported checks are separate.\n${p.review?'\n## Rework on PR #'+p.review.pr_number+'\nThe PR description records the original run. Current verification and summary follow.\n\n'+publicText(r.summary)+'\n\n'+factoryVerificationSection(r.runner_checks)+'\n## Agent-reported checks\n'+(r.agent_reported_checks.map(c=>'- '+publicText(c.command)+': '+publicText(c.outcome)).join('\n')||'None reported.')+'\n\n## Unchecked criteria\n'+(r.unchecked_criteria.map(c=>'- '+publicText(c)).join('\n')||'None reported.')+'\n':''}`;
  if(priorComment){
   const parsed=v3marked([{body:resultBody,user:{id:OWNER_ID},created_at:'unchanged',updated_at:'unchanged'}],'result',issue.number);
   demand(parsed.length===1 && sortedJSON(parsed[0].meta)===sortedJSON(resultMeta),'Journaled factory result identity changed');
@@ -173,7 +175,30 @@ function trackingV3Plan(issue,comments,events,pulls,a) {
  return {issue_number:issue.number,from:current,target:current==='Building'?null:(pr.merged?'Done':'Your QA'),
   result:{issue_number:issue.number,attempt:a.id,pr_number:pr.number,head_sha:a.result.pushed_sha},body:null};
 }
+function factoryReworkPayload(issue,comments,events,a,model,expectedState='Approved') {
+ requireFactorySuccess(a);
+ demand(a.status==='released' && a.effects.every(e=>e.status==='confirmed'),'Review predecessor unresolved');
+ const plan=approval(issue,comments,events,expectedState),old=a.payload;
+ demand(plan.source_digest===old.source.source_digest && plan.refinement_body_sha256===old.source.refinement_body_sha256,'Review changed approved task; refine separately');
+ const stateEffect=a.effects.find(e=>e.kind==='state'),pr=a.effects.find(e=>e.kind==='pr');
+ demand(stateEffect?.external?.state==='Your QA' && pr?.external?.sha===a.result.pushed_sha,'Review requires confirmed QA/PR');
+ const previous=events.filter(e=>e.id<plan.approval_event_id && e.event==='labeled' && STATES.includes(e.label?.name)).sort((a,b)=>a.id-b.id).at(-1);
+ demand(previous?.label?.name==='Your QA' && previous.actor?.id===OWNER_ID && previous.id>(old.authorization.approval_event??old.authorization.initial_approval_event),'Return must be directly from a new Your QA entry');
+ const feedback=comments.filter(c=>c.user?.id===OWNER_ID && !/^(?:<!--\s*)?factory:/.test(lf(c.body).trimStart()) && Date.parse(c.created_at)>Date.parse(previous.created_at) && Date.parse(c.created_at)<Date.parse(plan.approval_timestamp)).sort((a,b)=>a.id-b.id).map(c=>{
+  demand(Date.parse(c.updated_at)<Date.parse(plan.approval_timestamp),'Feedback edited after approval');
+  return {id:c.id,body:c.body,body_sha256:sha256(c.body),created_at:c.created_at,updated_at:c.updated_at};
+ });
+ demand(feedback.length>0 && feedback.length<=20 && new Set(feedback.map(c=>c.id)).size===feedback.length,'One to twenty owner feedback comments required before approval');
+ const p=JSON.parse(JSON.stringify(old));
+ p.predecessor=a.id;p.manifest=a.result.manifest;p.model_config=model;
+ p.history=[...(p.history??[]),...(p.continuation?[p.continuation]:[])];delete p.continuation;
+ p.authorization={id:`rework:${a.id}:${plan.approval_event_id}`,kind:'rework',initial_approval_event:old.authorization.initial_approval_event,approval_event:plan.approval_event_id,approved_entered_at:plan.approval_timestamp,references:[old.authorization.initial_approval_event,plan.approval_event_id]};
+ p.review={pr_number:pr.external.number,pr_body:pr.content.body,pr_title:pr.content.title,head_sha:a.result.pushed_sha,qa_event_id:previous.id,qa_entered_at:previous.created_at,approval_event_id:plan.approval_event_id,approved_at:plan.approval_timestamp,feedback};
+ const ids=new Set(p.discussion.map(c=>c.id));for(const c of feedback)if(!ids.has(c.id))p.discussion.push({id:c.id,body:c.body,body_sha256:c.body_sha256});
+ return {id:attemptUUID(p),payload:p,plan};
+}
 function factoryRetryPayload(issue,comments,events,a,base,model,expectedState='Approved') {
+ if(a.result?.outcome==='done')return factoryReworkPayload(issue,comments,events,a,model,expectedState);
  demand(a.status==='released' && !a.cancellation && a.result?.outcome==='stuck' && factoryStopped(a)
   && a.effects.every(e=>e.status==='confirmed'),'Factory retry predecessor unresolved');
  const plan=approval(issue,comments,events,expectedState);

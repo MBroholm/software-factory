@@ -43,7 +43,7 @@ for(const kind of ['refine','reserve','collect','track']){
  if(kind==='reserve'){
   const task=require('../task-fixture.cjs');
   const rows={'Read main base':{statusCode:200,body:{object:{sha:'a'.repeat(40)}}},
-   'Read retry queue':{body:[]},'Read continuation queue':{body:[]},'Select candidate':{issue:task.issue},
+   'Read QA predecessor':{body:{attempt:null}},'Read retry queue':{body:[]},'Read continuation queue':{body:[]},'Select candidate':{issue:task.issue},
    'Read approved comments':{statusCode:200,body:[task.comment]},'Read approval events':{statusCode:200,body:task.events}};
   const run=name=>new Function('$',graph.nodes.find(n=>n.name===name).parameters.jsCode)(name=>({first:()=>({json:rows[name]}),all:()=>[{json:rows[name]}]}));
   const queue=issues=>{rows['Discover all issues']={statusCode:200,body:issues,headers:{}};return run('Check approved queue')[0].json.approved;};
@@ -61,6 +61,10 @@ for(const kind of ['refine','reserve','collect','track']){
   assert.equal(graph.connections['Approved work exists'].main[1][0].node,'No work');
   const policy={protocol_version:2,repository:'MBroholm/software-factory',owner_id:202449424,policy_hash:'a'.repeat(64)};
   const read=body=>{rows['Read runner policy']={statusCode:200,body};return run('Validate runner policy');};
+  for(const body of [{},{attempt:{}},{attempt:null,unexpected:true}]){
+   rows['Read QA predecessor']={statusCode:200,body};assert.throws(()=>run('Validate QA predecessor'),/QA predecessor/);
+  }
+  rows['Read QA predecessor']={statusCode:200,body:{attempt:null}};run('Validate QA predecessor');
   read(policy);const first=run('Freeze approved input')[0].json;
   read({...policy,policy_hash:'b'.repeat(64)});const second=run('Freeze approved input')[0].json;
   assert.equal(first.payload.model_config,'a'.repeat(64));assert.equal(second.payload.model_config,'b'.repeat(64));assert.equal(first.id,second.id,'Approval identity stays stable');assert.notEqual(JSON.stringify(first.payload),JSON.stringify(second.payload));

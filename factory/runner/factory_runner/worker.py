@@ -59,6 +59,8 @@ class Worker:
                 building=True,
                 marker_id=a["start_body"]["building"]["marker_comment_id"],
             )
+            if "review" in a["payload"]:
+                self.github.verify_review_head(a["payload"])
             if a["payload"]["authorization"]["kind"] == "retry" and hasattr(
                 self.github, "verify_retry"
             ):
@@ -176,6 +178,7 @@ class Worker:
                 repository=p["repository"],
                 issue=p["issue_number"],
                 predecessor=p["predecessor"],
+                **({"parent_sha":input_sha} if "review" in p else {}),
             )
             candidate.update(
                 baseline_manifest=original["manifest"],
