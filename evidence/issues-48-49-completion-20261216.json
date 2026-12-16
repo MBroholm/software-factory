@@ -1,0 +1,1194 @@
+{
+  "observed_at": "2026-12-16T17:24:13.326622+00:00",
+  "status": "both_tasks_owner_merged_and_Done",
+  "tasks": [
+    {
+      "issue": 48,
+      "attempts": [
+        {
+          "attempt": "1412735b-9188-5e0d-90a1-12bd31fc9fae",
+          "predecessor": null,
+          "status": "released",
+          "authorization": {
+            "approved_entered_at": "2026-12-16T15:25:59Z",
+            "id": "initial:48:39597892896",
+            "initial_approval_event": 39597892896,
+            "kind": "initial",
+            "references": [
+              39597892896
+            ]
+          },
+          "base_sha": "fe7984df5a41e82e93d2ffb1fee1e68b259521d7",
+          "branch": "issue-48",
+          "source": {
+            "captured_comment_ids": [],
+            "refinement_body_sha256": "6f1f9633f964eada44dd3ee41a5c4183b4271c1a634ac6f10218cd8cbdfb85f8",
+            "refinement_comment_id": 7775399449,
+            "source_digest": "10616698b84ca3e4cad8a6608e0b353b93a1d650f32465ebd002a76b444925d3",
+            "specification_digest": "5b4f1e38798854e1fdb4eeab215b6fb12d252cd14b4ea24d7377abfd0fc70f90"
+          },
+          "review_feedback": [],
+          "outcome": "done",
+          "stuck_reason": null,
+          "pushed_sha": "3d0ba08b3748b584d44d247210ec76168ae7e267",
+          "verification": {
+            "candidate_sha": "3d0ba08b3748b584d44d247210ec76168ae7e267",
+            "content_hash": "67d4cf3b12000e5729c111db2b0cec433c28046f1c164a67b47c9550db84902c",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "5845dc49-9ad5-4d53-acbe-e33132a876b7"
+          },
+          "runner_verdict": "passed",
+          "suite_counts": [
+            {
+              "discovered": 580,
+              "errored": 0,
+              "executed": 580,
+              "failed": 0,
+              "passed": 580,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Implemented centre-crossing openings, connected later moves, single-row/column placement, and gap checks. Invalid turns show corrective explanations and preserve state. Updated documentation and tests; no generated caches remain.",
+          "unchecked_criteria": [
+            "Browser interaction was not manually verified.",
+            "Independent containerized verification remains for the runner."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7776086460
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 48,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7776243610
+              }
+            },
+            {
+              "kind": "flagged",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 48,
+                "label": "Flagged"
+              }
+            },
+            {
+              "kind": "pr",
+              "status": "confirmed",
+              "external": {
+                "number": 60,
+                "sha": "3d0ba08b3748b584d44d247210ec76168ae7e267"
+              }
+            },
+            {
+              "kind": "push",
+              "status": "confirmed",
+              "external": {
+                "sha": "3d0ba08b3748b584d44d247210ec76168ae7e267"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 48,
+                "state": "Your QA"
+              }
+            }
+          ],
+          "release": {
+            "generation": 6,
+            "publication": {
+              "pr_number": 60,
+              "state": "Your QA"
+            }
+          }
+        }
+      ],
+      "title": "Validate tile placement",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/48",
+      "issue_state": "OPEN",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": {
+        "files": [
+          {
+            "path": "product/README.md",
+            "additions": 13,
+            "deletions": 3,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/app.mjs",
+            "additions": 5,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/game.mjs",
+            "additions": 43,
+            "deletions": 0,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/game.test.mjs",
+            "additions": 7,
+            "deletions": 7,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/placement.test.mjs",
+            "additions": 72,
+            "deletions": 0,
+            "changeType": "ADDED"
+          },
+          {
+            "path": "product/turn-score.test.mjs",
+            "additions": 9,
+            "deletions": 9,
+            "changeType": "MODIFIED"
+          }
+        ],
+        "headRefOid": "3d0ba08b3748b584d44d247210ec76168ae7e267",
+        "mergeCommit": {
+          "oid": "2cbedf4a9728d8a9de76e154dc414a0ea6643222"
+        },
+        "mergedAt": "2026-12-16T15:38:44Z",
+        "mergedBy": {
+          "id": "U_kgDODBEiEA",
+          "is_bot": false,
+          "login": "MBroholm",
+          "name": "Mikkel N. Broholm"
+        },
+        "number": 60,
+        "state": "MERGED",
+        "url": "https://github.com/MBroholm/software-factory/pull/60"
+      },
+      "timeline": [
+        {
+          "id": 39595417866,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:06:53Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595556655,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:07:56Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595565522,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:08:00Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595632744,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T15:08:32Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595641405,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:08:36Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39597892896,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-16T15:25:59Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39597901535,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T15:26:03Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39598024466,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-16T15:27:03Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39598031529,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-16T15:27:06Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39598669609,
+          "event": "labeled",
+          "label": "Flagged",
+          "at": "2026-12-16T15:31:59Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39598711934,
+          "event": "labeled",
+          "label": "Your QA",
+          "at": "2026-12-16T15:32:18Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39598721057,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-16T15:32:22Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39599541462,
+          "event": "labeled",
+          "label": "Done",
+          "at": "2026-12-16T15:39:01Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39599549663,
+          "event": "unlabeled",
+          "label": "Your QA",
+          "at": "2026-12-16T15:39:05Z",
+          "actor": "MBroholm"
+        }
+      ],
+      "public_comments": [
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/48#issuecomment-7775399449",
+          "created_at": "2026-12-16T15:08:26Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/48#issuecomment-7776086460",
+          "created_at": "2026-12-16T15:27:12Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/48#issuecomment-7776243610",
+          "created_at": "2026-12-16T15:32:12Z",
+          "kind": "factory_marker",
+          "body": null
+        }
+      ]
+    },
+    {
+      "issue": 49,
+      "attempts": [
+        {
+          "attempt": "5e4b1ae9-6b60-5809-a324-cef72525b68a",
+          "predecessor": null,
+          "status": "released",
+          "authorization": {
+            "approved_entered_at": "2026-12-16T15:40:51Z",
+            "id": "initial:49:39599763318",
+            "initial_approval_event": 39599763318,
+            "kind": "initial",
+            "references": [
+              39599763318
+            ]
+          },
+          "base_sha": "2cbedf4a9728d8a9de76e154dc414a0ea6643222",
+          "branch": "issue-49",
+          "source": {
+            "captured_comment_ids": [],
+            "refinement_body_sha256": "9b5902806c0a29380b3a1a5957fd0c42dde71dd59902622ff17ee19d31969150",
+            "refinement_comment_id": 7775428424,
+            "source_digest": "e09429642f29591ac4994c01212cb8ec480545844dbc7de5b49244f557911f57",
+            "specification_digest": "3fbb8530fedb09ce812ab9173e0e46bea40ba212eb69d43ffdff382781cca0e3"
+          },
+          "review_feedback": [],
+          "outcome": "question",
+          "stuck_reason": null,
+          "pushed_sha": null,
+          "verification": null,
+          "runner_verdict": null,
+          "suite_counts": [],
+          "cancelled": false,
+          "flagged": false,
+          "summary": "No source changes made. The product has placement validation but no bundled dictionary. This environment permits model-only network access, so I cannot retrieve a dictionary.",
+          "unchecked_criteria": [
+            "Check every word formed against the bundled word list.",
+            "Reject invalid words without consuming the turn."
+          ],
+          "registered_jobs": 1,
+          "stopped_job_proofs": 1,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7776550244
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7776609223
+              }
+            },
+            {
+              "kind": "scope_refinement",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Ideas"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Waiting for you"
+              }
+            }
+          ],
+          "release": {
+            "generation": 7,
+            "publication": {
+              "state": "Waiting for you"
+            }
+          }
+        },
+        {
+          "attempt": "04a10e91-f020-5fc2-a02b-3534531747cf",
+          "predecessor": null,
+          "status": "released",
+          "authorization": {
+            "approved_entered_at": "2026-12-16T16:38:49Z",
+            "id": "initial:49:39606839311",
+            "initial_approval_event": 39606839311,
+            "kind": "initial",
+            "references": [
+              39606839311
+            ]
+          },
+          "base_sha": "9b51c56ddf84989d109945ad55bf7cc37e89ea71",
+          "branch": "issue-49",
+          "source": {
+            "captured_comment_ids": [
+              7777455540
+            ],
+            "refinement_body_sha256": "e12cb6ec8be93f238bdeeae3673a4aba27f4f977ee196fec69dca1e82cbc2c64",
+            "refinement_comment_id": 7778168011,
+            "source_digest": "3d44c9595f9ddfa9e6fbcafa082349c883c66b5f8d675f61c82e076145266b67",
+            "specification_digest": "a05f1632b8461054ca268ed7e117cc4fad94f54c0d1c31f532597a57b001d9ba"
+          },
+          "review_feedback": [],
+          "outcome": "stuck",
+          "stuck_reason": "RuntimeError: repository-regression: suite failed, timed out or has unknown exit state",
+          "pushed_sha": null,
+          "verification": {
+            "candidate_sha": "f4cd1e24108ffa0691a20e46b5ee800de5abaf4b",
+            "content_hash": "c2d1f61bc50213214164cd7eb6ee3c7aebda520e0132a0a3814c2c566e72ccfd",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "d3d92748-f09d-4b41-85c7-f4700a04e701"
+          },
+          "runner_verdict": "failed",
+          "suite_counts": [
+            {
+              "discovered": 585,
+              "errored": 1,
+              "executed": 585,
+              "failed": 0,
+              "passed": 584,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Execution stopped without a reviewable result.",
+          "unchecked_criteria": [
+            "Task acceptance remains unchecked."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7778295863
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7778462939
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Stuck"
+              }
+            }
+          ],
+          "release": {
+            "generation": 8,
+            "publication": {
+              "state": "Stuck"
+            }
+          }
+        },
+        {
+          "attempt": "3525efa6-60b7-5e99-b6cf-fe32d038a9f7",
+          "predecessor": "04a10e91-f020-5fc2-a02b-3534531747cf",
+          "status": "released",
+          "authorization": {
+            "approval_event": 39608945538,
+            "approved_entered_at": "2026-12-16T16:56:38Z",
+            "id": "retry:04a10e91-f020-5fc2-a02b-3534531747cf:39608945538",
+            "initial_approval_event": 39606839311,
+            "kind": "retry",
+            "references": [
+              39606839311,
+              39608945538
+            ]
+          },
+          "base_sha": "9b51c56ddf84989d109945ad55bf7cc37e89ea71",
+          "branch": "issue-49",
+          "source": {
+            "captured_comment_ids": [
+              7777455540
+            ],
+            "refinement_body_sha256": "e12cb6ec8be93f238bdeeae3673a4aba27f4f977ee196fec69dca1e82cbc2c64",
+            "refinement_comment_id": 7778168011,
+            "source_digest": "3d44c9595f9ddfa9e6fbcafa082349c883c66b5f8d675f61c82e076145266b67",
+            "specification_digest": "a05f1632b8461054ca268ed7e117cc4fad94f54c0d1c31f532597a57b001d9ba"
+          },
+          "review_feedback": [],
+          "outcome": "done",
+          "stuck_reason": null,
+          "pushed_sha": "776dedad9f22becccac27f51b8682e39c17bc02d",
+          "verification": {
+            "candidate_sha": "776dedad9f22becccac27f51b8682e39c17bc02d",
+            "content_hash": "424693c8b27c6db57073f0fc57577890e27d55ed7ea65c8a7794ccd0598b5661",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "44d4f0ed-553b-4016-8a64-510b31a178ba"
+          },
+          "runner_verdict": "passed",
+          "suite_counts": [
+            {
+              "discovered": 587,
+              "errored": 0,
+              "executed": 587,
+              "failed": 0,
+              "passed": 587,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "The supplied workspace already implements ENABLE validation, preserves turns on rejection, and documents the dictionary source and licence. Added regression coverage for correcting rejected words and validating multiple cross words. All 21 tests pass. No cache artifacts, commits, or service changes.",
+          "unchecked_criteria": [
+            "Updated-main ancestry could not be independently verified because Git and repository metadata are unavailable.",
+            "Browser interaction was not tested."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7778821917
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7778957380
+              }
+            },
+            {
+              "kind": "flagged",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "label": "Flagged"
+              }
+            },
+            {
+              "kind": "pr",
+              "status": "confirmed",
+              "external": {
+                "number": 61,
+                "sha": "776dedad9f22becccac27f51b8682e39c17bc02d"
+              }
+            },
+            {
+              "kind": "push",
+              "status": "confirmed",
+              "external": {
+                "sha": "776dedad9f22becccac27f51b8682e39c17bc02d"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Your QA"
+              }
+            }
+          ],
+          "release": {
+            "generation": 9,
+            "publication": {
+              "pr_number": 61,
+              "state": "Your QA"
+            }
+          }
+        },
+        {
+          "attempt": "72c51ad7-dbbb-57bf-bf92-359b84113a53",
+          "predecessor": "3525efa6-60b7-5e99-b6cf-fe32d038a9f7",
+          "status": "released",
+          "authorization": {
+            "approval_event": 39610637381,
+            "approved_entered_at": "2026-12-16T17:11:47Z",
+            "id": "rework:3525efa6-60b7-5e99-b6cf-fe32d038a9f7:39610637381",
+            "initial_approval_event": 39606839311,
+            "kind": "rework",
+            "references": [
+              39606839311,
+              39610637381
+            ]
+          },
+          "base_sha": "9b51c56ddf84989d109945ad55bf7cc37e89ea71",
+          "branch": "issue-49",
+          "source": {
+            "captured_comment_ids": [
+              7777455540
+            ],
+            "refinement_body_sha256": "e12cb6ec8be93f238bdeeae3673a4aba27f4f977ee196fec69dca1e82cbc2c64",
+            "refinement_comment_id": 7778168011,
+            "source_digest": "3d44c9595f9ddfa9e6fbcafa082349c883c66b5f8d675f61c82e076145266b67",
+            "specification_digest": "a05f1632b8461054ca268ed7e117cc4fad94f54c0d1c31f532597a57b001d9ba"
+          },
+          "review_feedback": [
+            {
+              "body": "Correct only the dictionary licence reference in product/README.md. The dolph/dictionary README does not contain the public-domain notice. Replace that notice link with https://wordlist.aspell.net/agid-readme/, which reproduces the ENABLE notice. Keep the existing dictionary download/source link and attribution. Do not change application behavior or tests.",
+              "body_sha256": "329a873a72f845392afb2f60135a7b4740d80dea54b084301691feca62d18bec",
+              "created_at": "2026-12-16T17:11:24Z",
+              "id": 7779208755,
+              "updated_at": "2026-12-16T17:11:24Z"
+            }
+          ],
+          "outcome": "done",
+          "stuck_reason": null,
+          "pushed_sha": "5bf172772f5861f4d02951b8df09676e57e26fdd",
+          "verification": {
+            "candidate_sha": "5bf172772f5861f4d02951b8df09676e57e26fdd",
+            "content_hash": "23ad69c0e60b5dca82114b19221749ea24e24e9f34e57580f310a77bffec238b",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "656c13f4-40a9-4009-930f-6804e90aa51b"
+          },
+          "runner_verdict": "passed",
+          "suite_counts": [
+            {
+              "discovered": 587,
+              "errored": 0,
+              "executed": 587,
+              "failed": 0,
+              "passed": 587,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Updated only product/README.md to link the ENABLE public-domain notice to https://wordlist.aspell.net/agid-readme/. Preserved the dictionary source link and attribution. No application or test changes; no cache artifacts found.",
+          "unchecked_criteria": [],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7779255189
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7779386153
+              }
+            },
+            {
+              "kind": "flagged",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "label": "Flagged"
+              }
+            },
+            {
+              "kind": "pr",
+              "status": "confirmed",
+              "external": {
+                "number": 61,
+                "sha": "5bf172772f5861f4d02951b8df09676e57e26fdd"
+              }
+            },
+            {
+              "kind": "push",
+              "status": "confirmed",
+              "external": {
+                "sha": "5bf172772f5861f4d02951b8df09676e57e26fdd"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 49,
+                "state": "Your QA"
+              }
+            }
+          ],
+          "release": {
+            "generation": 10,
+            "publication": {
+              "pr_number": 61,
+              "state": "Your QA"
+            }
+          }
+        }
+      ],
+      "title": "Validate words against an English dictionary",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/49",
+      "issue_state": "OPEN",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": {
+        "files": [
+          {
+            "path": "product/README.md",
+            "additions": 26,
+            "deletions": 4,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/dictionary.mjs",
+            "additions": 13,
+            "deletions": 0,
+            "changeType": "ADDED"
+          },
+          {
+            "path": "product/dictionary.test.mjs",
+            "additions": 77,
+            "deletions": 0,
+            "changeType": "ADDED"
+          },
+          {
+            "path": "product/game.mjs",
+            "additions": 34,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/game.test.mjs",
+            "additions": 18,
+            "deletions": 26,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/placement.test.mjs",
+            "additions": 6,
+            "deletions": 5,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/turn-score.test.mjs",
+            "additions": 15,
+            "deletions": 23,
+            "changeType": "MODIFIED"
+          }
+        ],
+        "headRefOid": "5bf172772f5861f4d02951b8df09676e57e26fdd",
+        "mergeCommit": {
+          "oid": "687f7c8277e743b9b4eada467977a329634f687f"
+        },
+        "mergedAt": "2026-12-16T17:20:40Z",
+        "mergedBy": {
+          "id": "U_kgDODBEiEA",
+          "is_bot": false,
+          "login": "MBroholm",
+          "name": "Mikkel N. Broholm"
+        },
+        "number": 61,
+        "state": "MERGED",
+        "url": "https://github.com/MBroholm/software-factory/pull/61"
+      },
+      "timeline": [
+        {
+          "id": 39595436145,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:07:02Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595685089,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:08:56Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595693596,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:09:00Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595738875,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T15:09:21Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39595746691,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:09:25Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39599763318,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-16T15:40:51Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39599772704,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T15:40:56Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39599904593,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-16T15:42:02Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39599912459,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-16T15:42:05Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39603058193,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-16T16:07:08Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39603058366,
+          "event": "labeled",
+          "label": "Waiting for you",
+          "at": "2026-12-16T16:07:08Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606217144,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-16T16:33:33Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606224630,
+          "event": "unlabeled",
+          "label": "Waiting for you",
+          "at": "2026-12-16T16:33:37Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606331366,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-16T16:34:31Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606338043,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-16T16:34:35Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606471716,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T16:35:41Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606480433,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-16T16:35:46Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606839190,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T16:38:49Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606839311,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-16T16:38:49Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606951927,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-16T16:39:47Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39606958960,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-16T16:39:50Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39607636019,
+          "event": "labeled",
+          "label": "Stuck",
+          "at": "2026-12-16T16:45:36Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39607644933,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-16T16:45:40Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39608945411,
+          "event": "unlabeled",
+          "label": "Stuck",
+          "at": "2026-12-16T16:56:38Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39608945538,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-16T16:56:38Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39609074432,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-16T16:57:49Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39609081091,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-16T16:57:53Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39609595114,
+          "event": "labeled",
+          "label": "Flagged",
+          "at": "2026-12-16T17:02:32Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39609632080,
+          "event": "labeled",
+          "label": "Your QA",
+          "at": "2026-12-16T17:02:51Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39609641942,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-16T17:02:56Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39610637256,
+          "event": "unlabeled",
+          "label": "Your QA",
+          "at": "2026-12-16T17:11:47Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39610637381,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-16T17:11:47Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39610756222,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-16T17:12:50Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39610764913,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-16T17:12:54Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39611299877,
+          "event": "labeled",
+          "label": "Your QA",
+          "at": "2026-12-16T17:17:38Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39611308279,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-16T17:17:43Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39611768187,
+          "event": "labeled",
+          "label": "Done",
+          "at": "2026-12-16T17:21:46Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39611776341,
+          "event": "unlabeled",
+          "label": "Your QA",
+          "at": "2026-12-16T17:21:50Z",
+          "actor": "MBroholm"
+        }
+      ],
+      "public_comments": [
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7775428424",
+          "created_at": "2026-12-16T15:09:15Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7776550244",
+          "created_at": "2026-12-16T15:42:10Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7776609223",
+          "created_at": "2026-12-16T15:43:59Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7777455540",
+          "created_at": "2026-12-16T16:11:42Z",
+          "kind": "owner_comment",
+          "body": "answer 5e4b1ae9-6b60-5809-a324-cef72525b68a-q1: Use the ENABLE dictionary now committed at product/data/enable1.txt in main, introduced by commit 08f0375. Start from updated main so the dictionary is included rather than resuming the old workspace. Preserve the word-validation requirements and document the dictionary source and licence.\nscope: changed"
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7778168011",
+          "created_at": "2026-12-16T16:35:36Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7778295863",
+          "created_at": "2026-12-16T16:39:54Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7778462939",
+          "created_at": "2026-12-16T16:45:31Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7778821917",
+          "created_at": "2026-12-16T16:57:58Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7778957380",
+          "created_at": "2026-12-16T17:02:45Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7779208755",
+          "created_at": "2026-12-16T17:11:24Z",
+          "kind": "owner_comment",
+          "body": "Correct only the dictionary licence reference in product/README.md. The dolph/dictionary README does not contain the public-domain notice. Replace that notice link with https://wordlist.aspell.net/agid-readme/, which reproduces the ENABLE notice. Keep the existing dictionary download/source link and attribution. Do not change application behavior or tests."
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7779255189",
+          "created_at": "2026-12-16T17:13:00Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7779386153",
+          "created_at": "2026-12-16T17:17:33Z",
+          "kind": "factory_marker",
+          "body": null
+        }
+      ]
+    }
+  ],
+  "current_inspection": {
+    "findings": [
+      {
+        "code": "poll_failed",
+        "message": "Latest finished poll for workflow GW6jFFDL9X0gkIlM is error (execution 19451).",
+        "next_action": "Inspect that n8n execution and runner receipts before retrying. Older failures followed by a successful poll are not reported here."
+      }
+    ],
+    "ledger": {
+      "paused": false,
+      "schema_version": 2,
+      "slot": {
+        "attempt_id": null,
+        "generation": 10,
+        "hold_reason": null
+      },
+      "unreleased_attempts": [],
+      "unreleased_count": 0,
+      "unresolved_effects": [],
+      "unresolved_effect_count": 0,
+      "unresolved_writes": [],
+      "unresolved_write_count": 0,
+      "active_issue_leases": [],
+      "active_issue_lease_count": 0
+    },
+    "track_error_detail": {
+      "execution": 19451,
+      "node": "Read attach ledger",
+      "issue": 35,
+      "issue_state": "closed",
+      "label": "Stuck",
+      "http_status": 404,
+      "error": "unknown attempt; reconcile before replacement",
+      "note": "Separate historical-issue tracking blocker; not an unsuccessful final #49 attempt. No recovery or label mutation performed."
+    }
+  },
+  "prior_evidence": [
+    "issue-49-verification-error-20261216.json",
+    "refinement-18964-503-recovery-20261216.json"
+  ],
+  "methods": "Read-only GitHub merge/labels/comments/events and runner attempt/verification/publication/stop-proof records. No task approval, merge or workflow change performed.",
+  "limits": [
+    "Two genuine tasks, not one task per attempt. Issue #49 includes question recovery, changed-scope refinement, an errored verifier run, successful owner-approved retry and documentation QA return. It is not a no-intervention run.",
+    "Flagged is retained for existing-test changes; the earlier review inspected adaptations to valid placements/dictionary words, and final #49 QA revision changed only the notice URL.",
+    "Browser visual QA was not independently performed during evidence collection.",
+    "Gemini retry-exhaustion/global hold, question-publication authorization and failure-diagnostic retention follow-ups remain open. Occupied-restart observation remains deferred.",
+    "Issues remain open on GitHub with the factory Done label."
+  ]
+}

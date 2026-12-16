@@ -1,15 +1,27 @@
 # Current handoff — 2026-12-16
 
-Latest task state: issue #49's new attempt 04a10e91-f020-5fc2-a02b-3534531747cf
-safely became Stuck and released its slot after verification found 584 passing
-checks and one errored refinement test. It pushed no result. The exact preserved
-candidate passed that checker alone and all 16 pinned offline regression groups
-on diagnostic rerun (585 passing events). The original detailed exception is
-unavailable after workspace cleanup, so the precise cause remains unproven.
-See `evidence/issue-49-verification-error-20261216.json`.
-Owner may authorize the ordinary Stuck → Approved retry; no live retry, code fix,
-task approval or failure promotion was performed during diagnosis. Retain the
-work and original failure; do not clear a guard or slot for this released task.
+Current completion: #48 / PR #60 and #49 / PR #61 are owner-merged and Done.
+#48's final candidate 3d0ba08 passed 580 checks and merged as 2cbedf4. #49's final
+candidate 5bf1727 passed 587 checks and merged as 687f7c8; it includes the reviewed
+one-line dictionary-notice correction. See
+`evidence/issues-48-49-completion-20261216.json`. #49 is one genuine task across
+four attempts (question, failed verifier, successful retry, documentation QA return),
+not four genuine runs. The earlier failed result and diagnostic pass remain in
+`evidence/issue-49-verification-error-20261216.json`; their root cause is unproven.
+
+Current separate blocker: Track execution 19451 failed at Read attach ledger on
+historical closed issue #35, still labelled Stuck. The old attempt returns HTTP
+404 / unknown attempt from the current ledger. Current coding ownership is empty,
+with no unresolved effects/writes. Do not describe this snapshot as globally
+blocker-free or clear historical state automatically. Reconcile archived stop/
+effect evidence before any owner-approved action. Open work is recorded in
+`docs/refinement-reliability-follow-ups.md` and the simplification plan.
+
+Product #50's prerequisites are merged, but no new task approval is granted here.
+The Gemini 503 exhaustion/global hold, question-publication authorization and
+failure-log retention follow-ups remain open; occupied-restart observation stays
+deferred until a natural occurrence. The following dated recovery account retains
+its original context and is superseded by the completion record above.
 
 Current recovery: the owner authorized retiring failed Refine execution 18964's
 unpublished issue #57 lease and releasing only its matching guard, with temporary
@@ -22,10 +34,10 @@ No coding task was restarted or approved and no history was removed. See
 The global hold had prevented #49's correctly formatted changed-scope answer
 from being processed. After recovery the answer moved #49 to Ideas for fresh
 refinement from current main containing `product/data/enable1.txt` (08f0375).
-Fresh run 19253 succeeded after generation responses 503, 503, 200; #49 is now
-Ready for approval with dictionary/update-main/source-licence constraints verified.
-#57 also reached Ready for approval. Owner review and fresh approval remain
-required before a new coding attempt.
+Fresh run 19253 succeeded after generation responses 503, 503, 200 and brought
+#49 to Ready for approval with dictionary/update-main/source-licence constraints.
+The later approval, retry, QA correction and completion are recorded above.
+#57 also reached Ready for approval at that recovery checkpoint.
 The Gemini 503 and question-publication authorization bugs remain open in
 `docs/refinement-reliability-follow-ups.md`; this recovery does not fix them.
 

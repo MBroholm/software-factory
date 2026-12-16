@@ -1,12 +1,24 @@
 # Software Factory evidence index
 
+**Latest completed product tasks — #48 and #49, 2026-12-16:**
+[Final completion evidence](issues-48-49-completion-20261216.json) verifies
+[PR #60](https://github.com/MBroholm/software-factory/pull/60) placement validation
+(580 passing checks), and [PR #61](https://github.com/MBroholm/software-factory/pull/61)
+dictionary validation plus its documentation QA correction (587 passing checks).
+Both were owner-merged and reached Done. #49 is one genuine task across four
+attempts; its question recovery and failed verifier remain intervention evidence.
+The current inspection also found a separate Track error on historical closed
+#35 / unknown archived attempt (HTTP 404); it is recorded as open follow-up.
+
 **Issue #49 verification error — diagnostic, 2026-12-16:**
 [The retained failure and rerun](issue-49-verification-error-20261216.json)
 record 584 passed and one errored factory refinement check in the safely released
 attempt. The exact candidate subsequently passed that checker alone and all 16
 offline groups (585 passing events). Original detailed diagnostics were no longer
 retained; no precise cause is asserted. The original failure remains immutable,
-and normal owner-approved retry is separate from this diagnostic pass.
+and normal owner-approved retry was separate from this diagnostic pass. The later
+retry and documentation QA revision passed 587 checks, then owner merge/Done
+completed #49; see the completion evidence above.
 
 **Exhausted Gemini 503 recovery and open reliability work — 2026-12-16:**
 Execution 18964 / issue #57 received three HTTP 503 / UNAVAILABLE generation
@@ -14,12 +26,12 @@ responses and retained the global guard. That subsequently blocked #49's owner
 answer. [Recovery evidence](refinement-18964-503-recovery-20261216.json) records
 explicit owner-authorized unpublish/drain, exact lease/guard recovery and restored
 workflow versions. Fresh run 19253 then completed #49 refinement with generation
-responses 503, 503, 200; #49 is Ready for approval. [Open follow-ups](../docs/refinement-reliability-follow-ups.md)
+responses 503, 503, 200; the owner subsequently approved and completed #49. [Open follow-ups](../docs/refinement-reliability-follow-ups.md)
 retain the provider-exhaustion/global-blocking behavior and a separate question-
 publication authorization bug; neither source fix is implemented by this recovery.
 This maintenance event is not an additional genuine task.
 
-**Latest genuine product runs — 2026-12-16:**
+**Earlier clean product runs — #44 and #45, 2026-12-16:**
 [Issue #44 / PR #46](https://github.com/MBroholm/software-factory/pull/46) added tile
 point values; [issue #45 / PR #47](https://github.com/MBroholm/software-factory/pull/47)
 adjusted desktop fit. Both reached owner merge and Done with one attempt each,

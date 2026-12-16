@@ -25,7 +25,10 @@ After recovery, fresh execution 19253 refined #49 successfully. Its generation
 responses were **503, 503, then 200**. This confirms that bounded retries can help;
 the open problem is safe exhaustion handling and the unrelated-work blockade,
 not an absence of retries. #49's new refinement names the committed ENABLE file,
-requires updated main and source/licence documentation, and awaits owner approval.
+required updated main and source/licence documentation. The owner subsequently
+approved, retried after verification failure, requested a documentation-only QA
+correction, and merged final PR #61; Done is verified. See
+`evidence/issues-48-49-completion-20261216.json`.
 #57 also subsequently reached Ready for approval in a later ordinary cycle.
 
 Next implementation checklist:
@@ -94,5 +97,20 @@ The full diagnostic rerun against the same candidate also passed: 16 groups,
 585 passed, no failed/errored/skipped checks. See
 `evidence/issue-49-verification-error-20261216.json`. This does not overwrite the
 original failed attempt, establish its precise root cause, or grant a retry.
-The supported next step is owner Stuck → Approved authorization, retaining work
-and repeating independent verification through the ordinary factory path.
+The owner subsequently used Stuck → Approved; the retry and final documentation
+QA revision each passed 587 checks, and PR #61 merged/reached Done. This later
+success does not establish the original error's precise cause or remove the
+need for better failure diagnostics.
+
+
+## Historical closed-task tracking — newly observed
+
+Track execution 19451 failed at Read attach ledger while processing closed issue
+#35, still labelled Stuck. Its historical referenced attempt returned HTTP 404 /
+unknown attempt from the current ledger. This is separate from completed #49.
+
+- [ ] Correlate #35 with archived stop/effect evidence before changing its state.
+- [ ] Review how tracking should handle explicitly archived historical tasks
+  without silently forgetting uncertain ownership or blocking unrelated tracking.
+- [ ] Record any owner-approved reconciliation; no automatic deletion, fabricated
+  result, label reset or new task approval is authorized by this note.

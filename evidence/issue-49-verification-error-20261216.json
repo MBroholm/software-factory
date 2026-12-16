@@ -52,5 +52,6 @@
     "Original result report remains available, but its detailed supervisor payload log was no longer present in the released workspace and its container had been removed.",
     "This diagnostic is not a new successful issue-driven task, task approval, live retry, code fix or proof that acceptance criteria are met.",
     "No live workflow, task state or GitHub mutation performed during diagnosis."
-  ]
+  ],
+  "subsequent_completion": "Owner subsequently approved the retry and documentation QA revision; final PR #61 head 5bf172772f5861f4d02951b8df09676e57e26fdd passed 587 checks, merged as 687f7c8277e743b9b4eada467977a329634f687f and reached Done. See issues-48-49-completion-20261216.json. Earlier observations retain their dated scope."
 }

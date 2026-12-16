@@ -228,5 +228,6 @@
   },
   "issue49_answer_processed": true,
   "issue49_dictionary_constraints_verified": true,
-  "inspection_note": "Final snapshot includes an ordinary active subsequent Refine cycle and pending polls, not the failed 18964 hold. This is not an idle-state or long-term stability claim."
+  "inspection_note": "Final snapshot includes an ordinary active subsequent Refine cycle and pending polls, not the failed 18964 hold. This is not an idle-state or long-term stability claim.",
+  "subsequent_completion": "Owner subsequently approved the retry and documentation QA revision; final PR #61 head 5bf172772f5861f4d02951b8df09676e57e26fdd passed 587 checks, merged as 687f7c8277e743b9b4eada467977a329634f687f and reached Done. See issues-48-49-completion-20261216.json. Earlier observations retain their dated scope."
 }

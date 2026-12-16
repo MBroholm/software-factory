@@ -31,8 +31,10 @@ These are open work, not implemented corrections; see
   own Waiting for you publication; preserve refusal of inferred initial restarts.
 - [x] Verify #49 reached Ready for approval with ENABLE file, updated-main and
   source/licence constraints; fresh run 19253 retried 503 twice, then succeeded.
-- [ ] Owner review and fresh approval of #49. No task approval is implied by
-  maintenance recovery.
+- [x] Owner reviewed and approved #49, retried the safely stopped verifier failure,
+  requested the documentation QA correction and merged PR #61. Final head
+  5bf1727 passed 587 independent checks and reached Done; see
+  `evidence/issues-48-49-completion-20261216.json`.
 
 ## Issue #49 verification diagnostic — 2026-12-16
 
@@ -40,12 +42,29 @@ These are open work, not implemented corrections; see
   factory refinement check, no pushed result. Preserve its work and failure.
 - [x] Reproduce the exact candidate in the pinned offline verifier: the individual
   refinement checker and all 16 regression groups pass (585 passing events).
-- [ ] Owner authorizes a normal retry if desired, by Stuck → Approved. No retry
-  or successful publication is implied by the diagnostic rerun.
+- [x] Owner authorized the normal retry; it passed 587 checks and published PR #61.
+  A subsequent documentation-only QA revision also passed 587 checks; owner merge
+  687f7c8 and Done are recorded separately from the original failure.
 - [ ] Improve bounded, sanitized failure-log retention; original detailed error
   was unavailable after workspace cleanup. Exact cause remains unproven.
   See `evidence/issue-49-verification-error-20261216.json` and
   `docs/refinement-reliability-follow-ups.md`.
+
+## Latest completion and tracking observations — 2026-12-16
+
+- [x] Record #48 / PR #60: placement validation, 580 passing checks, owner merge
+  2cbedf4 and Done. One genuine task, one coding attempt.
+- [x] Record #49 / PR #61: dictionary validation, stopped question, refined input,
+  failed verification, successful retry and documentation QA return. Owner merged
+  final head 5bf1727 as 687f7c8; Done verified. One genuine task across four attempts.
+- Evidence: `evidence/issues-48-49-completion-20261216.json`.
+- [ ] Reconcile historical closed #35 (still Stuck): Track execution 19451 failed
+  at Read attach ledger with HTTP 404 for the old referenced attempt. Preserve
+  archived evidence and verify old stop/effect state before any label/recovery
+  action. This separate tracking blocker was observed while recording completion;
+  it is not a failure of #49's final revision.
+- Product sequence: #50's prerequisites (#48 and #49) are merged. No task approval
+  is granted by recording this observation.
 
 ## Latest product-load observations — 2026-12-16
 
