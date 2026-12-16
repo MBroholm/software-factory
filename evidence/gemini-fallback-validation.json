@@ -387,5 +387,6 @@
     "No live fallback credential access, provider capacity or semantic quality observation. Google model documentation does not establish access for this credential.",
     "Native fixtures test VM parameter resolution and in-process Wait paths with synthetic/zero-duration timing; they do not prove full delayed live execution, restart or cancellation.",
     "No genuine issue-driven task added; no task approval, merge, history deletion, guard reset or failed-execution replay."
-  ]
+  ],
+  "subsequent_design_update": "Owner replaced the unadopted Stuck design with Ideas return and normal later scheduled retries; see gemini-refinement-retry-validation.json for new source hashes and checks. This file retains the earlier local validation scope."
 }

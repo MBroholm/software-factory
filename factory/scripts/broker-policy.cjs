@@ -61,12 +61,12 @@ if(a){
   }
   demand(guard.kind===kind && guard.source_digest===r.effect.source_digest,'Guard source changed');
   const p=guard.plan;unchanged(p,normalized('Refining'),s.comments,'Refining');
-  if(x.purpose==='failure' || x.to_state==='Stuck'){
+  if(x.purpose==='failure' || x.to_state==='Ideas'){
    unpublished(p,normalized('Refining'),s.comments);
-   const notices=s.comments.filter(c=>c.body===refinementFailure(p));
-   if(op==='post_comment')demand(x.purpose==='failure' && state(live)==='Refining' && x.body===refinementFailure(p) && notices.length===0,'Exact new provider failure notice required');
+   const notices=s.comments.filter(c=>c.body===refinementFailure(p,r.effect.guard_execution_id));
+   if(op==='post_comment')demand(x.purpose==='failure' && state(live)==='Refining' && x.body===refinementFailure(p,r.effect.guard_execution_id) && notices.length===0,'Exact new provider failure notice required');
    else{
-    demand(['add_state','remove_state'].includes(op) && x.from_state==='Refining' && x.to_state==='Stuck','Exact refinement failure transition required');pair('Refining','Stuck');
+    demand(['add_state','remove_state'].includes(op) && x.from_state==='Refining' && x.to_state==='Ideas','Exact refinement failure transition required');pair('Refining','Ideas');
     demand(notices.length===1 && notices[0].user?.id===OWNER_ID && notices[0].created_at===notices[0].updated_at,'Exact unchanged failure notice required');finish=op==='remove_state';
    }
   }else if(op==='post_comment'){

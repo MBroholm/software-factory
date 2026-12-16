@@ -26,7 +26,8 @@ Items below distinguish implemented source from adoption still pending; see
   return the stranded issue to Ideas, retire only that lease, change only its
   guard's busy flag, and restore the original workflow publications.
 - [x] Implement bounded Gemini fallback and checked four-503 failure completion,
-  retaining holds for uncertainty. See `docs/gemini-fallback.md`.
+  returning to Ideas for normal scheduled retries while retaining holds for
+  uncertainty. See `docs/gemini-fallback.md`.
 - [ ] Adopt the Gemini fallback workflow/runner update and observe live behavior;
   local tests do not establish deployment or fallback model quality.
 - [x] Fix initial-authorization question detection locally for the same terminal

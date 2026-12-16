@@ -15,7 +15,7 @@ function fixtures(graph){
   });
   const runData={};for(const [name,v]of Object.entries(values))runData[name]=[{data:{main:[[{json:v}]]}}];
   if(runData['Each candidate'])runData['Each candidate'][0].data.main[1]=[{json:issue}];
-  return {node:node.name,runIndex:0,execution_id:'synthetic-broker-execution',input:[{json:{...base,source:(/Ready|refinement Stuck/.test(node.name))?'Refining':'Ideas'}}],runData,source:null,label:'parameter-only'};
+  return {node:node.name,runIndex:0,execution_id:'synthetic-broker-execution',input:[{json:{...base,source:(/Ready|refinement Ideas/.test(node.name))?'Refining':'Ideas'}}],runData,source:null,label:'parameter-only'};
  });
 }
 module.exports={fixtures};

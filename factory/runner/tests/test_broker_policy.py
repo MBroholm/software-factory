@@ -80,11 +80,11 @@ class LivePolicy(unittest.TestCase):
             self.broker.execute(self.req(guard='track:competing-issue-1'),role='orchestrator')
         self.assertEqual(len(self.world.writes),1)
 
-    def _provider_failure_notice(self):
-        plan=self.policy._latest('broker_guard','refine:fixture')['plan']
-        return ('<!-- factory:refinement-failure:v1 '+plan['meta']['source_key']+' -->\n'
+    def _provider_failure_notice(self,guard='refine:fixture'):
+        plan=self.policy._latest('broker_guard',guard)['plan']
+        return ('<!-- factory:refinement-failure:v1 '+plan['meta']['source_key']+' '+guard+' -->\n'
                 'Refinement could not complete: Gemini returned 503 UNAVAILABLE on all three primary attempts and the single fallback attempt. No refinement was published.\n\n'
-                'The task is Stuck. Return it to Ideas to request fresh refinement; initial task approval remains yours.\n\n'
+                'A later scheduled poll can retry this task from Ideas; initial task approval remains yours.\n\n'
                 'Refinement source: '+plan['meta']['source_key'])
 
     def _enter_refinement(self):
@@ -97,14 +97,22 @@ class LivePolicy(unittest.TestCase):
         result=self.broker.execute(self.req('post_comment',{'issue_number':1,'purpose':'failure','body':body}),role='orchestrator')
         self.assertEqual(result['state'],'confirmed')
         for op in ('add_state','remove_state'):
-            self.assertEqual(self.broker.execute(self.req(op,{'issue_number':1,'from_state':'Refining','to_state':'Stuck'}),role='orchestrator')['state'],'confirmed')
+            self.assertEqual(self.broker.execute(self.req(op,{'issue_number':1,'from_state':'Refining','to_state':'Ideas'}),role='orchestrator')['state'],'confirmed')
         lease=self.policy._latest('broker_guard_lease','test/fixture:1')
         self.assertEqual(lease,{'owner':'refine:fixture','state':'completed'})
-        self.assertEqual([v['name'] for v in self.world.issue['labels']],['Stuck'])
-        # A new owner request to refine this same source can acquire a new lease.
-        self.world.issue['labels']=[{'name':'Ideas'}]
-        self.world.events.append({'id':100,'event':'labeled','label':{'name':'Ideas'},'actor':{'id':7},'created_at':'2026-11-28T13:00:00Z'})
+        self.assertEqual([v['name'] for v in self.world.issue['labels']],['Ideas'])
+        # A later scheduled execution can refine the returned Ideas issue normally.
         self.assertEqual(self.broker.execute(self.req(guard='refine:next'),role='orchestrator')['state'],'confirmed')
+        self.broker.execute(self.req('remove_state',guard='refine:next'),role='orchestrator')
+        # Prior-cycle notices cannot authorize this cycle's failure transition.
+        with self.assertRaises(Forbidden):
+            self.policy(self.req(args={'issue_number':1,'from_state':'Refining','to_state':'Ideas'},guard='refine:next'))
+        next_body=self._provider_failure_notice('refine:next');self.assertNotEqual(body,next_body)
+        self.broker.execute(self.req('post_comment',{'issue_number':1,'purpose':'failure','body':next_body},guard='refine:next'),role='orchestrator')
+        for op in ('add_state','remove_state'):
+            self.broker.execute(self.req(op,{'issue_number':1,'from_state':'Refining','to_state':'Ideas'},guard='refine:next'),role='orchestrator')
+        self.assertEqual(self.policy._latest('broker_guard_lease','test/fixture:1'),{'owner':'refine:next','state':'completed'})
+        self.assertEqual(len(self.world.comments),2)
 
     def test_provider_failure_refuses_arbitrary_notice_and_replay(self):
         self._enter_refinement();body=self._provider_failure_notice()
@@ -129,12 +137,12 @@ class LivePolicy(unittest.TestCase):
             self.broker.execute(self.req('post_comment',{'issue_number':1,'purpose':'failure','body':'unknown'},guard='refine:foreign'),role='orchestrator')
         self.assertEqual(len(self.world.writes),1)
 
-    def test_provider_failure_refuses_edited_notice_before_stuck(self):
+    def test_provider_failure_refuses_edited_notice_before_ideas(self):
         self._enter_refinement()
         self.broker.execute(self.req('post_comment',{'issue_number':1,'purpose':'failure','body':self._provider_failure_notice()}),role='orchestrator')
         self.world.comments[0]['updated_at']='2026-01-03T00:00:00Z'
         with self.assertRaises(Forbidden):
-            self.broker.execute(self.req(args={'issue_number':1,'from_state':'Refining','to_state':'Stuck'}),role='orchestrator')
+            self.broker.execute(self.req(args={'issue_number':1,'from_state':'Refining','to_state':'Ideas'}),role='orchestrator')
         self.assertEqual(len(self.world.writes),3)
 
     def test_provider_failure_refuses_unknown_write_even_without_posted_output(self):

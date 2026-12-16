@@ -55,7 +55,7 @@ module.exports = [
   },
   {
     title: '4. Reuse output or ask Gemini',
-    summary: 'Reuse an exact revision or count the prepared request once. Generation may retry explicit 503/UNAVAILABLE twice, after 10s/30s, under the same held guard. Recheck guard and source before every attempt. After three primary 503s, count and try Gemini 3.1 Flash-Lite once. Four confirmed 503s route through a checked failure notice and Stuck transition before normal release. Other failures stop for manual recovery. Only validated output proceeds to publication.',
+    summary: 'Reuse an exact revision or count the prepared request once. Generation may retry explicit 503/UNAVAILABLE twice, after 10s/30s, under the same held guard. Recheck guard and source before every attempt. After three primary 503s, count and try Gemini 3.1 Flash-Lite once. Four confirmed 503s route through a checked failure notice and Ideas transition before normal release. Other failures stop for manual recovery. Only validated output proceeds to publication.',
     color: 6,
     nodes: [
       ['Read Refining issue', 'Fetches the issue after the label transition. The next validation requires it to remain open, owner-authored and solely Refining.'],
@@ -85,7 +85,7 @@ module.exports = [
   },
   {
     title: '5. Finish confirmed provider exhaustion',
-    summary: 'Only four explicit generation 503s enter here. Recheck unchanged source and absence of new refinement, post an exact failure notice, then confirm Stuck before normal guard release. Lost responses, changed source, conflicting ownership or uncertain writes keep the hold. The owner returns Stuck to Ideas for fresh refinement; no automatic replay or approval.',
+    summary: 'Only four explicit generation 503s enter here. Recheck unchanged source and absence of new refinement, post an exact failure notice, then confirm Ideas before normal guard release. Lost responses, changed source, conflicting ownership or uncertain writes keep the hold. A later scheduled poll can retry from Ideas; no failed-execution replay or task approval.',
     color: 3,
     nodes: [
       ['Read failed refinement issue', 'Reads the issue after provider exhaustion; it must still be solely Refining.'],
@@ -93,13 +93,13 @@ module.exports = [
       ['Validate exhausted refinement', 'Requires four confirmed 503s, unchanged source, no reused output and identical prior refinement history. Builds the fixed notice without provider error text.'],
       ['Post refinement failure', 'GitHub write: posts the exact source-linked provider failure notice once. A lost acknowledgement holds; never replay blindly.'],
       ['Check refinement failure receipt', 'Requires HTTP 201, owner author, comment ID and exact notice body before changing state.'],
-      ['Add refinement Stuck', 'GitHub write: adds Stuck only after the failure notice is confirmed. Refining remains until acknowledged removal.'],
-      ['Check added refinement Stuck', 'Requires exactly the Refining/Stuck pair; an uncertain or changed response retains the hold.'],
-      ['Remove refinement Stuck source', 'GitHub write: removes only Refining after Stuck was acknowledged. Independent broker readback completes this issue lease.'],
-      ['Check removed refinement Stuck', 'Requires Stuck as the sole managed state before final reads.'],
-      ['Read exhausted final issue', 'Reads final Stuck state before acknowledging provider failure completion.'],
+      ['Add refinement Ideas', 'GitHub write: returns the task to Ideas after the failure notice is confirmed. A later poll may retry refinement. Refining remains until acknowledged removal.'],
+      ['Check added refinement Ideas', 'Requires exactly the Refining/Ideas pair; an uncertain or changed response retains the hold.'],
+      ['Remove refinement Ideas source', 'GitHub write: removes only Refining after Ideas was acknowledged. Independent broker readback completes this issue lease.'],
+      ['Check removed refinement Ideas', 'Requires Ideas as the sole managed state before final reads.'],
+      ['Read exhausted final issue', 'Reads final Ideas state before acknowledging provider failure completion.'],
       ['Read exhausted final comments', 'Rereads discussion and the failure notice before releasing the workflow guard.'],
-      ['Exhausted refinement complete', 'Confirms unchanged source/history, sole Stuck state and the exact unedited owner-authored notice ID. Acknowledges provider_unavailable for the existing ownership-checked release path; does not reset a foreign guard.'],
+      ['Exhausted refinement complete', 'Confirms unchanged source/history, sole Ideas state and the exact unedited owner-authored notice ID. Acknowledges provider_unavailable for the existing ownership-checked release path; does not reset a foreign guard.'],
     ],
   },
   {

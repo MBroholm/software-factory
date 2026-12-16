@@ -221,8 +221,9 @@ function generationResult(response, original, now=Date.now()) {
   return {retry:true,payload:state.payload,budget:state.budget,attempt:state.attempt+1,
     attempts,wait_before_seconds:delay,retry_delay_seconds:delay};
 }
-function refinementFailure(plan) {
-  return `<!-- factory:refinement-failure:v1 ${plan.meta.source_key} -->\nRefinement could not complete: Gemini returned 503 UNAVAILABLE on all three primary attempts and the single fallback attempt. No refinement was published.\n\nThe task is Stuck. Return it to Ideas to request fresh refinement; initial task approval remains yours.\n\nRefinement source: ${plan.meta.source_key}`;
+function refinementFailure(plan, execution) {
+  demand(typeof execution==='string' && /^refine:[A-Za-z0-9_-]{1,128}$/.test(execution),'Exact refinement execution required');
+  return `<!-- factory:refinement-failure:v1 ${plan.meta.source_key} ${execution} -->\nRefinement could not complete: Gemini returned 503 UNAVAILABLE on all three primary attempts and the single fallback attempt. No refinement was published.\n\nA later scheduled poll can retry this task from Ideas; initial task approval remains yours.\n\nRefinement source: ${plan.meta.source_key}`;
 }
 function unpublished(plan,issue,comments,expectedState='Refining') {
   unchanged(plan,issue,comments,expectedState);

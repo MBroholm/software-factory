@@ -1,9 +1,11 @@
 # Current handoff — 2026-12-16
 
 Latest local work: Gemini fallback and checked provider-exhaustion completion are
-implemented and isolated-tested, not deployed. See `docs/gemini-fallback.md` and
-`evidence/gemini-fallback-validation.json`. Adoption needs a runner rebuild and
-existing-ID Refine import, qualification and explicit resume. No operational
+implemented and isolated-tested, not deployed. The owner selected Ideas return
+with normal scheduled retries, replacing the unadopted Stuck design. See
+`docs/gemini-fallback.md` and
+`evidence/gemini-refinement-retry-validation.json`. Adoption needs a runner rebuild
+and existing-ID Refine import, qualification and explicit resume. No operational
 workflow, live guard, history or task approval was changed. Live fallback model
 access/quality remain unobserved; failure-log retention remains separate open work.
 

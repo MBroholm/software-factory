@@ -35,17 +35,17 @@ correction, and merged final PR #61; Done is verified. See
 Local implementation update — 2026-12-16: the owner selected a single fallback
 after the three primary calls, plus checked failure completion. Implemented and
 isolated-tested; not yet deployed. See `docs/gemini-fallback.md` and
-`evidence/gemini-fallback-validation.json`.
+`evidence/gemini-refinement-retry-validation.json`.
 
 - [x] Retain 10/30-second primary backoff and add one fixed Gemini 3.1 Flash-Lite
   attempt after a further 30 seconds, with a separate token count.
-- [x] Four confirmed generation 503s post an exact failure notice and finish Stuck
-  before completing the lease and normally releasing the owned table guard.
+- [x] Four confirmed generation 503s post an execution-specific failure notice
+  and return to Ideas before completing the lease and normally releasing the owned table guard.
 - [x] Keep changed source, conflicting ownership, prior publication, unresolved
   effects, timeouts and uncertain state writes held. No generic reset or replay.
 - [x] Cover fallback success/exhaustion, long Retry-After, malformed/non-503 errors,
   source changes during backoff, counting failures and uncertain writes; verify
-  later polls skip Stuck and can process unrelated work.
+  later polls can retry Ideas normally, including repeated exhaustion then success.
 - [x] Update generated node notes/layout; check generator consistency and pinned
   native n8n expressions and in-process Wait behavior.
 - [ ] Owner review/import, rebuild/qualification/resume and recorded readback.

@@ -752,9 +752,11 @@ needed, and old denied requests are not automatically replayed.
 
 `docs/gemini-fallback.md` describes the reviewed local update; it is not deployed.
 After three primary generation 503s, it counts and tries Gemini 3.1 Flash-Lite once.
-Four confirmed 503s publish a fixed notice and finish Stuck before checked guard
-release. Return that issue to Ideas to request fresh refinement. Do not approve
-an unrefined failure or replay the failed execution. Unknown writes, changed source,
+Four confirmed 503s publish an execution-specific notice and return the issue to
+Ideas before checked guard release. A later scheduled poll may retry normally,
+with the same four-call limit in its new execution. No manual retry request is
+needed; prolonged outages can produce repeated calls/comments. Do not approve
+an unrefined failure or replay an old execution. Unknown writes, changed source,
 counting failures, long Retry-After and other errors still require inspection.
 Adoption needs the updated runner and existing-ID Refine import before qualification
 and resume; this is not a Compose-only update.

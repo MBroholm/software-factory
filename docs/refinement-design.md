@@ -57,13 +57,14 @@ guard ownership and source; model/status/budget/delay are recorded per attempt.
 
 Four explicit 503 UNAVAILABLE responses enter a checked failure route: verify
 unchanged source and output history, post an exact source-linked failure notice,
-add Stuck, remove Refining, and read back the final issue and unedited notice.
+add Ideas, remove Refining, and read back the final issue and unedited notice.
 The runner independently requires an active exact issue lease, confirmed entry
 writes, no unresolved prior effect and no started refinement publication. Confirmed
-Stuck completes that lease. Only then does the workflow acknowledge completion
+Ideas completes that lease. Only then does the workflow acknowledge completion
 and release its own table guard through the existing ownership/readback checks.
-The issue stays Stuck until the owner returns it to Ideas for fresh refinement;
-it cannot loop automatically or grant approval. No new service or store is needed.
+A later scheduled poll may retry the returned Ideas issue in a new execution.
+Each execution retains the four-call limit. Initial approval remains an owner
+decision. No new service or store is needed.
 
 Other errors, count failures, malformed output, timeouts, changed source, unknown
 writes and lost acknowledgements still hold. Retry-After longer than the next

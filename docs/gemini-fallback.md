@@ -5,6 +5,10 @@ execution 18964's confirmed generation-503 exhaustion, without replaying that ol
 execution or clearing any existing guard. Deployment remains on the previously
 adopted workflow until the owner imports this reviewed update.
 
+The owner subsequently selected Ideas return with ordinary scheduled retries,
+replacing the unadopted Stuck design in source commit `2acb234`. The project brief
+uses Stuck for coding-agent/verification failures; these remain unchanged.
+
 ## One task through the change
 
 Refine acquires its existing table guard and enters Refining through the runner.
@@ -17,13 +21,15 @@ output still records the returned model version and actual usage.
 
 If all four calls return confirmed 503s, Refine verifies that source and prior
 refinement history are unchanged and no current output was reused. It posts a
-fixed failure notice, confirms its receipt, then changes Refining to Stuck.
+fixed execution-specific failure notice, confirms its receipt, then changes
+Refining to Ideas.
 The runner independently checks exact lease ownership, confirmed entry writes,
 unchanged source/history, no started output publication and no unresolved prior
-write from that execution. A confirmed Stuck removal completes that issue lease.
+write from that execution. Confirmed removal of Refining after adding Ideas completes that issue lease.
 Final issue/notice readback and normal table ownership checks precede guard release.
-Later polls skip this Stuck issue and can process other work. The owner returns
-it to Ideas for a new refinement request; approval is still a separate decision.
+Later scheduled polls may retry this Ideas issue normally; no owner retry
+request or failed-revision suppression is required. Each new cycle has its own
+four-call limit and execution-specific notice. Approval remains a separate decision.
 
 Only this proven provider-failure route acknowledges completion. Count failures,
 other HTTP errors, malformed output, long/invalid Retry-After, network failures,
@@ -40,7 +46,7 @@ also fail; it is bounded to one call and cannot extend into an unbounded retry l
   `broker_policy.py` / `github_broker.py`.
 - Packaged artifact: inactive `factory/workflows/refine.json`; other workflow
   artifacts remain unchanged.
-- Checks and source hashes: `evidence/gemini-fallback-validation.json`.
+- Checks and source hashes: `evidence/gemini-refinement-retry-validation.json`.
 - Owner adoption: review the generated Refine workflow, pause/drain while idle,
   rebuild services, map/import the reviewed Refine artifact into its existing bound
   workflow ID while unpublished, qualify, preview resume, then explicitly apply
@@ -49,6 +55,15 @@ also fail; it is bounded to one call and cannot extend into an unbounded retry l
 - After adoption: check fresh polls and record installed source/publication readback.
   A controlled provider fixture or natural issue-driven fallback must establish live
   provider compatibility; offline fixtures are not a real Gemini response or genuine task.
+
+## Repeated outages
+
+There is no persistent retry suppression, extra timer or new retry store. Each
+scheduled cycle can make up to four generation calls and post one failure notice.
+A prolonged outage can therefore produce repeated calls and comments. Refine keeps
+its existing issue ordering; returning to Ideas does not guarantee fairness among
+multiple eligible issues. Confirmed completion frees the guard for later polls;
+Reserve, Collect and Track retain their independent runner coordination.
 
 ## Model choice and evidence limits
 

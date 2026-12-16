@@ -19,11 +19,11 @@ const template = fs.readFileSync('factory/templates/task.md','utf8');
 let count=0;
 const nativeFixtures=[];
 function test(name,fn) { fn(); count++; console.log(`PASS ${name}`); }
-function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manual isolated test',response=model(),generationResponses,countResponse={totalTokens:1000},nativeLabel}={}) {
+function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manual isolated test',response=model(),generationResponses,countResponse={totalTokens:1000},nativeLabel,execution='test'}={}) {
   const outputs=new Map(), trace=[], calls=[], waits=[];
   let queue=[], current=null, name=from, input=[{json:{}}], error=null, previous=null;
   const nativeRunData={};
-  const environment = json => ({$json:json,$execution:{id:'test'},$input:{all:()=>input,first:()=>input[0]},
+  const environment = json => ({$json:json,$execution:{id:execution},$input:{all:()=>input,first:()=>input[0]},
     $:ref=>({first:()=>outputs.get(ref)?.[0],all:()=>outputs.get(ref) ?? []})});
   const evaluate = (s,json) => typeof s==='string' && s.startsWith('={{') ? vm.runInNewContext(`(${s.slice(3,-2).trim()})`,environment(json)) : s;
   try {
@@ -313,14 +313,19 @@ test('three primary 503s count fallback separately and publish only its validate
   assert.equal(r.calls.filter(c=>c.name==='Post refinement').length,1);
   assert.equal(r.outputs.get('Report completion')[0].json.generation.attempts[3].model,'gemini-3.1-flash-lite');
 });
-test('four unavailable responses complete Stuck and release without refinement or automatic replay',()=>{
+test('four unavailable responses return to Ideas and a later poll can retry',()=>{
   const r=run({generationResponses:Array.from({length:4},()=>unavailable()),nativeLabel:'fallback-exhausted'});good(r);
   assert.deepEqual(r.waits.map(w=>w.seconds),[10,30,30]);assert.equal(r.calls.filter(c=>c.name==='Gemini generateContent').length,4);
-  assert(!r.trace.includes('Post refinement'));assert.equal(R.state(r.issues[0]),'Stuck');
+  assert(!r.trace.includes('Post refinement'));assert.equal(R.state(r.issues[0]),'Ideas');
   assert.equal(r.comments[1].length,1);assert(R.factoryComment(r.comments[1][0]));
   assert.equal(r.outputs.get('Report completion')[0].json.outcome,'provider_unavailable');
-  const later=run({issues:r.issues,comments:r.comments,events:r.events,row:r.row});good(later);assert(!later.trace.includes('Gemini generateContent'));
-  const other=run({issues:[...r.issues,issue(2)],comments:r.comments,events:r.events,row:r.row});good(other);assert(other.trace.includes('Post refinement'));
+  const later=run({issues:r.issues,comments:r.comments,events:r.events,row:r.row,execution:'later-poll',generationResponses:Array.from({length:4},()=>unavailable())});good(later);
+  assert.equal(R.state(later.issues[0]),'Ideas');assert(later.trace.includes('Gemini generateContent'));
+  assert.equal(later.comments[1].length,2);assert.notEqual(later.comments[1][0].body,later.comments[1][1].body);
+  const recovered=run({issues:later.issues,comments:later.comments,events:later.events,row:later.row,execution:'recovered-poll'});good(recovered);
+  assert.equal(R.state(recovered.issues[0]),'Ready for approval');assert(recovered.trace.includes('Post refinement'));
+  assert(!recovered.calls.some(c=>c.body?.labels?.includes('Approved')));
+
 });
 test('fallback counting failure or oversized budget makes no fallback generation call',()=>{
   for(const body of [{}, {totalTokens:10000}]){
@@ -331,8 +336,8 @@ test('fallback counting failure or oversized budget makes no fallback generation
 test('changed source or uncertain failure writes retain the hold after exhaustion',()=>{
   for(const fault of [
     {at:'Read failed refinement issue',before:x=>{x.issues[0].body='Changed';}},
-    {at:'Post refinement failure',after:true}, {at:'Add refinement Stuck',after:true},
-    {at:'Remove refinement Stuck source',after:true},
+    {at:'Post refinement failure',after:true}, {at:'Add refinement Ideas',after:true},
+    {at:'Remove refinement Ideas source',after:true},
     {at:'Read exhausted final issue',before:x=>{x.issues[0].body='Changed';}},
     {at:'Read exhausted final comments',before:x=>{x.comments[1][0].body='Edited';}},
   ])held(run({generationResponses:Array.from({length:4},()=>unavailable()),fault}));

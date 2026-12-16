@@ -19,7 +19,7 @@ from .ledger import Conflict,Missing
 class Forbidden(Exception):pass
 
 STATES={'Ideas','Refining','Ready for approval','Approved','Building','Your QA','Done','Waiting for you','Stuck'}
-TRANSITIONS={('Ready for approval','Refining'),('Waiting for you','Ideas'),('Stuck','Done'),('Waiting for you','Done'),('Approved','Done'),('Ideas','Done'),('Refining','Done'),('Ready for approval','Done'),('Ideas','Refining'),('Refining','Ready for approval'),('Refining','Stuck'),('Refining','Waiting for you'),
+TRANSITIONS={('Ready for approval','Refining'),('Waiting for you','Ideas'),('Stuck','Done'),('Waiting for you','Done'),('Approved','Done'),('Ideas','Done'),('Refining','Done'),('Ready for approval','Done'),('Ideas','Refining'),('Refining','Ready for approval'),('Refining','Ideas'),('Refining','Waiting for you'),
              ('Waiting for you','Ideas'),('Approved','Building'),('Building','Your QA'),('Building','Stuck'),
              ('Building','Waiting for you'),('Building','Done'),('Your QA','Done')}
 READS={'list_repository_events','list_issues','get_issue','list_comments','get_comment','list_events','list_pulls','get_pull','get_commit','get_ref'}
