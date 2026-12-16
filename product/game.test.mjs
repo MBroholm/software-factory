@@ -12,18 +12,18 @@ test('all English letters have their standard tile values', () => {
   }
 });
 
-test('valid turns award only new tiles, reset previews and preserve totals on pass', () => {
+test('valid turns score full words, reset previews and preserve totals on pass', () => {
   const game = newGame();
   game.racks = [['A', 'T', 'L'], ['E', 'R']];
   game.bag = [];
-  for (const [cells, scores] of [[[112, 113], [2, 0]], [[114], [2, 1]], [[111], [3, 1]], [[115], [3, 2]]]) {
+  for (const [cells, scores] of [[[112, 113], [4, 0]], [[114], [4, 3]], [[111], [8, 3]], [[115], [8, 8]]]) {
     for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);
     assert.equal(endTurn(game), null);
     assert.deepEqual(game.scores, scores);
     assert.deepEqual(game.pending, []);
   }
   assert.equal(endTurn(game), null);
-  assert.deepEqual(game.scores, [3, 2]);
+  assert.deepEqual(game.scores, [8, 8]);
 });
 
 test('starts with an empty 15×15 board and two seven-letter racks', () => {

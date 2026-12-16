@@ -1,4 +1,4 @@
-import { SIZE, LETTER_VALUES, newGame, placeTile, undoTurn, endTurn, turnScore } from './game.mjs';
+import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, turnScore } from './game.mjs';
 
 const game = newGame();
 const el = id => document.getElementById(id);
@@ -31,9 +31,11 @@ function render(message = 'Select a letter from your rack, then an empty square.
     button.className = 'square';
     if (letter) button.classList.add('tile');
     if (game.pending.some(tile => tile.cell === cell)) button.classList.add('pending');
-    button.textContent = letter || (cell === 112 ? '☆' : '');
+    const premium = PREMIUMS[cell];
+    if (!letter && premium !== '..') button.classList.add(premium);
+    button.textContent = letter || (cell === 112 ? '☆' : premium === '..' ? '' : premium);
     if (letter) addTileValue(button, letter);
-    button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter ? `${letter}, ${LETTER_VALUES[letter]} points` : 'empty'}`);
+    button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter ? `${letter}, ${LETTER_VALUES[letter]} points` : `empty${premium === '..' ? '' : `, ${premium}`}`}`);
     button.disabled = handingOff || letter !== null;
     button.addEventListener('click', () => {
       if (selected === null) {

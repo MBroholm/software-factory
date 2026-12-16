@@ -4,11 +4,15 @@ A small Scrabble-style browser prototype for two people sharing one computer.
 No runtime dependencies. Words are checked against the bundled ENABLE dictionary.
 
 Both players' running scores remain visible, including during handoff. Ending a
-turn adds the English Scrabble values of that turn's placed letters to its
-player's total. **This turn** previews those points after each placement without
-changing either total. Undo clears the preview; ending or passing a turn resets
-it to zero, including during handoff. Undo and passing earn no points. Only newly placed tiles score;
-there are no word, square, or seven-tile bonuses. Refresh resets both scores.
+turn scores every complete word formed, including cross words and existing letters.
+**This turn** previews the same calculation without changing either total.
+DL/TL squares double/triple a new letter; DW/TW squares multiply the whole word
+(the centre star is DW). Multiple word premiums multiply together, after letter
+premiums. A new square's premium applies to each word formed through it, and
+never applies again after the tile is committed. Playing seven tiles in one turn
+adds 50 points. Undo and passing earn no points; undo, ending and passing clear
+the preview. Refresh resets both scores. The preview is provisional until placement
+and dictionary checks pass.
 Letter values: A/E/I/L/N/O/R/S/T/U = 1; D/G = 2; B/C/M/P = 3;
 F/H/V/W/Y = 4; K = 5; J/X = 8; Q/Z = 10.
 
@@ -47,10 +51,11 @@ no automatic winner or game-over rule. Refresh starts over; nothing is saved.
 
 `game.mjs` holds the board, racks, bag, and turn actions. `app.mjs` connects these
 to native buttons: selecting a rack tile and a board square calls `placeTile`;
-rendering reads `turnScore` from the pending tiles, using the same calculation
+rendering reads `turnScore` from all words touching pending tiles, using the same calculation
 as `endTurn` to keep the preview and awarded points consistent;
 ending the turn calls `endTurn`, which uses `placementError` and then `wordError` before changing any
-state. `wordError` walks both board directions through each pending tile and
+state. The shared `formedWords` traversal walks both board directions through each pending tile,
+keeps distinct board positions, and supplies both scoring and validation. `wordError`
 checks the complete words against `dictionary.mjs`. That module loads the bundled
 text once (HTTP in the browser, filesystem in Node) into a lookup set. Dictionary
 loading must succeed before the game module becomes available; it never silently

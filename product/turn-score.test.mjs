@@ -8,11 +8,11 @@ test('turn preview follows placements and undo without changing player totals', 
   game.bag = [];
   assert.equal(turnScore(game), 0);
   placeTile(game, 0, 112);
-  assert.equal(turnScore(game), 1);
+  assert.equal(turnScore(game), 2);
   placeTile(game, 0, 113);
-  assert.equal(turnScore(game), 11);
+  assert.equal(turnScore(game), 22);
   assert.equal(placeTile(game, 0, 113), false);
-  assert.equal(turnScore(game), 11);
+  assert.equal(turnScore(game), 22);
   assert.deepEqual(game.scores, [0, 0]);
   undoTurn(game);
   assert.equal(turnScore(game), 0);
@@ -25,7 +25,7 @@ test('ending valid words awards the preview and resets it, including passes', ()
   const game = newGame();
   game.racks = [['A', 'T', 'L'], ['E', 'R']];
   game.bag = [];
-  for (const [cells, scores] of [[[112, 113], [2, 0]], [[114], [2, 1]], [[111], [3, 1]], [[115], [3, 2]]]) {
+  for (const [cells, scores] of [[[112, 113], [4, 0]], [[114], [4, 3]], [[111], [8, 3]], [[115], [8, 8]]]) {
     for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);
     const preview = turnScore(game);
     const previous = game.scores[game.player];
@@ -37,5 +37,5 @@ test('ending valid words awards the preview and resets it, including passes', ()
     assert.deepEqual(game.pending, []);
   }
   assert.equal(endTurn(game), null);
-  assert.deepEqual(game.scores, [3, 2]);
+  assert.deepEqual(game.scores, [8, 8]);
 });

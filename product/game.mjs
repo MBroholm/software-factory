@@ -6,6 +6,25 @@ export const LETTER_VALUES = Object.freeze({
   J: 8, K: 5, L: 1, M: 3, N: 1, O: 1, P: 3, Q: 10, R: 1,
   S: 1, T: 1, U: 1, V: 4, W: 4, X: 8, Y: 4, Z: 10,
 });
+// Standard board, reflected across its centre; the centre is double word.
+export const PREMIUMS = Object.freeze([
+  'TW .. .. DL .. .. .. TW .. .. .. DL .. .. TW',
+  '.. DW .. .. .. TL .. .. .. TL .. .. .. DW ..',
+  '.. .. DW .. .. .. DL .. DL .. .. .. DW .. ..',
+  'DL .. .. DW .. .. .. DL .. .. .. DW .. .. DL',
+  '.. .. .. .. DW .. .. .. .. .. DW .. .. .. ..',
+  '.. TL .. .. .. TL .. .. .. TL .. .. .. TL ..',
+  '.. .. DL .. .. .. DL .. DL .. .. .. DL .. ..',
+  'TW .. .. DL .. .. .. DW .. .. .. DL .. .. TW',
+  '.. .. DL .. .. .. DL .. DL .. .. .. DL .. ..',
+  '.. TL .. .. .. TL .. .. .. TL .. .. .. TL ..',
+  '.. .. .. .. DW .. .. .. .. .. DW .. .. .. ..',
+  'DL .. .. DW .. .. .. DL .. .. .. DW .. .. DL',
+  '.. .. DW .. .. .. DL .. DL .. .. .. DW .. ..',
+  '.. DW .. .. .. TL .. .. .. TL .. .. .. DW ..',
+  'TW .. .. DL .. .. .. TW .. .. .. DL .. .. TW',
+].flatMap(row => row.split(' ')));
+
 const LETTERS = 'AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ';
 
 export function newGame(random = Math.random) {
@@ -49,7 +68,19 @@ export function undoTurn(game) {
 }
 
 export function turnScore(game) {
-  return game.pending.reduce((sum, { letter }) => sum + LETTER_VALUES[letter], 0);
+  const pending = new Set(game.pending.map(tile => tile.cell));
+  let total = 0;
+  for (const cells of formedWords(game)) {
+    let letters = 0;
+    let multiplier = 1;
+    for (const cell of cells) {
+      const premium = pending.has(cell) ? PREMIUMS[cell] : '..';
+      letters += LETTER_VALUES[game.board[cell]] * (premium === 'DL' ? 2 : premium === 'TL' ? 3 : 1);
+      multiplier *= premium === 'DW' ? 2 : premium === 'TW' ? 3 : 1;
+    }
+    total += letters * multiplier;
+  }
+  return total + (game.pending.length === 7 ? 50 : 0);
 }
 
 // Pending tiles may be arranged in any order; validate the completed move.
@@ -93,8 +124,8 @@ export function placementError(game) {
 }
 
 // Only words touching a newly placed tile are formed by this move.
-export function wordError(game) {
-  const words = new Set();
+function formedWords(game) {
+  const words = new Map();
   for (const { cell } of game.pending) {
     let hasWord = false;
     for (const step of [1, SIZE]) {
@@ -106,19 +137,24 @@ export function wordError(game) {
       };
       let start = cell;
       while (neighbour(start, -1) !== null) start = neighbour(start, -1);
-      let word = game.board[start];
+      const cells = [start];
       let position = start;
       while (neighbour(position, 1) !== null) {
         position = neighbour(position, 1);
-        word += game.board[position];
+        cells.push(position);
       }
-      if (word.length > 1) {
-        words.add(word);
+      if (cells.length > 1) {
+        words.set(`${step}:${start}`, cells);
         hasWord = true;
       }
     }
-    if (!hasWord) words.add(game.board[cell]);
+    if (!hasWord) words.set(`single:${cell}`, [cell]);
   }
+  return [...words.values()];
+}
+
+export function wordError(game) {
+  const words = new Set(formedWords(game).map(cells => cells.map(cell => game.board[cell]).join('')));
   const invalid = [...words].filter(word => !isWord(word));
   return invalid.length ? `Not in the dictionary: ${invalid.join(', ')}. Add tiles or use Undo this turn to rearrange them.` : null;
 }
