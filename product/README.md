@@ -73,7 +73,7 @@ provided in the repository by commit `08f0375` and is used without modification.
 The upstream distribution is mirrored at
 https://github.com/dolph/dictionary/blob/master/enable1.txt;
 its public-domain notice is at
-https://github.com/dolph/dictionary/blob/master/README.md.
+https://wordlist.aspell.net/agid-readme/.
 ENABLE is released into the **public domain**, with no copyright restrictions
 on using, modifying or redistributing the list. This notice applies to the word
 list, independently of any licence for the application code.
