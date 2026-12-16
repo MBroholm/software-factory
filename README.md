@@ -15,6 +15,13 @@ containers exit after preparation. Coding uses GPT-6.1-Sol low via ChatGPT sign-
 refinement uses Gemini. The runner holds GitHub credentials and Docker authority;
 the coding agent receives task files and model-only access.
 
+**Current refinement recovery, deployed 2026-12-16:** after three confirmed primary
+Gemini generation 503s, Refine tries Gemini 3.1 Flash-Lite once with a separate
+input count. Four confirmed 503s post a failure notice, return the issue to Ideas
+and release the owned guard after readback. Later scheduled polls may retry;
+initial task approval remains yours. Deployment/polls passed; live fallback access
+and quality remain unobserved. See [the behavior and limits](docs/gemini-fallback.md).
+
 **Workflow update, deployed and polling — 2026-12-09:** Refine retains its existing guard
 row; Reserve, Collect and Track now coordinate through runner records without
 Data Table nodes. Owner publishing and fresh scheduled polls passed for all four. At that check the runner was
@@ -30,7 +37,7 @@ and Node product-test discovery are implemented. State, recovery and startup
 complexity still need review. Report writing is paused; optional advanced features
 will be considered when the core is easier to explain and operate.
 
-**Last recorded controls check, 2026-12-13:** regular `pause` unpublishes/drains
+**Earlier controls check, 2026-12-13:** regular `pause` unpublishes/drains
 the workflows and pauses the idle runner; `resume` previews, and `resume --apply`
 restores their recorded versions after validation. The live cycle passed with
 all four original versions restored and healthy resumed readback. No rebuild or
@@ -41,12 +48,23 @@ also passed installed-source checks, native qualification, exact workflow
 restoration and fresh polls. The recovery operations themselves remain tested
 with isolated fixtures, not a manufactured production failure.
 
-**Latest product task, 2026-12-12:** issue #40 / PR #41 added current-turn scoring
+**Earlier product milestone, 2026-12-12:** issue #40 / PR #41 added current-turn scoring
 and reached owner merge and Done. Its independent verifier included all eight
 Node product tests. Earlier #36/PR #37 and #38/PR #39 predate Node test discovery;
 their limits remain recorded. Runtime history was separately archived/reset with
 owner authorization for the poll-retention transition. That maintenance is not
 another genuine task. See [the dated handoff](evidence/session-handoff.md).
+
+**Latest recorded product completion, 2026-12-16:** issue #50 / PR #62 reached
+owner merge and Done after 596 independent checks. Issues #44, #45, #48 and #49
+are also recorded as merged/Done; preserved failures and supervised recoveries
+remain in [the evidence index](evidence/index.md).
+
+Regular pause/resume now uses the owner-selected 2026-12-14 contract: pause
+remembers the previously published workflow subset; resume previews the current
+saved versions, and explicit apply publishes those owner-reviewed versions.
+Imports remain manual unless separately authorized for a deployment. The
+2026-12-16 Gemini deployment verified this flow and fresh polls for all four.
 
 For routine maintenance, run one command at a time and stop on failure:
 
@@ -60,8 +78,8 @@ python3 factory/scripts/manage.py resume --apply
 `manage.py inspect` now explains observed blockers using retained state even when
 the runner is stopped; add `--json` for structured details. It is read-only and
 does not certify readiness. `pause --plan` previews without applying. Initial setup still requires owner
-manual import/publication; routine resume only restores versions recorded by
-pause. See [operations](docs/operations.md) for API-key setup and failure handling.
+manual import/publication; routine resume publishes the reviewed current saved
+versions for the workflow subset recorded by pause. See [operations](docs/operations.md) for API-key setup and failure handling.
 
 - [Fresh setup — start here](docs/compose-setup.md)
 - [Repository policy and adoption reference](docs/real-repository-setup.md)

@@ -5,7 +5,7 @@ distinguishes open work from adopted corrections. The owner explicitly asked
 that the Gemini 503 failure be retained for follow-up after the recovery of
 execution 18964 / issue #57. Reporting remains parked.
 
-## Gemini retry exhaustion blocks unrelated work
+## Gemini retry exhaustion — correction adopted; live fallback observation pending
 
 Execution 18964 failed at Evaluate generation attempt after three generation
 responses returned HTTP 503 / UNAVAILABLE. Its only confirmed GitHub effects were
@@ -24,7 +24,7 @@ future automatic guard reset or failed-execution replay.
 
 After recovery, fresh execution 19253 refined #49 successfully. Its generation
 responses were **503, 503, then 200**. This confirms that bounded retries can help;
-the open problem is safe exhaustion handling and the unrelated-work blockade,
+the problem identified at that checkpoint was safe exhaustion handling and the unrelated-work blockade,
 not an absence of retries. #49's new refinement names the committed ENABLE file,
 required updated main and source/licence documentation. The owner subsequently
 approved, retried after verification failure, requested a documentation-only QA
@@ -32,7 +32,7 @@ correction, and merged final PR #61; Done is verified. See
 `evidence/issues-48-49-completion-20261216.json`.
 #57 also subsequently reached Ready for approval in a later ordinary cycle.
 
-Local implementation update — 2026-12-16: the owner selected a single fallback
+Implementation and adoption update — 2026-12-16: the owner selected a single fallback
 after the three primary calls, plus checked failure completion returning to Ideas.
 Implemented, isolated-tested and adopted under owner authorization; see
 `evidence/gemini-refinement-adoption-2026-12-16.json`. See `docs/gemini-fallback.md` and
@@ -70,8 +70,8 @@ manual Waiting-label workaround. See `docs/question-publication-fix.md` and
 `evidence/question-publication-fix.json`.
 
 A separate source bug blocked issue #49's Building → Waiting for you transition:
-`factory/runner/factory_runner/github.py` rejects initial authorization whenever
-it sees a later factory question, including when completing publication of that
+At that checkpoint, `factory/runner/factory_runner/github.py` rejected initial
+authorization whenever it saw a later factory question, including publication of that
 same already-running attempt. Read-only reproduction passed the trusted Node
 planner but failed this Python check. The owner manually set Waiting for you;
 Collect independently read it back and released the stopped attempt.

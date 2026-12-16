@@ -91,6 +91,7 @@ stopped work and publication. A label alone cannot establish those facts.
 | Issue state | What the owner does | What the factory checks or does next |
 | --- | --- | --- |
 | Ideas → Refining | Describe the desired change and acceptance criteria. | Refine captures the source and produces a task proposal. Its separate guard prevents overlapping refinement. |
+| Refining → Ideas after four confirmed generation 503s | No new approval or manual retry request is needed. | Refine confirms its failure notice and state writes, releases ownership, and leaves Ideas eligible for a later poll. Uncertain effects retain the hold; coding failures still use Stuck. |
 | Ready for approval | Read the latest refinement. If it is acceptable, replace the state label with Approved. | Reserve requires an actual owner approval event after the refinement, with unchanged captured issue/comments. Arbitrary or stale labels are refused. |
 | Approved → Building | Let the queued task run; do not edit the approved source to expand scope. | Reserve claims the single task slot, captures the approved baseline and starts background work. Paused admission can leave approved work queued. |
 | Waiting for you | Read the question and use its exact reply template. Declare whether scope changed. | An unchanged-scope answer can authorize continuation of the already approved task and retained partial work. Changed scope requires refinement and renewed explicit owner approval. |
@@ -168,8 +169,12 @@ A genuine task observation remains open.
 **Owner-published and scheduled polling verified, 2026-12-09:** only Refine reads/writes the n8n
 control row. The existing table and `key: global` are retained as stored names;
 the row now belongs to refinement alone. No extra row or database is introduced.
-A failed refinement keeps its row held for inspection, stopping further
-refinement without stopping Reserve, Collect or Track.
+An uncertain refinement failure keeps its row held for inspection, stopping further
+refinement without stopping Reserve, Collect or Track. The adopted provider-only
+exception handles four confirmed generation 503s: post an execution-specific
+failure notice, confirm Refining → Ideas, complete the issue lease and release the
+owned table guard after readback. Later polls may retry Ideas. Other errors and
+unknown writes remain held; see [refinement fallback](gemini-fallback.md).
 
 Reserve asks `GET /v2/slot` and atomically reserves an approved attempt in the
 runner's SQLite ledger. Collect reads that attempt, journals each publication

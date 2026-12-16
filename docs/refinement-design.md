@@ -14,14 +14,15 @@ machine-readable copy of the approved refinement contract, not an additional out
 T004's actual evaluation and owner review are complete; T012's final integration remains unrun.
 The owner-approved prompt v2 trial addresses v1's observed loss of explicit constraints and
 invented policies/criteria. It changes no schema, template, fixture or runtime limit. See
-[baseline evidence](../evidence/ollama-evaluation.md) and [v2 trial steps](ollama-v2-trial.md).
+[baseline evidence](../evidence/ollama-evaluation.md).
 The owner then approved prompt v3's targeted clarification: acceptance criteria must include
 observable checks for the goal and each constraint. The existing rule keeps unresolved checks
 pending owner decisions. A single Gemini clear-task rerun passed, covering the privacy check
 missing from v2. Subsequent targeted ambiguity/revision/conflict runs passed v3; the unaffected
 injection case retains v2 evidence. See the versioned results in
 [Gemini evaluation](../evidence/gemini-evaluation.md). The owner adopted Gemini 3.5 Flash-Lite
-on 2026-11-24; provider choice is now resolved, with deployment integration still pending.
+on 2026-11-24. Hosted refinement is deployed; the later 2026-12-16 fallback
+and checked exhaustion path are described below.
 This is a design choice rather than a course requirement. The unchanged runtime fields and
 human review boundary apply equally to hosted refinement; no provider framework is added.
 
@@ -29,8 +30,9 @@ human review boundary apply equally to hosted refinement; no provider framework 
 
 T012 retains the accepted v3 prompt, v1 template and schema byte-for-byte. All five fixture
 requests match the evaluation layout/configuration; no additional model benchmark was needed.
-Native saved-credential/node verification and live owner review remain pending in
-[refinement validation](../evidence/refinement-validation.md). The
+The original integration gates and dated results are retained in
+[refinement validation](../evidence/refinement-validation.md); they are historical
+checkpoints, not the current deployment status. The
 [example](refinement-example.md) renders an actual accepted evaluation result offline.
 
 `factory/scripts/refinement-runtime.cjs` contains deterministic transforms;
@@ -80,8 +82,9 @@ when the returned positive integer count plus fixed schema allowance (456), outp
 (768) and overhead (256) fit within the same 4096-token total. The schema allowance is retained
 because counting coverage/framing is not a documented upper-bound guarantee; final generation
 usage is checked again before publishing. A separate 32 KiB request transport cap does not
-estimate tokens or truncate data. Count failures, exceeded budgets and inference failures hold
-the same guard. Reusing an exact output skips both count and generation. Successful completion
+estimate tokens or truncate data. Count failures and exceeded budgets hold the
+same guard. The later four-503 completion exception is described above; other
+inference failures still hold. Reusing an exact output skips both count and generation. Successful completion
 includes count/reserve/payload-digest evidence. Prompt v3, template v1 and the inference payload
 remain unchanged, so prior semantic quality evidence is reused; the new control path is tested.
 
@@ -140,11 +143,12 @@ it cannot authorize tools, secret access, state changes or approval. Missing inf
 question. Explicit prior constraints survive an owner revision unless changed explicitly.
 This implements human control and avoids using an LLM to infer approved scope.
 
-The model returns JSON; trusted workflow code will render the fixed Markdown template and add
+The model returns JSON; trusted workflow code renders the fixed Markdown template and adds
 source-key/digest/comment references and version identifiers. `{{...}}` tokens in the template
-are intentional rendering slots, not unresolved feature decisions. Lists will render as bullets;
-empty constraints/questions will render a plain "None stated" / "None" rather than invented items.
-T011/T012 will implement that rendering and metadata; T003 supplies only its reviewed inputs.
+are intentional rendering slots, not unresolved feature decisions. Lists render as bullets;
+empty constraints/questions render a plain "None stated" / "None" rather than invented items.
+The runtime implements that rendering and metadata; historical T003/T011/T012
+identifiers describe the earlier design work, not new implementation obligations.
 
 ## Historical local-model trial
 

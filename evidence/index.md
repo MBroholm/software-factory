@@ -49,15 +49,15 @@ and normal owner-approved retry was separate from this diagnostic pass. The late
 retry and documentation QA revision passed 587 checks, then owner merge/Done
 completed #49; see the completion evidence above.
 
-**Exhausted Gemini 503 recovery and open reliability work — 2026-12-16:**
+**Earlier exhausted Gemini 503 recovery — 2026-12-16:**
 Execution 18964 / issue #57 received three HTTP 503 / UNAVAILABLE generation
 responses and retained the global guard. That subsequently blocked #49's owner
 answer. [Recovery evidence](refinement-18964-503-recovery-20261216.json) records
 explicit owner-authorized unpublish/drain, exact lease/guard recovery and restored
 workflow versions. Fresh run 19253 then completed #49 refinement with generation
-responses 503, 503, 200; the owner subsequently approved and completed #49. [Open follow-ups](../docs/refinement-reliability-follow-ups.md)
-retain the provider-exhaustion/global-blocking behavior and a separate question-
-publication authorization bug; neither source fix is implemented by this recovery.
+responses 503, 503, 200; the owner subsequently approved and completed #49. [Follow-ups and resolution updates](../docs/refinement-reliability-follow-ups.md)
+retain this failure history. This recovery did not implement either source fix;
+the later question-publication and Gemini corrections are adopted as recorded above.
 This maintenance event is not an additional genuine task.
 
 **Earlier clean product runs — #44 and #45, 2026-12-16:**

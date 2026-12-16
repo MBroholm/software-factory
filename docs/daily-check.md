@@ -14,7 +14,11 @@ that an old editor URL, fixture directory or credential still identifies one.
 2. Check recent Refine/Reserve/Collect/Track executions and the global control
    row. That row belongs only to Refine; use runner attempt/effect receipts for
    other workflow failures. Shared-guard instructions describe retired graphs. For errors or a retained guard, use [observed-state recovery](operations.md#held-workflows-or-uncertain-submissions).
-   Do not replay an uncertain write or reset `busy` automatically.
+   Four confirmed Gemini generation 503s now post a notice and return the issue
+   to Ideas after checked completion; a later scheduled poll can retry. Repeated
+   notices indicate a continuing provider outage. Other failures may retain the
+   guard. Do not replay an uncertain write or reset `busy` automatically. See
+   [the fallback limits](gemini-fallback.md).
 3. Review Ready for approval, Waiting for you, Stuck, Building and Your QA issues.
    Approve scope/retries explicitly, inspect PR diffs and runner verification,
    and decide merges. Track marks a verified merged result Done; the label does

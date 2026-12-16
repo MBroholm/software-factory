@@ -19,6 +19,7 @@ that is a normal end, not a completed product task.
 flowchart LR
     Idea[Owner's idea] --> Refine[Refine: clarify the task]
     Refine --> Ready[Ready for owner review]
+    Refine -->|four confirmed generation 503s; checked release| Idea
     Ready --> Approval[Owner approves]
     Approval --> Reserve[Reserve: claim and submit one task]
     Reserve --> Worker[Runner: code and independently test]
@@ -42,7 +43,7 @@ route is separate from the ordinary refinement route.
 
 | Workflow | Main route | Separate branches / meaning of completion |
 | --- | --- | --- |
-| Refine | Check hold and discover → claim guard → choose revision → recheck → Gemini or existing output → publish Ready → verify/release guard | Waiting tasks use the owner-answer band. Failure after acquisition keeps the hold; discovery failure occurs before acquisition. Empty discovery ends read-only; completion of owned work releases this refinement guard, not a build reservation. |
+| Refine | Check hold and discover → claim guard → choose revision → recheck → Gemini or existing output → publish Ready → verify/release guard | Waiting tasks use the owner-answer band. Four confirmed generation 503s use the checked exhaustion band: notice, Ideas return and normal owned release; later polls may retry. Other failures after acquisition keep the hold; discovery failure occurs before acquisition. Empty discovery ends read-only; completion of owned work releases this refinement guard, not a build reservation. |
 | Reserve | Check runner slot → choose Approved task → freeze input/reserve → publish Building and attempt marker → recheck/start worker | An occupied slot permits only exact interrupted-submission recovery. Completion acknowledges submission; the task is still running. |
 | Collect | Read reserved attempt → inspect stopped outcome → publish verified work, question or failure → confirm/release task | Running work ends the poll and keeps the slot. Closure records cancellation; cancellation acknowledgement alone is not stopped proof. The question/failure/closure bands are alternative outcomes, not later steps of every task. The successful path now has separate warning, PR, comment, QA and release bands; see the follow-up below. |
 | Track | Choose tracked issue → read current result → recheck planned write → publish marker/state → verify final result | Unchanged results end without write rechecks. Closed issues first request cancellation. Owner merge of the verified PR is required for Done; Track never merges. |
@@ -123,8 +124,20 @@ were completed on 2026-12-15; no immediate owner action is required.
 `docs/collect-other-paths.md` covers questions, failures and closure. Those
 execution paths are unchanged; their checks have distinct responsibilities and
 notes now explain them. Closure Done records an owner-closed, stopped/reconciled
-task; it is not proof of a merged successful build. Refine now has 107 executable
-nodes because its explicit read-only terminal replaces the empty poll's guard
-operations; Collect remains 166. Local planned reviews, import and post-import
-polling verification are complete. Owner feedback may identify further work; no
+task; it is not proof of a merged successful build. At that review checkpoint,
+Refine had 107 executable nodes after its empty-poll change; Collect had 166.
+Those planned reviews, import and post-import polling verification are complete. Owner feedback may identify further work; no
 further reduction is currently selected.
+
+
+## Adopted refinement fallback — 2026-12-16
+
+Refine currently has 124 executable nodes in eight numbered bands. Band 4 includes
+three primary generation attempts and one separately counted fallback. Band 5
+handles four confirmed 503s through a failure notice and checked return to Ideas;
+band 6 publishes successful refinement, band 7 handles owner answers, and band 8
+releases acknowledged work. Later polls may retry Ideas normally. Partial or
+uncertain effects still hold. Owner-authorized import, installed source/graph
+readback, qualification/resume and fresh polls passed. Live fallback provider
+access/quality remain unobserved; see `docs/gemini-fallback.md` and
+`evidence/gemini-refinement-adoption-2026-12-16.json`.

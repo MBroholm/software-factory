@@ -336,3 +336,23 @@ push guard. `integration/check-collector-journey.cjs` adds a two-attempt same-PR
 journey with real SQLite/candidates and explicit fake execution/push; `--qa-only`
 is a focused test entry, not a workflow operating mode. No test approves a real task
 or contacts GitHub. Adoption and a genuine review-comment run remain separate.
+
+
+## Gemini fallback and scheduled refinement retries — 2026-12-16
+
+`node factory/tests/check-refinement.cjs` covers primary retries, separately counted
+fallback, four-503 Ideas return, repeated exhausted cycles followed by success,
+execution-specific notices, source changes and uncertain effects. The independent
+runner broker tests in `factory/runner/tests/test_broker_policy.py` verify exact
+lease/notice ownership, confirmed prior writes and refusal of old-cycle notices.
+Run them with the locked runner dependencies or the pinned isolated verifier.
+Generator consistency uses `node factory/scripts/build-refine.cjs --check`.
+
+The adopted source passed 303 runner tests and 45 local workflow scenario groups.
+Pinned native n8n checks covered 401 VM parameter contexts, pagination and the
+in-process Wait boundary, plus typed broker parameters for all four graphs. These
+synthetic checks do not establish live fallback credential access or quality.
+`evidence/gemini-refinement-retry-validation.json` records tested hashes;
+`evidence/gemini-refinement-adoption-2026-12-16.json` separately records import,
+installed-source readback, qualification/resume and fresh successful polls.
+No live four-503 cycle was injected and no additional genuine task is claimed.

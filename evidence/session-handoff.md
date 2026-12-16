@@ -35,9 +35,10 @@ At the #50 recording checkpoint the question-publication bug was still unfixed
 in source and deployed runner; the subsequent local correction is recorded above.
 We manually recovered #49's Waiting transition; that workaround and separate
 Gemini guard recovery did not change github.py's broad initial-question guard.
-The focused authorization correction was subsequently adopted as recorded above. Gemini 503
-exhaustion/global holds and failure-log retention also remain open. No new task
-approval or live mutation was performed during this evidence collection.
+Both the question-publication and Gemini exhaustion corrections were subsequently
+adopted as recorded above. Live fallback observation and failure-log retention
+remain open. The #50 evidence collection itself granted no task approval and
+performed no live mutation; the later authorized deployments are recorded above.
 
 #48 / PR #60 and #49 / PR #61 are also owner-merged and Done. Final candidates
 3d0ba08 (580 checks) and 5bf1727 (587 checks) merged as 2cbedf4 and 687f7c8.
@@ -46,12 +47,12 @@ records remain preserved. See `evidence/issues-48-49-completion-20261216.json`.
 
 Product #51's prerequisites (#49 and #50) are merged, but no new task approval is
 granted here.
-The Gemini 503 exhaustion/global hold, question-publication authorization and
-failure-log retention follow-ups remain open; occupied-restart observation stays
+The Gemini and question-publication corrections are adopted. Live fallback
+observation and failure-log retention remain open; occupied-restart observation stays
 deferred until a natural occurrence. The following dated recovery account retains
 its original context and is superseded by the completion record above.
 
-Current recovery: the owner authorized retiring failed Refine execution 18964's
+Earlier recovery checkpoint: the owner authorized retiring failed Refine execution 18964's
 unpublished issue #57 lease and releasing only its matching guard, with temporary
 unpublish/drain and exact-version restore. Three Gemini 503 / UNAVAILABLE
 responses exhausted existing retries; only the two confirmed entry-label writes
@@ -66,8 +67,9 @@ Fresh run 19253 succeeded after generation responses 503, 503, 200 and brought
 #49 to Ready for approval with dictionary/update-main/source-licence constraints.
 The later approval, retry, QA correction and completion are recorded above.
 #57 also reached Ready for approval at that recovery checkpoint.
-The Gemini 503 and question-publication authorization bugs remain open in
-`docs/refinement-reliability-follow-ups.md`; this recovery does not fix them.
+At that recovery checkpoint both bugs were still open; the recovery itself did
+not fix them. Subsequent corrections and deployment evidence are recorded above
+and in `docs/refinement-reliability-follow-ups.md`.
 
 Latest genuine task evidence: the owner ran issues #44 and #45 without issues.
 Readback confirmed #44 / PR #46 and #45 / PR #47 each had one successful released
