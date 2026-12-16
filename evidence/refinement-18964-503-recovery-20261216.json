@@ -1,0 +1,232 @@
+{
+  "observed_at": "2026-12-16T16:37:11.515827+00:00",
+  "authorization": "Owner explicitly authorized exact lease/guard recovery for failed Refine execution 18964, temporary unpublish/drain of four workflows and restoration, and requested Gemini 503 follow-up be recorded.",
+  "status": "recovered_original_workflows_restored_issue49_ready_for_owner_approval",
+  "original_failure": {
+    "error": "Gemini HTTP 503 UNAVAILABLE after 3 attempts; retries exhausted; retain guard [line 41]",
+    "id": 18964,
+    "last": "Evaluate generation attempt",
+    "nodes": [
+      "Poll inactive",
+      "Read control",
+      "Validate entry",
+      "Already held",
+      "Discover issues",
+      "Discover candidates",
+      "Have candidates",
+      "Prepare acquisition",
+      "Acquire control",
+      "Check acquire receipt",
+      "Read acquired control",
+      "Verify acquisition",
+      "Use discovered candidates",
+      "Each candidate",
+      "Read stage events",
+      "Read source comments",
+      "Plan revision",
+      "New revision",
+      "Set issue context",
+      "Check issue context",
+      "Question revision",
+      "Reread source issue",
+      "Reread stage events",
+      "Reread source comments",
+      "Validate before Refining",
+      "Add Refining",
+      "Check added Refining",
+      "Remove Refining source",
+      "Check removed Refining",
+      "Read Refining issue",
+      "Read Refining comments",
+      "Prepare Gemini",
+      "Reuse marked output",
+      "Gemini countTokens",
+      "Check token budget",
+      "Initialize generation attempts",
+      "Generation state",
+      "Read generation guard",
+      "Verify generation guard",
+      "Read before generation",
+      "Comments before generation",
+      "Prepare generation attempt",
+      "Gemini generateContent",
+      "Evaluate generation attempt",
+      "Retry unavailable",
+      "Retry backoff"
+    ],
+    "start": "2026-12-16 15:18:49.750",
+    "status": "error",
+    "stop": "2026-12-16 15:19:54.683",
+    "workflowId": "5XGHsvt7GPIeMx8S"
+  },
+  "provider_observations": {
+    "responses": [
+      {
+        "http_status": 503,
+        "error_status": "UNAVAILABLE"
+      },
+      {
+        "http_status": 503,
+        "error_status": "UNAVAILABLE"
+      },
+      {
+        "http_status": 503,
+        "error_status": "UNAVAILABLE"
+      }
+    ]
+  },
+  "validation": {
+    "applied": true,
+    "confirmed_entry_requests": [
+      "95d39925-256e-57e7-add3-e7d0e839200f",
+      "fc7f968f-d572-5cb7-a297-ab351158888e"
+    ],
+    "execution": "18964",
+    "issue": 57,
+    "issue_state": "Ideas",
+    "lease_retired": true,
+    "n8n_guard_changed": false,
+    "no_published_refinement": true,
+    "source_digest": "f60741331d25b2ca82807f303a30aa1fd525fd806862fe1f59e810a408426571",
+    "verified": true
+  },
+  "guard_release": {
+    "after": {
+      "busy": 0,
+      "execution_id": "18964",
+      "issue_number": 57,
+      "key": "global",
+      "started_at": "2026-12-16T15:18:50.665Z"
+    },
+    "before": {
+      "busy": 1,
+      "execution_id": "18964",
+      "issue_number": 57,
+      "key": "global",
+      "started_at": "2026-12-16T15:18:50.665Z"
+    },
+    "changed_only_busy": true
+  },
+  "restored_versions": {
+    "collect": "201b3727-3a7e-4507-8650-94b11d8c169b",
+    "refine": "33d61791-a174-400a-bfee-7f1e3cf45470",
+    "reserve": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+    "track": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+  },
+  "published_readback_matches": true,
+  "issues": {
+    "49": {
+      "url": "https://github.com/MBroholm/software-factory/issues/49",
+      "labels": [
+        "Ready for approval"
+      ],
+      "latest_comment": {
+        "url": "https://github.com/MBroholm/software-factory/issues/49#issuecomment-7778168011",
+        "created_at": "2026-12-16T16:35:36Z",
+        "body": "<!-- factory:refinement:v1 {\"issue_number\":49,\"source_digest\":\"3d44c9595f9ddfa9e6fbcafa082349c883c66b5f8d675f61c82e076145266b67\",\"captured_comment_ids\":[7777455540],\"last_included_owner_comment_id\":7777455540,\"prompt_version\":\"v3\",\"template_version\":\"v1\",\"source_key\":\"49:3d44c9595f9ddfa9e6fbcafa082349c883c66b5f8d675f61c82e076145266b67:7777455540:v3\",\"content_sha256\":\"a05f1632b8461054ca268ed7e117cc4fad94f54c0d1c31f532597a57b001d9ba\"} -->\n<!-- Runtime task template v1; rendered by the workflow, not filled with model authority. -->\n# Refined task\n\n## Goal\nValidate every word formed against an English dictionary and reject invalid words without consuming the turn\n\n## Why\nReason not supplied&#46;\n\n## Constraints\n- Use the ENABLE dictionary located at product/data/enable1&#46;txt\n- Start from updated main\n- Document the dictionary source and licence\n\n## Acceptance criteria\n- [ ] Every word formed is checked against the bundled word list\n- [ ] Invalid words are rejected without consuming the turn\n- [ ] The dictionary source and licence are documented\n\n## Questions for the project owner\n- None supplied.\n\n## Source\n<!-- Workflow-supplied metadata only; the model does not generate this section. -->\nIssue: https://github.com/MBroholm/software-factory/issues/49\nRevision: 49:3d44c9595f9ddfa9e6fbcafa082349c883c66b5f8d675f61c82e076145266b67:7777455540:v3\nInput digest: 3d44c9595f9ddfa9e6fbcafa082349c883c66b5f8d675f61c82e076145266b67\nCaptured comments: 7777455540\nPrompt version: v3\nTemplate version: v1\n\nCandidate refinement only. Explicit project-owner approval is required before building.\n\nModel: gemini&#45;3&#46;5&#45;flash&#45;lite\nUsage: {\"promptTokenCount\":667,\"candidatesTokenCount\":92,\"totalTokenCount\":759}\n"
+      }
+    },
+    "57": {
+      "url": "https://github.com/MBroholm/software-factory/issues/57",
+      "labels": [
+        "Ready for approval"
+      ],
+      "latest_comment": {
+        "url": "https://github.com/MBroholm/software-factory/issues/57#issuecomment-7778189148",
+        "created_at": "2026-12-16T16:36:20Z",
+        "body": "<!-- factory:refinement:v1 {\"issue_number\":57,\"source_digest\":\"f60741331d25b2ca82807f303a30aa1fd525fd806862fe1f59e810a408426571\",\"captured_comment_ids\":[],\"last_included_owner_comment_id\":0,\"prompt_version\":\"v3\",\"template_version\":\"v1\",\"source_key\":\"57:f60741331d25b2ca82807f303a30aa1fd525fd806862fe1f59e810a408426571:0:v3\",\"content_sha256\":\"2f0769e5827fb772228e4fcd3e6fb7ec8d089ef3f45da1612acec2a52eb67986\"} -->\n<!-- Runtime task template v1; rendered by the workflow, not filled with model authority. -->\n# Refined task\n\n## Goal\nAdd medium and hard computer opponents\n\n## Why\nMedium favours higher scores; hard also considers bonus&#45;square exposure and remaining rack tiles&#46; Bound thinking time&#46;\n\n## Constraints\n- Depends on: &#35;56\n- Bound thinking time\n\n## Acceptance criteria\n- [ ] Medium computer opponent is added and favours higher scores\n- [ ] Hard computer opponent is added and considers bonus&#45;square exposure and remaining rack tiles\n- [ ] Thinking time is bound\n\n## Questions for the project owner\n- None supplied.\n\n## Source\n<!-- Workflow-supplied metadata only; the model does not generate this section. -->\nIssue: https://github.com/MBroholm/software-factory/issues/57\nRevision: 57:f60741331d25b2ca82807f303a30aa1fd525fd806862fe1f59e810a408426571:0:v3\nInput digest: f60741331d25b2ca82807f303a30aa1fd525fd806862fe1f59e810a408426571\nCaptured comments: none\nPrompt version: v3\nTemplate version: v1\n\nCandidate refinement only. Explicit project-owner approval is required before building.\n\nModel: gemini&#45;3&#46;5&#45;flash&#45;lite\nUsage: {\"promptTokenCount\":551,\"candidatesTokenCount\":127,\"totalTokenCount\":678}\n"
+      }
+    }
+  },
+  "inspection_findings": [
+    {
+      "code": "refinement_busy",
+      "message": "Refinement guard owner 19261 is listed active.",
+      "next_action": "Inspect that n8n execution and its effects. Wait for normal completion if progressing; never reset busy automatically."
+    },
+    {
+      "code": "polls_pending",
+      "message": "n8n pending executions: running=1, new=2",
+      "next_action": "Observe whether the queue drains and inspect n8n logs if it persists. Do not cancel or replay executions from a snapshot alone."
+    }
+  ],
+  "guard_now": [
+    {
+      "key": "global",
+      "busy": 1,
+      "execution_id": "19261",
+      "issue_number": 58,
+      "started_at": "2026-12-16T16:36:33.758Z"
+    }
+  ],
+  "active_executions": [
+    {
+      "id": 19261,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "running"
+    },
+    {
+      "id": 19262,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "new"
+    },
+    {
+      "id": 19263,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "new"
+    }
+  ],
+  "latest_finished": [
+    {
+      "id": 19257,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success"
+    },
+    {
+      "id": 19258,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success"
+    },
+    {
+      "id": 19259,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success"
+    },
+    {
+      "id": 19260,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success"
+    }
+  ],
+  "offline_recovery_control_tests_passed": 5,
+  "methods": [
+    "Stopped exact execution 18964 and unchanged unpublished issue #57 source verified; only confirmed entry-label writes allowed.",
+    "Owner-authorized rollback of issue #57 Refining to Ideas, then append-only retirement of exact refine:18964 plan/lease with audit proof.",
+    "Only busy=1 to busy=0 changed in the matching n8n global row; execution/issue/start identity retained. Exact stopped/no-writer/unpublished-workflow checks preceded update.",
+    "Original four workflow versions restored with exact readback. No coding task launched, task approved, history deleted or failed execution replayed by the recovery."
+  ],
+  "remaining": [
+    "Gemini 503 retry-exhaustion/global-hold behavior remains unfixed; see docs/refinement-reliability-follow-ups.md.",
+    "Question publication authorization bug in github.py remains unfixed; the owner manually corrected issue #49 to Waiting and Collect safely released it.",
+    "Changed-scope answer requests new refinement on current main; owner review and fresh task approval remain required.",
+    "This is maintenance recovery evidence, not an additional genuine product task."
+  ],
+  "fresh_refinement_after_recovery": {
+    "id": 19253,
+    "status": "success",
+    "started_at": "2026-12-16 16:34:25.071",
+    "stopped_at": "2026-12-16 16:35:48.377",
+    "last": "Report completion",
+    "candidate_issues": [
+      49
+    ],
+    "generation_responses": [
+      503,
+      503,
+      200
+    ]
+  },
+  "issue49_answer_processed": true,
+  "issue49_dictionary_constraints_verified": true,
+  "inspection_note": "Final snapshot includes an ordinary active subsequent Refine cycle and pending polls, not the failed 18964 hold. This is not an idle-state or long-term stability claim."
+}

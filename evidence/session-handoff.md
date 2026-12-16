@@ -1,5 +1,23 @@
 # Current handoff — 2026-12-16
 
+Current recovery: the owner authorized retiring failed Refine execution 18964's
+unpublished issue #57 lease and releasing only its matching guard, with temporary
+unpublish/drain and exact-version restore. Three Gemini 503 / UNAVAILABLE
+responses exhausted existing retries; only the two confirmed entry-label writes
+had occurred. #57 was returned to Ideas so it was not left stranded in Refining.
+No coding task was restarted or approved and no history was removed. See
+`evidence/refinement-18964-503-recovery-20261216.json`.
+
+The global hold had prevented #49's correctly formatted changed-scope answer
+from being processed. After recovery the answer moved #49 to Ideas for fresh
+refinement from current main containing `product/data/enable1.txt` (08f0375).
+Fresh run 19253 succeeded after generation responses 503, 503, 200; #49 is now
+Ready for approval with dictionary/update-main/source-licence constraints verified.
+#57 also reached Ready for approval. Owner review and fresh approval remain
+required before a new coding attempt.
+The Gemini 503 and question-publication authorization bugs remain open in
+`docs/refinement-reliability-follow-ups.md`; this recovery does not fix them.
+
 Latest genuine task evidence: the owner ran issues #44 and #45 without issues.
 Readback confirmed #44 / PR #46 and #45 / PR #47 each had one successful released
 attempt, 574 passing independent checks, confirmed publication and owner merge/Done.

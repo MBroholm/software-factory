@@ -15,6 +15,25 @@ independently discover the Node game tests. See [current architecture](architect
 [verification evidence](../evidence/node-product-verification.json) and
 [dated deployment observations](../evidence/session-handoff.md).
 
+## Outstanding reliability follow-ups — 2026-12-16
+
+The owner explicitly requested retaining the Gemini 503 problem for follow-up.
+These are open work, not implemented corrections; see
+`docs/refinement-reliability-follow-ups.md`.
+
+- [x] Owner-authorized recovery of exact failed Refine execution 18964 / issue #57:
+  unpublish/drain, verify stopped unpublished ownership and confirmed writes,
+  return the stranded issue to Ideas, retire only that lease, change only its
+  guard's busy flag, and restore the original workflow publications.
+- [ ] Address exhausted Gemini 503 retries leaving a global hold that blocks
+  unrelated issue answers. Preserve safety for ambiguous writes and active runs.
+- [ ] Fix initial-authorization question detection blocking the same attempt's
+  own Waiting for you publication; preserve refusal of inferred initial restarts.
+- [x] Verify #49 reached Ready for approval with ENABLE file, updated-main and
+  source/licence constraints; fresh run 19253 retried 503 twice, then succeeded.
+- [ ] Owner review and fresh approval of #49. No task approval is implied by
+  maintenance recovery.
+
 ## Latest product-load observations — 2026-12-16
 
 - [x] Record issue #44 / PR #46 and issue #45 / PR #47 through owner merge and Done:

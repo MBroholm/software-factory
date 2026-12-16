@@ -1,4 +1,4 @@
-# Dated QA-publication recovery evidence
+# Dated owner-authorized recovery evidence
 
 `qa-result-20261216.py` records the trusted one-time procedure used for issue #42 /
 PR #43 after explicit owner authorization. It is an audit artifact, not a general
@@ -34,3 +34,21 @@ imported fixture's test class; it failed before recovery behavior ran. The corre
 seven-test invocation passed before any live recovery write. Initial live preview
 also refused the service-shutdown cancellation; that marker was then explicitly
 accounted for and tested before apply. Neither refusal sent a GitHub comment.
+
+
+## Refine 18964 / issue #57 — 2026-12-16
+
+`refine-18964-20261216.py` records the separately authorized exact unpublished
+refinement lease recovery after exhausted Gemini 503 retries. It verifies stopped
+execution, unpublished/drained workflows, original global guard identity, empty
+coding ownership, unchanged first-refinement source and only two confirmed entry
+writes. It rolls the stranded issue back to Ideas and appends lease-retirement
+proof. The subsequent owner-authorized n8n update changed only busy=1 to busy=0;
+its before/after values and restored versions are retained in
+`evidence/refinement-18964-503-recovery-20261216.json`.
+
+Five pure validation tests in `test_refine_18964_20261216.py` passed before apply,
+covering the exact positive case and refusal of active/foreign ownership,
+published/changed source and uncertain/additional effects. These are isolated
+controls, not live provider-reliability proof. This dated helper is not a new
+operator API, an automatic guard reset, or permission to replay other failures.

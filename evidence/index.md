@@ -1,5 +1,16 @@
 # Software Factory evidence index
 
+**Exhausted Gemini 503 recovery and open reliability work — 2026-12-16:**
+Execution 18964 / issue #57 received three HTTP 503 / UNAVAILABLE generation
+responses and retained the global guard. That subsequently blocked #49's owner
+answer. [Recovery evidence](refinement-18964-503-recovery-20261216.json) records
+explicit owner-authorized unpublish/drain, exact lease/guard recovery and restored
+workflow versions. Fresh run 19253 then completed #49 refinement with generation
+responses 503, 503, 200; #49 is Ready for approval. [Open follow-ups](../docs/refinement-reliability-follow-ups.md)
+retain the provider-exhaustion/global-blocking behavior and a separate question-
+publication authorization bug; neither source fix is implemented by this recovery.
+This maintenance event is not an additional genuine task.
+
 **Latest genuine product runs — 2026-12-16:**
 [Issue #44 / PR #46](https://github.com/MBroholm/software-factory/pull/46) added tile
 point values; [issue #45 / PR #47](https://github.com/MBroholm/software-factory/pull/47)
