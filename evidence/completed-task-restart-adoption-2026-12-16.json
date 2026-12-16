@@ -1,0 +1,109 @@
+{
+  "observed_at": "2026-12-16T14:05:24.729822+00:00",
+  "source_commit": "519045f",
+  "authorization": "Owner explicitly requested deployment of the completed-task shutdown correction.",
+  "status": "deployed_qualified_and_resumed",
+  "procedure": "Regular maintenance pause/drain; Compose rebuild; qualify; resume preview/apply; installed-source and workflow-publication readback.",
+  "installed": {
+    "native": {
+      "reusable": true,
+      "collection_id": "69271769-d5f3-4191-9bf7-c171b87a79cb",
+      "package_hash": "7bc10902e41800ec8db7a34afeb62cfa699959e049ef46706dbae516ca3b27a0",
+      "boot_id": "43324980-b244-40f4-ac5c-9cbff16e8c00",
+      "evidence_hash": "dc201d20c06555dd12ef2b26ffe3845a721e8ba75d9d45e06bdd23b08dd2a242",
+      "checked_at": 1797418900.4603589,
+      "qualified_at": 1797418931.397629
+    },
+    "source_hashes": {
+      "factory_runner/lifecycle.py": "54129fbc7af48f044cf0b657a84dfb01d912a7d6ad752816c28a0de0cdc3399e",
+      "factory_runner/github_broker.py": "4c908afd64a63bcaf7348ba324538aad9ec3278afab46391732a763427e3f44d",
+      "factory_runner/worker.py": "630881bc6aeb16c14552fe51bd9b05599a0ed8b0a8d8999264086a6b2268a4fc"
+    }
+  },
+  "qualification": [
+    {
+      "native_evidence_reused": true,
+      "collection_id": "69271769-d5f3-4191-9bf7-c171b87a79cb",
+      "checked_at": 1797418900.4603589,
+      "qualified_at": 1797418931.397629,
+      "new_model_calls": 0
+    },
+    {
+      "qualified_for_current_package_and_boot": true,
+      "runner_paused": true,
+      "workflows_active": false
+    }
+  ],
+  "publication": {
+    "versions": {
+      "refine": "33d61791-a174-400a-bfee-7f1e3cf45470",
+      "reserve": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+      "collect": "201b3727-3a7e-4507-8650-94b11d8c169b",
+      "track": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+    },
+    "same_previously_published_versions": true,
+    "graph_import_performed": false,
+    "maintenance_phase": "complete",
+    "receipt_id": "dc6787e75e3b4101b4c112f26b95df6b"
+  },
+  "runner": {
+    "paused": false,
+    "schema_version": 2,
+    "slot": {
+      "id": 1,
+      "attempt_id": null,
+      "generation": 3,
+      "reserved_at": 1797428162.0289783,
+      "hold_reason": null,
+      "release_evidence": "{\"generation\":3,\"publication\":{\"pr_number\":43,\"state\":\"Your QA\"},\"stopped_proof\":{\"backend\":\"docker-v1\",\"container_id\":\"730e4cc7a9a5d1ee810f7c3211f3470a340eeb81ce6d92da8955f6402ee20deb\",\"daemon_id\":\"8441f4ef-2fe9-4e76-a73d-91ed746fecf6\",\"daemon_session\":\"3db3664f6dfafaa7c3bbf9ddb4b8fa4277cc31ee59fafcefee15f907ed91cd14\",\"descendants_terminated\":true,\"evidence_path\":\"normal\",\"execution\":{\"attempt_id\":\"b6cd295a-b3a0-5ceb-b94f-1a25ff8017c8\",\"configuration_hash\":\"85cd2484bf4bd12a3434632bad3d8aa4675645d21aab463280053db4182d8ef1\",\"deployment_id\":\"532e4ce3-3e53-4955-a556-166f4e5407f8\",\"generation\":3,\"job_id\":\"4f0ac899-7cba-400d-8479-b95e4b288864\",\"stage\":\"agent\"},\"inspection\":{\"exit_code\":0,\"finished_at\":\"2026-12-16T13:37:42.119305741Z\",\"oom_killed\":false,\"running\":false,\"sha256\":\"1ac307df3dacee88d929de196979820c9ac02e2263a82c7cd3b1bb9477d252e4\"},\"supervisor_receipt\":{\"configuration_hash\":\"85cd2484bf4bd12a3434632bad3d8aa4675645d21aab463280053db4182d8ef1\",\"descendants_terminated\":true,\"job_id\":\"4f0ac899-7cba-400d-8479-b95e4b288864\",\"sha256\":\"1056a0cad5ae69d641fdc5eb648abc6d2c3007fc7d669635361e798134d6454b\"}},\"stopped_proofs\":[{\"backend\":\"docker-v1\",\"container_id\":\"730e4cc7a9a5d1ee810f7c3211f3470a340eeb81ce6d92da8955f6402ee20deb\",\"daemon_id\":\"8441f4ef-2fe9-4e76-a73d-91ed746fecf6\",\"daemon_session\":\"3db3664f6dfafaa7c3bbf9ddb4b8fa4277cc31ee59fafcefee15f907ed91cd14\",\"descendants_terminated\":true,\"evidence_path\":\"normal\",\"execution\":{\"attempt_id\":\"b6cd295a-b3a0-5ceb-b94f-1a25ff8017c8\",\"configuration_hash\":\"85cd2484bf4bd12a3434632bad3d8aa4675645d21aab463280053db4182d8ef1\",\"deployment_id\":\"532e4ce3-3e53-4955-a556-166f4e5407f8\",\"generation\":3,\"job_id\":\"4f0ac899-7cba-400d-8479-b95e4b288864\",\"stage\":\"agent\"},\"inspection\":{\"exit_code\":0,\"finished_at\":\"2026-12-16T13:37:42.119305741Z\",\"oom_killed\":false,\"running\":false,\"sha256\":\"1ac307df3dacee88d929de196979820c9ac02e2263a82c7cd3b1bb9477d252e4\"},\"supervisor_receipt\":{\"configuration_hash\":\"85cd2484bf4bd12a3434632bad3d8aa4675645d21aab463280053db4182d8ef1\",\"descendants_terminated\":true,\"job_id\":\"4f0ac899-7cba-400d-8479-b95e4b288864\",\"sha256\":\"1056a0cad5ae69d641fdc5eb648abc6d2c3007fc7d669635361e798134d6454b\"}},{\"backend\":\"docker-v1\",\"container_id\":\"a9c81feec30723b534cdff1e9a556248e212f35f2492b181295da9ceb13805ee\",\"daemon_id\":\"8441f4ef-2fe9-4e76-a73d-91ed746fecf6\",\"daemon_session\":\"3db3664f6dfafaa7c3bbf9ddb4b8fa4277cc31ee59fafcefee15f907ed91cd14\",\"descendants_terminated\":true,\"evidence_path\":\"normal\",\"execution\":{\"attempt_id\":\"b6cd295a-b3a0-5ceb-b94f-1a25ff8017c8\",\"configuration_hash\":\"f7fa4cba001d944f7f442d11213e6442ff1861ab53626735fa84408bdc1026fc\",\"deployment_id\":\"532e4ce3-3e53-4955-a556-166f4e5407f8\",\"generation\":3,\"job_id\":\"39a81d19-ce09-4f6d-8d85-66901d103174\",\"stage\":\"verification\"},\"inspection\":{\"exit_code\":0,\"finished_at\":\"2026-12-16T13:39:54.307418464Z\",\"oom_killed\":false,\"running\":false,\"sha256\":\"de8b07bf4906bcf2a19e989139b1640d3a29015a66460fb27d446e23ea048f13\"},\"supervisor_receipt\":{\"configuration_hash\":\"f7fa4cba001d944f7f442d11213e6442ff1861ab53626735fa84408bdc1026fc\",\"descendants_terminated\":true,\"job_id\":\"39a81d19-ce09-4f6d-8d85-66901d103174\",\"sha256\":\"ec411ba671511a67a527dc9a5330d3163da199551c7bda0feef385dfba25c9be\"}}]}"
+    },
+    "attempt": null
+  },
+  "guard": [
+    {
+      "key": "global",
+      "busy": 0,
+      "execution_id": "18328",
+      "issue_number": null,
+      "started_at": "2026-12-16T11:08:23.200Z"
+    }
+  ],
+  "latest_finished_polls": [
+    {
+      "id": 18668,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-16 14:04:49.780",
+      "stoppedAt": "2026-12-16 14:04:50.907"
+    },
+    {
+      "id": 18669,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-16 14:04:50.955",
+      "stoppedAt": "2026-12-16 14:04:52.818"
+    },
+    {
+      "id": 18670,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-16 14:04:52.867",
+      "stoppedAt": "2026-12-16 14:04:52.998"
+    },
+    {
+      "id": 18671,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-16 14:04:53.071",
+      "stoppedAt": "2026-12-16 14:04:54.170"
+    }
+  ],
+  "all_four_fresh_successful_polls": true,
+  "inspection_findings": [],
+  "limits": [
+    "Deployment was performed while idle; no real occupied task was interrupted to test shutdown.",
+    "Completed-result preservation and paused collection remain supported by 294 offline runner tests, including real SQLite and trusted Node planning with fake Docker/GitHub responses.",
+    "No graph import, task approval, merge, history deletion, cancellation clearing or guard reset. Restored scheduling may perform ordinary authorized work.",
+    "Maintenance qualification and polls do not count as additional genuine issue-driven tasks."
+  ]
+}

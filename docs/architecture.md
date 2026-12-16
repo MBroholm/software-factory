@@ -304,8 +304,9 @@ is introduced. Legacy evidence requires full probes. See the [operator procedure
 for the verified full-then-reuse deployment trial.
 
 
-The local completed-task restart correction in `docs/completed-task-restart.md`
-is not yet deployed. It preserves terminal outcomes at shutdown and separates
+The completed-task restart correction in `docs/completed-task-restart.md`
+was adopted on 2026-12-16; installed-source readback, qualification, resume and
+fresh polls passed. It preserves terminal outcomes at shutdown and separates
 paused task admission from narrowly gated completion publication. It retains
 current deployment/package readiness, fresh stop proofs and normal broker policy;
 no new execution or approval becomes available while paused.

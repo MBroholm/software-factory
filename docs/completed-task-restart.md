@@ -1,6 +1,8 @@
 # Restarting with a completed task awaiting publication
 
-This correction is implemented and tested in local source. It is not yet deployed.
+This correction was deployed under explicit owner authorization on 2026-12-16.
+Rebuild, qualification, resume, installed-source readback and fresh scheduled polls
+passed; see `evidence/completed-task-restart-adoption-2026-12-16.json`.
 It follows the service-shutdown complication encountered while recovering issue
 #42 / PR #43; see `evidence/qa-feedback-recovery-2026-12-16.json`.
 
@@ -66,4 +68,4 @@ For adoption, use the normal owner maintenance procedure while idle: pause/drain
 rebuild, qualify, preview/apply resume. No workflow import is needed because graph
 parameters and connections are unchanged. A real occupied-restart demonstration
 should use a designated isolated test environment; do not interrupt a genuine
-live task merely to collect evidence. No live adoption was performed here.
+live task merely to collect evidence. Idle adoption completed on 2026-12-16; no occupied live task was interrupted.

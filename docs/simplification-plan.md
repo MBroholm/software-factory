@@ -76,7 +76,10 @@ See `docs/qa-feedback.md`.
   publication while admission stays paused. Running work still cancels/stops;
   readiness loss, owner cancellation and unknown proofs remain blocking.
   See `docs/completed-task-restart.md`.
-- [ ] Adopt the completed-task restart correction; local source and tests only.
+- [x] Adopt the completed-task restart correction on 2026-12-16: idle pause/drain,
+  rebuild, qualification, explicit resume, exact installed-source/readback and
+  fresh polls passed. See `evidence/completed-task-restart-adoption-2026-12-16.json`.
+  No genuine occupied task was interrupted for validation.
 
 The broader simplification plan stays open. This selected extension supersedes the
 previous statement that no further implementation was selected; reporting is parked.
@@ -885,8 +888,9 @@ Validation for qualification reuse: all 16 offline groups passed, with 555 passi
 The selected workflow changes were imported and verified on 2026-12-15; the
 prompt extraction was committed and pushed as `c5b9d1e` on 2026-12-16. The selected QA-feedback extension is adopted with full native qualification;
 a genuine QA revision reached Your QA with supervised recovery. Owner review/merge
-and adoption of the locally tested completed-attempt shutdown correction remain.
-See the checklist above.
+is complete, and the completed-attempt shutdown correction is now adopted.
+An actual occupied-restart demonstration remains unperformed; see the checklist
+and adoption evidence for the isolated validation and limits.
 Reporting remains parked; overall simplification stays open.
 
 ## Prompt source extraction (2026-12-15)

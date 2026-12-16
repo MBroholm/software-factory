@@ -1,11 +1,13 @@
 # Current handoff — 2026-12-16
 
-Latest selected work: the completed-task restart correction is implemented locally
-and awaits adoption. It preserves terminal results at shutdown and permits only
-normal completion publication of the exact stopped owned task while admission
-stays paused. Running/uncertain work and owner cancellation remain blocked. See
-`docs/completed-task-restart.md` and `evidence/completed-task-restart.json`.
-No live deployment or graph import was performed for this correction.
+Latest selected work: completed-task restart correction `519045f` is deployed
+under explicit owner authorization. Idle maintenance pause/drain, Compose rebuild,
+qualification, resume, exact installed-source and workflow-publication readback,
+and fresh polls passed. No graph import was needed. See
+`docs/completed-task-restart.md` and
+`evidence/completed-task-restart-adoption-2026-12-16.json`.
+The 294 offline runner tests cover completed-result preservation and paused
+publication. No actual occupied live task was interrupted to test shutdown.
 
 The owner subsequently sent the clarified bag-plus-rack feedback through another
 factory QA revision, merged PR #43 as `3440d59` and returned to main. Readback
@@ -24,7 +26,7 @@ No coding rerun, task approval or merge occurred. Owner visual QA/merge remain.
 
 The original denied request and service-shutdown cancellation are preserved in
 audit evidence. Broker fix `bbc83fe` is deployed. The follow-up shutdown
-correction is now local source only: restarting the earlier runner marked this one
+correction was later adopted as recorded above: restarting the earlier runner marked this one
 cancelled and paused admission, requiring narrow owner-authorized reconciliation.
 The dated helper under `evidence/recovery/` is not an automatic retry mechanism.
 

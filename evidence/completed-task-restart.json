@@ -337,5 +337,6 @@
       "Existing old shutdown cancellation or denied publication still needs explicit recovery; this source never repairs history automatically."
     ]
   },
-  "adoption": "Owner idle maintenance pause/drain, runner rebuild, qualification and explicit resume. No workflow import required. Real occupied restart observation should use an isolated environment, not deliberate interruption of an ordinary live task."
+  "adoption": "Owner idle maintenance pause/drain, runner rebuild, qualification and explicit resume. No workflow import required. Real occupied restart observation should use an isolated environment, not deliberate interruption of an ordinary live task.",
+  "subsequent_adoption": "Owner-authorized idle deployment completed on 2026-12-16; see completed-task-restart-adoption-2026-12-16.json. Earlier source-validation limits retain their original scope; no actual occupied live restart was injected."
 }

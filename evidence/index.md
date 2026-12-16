@@ -1,9 +1,11 @@
 # Software Factory evidence index
 
-**Completed-task shutdown correction — local source only, 2026-12-16:**
+**Completed-task shutdown correction — adopted, 2026-12-16:**
 `completed-task-restart.json` records completed-result preservation, all-job stop
 proof checks and narrowly gated publication while new admission remains paused.
-No live adoption or actual occupied-container restart is claimed. The motivating
+Owner-authorized idle deployment/readback is recorded in
+`completed-task-restart-adoption-2026-12-16.json`; an actual occupied-container
+restart is not claimed. The motivating
 incident remains in `qa-feedback-recovery-2026-12-16.json`.
 
 **QA feedback extension — adopted, 2026-12-16:**

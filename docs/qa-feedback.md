@@ -132,3 +132,10 @@ QA revision and its supervised recovery. This demonstrates retained feedback and
 the same branch/PR path with intervention, not autonomous end-to-end reliability.
 The recovery helper under `evidence/recovery/` is a dated, exact-attempt artifact;
 it is not an automatic retry or a general operator command.
+
+
+The completed-task shutdown correction was subsequently implemented and adopted
+on 2026-12-16. See `docs/completed-task-restart.md` and
+`evidence/completed-task-restart-adoption-2026-12-16.json`. This supersedes the
+pending-shutdown-follow-up status of the recovery account above, without changing
+its record of the intervention that was necessary at that time.
