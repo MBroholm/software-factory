@@ -63,5 +63,6 @@
     "No task execution, task approval, comment publication, label transition, slot reset or graph import performed.",
     "Execution package unchanged and preflight passed; no new native qualification was collected while the original task owns the slot.",
     "Original definitive denial and pending comment retained. Normal Collect polls still refuse blind publication replay."
-  ]
+  ],
+  "subsequent_recovery": "Owner-authorized result publication and Your QA release subsequently completed; original workflow versions restored and fresh polls succeeded. See qa-feedback-recovery-2026-12-16.json. Earlier observations above retain their original scope."
 }

@@ -1,21 +1,26 @@
 # Current handoff — 2026-12-16
 
-Current incident: issue #42 / PR #43 completed a genuine QA revision and pushed
-verified head `21e9ec422d22db351ba927298ebd299d7f1c20f5`, but its result-comment
-publication was denied before GitHub dispatch because broker policy duplicated
-the attempt context. Fix `bbc83fe` is now deployed with occupied preflight passed;
-the original terminal attempt and pending comment are retained. Publication and
-QA release still need exact forward recovery; do not rebuild the agent or clear
-the slot. See `evidence/qa-feedback-broker-fix-deployment-2026-12-16.json` and the
-incident record. No completed QA-return demonstration is claimed yet.
+Issue #42 / PR #43 now reached Your QA after its genuine owner-feedback revision
+and supervised publication recovery. The verified head remains
+`21e9ec422d22db351ba927298ebd299d7f1c20f5`; exact comment `7769885587` was posted
+once, independently read back, and the task slot released with stopped proofs.
+Owner-authorized temporary workflow unpublish/drain was followed by normal runner
+resume and exact-version restoration. See `evidence/qa-feedback-recovery-2026-12-16.json`.
+No coding rerun, task approval or merge occurred. Owner visual QA/merge remain.
+
+The original denied request and service-shutdown cancellation are preserved in
+audit evidence. Broker fix `bbc83fe` is deployed. A remaining follow-up is shutdown
+handling of already-completed attempts: restarting the runner marked this one
+cancelled and paused admission, requiring narrow owner-authorized reconciliation.
+The dated helper under `evidence/recovery/` is not an automatic retry mechanism.
 
 The owner-selected QA-feedback extension is implemented and adopted on 2026-12-16.
 Source `e291ca1` passed 16 isolated groups / 565 events; the owner then authorized
 this workflow import/rebuild batch. All four existing IDs were preserved, full
 native qualification and explicit resume passed. See `docs/qa-feedback.md` and
 `evidence/qa-feedback-adoption-2026-12-16.json` for readback and limits.
-A genuine QA-return demonstration still needs owner issue feedback and fresh
-approval; no task approval or merge was performed during adoption.
+A genuine owner-approved QA revision is now recorded with intervention as described
+above; no task approval or merge was performed during maintenance.
 
 Report writing remains parked; overall simplification stays open. Use plain
 project-relative paths in chat, as requested by the owner.

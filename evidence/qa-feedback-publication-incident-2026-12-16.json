@@ -33,5 +33,6 @@
     "Reconcile the exact definitive denial and current GitHub comments before any result-comment publication.",
     "Finish normal comment/QA readback and stopped-proof release; do not rerun coding or blindly replay failed n8n executions.",
     "Record final genuine QA-return completion only after recovery succeeds."
-  ]
+  ],
+  "subsequent_recovery": "Owner-authorized result publication and Your QA release subsequently completed; original workflow versions restored and fresh polls succeeded. See qa-feedback-recovery-2026-12-16.json. Earlier observations above retain their original scope."
 }

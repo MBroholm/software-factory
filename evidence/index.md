@@ -4,8 +4,10 @@
 `qa-feedback-extension.json` records 16 passing isolated groups / 565 events;
 individual outcomes are in `qa-feedback-regression.json`. The subsequent owner-
 authorized import/rebuild, full native qualification and resume are recorded in
-`qa-feedback-adoption-2026-12-16.json`. A genuine owner QA-return cycle remains;
-maintenance checks do not count as another task.
+`qa-feedback-adoption-2026-12-16.json`. The subsequent real issue #42 / PR #43
+QA revision and supervised publication recovery are recorded in
+`qa-feedback-recovery-2026-12-16.json`; owner visual QA/merge remain. This is
+intervention evidence, not an autonomous-success claim or an additional task.
 
 **Workflow and staged coding-prompt adoption — 2026-12-15:**
 `docs/adoption-2026-12-15.md` and

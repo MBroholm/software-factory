@@ -3,8 +3,9 @@
 **QA feedback adopted — 2026-12-16:** owner issue comments plus fresh Approved
 authorization continue the same branch and PR. Rebuild, existing-ID imports, full
 native qualification and resume passed under explicit owner authorization. See
-`qa-feedback.md` and `evidence/qa-feedback-adoption-2026-12-16.json`. A genuine
-owner QA-return demonstration remains; older observations below retain their dates.
+`qa-feedback.md` and `evidence/qa-feedback-adoption-2026-12-16.json`. Issue #42 / PR #43 later demonstrated a QA revision with supervised publication
+recovery; see `evidence/qa-feedback-recovery-2026-12-16.json`. Owner visual QA and
+merge remain; older observations below retain their dates.
 
 This 2026-12-14 review addresses the owner's current priority: understanding the
 n8n canvases. The revised graphs were imported under owner authorization on

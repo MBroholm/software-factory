@@ -2,8 +2,10 @@
 
 The extension was adopted under explicit owner authorization on 2026-12-16.
 Rebuild, existing-ID workflow imports, full native qualification and resume passed;
-see `evidence/qa-feedback-adoption-2026-12-16.json`. A genuine owner-driven
-QA-return demonstration remains.
+see `evidence/qa-feedback-adoption-2026-12-16.json`. A genuine QA revision
+subsequently reached Your QA with supervised publication
+recovery; see `evidence/qa-feedback-recovery-2026-12-16.json`. Owner visual QA and
+merge remain.
 
 ## Owner steps after adoption
 
@@ -107,7 +109,26 @@ pending comment rather than blindly repeating it. The source fix removes only th
 redundant tracking copy for attempt-scoped writes; guard-scoped tracking still gets
 its record. Fifteen offline broker tests and read-only reproduction against the
 real attempt passed. The runner fix was subsequently deployed under owner authorization, and occupied
-preflight passed with the unchanged executor package. The attempt remains held;
-see `evidence/qa-feedback-publication-incident-2026-12-16.json`. Do not describe this
-as a completed QA-return demonstration until publication and release are confirmed.
+preflight passed with the unchanged executor package. The original blockage is
+recorded in `evidence/qa-feedback-publication-incident-2026-12-16.json`.
 Deployment readback: `evidence/qa-feedback-broker-fix-deployment-2026-12-16.json`.
+
+The owner then authorized exact result publication and QA handoff, plus temporary
+unpublish/drain and exact-version restore of all four workflows. Seven offline
+recovery controls passed before application. The original pre-dispatch denial was
+preserved, normal broker authorization was rechecked, and comment `7769885587`
+was published once and read back exactly. Label transitions and all-job stopped-
+proof release returned the issue to Your QA. Normal protected resume restored
+admission and the original workflow versions were restored.
+
+Restarting the runner had also applied its service-shutdown cancellation marker to
+this already-completed attempt. Recovery preserved that marker in an audit event
+and cleared only this exact maintenance marker after fresh stopped-job proofs and
+owner authorization to complete publication. Owner cancellation remains refused.
+This shutdown behavior remains a follow-up; it was not silently changed here.
+
+`evidence/qa-feedback-recovery-2026-12-16.json` records the real issue/PR-linked
+QA revision and its supervised recovery. This demonstrates retained feedback and
+the same branch/PR path with intervention, not autonomous end-to-end reliability.
+The recovery helper under `evidence/recovery/` is a dated, exact-attempt artifact;
+it is not an automatic retry or a general operator command.
