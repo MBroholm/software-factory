@@ -15,6 +15,18 @@ independently discover the Node game tests. See [current architecture](architect
 [verification evidence](../evidence/node-product-verification.json) and
 [dated deployment observations](../evidence/session-handoff.md).
 
+## Latest product-load observations — 2026-12-16
+
+- [x] Record issue #44 / PR #46 and issue #45 / PR #47 through owner merge and Done:
+  one attempt per task, 574 passing independent checks each, no recorded task
+  recovery and 100 successful polls across the retained run window.
+- Evidence: `evidence/product-runs-44-45-2026-12-16.md` and the linked per-task JSON.
+- The owner reported no issues. Final inspection was idle/unheld with no blockers;
+  browser acceptance was not independently rechecked during evidence collection.
+- Actual occupied-restart observation remains deferred until a natural occurrence,
+  as requested by the owner. These runs do not exercise that condition. No new
+  task or speculative infrastructure work is selected by this evidence update.
+
 ## Current owner focus — workflow comprehension (2026-12-14)
 
 Review unnecessary workflow elements and improve naming, layout and notes before

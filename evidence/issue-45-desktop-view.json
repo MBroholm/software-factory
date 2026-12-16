@@ -1,0 +1,393 @@
+{
+  "observed_at": "2026-12-16T14:38:43.295182+00:00",
+  "run_date": "2026-12-16",
+  "evidence_kind": "genuine_issue_driven_factory_task",
+  "status": "owner_merged_and_Done",
+  "owner_report": "Owner reported running issues 44 and 45 through the factory without issues; source checks below confirm one successful attempt each and no recorded recovery.",
+  "issue": {
+    "number": 45,
+    "url": "https://github.com/MBroholm/software-factory/issues/45",
+    "title": "fit desktop view",
+    "idea": "the entire Letter game should be visible in a standard desktop browser, so no scrolling is required",
+    "github_state": "OPEN",
+    "factory_label": "Done"
+  },
+  "public_markers": {
+    "refinement": {
+      "url": "https://github.com/MBroholm/software-factory/issues/45#issuecomment-7773646783",
+      "created_at": "2026-12-16T14:13:50Z",
+      "body_sha256": "6955624c89f7dba379bf49fa7971ac67aecd200408199abb3471380fffea8247"
+    },
+    "attempt": {
+      "url": "https://github.com/MBroholm/software-factory/issues/45#issuecomment-7773844930",
+      "created_at": "2026-12-16T14:19:35Z",
+      "body_sha256": "6c4f73c74f4ba2852802eda5a9615452c8d0f8a3b91d9f9d483862424a0d1083"
+    },
+    "result": {
+      "url": "https://github.com/MBroholm/software-factory/issues/45#issuecomment-7774064129",
+      "created_at": "2026-12-16T14:25:20Z",
+      "body_sha256": "cf8425fb1292083765d4f3912cd186d982abd07e263ca7c3d11ecd65ada813c0"
+    }
+  },
+  "pr": {
+    "number": 47,
+    "url": "https://github.com/MBroholm/software-factory/pull/47",
+    "title": "Issue #45: verified agent result",
+    "state": "MERGED",
+    "createdAt": "2026-12-16T14:25:14Z",
+    "headRefName": "issue-45",
+    "headRefOid": "ce38f172f1f24e2fdde175ac731949f7ee133057",
+    "baseRefOid": "d8271d01dc36d7b8de043e3e3a799f1c0c1b5a43",
+    "mergedAt": "2026-12-16T14:32:40Z",
+    "mergeCommit": {
+      "oid": "fe7984df5a41e82e93d2ffb1fee1e68b259521d7"
+    },
+    "files": [
+      {
+        "path": "product/style.css",
+        "additions": 37,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      }
+    ]
+  },
+  "merge_owner": "MBroholm",
+  "timeline": [
+    {
+      "event_id": 39588568706,
+      "event": "labeled",
+      "label": "Ideas",
+      "at": "2026-12-16T14:12:06Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588676672,
+      "event": "labeled",
+      "label": "Refining",
+      "at": "2026-12-16T14:12:56Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588684189,
+      "event": "unlabeled",
+      "label": "Ideas",
+      "at": "2026-12-16T14:13:00Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588800391,
+      "event": "labeled",
+      "label": "Ready for approval",
+      "at": "2026-12-16T14:13:54Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588806685,
+      "event": "unlabeled",
+      "label": "Refining",
+      "at": "2026-12-16T14:13:57Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588871095,
+      "event": "unlabeled",
+      "label": "Ready for approval",
+      "at": "2026-12-16T14:14:27Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588871234,
+      "event": "labeled",
+      "label": "Approved",
+      "at": "2026-12-16T14:14:27Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39589505680,
+      "event": "labeled",
+      "label": "Building",
+      "at": "2026-12-16T14:19:27Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39589514004,
+      "event": "unlabeled",
+      "label": "Approved",
+      "at": "2026-12-16T14:19:31Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39590257752,
+      "event": "labeled",
+      "label": "Your QA",
+      "at": "2026-12-16T14:25:26Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39590267714,
+      "event": "unlabeled",
+      "label": "Building",
+      "at": "2026-12-16T14:25:30Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39591192015,
+      "event": "labeled",
+      "label": "Done",
+      "at": "2026-12-16T14:33:05Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39591200571,
+      "event": "unlabeled",
+      "label": "Your QA",
+      "at": "2026-12-16T14:33:09Z",
+      "actor": "MBroholm"
+    }
+  ],
+  "runner": {
+    "issue": 45,
+    "attempt": "afa3756b-94c5-5e8f-a4ed-91dcb1e1e440",
+    "predecessor": null,
+    "attempt_ids": [
+      "afa3756b-94c5-5e8f-a4ed-91dcb1e1e440"
+    ],
+    "status": "released",
+    "authorization": {
+      "approved_entered_at": "2026-12-16T14:14:27Z",
+      "id": "initial:45:39588871234",
+      "initial_approval_event": 39588871234,
+      "kind": "initial",
+      "references": [
+        39588871234
+      ]
+    },
+    "base_sha": "4cde766552b2aee991044cb8c664b474a0f1af2d",
+    "model_config": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+    "timing": {
+      "accepted_at": 1797430778.1227643,
+      "started_at": 1797430778.2441666,
+      "deadline": 1797432578.2441666,
+      "stopped_at": 1797431055.8958297
+    },
+    "branch": "issue-45",
+    "source": {
+      "captured_comment_ids": [],
+      "refinement_body_sha256": "6955624c89f7dba379bf49fa7971ac67aecd200408199abb3471380fffea8247",
+      "refinement_comment_id": 7773646783,
+      "source_digest": "0d9a372a39725b18592c8fe605ac273d9cf0aa769d9a2673730d1551febb09f0",
+      "specification_digest": "36d7101a74256c3c9b6047c0436e9762887f00851c4c660c9cf5af5fb5cf9b10"
+    },
+    "outcome": "done",
+    "cancelled": false,
+    "cancellation": null,
+    "pushed_sha": "ce38f172f1f24e2fdde175ac731949f7ee133057",
+    "verification": {
+      "candidate_sha": "ce38f172f1f24e2fdde175ac731949f7ee133057",
+      "content_hash": "682c5932d2d042fae60cc66cce9b3733253f95c57e3e61cd96f3c3c732fc76ff",
+      "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+      "verification_id": "0a2c50a7-0389-485d-b641-62cb046634a8"
+    },
+    "runner_verdict": "passed",
+    "suites": [
+      {
+        "adapter": "unittest-json",
+        "argv": [
+          "/usr/local/bin/python",
+          "-I",
+          "-B",
+          "/opt/factory/regression.py",
+          "--report",
+          "/output/results.json"
+        ],
+        "cwd": ".",
+        "environment": "docker-v1 protected supervisor; offline verifier",
+        "id": "repository-regression",
+        "image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+        "reason": null,
+        "verdict": "passed",
+        "counts": {
+          "discovered": 574,
+          "errored": 0,
+          "executed": 574,
+          "failed": 0,
+          "passed": 574,
+          "skipped": 0
+        }
+      }
+    ],
+    "summary": "Updated product/style.css with a viewport-sized desktop board beside compact controls, preserving the narrow-screen layout. No commits, pushes, PRs, service changes, or generated caches.",
+    "agent_reported_checks": [
+      {
+        "command": "node --test product/*.test.mjs",
+        "details": "All 8 tests passed.",
+        "environment": "Workspace container; Node v24.19.0",
+        "outcome": "passed",
+        "tested_revision": "Supplied base with workspace CSS changes"
+      },
+      {
+        "command": "Desktop browser viewport verification",
+        "details": "No browser or browser automation tools are available.",
+        "environment": "Workspace container",
+        "outcome": "not_run",
+        "tested_revision": "Supplied base with workspace CSS changes"
+      }
+    ],
+    "unchecked_criteria": [
+      "Confirm the entire game requires no scrolling in a desktop browser, including during handoff."
+    ],
+    "flagged": false,
+    "registered_jobs": [
+      {
+        "job_id": "0a88871b-3879-419f-af67-5a2687f3549d",
+        "stage": "agent",
+        "generation": 5
+      },
+      {
+        "job_id": "7c97e866-d384-4982-bcf7-c4b7ad332ed4",
+        "stage": "verification",
+        "generation": 5
+      }
+    ],
+    "stopped_jobs": [
+      {
+        "job_id": "0a88871b-3879-419f-af67-5a2687f3549d",
+        "stage": "agent",
+        "descendants_terminated": true,
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "job_id": "7c97e866-d384-4982-bcf7-c4b7ad332ed4",
+        "stage": "verification",
+        "descendants_terminated": true,
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "attempt",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7773844930
+        },
+        "observed_at": 1797430776.306404
+      },
+      {
+        "kind": "building",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 45,
+          "state": "Building"
+        },
+        "observed_at": 1797430772.6519253
+      },
+      {
+        "kind": "comment",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7774064129
+        },
+        "observed_at": 1797431121.467813
+      },
+      {
+        "kind": "pr",
+        "status": "confirmed",
+        "external": {
+          "number": 47,
+          "sha": "ce38f172f1f24e2fdde175ac731949f7ee133057"
+        },
+        "observed_at": 1797431115.7389324
+      },
+      {
+        "kind": "push",
+        "status": "confirmed",
+        "external": {
+          "sha": "ce38f172f1f24e2fdde175ac731949f7ee133057"
+        },
+        "observed_at": 1797431055.7697444
+      },
+      {
+        "kind": "state",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 45,
+          "state": "Your QA"
+        },
+        "observed_at": 1797431132.2195325
+      }
+    ],
+    "release": {
+      "generation": 5,
+      "publication": {
+        "pr_number": 47,
+        "state": "Your QA"
+      }
+    },
+    "recovery_events": []
+  },
+  "timing_summary": {
+    "execution_seconds": 277.652,
+    "attempt_budget_seconds": 1800.0
+  },
+  "workflow_observation": {
+    "window": {
+      "start": "2026-12-16T14:09:41+00:00",
+      "end": "2026-12-16T14:34:09+00:00"
+    },
+    "execution_counts": [
+      {
+        "workflowId": "5XGHsvt7GPIeMx8S",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:49.748",
+        "last_stopped": "2026-12-16 14:33:50.747"
+      },
+      {
+        "workflowId": "8jcFVWeKV2qoqzCh",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:51.928",
+        "last_stopped": "2026-12-16 14:33:52.182"
+      },
+      {
+        "workflowId": "GW6jFFDL9X0gkIlM",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:50.709",
+        "last_stopped": "2026-12-16 14:33:52.016"
+      },
+      {
+        "workflowId": "bedFRxpAiNZpAxcu",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:52.121",
+        "last_stopped": "2026-12-16 14:33:53.419"
+      }
+    ],
+    "failures": [],
+    "oldest_retained": {
+      "timestamp": "2026-12-16 09:48:51.164"
+    }
+  },
+  "final_inspection": {
+    "findings": [],
+    "paused": false,
+    "slot": {
+      "attempt_id": null,
+      "generation": 5,
+      "hold_reason": null
+    },
+    "unresolved_effect_count": 0,
+    "unresolved_write_count": 0
+  },
+  "method": "Read-only GitHub issue/comments/events and PR metadata, retained runner ledger/verification/effects and n8n SQLite execution status readback. No task, workflow or GitHub mutation performed to collect evidence.",
+  "limits": [
+    "Owner task approval, QA and merge remain human actions; no formal GitHub review submission is inferred.",
+    "The verifier passed repository regression; agent-reported checks remain separate. Agent-listed browser/visual acceptance criteria were not independently checked during this recording.",
+    "No recorded recovery event on this attempt and no error/crashed/canceled execution in the retained observation window; this is bounded evidence, not proof of long-term unattended reliability.",
+    "These runs did not exercise an occupied restart, cancellation, Flagged warning or QA-return cycle. They do not strengthen those separate claims.",
+    "The GitHub issue is still open; Done refers to its factory label, not issue closure."
+  ]
+}

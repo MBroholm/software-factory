@@ -1,5 +1,18 @@
 # Software Factory evidence index
 
+**Latest genuine product runs — 2026-12-16:**
+[Issue #44 / PR #46](https://github.com/MBroholm/software-factory/pull/46) added tile
+point values; [issue #45 / PR #47](https://github.com/MBroholm/software-factory/pull/47)
+adjusted desktop fit. Both reached owner merge and Done with one attempt each,
+574 passing independent checks each, no attempt recovery events and 100 successful
+retained workflow polls across the recorded window. See
+[the two-run summary](product-runs-44-45-2026-12-16.md),
+[tile-values evidence](issue-44-tile-points.json) and
+[desktop-layout evidence](issue-45-desktop-view.json). These are two additional
+genuine tasks; browser acceptance limits and the deferred occupied-restart
+observation remain explicit. No runtime or GitHub mutation was performed while
+recording these runs.
+
 **Completed-task shutdown correction — adopted, 2026-12-16:**
 `completed-task-restart.json` records completed-result preservation, all-job stop
 proof checks and narrowly gated publication while new admission remains paused.
@@ -14,7 +27,8 @@ individual outcomes are in `qa-feedback-regression.json`. The subsequent owner-
 authorized import/rebuild, full native qualification and resume are recorded in
 `qa-feedback-adoption-2026-12-16.json`. The subsequent real issue #42 / PR #43
 QA revision and supervised publication recovery are recorded in
-`qa-feedback-recovery-2026-12-16.json`; owner visual QA/merge remain. This is
+`qa-feedback-recovery-2026-12-16.json`; the owner subsequently merged the clarified
+final revision as `3440d59` and Done was verified. The earlier recovery is
 intervention evidence, not an autonomous-success claim or an additional task.
 
 **Workflow and staged coding-prompt adoption — 2026-12-15:**
@@ -150,7 +164,7 @@ passed for that candidate. It was superseded before owner import/publishing;
 it is not a genuine task run.
 
 
-**Latest product run — 2026-12-12:**
+**Earlier product run — 2026-12-12:**
 [Issue #40 / PR #41](https://github.com/MBroholm/software-factory/pull/41)
 added current-turn scoring and reached owner merge and Done. The independent
 verifier passed 449 checks, including eight Node product tests. See

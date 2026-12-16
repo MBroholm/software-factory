@@ -1,0 +1,406 @@
+{
+  "observed_at": "2026-12-16T14:38:43.295182+00:00",
+  "run_date": "2026-12-16",
+  "evidence_kind": "genuine_issue_driven_factory_task",
+  "status": "owner_merged_and_Done",
+  "owner_report": "Owner reported running issues 44 and 45 through the factory without issues; source checks below confirm one successful attempt each and no recorded recovery.",
+  "issue": {
+    "number": 44,
+    "url": "https://github.com/MBroholm/software-factory/issues/44",
+    "title": "display tile point value",
+    "idea": "each tile should indicate its value in its bottom right corner (like scrabble tiles)",
+    "github_state": "OPEN",
+    "factory_label": "Done"
+  },
+  "public_markers": {
+    "refinement": {
+      "url": "https://github.com/MBroholm/software-factory/issues/44#issuecomment-7773552437",
+      "created_at": "2026-12-16T14:11:08Z",
+      "body_sha256": "a91dee1ff674a2820097c8fa2d609693e76d226baceb54ec6a60b78230046a70"
+    },
+    "attempt": {
+      "url": "https://github.com/MBroholm/software-factory/issues/44#issuecomment-7773663172",
+      "created_at": "2026-12-16T14:14:18Z",
+      "body_sha256": "71343608230439645cd09f0ad2d487bcd272f4fea9c8a029925d47e9ee64ada8"
+    },
+    "result": {
+      "url": "https://github.com/MBroholm/software-factory/issues/44#issuecomment-7773826954",
+      "created_at": "2026-12-16T14:19:05Z",
+      "body_sha256": "b3878f2370f9373780f6c79b006f3c33901053f7a0774f96fa7b0332159a204b"
+    }
+  },
+  "pr": {
+    "number": 46,
+    "url": "https://github.com/MBroholm/software-factory/pull/46",
+    "title": "Issue #44: verified agent result",
+    "state": "MERGED",
+    "createdAt": "2026-12-16T14:19:00Z",
+    "headRefName": "issue-44",
+    "headRefOid": "284c84f4d93e41c9fb0d9bb5819fac04cda1b88b",
+    "baseRefOid": "4cde766552b2aee991044cb8c664b474a0f1af2d",
+    "mergedAt": "2026-12-16T14:23:15Z",
+    "mergeCommit": {
+      "oid": "d8271d01dc36d7b8de043e3e3a799f1c0c1b5a43"
+    },
+    "files": [
+      {
+        "path": "product/app.mjs",
+        "additions": 13,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "product/style.css",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      }
+    ]
+  },
+  "merge_owner": "MBroholm",
+  "timeline": [
+    {
+      "event_id": 39588393444,
+      "event": "labeled",
+      "label": "Ideas",
+      "at": "2026-12-16T14:10:41Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588423600,
+      "event": "labeled",
+      "label": "Refining",
+      "at": "2026-12-16T14:10:56Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588430826,
+      "event": "unlabeled",
+      "label": "Ideas",
+      "at": "2026-12-16T14:11:00Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588456489,
+      "event": "labeled",
+      "label": "Ready for approval",
+      "at": "2026-12-16T14:11:12Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588464628,
+      "event": "unlabeled",
+      "label": "Refining",
+      "at": "2026-12-16T14:11:17Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588737243,
+      "event": "unlabeled",
+      "label": "Ready for approval",
+      "at": "2026-12-16T14:13:24Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588737400,
+      "event": "labeled",
+      "label": "Approved",
+      "at": "2026-12-16T14:13:24Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588834320,
+      "event": "labeled",
+      "label": "Building",
+      "at": "2026-12-16T14:14:10Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39588841503,
+      "event": "unlabeled",
+      "label": "Approved",
+      "at": "2026-12-16T14:14:14Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39589469205,
+      "event": "labeled",
+      "label": "Your QA",
+      "at": "2026-12-16T14:19:10Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39589479966,
+      "event": "unlabeled",
+      "label": "Building",
+      "at": "2026-12-16T14:19:15Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39590199978,
+      "event": "labeled",
+      "label": "Done",
+      "at": "2026-12-16T14:25:00Z",
+      "actor": "MBroholm"
+    },
+    {
+      "event_id": 39590209961,
+      "event": "unlabeled",
+      "label": "Your QA",
+      "at": "2026-12-16T14:25:04Z",
+      "actor": "MBroholm"
+    }
+  ],
+  "runner": {
+    "issue": 44,
+    "attempt": "02113015-7f23-5783-bde2-64c586dc6bec",
+    "predecessor": null,
+    "attempt_ids": [
+      "02113015-7f23-5783-bde2-64c586dc6bec"
+    ],
+    "status": "released",
+    "authorization": {
+      "approved_entered_at": "2026-12-16T14:13:24Z",
+      "id": "initial:44:39588737400",
+      "initial_approval_event": 39588737400,
+      "kind": "initial",
+      "references": [
+        39588737400
+      ]
+    },
+    "base_sha": "4cde766552b2aee991044cb8c664b474a0f1af2d",
+    "model_config": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+    "timing": {
+      "accepted_at": 1797430460.686513,
+      "started_at": 1797430460.7921526,
+      "deadline": 1797432260.7921526,
+      "stopped_at": 1797430699.7937858
+    },
+    "branch": "issue-44",
+    "source": {
+      "captured_comment_ids": [],
+      "refinement_body_sha256": "a91dee1ff674a2820097c8fa2d609693e76d226baceb54ec6a60b78230046a70",
+      "refinement_comment_id": 7773552437,
+      "source_digest": "d08bbc092ac12bf88ece5bf434a873222dc5b3d12d2f8e444728302e21e73842",
+      "specification_digest": "d9e5ab1b604a4c0c8209ae2bf7fece983f0127a6a44dd0946bb4c68c48010a1e"
+    },
+    "outcome": "done",
+    "cancelled": false,
+    "cancellation": null,
+    "pushed_sha": "284c84f4d93e41c9fb0d9bb5819fac04cda1b88b",
+    "verification": {
+      "candidate_sha": "284c84f4d93e41c9fb0d9bb5819fac04cda1b88b",
+      "content_hash": "c3c172bfe8ccceedd45d5ef98b09b77b2a3fa3e6080505c4a4d8a7cfbcaddde4",
+      "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+      "verification_id": "46e2619e-8e07-4cf9-b067-75084b153df8"
+    },
+    "runner_verdict": "passed",
+    "suites": [
+      {
+        "adapter": "unittest-json",
+        "argv": [
+          "/usr/local/bin/python",
+          "-I",
+          "-B",
+          "/opt/factory/regression.py",
+          "--report",
+          "/output/results.json"
+        ],
+        "cwd": ".",
+        "environment": "docker-v1 protected supervisor; offline verifier",
+        "id": "repository-regression",
+        "image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+        "reason": null,
+        "verdict": "passed",
+        "counts": {
+          "discovered": 574,
+          "errored": 0,
+          "executed": 574,
+          "failed": 0,
+          "passed": 574,
+          "skipped": 0
+        }
+      }
+    ],
+    "summary": "Updated product/app.mjs and product/style.css to display each rack and board tile’s point value in its bottom-right corner, using existing scoring values. Accessible labels include points. No generated cache artifacts remain.",
+    "agent_reported_checks": [
+      {
+        "command": "node --test product/game.test.mjs product/turn-score.test.mjs",
+        "details": "All 8 tests passed.",
+        "environment": "Local Node.js",
+        "outcome": "passed",
+        "tested_revision": "Supplied workspace with source edits"
+      },
+      {
+        "command": "node --check product/app.mjs",
+        "details": "Syntax valid.",
+        "environment": "Local Node.js",
+        "outcome": "passed",
+        "tested_revision": "Supplied workspace with source edits"
+      },
+      {
+        "command": "Inline DOM rendering smoke check",
+        "details": "Checked values on racks, placement, undo, committed tiles and handoff.",
+        "environment": "Node.js with lightweight DOM stub",
+        "outcome": "passed",
+        "tested_revision": "Supplied workspace with source edits"
+      }
+    ],
+    "unchecked_criteria": [
+      "Visual browser verification of bottom-right positioning remains for independent review."
+    ],
+    "flagged": false,
+    "registered_jobs": [
+      {
+        "job_id": "ad09de3a-44ac-4469-a5c7-28749369cf81",
+        "stage": "agent",
+        "generation": 4
+      },
+      {
+        "job_id": "bfcf9da0-694d-4924-9595-6551d943409f",
+        "stage": "verification",
+        "generation": 4
+      }
+    ],
+    "stopped_jobs": [
+      {
+        "job_id": "ad09de3a-44ac-4469-a5c7-28749369cf81",
+        "stage": "agent",
+        "descendants_terminated": true,
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "job_id": "bfcf9da0-694d-4924-9595-6551d943409f",
+        "stage": "verification",
+        "descendants_terminated": true,
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "effects": [
+      {
+        "kind": "attempt",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7773663172
+        },
+        "observed_at": 1797430459.0393915
+      },
+      {
+        "kind": "building",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 44,
+          "state": "Building"
+        },
+        "observed_at": 1797430455.4143384
+      },
+      {
+        "kind": "comment",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7773826954
+        },
+        "observed_at": 1797430746.8619359
+      },
+      {
+        "kind": "pr",
+        "status": "confirmed",
+        "external": {
+          "number": 46,
+          "sha": "284c84f4d93e41c9fb0d9bb5819fac04cda1b88b"
+        },
+        "observed_at": 1797430741.752661
+      },
+      {
+        "kind": "push",
+        "status": "confirmed",
+        "external": {
+          "sha": "284c84f4d93e41c9fb0d9bb5819fac04cda1b88b"
+        },
+        "observed_at": 1797430699.6170878
+      },
+      {
+        "kind": "state",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 44,
+          "state": "Your QA"
+        },
+        "observed_at": 1797430757.529743
+      }
+    ],
+    "release": {
+      "generation": 4,
+      "publication": {
+        "pr_number": 46,
+        "state": "Your QA"
+      }
+    },
+    "recovery_events": []
+  },
+  "timing_summary": {
+    "execution_seconds": 239.002,
+    "attempt_budget_seconds": 1800.0
+  },
+  "workflow_observation": {
+    "window": {
+      "start": "2026-12-16T14:09:41+00:00",
+      "end": "2026-12-16T14:34:09+00:00"
+    },
+    "execution_counts": [
+      {
+        "workflowId": "5XGHsvt7GPIeMx8S",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:49.748",
+        "last_stopped": "2026-12-16 14:33:50.747"
+      },
+      {
+        "workflowId": "8jcFVWeKV2qoqzCh",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:51.928",
+        "last_stopped": "2026-12-16 14:33:52.182"
+      },
+      {
+        "workflowId": "GW6jFFDL9X0gkIlM",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:50.709",
+        "last_stopped": "2026-12-16 14:33:52.016"
+      },
+      {
+        "workflowId": "bedFRxpAiNZpAxcu",
+        "status": "success",
+        "count": 25,
+        "first_started": "2026-12-16 14:09:52.121",
+        "last_stopped": "2026-12-16 14:33:53.419"
+      }
+    ],
+    "failures": [],
+    "oldest_retained": {
+      "timestamp": "2026-12-16 09:48:51.164"
+    }
+  },
+  "final_inspection": {
+    "findings": [],
+    "paused": false,
+    "slot": {
+      "attempt_id": null,
+      "generation": 5,
+      "hold_reason": null
+    },
+    "unresolved_effect_count": 0,
+    "unresolved_write_count": 0
+  },
+  "method": "Read-only GitHub issue/comments/events and PR metadata, retained runner ledger/verification/effects and n8n SQLite execution status readback. No task, workflow or GitHub mutation performed to collect evidence.",
+  "limits": [
+    "Owner task approval, QA and merge remain human actions; no formal GitHub review submission is inferred.",
+    "The verifier passed repository regression; agent-reported checks remain separate. Agent-listed browser/visual acceptance criteria were not independently checked during this recording.",
+    "No recorded recovery event on this attempt and no error/crashed/canceled execution in the retained observation window; this is bounded evidence, not proof of long-term unattended reliability.",
+    "These runs did not exercise an occupied restart, cancellation, Flagged warning or QA-return cycle. They do not strengthen those separate claims.",
+    "The GitHub issue is still open; Done refers to its factory label, not issue closure."
+  ]
+}

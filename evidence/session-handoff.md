@@ -1,5 +1,19 @@
 # Current handoff — 2026-12-16
 
+Latest genuine task evidence: the owner ran issues #44 and #45 without issues.
+Readback confirmed #44 / PR #46 and #45 / PR #47 each had one successful released
+attempt, 574 passing independent checks, confirmed publication and owner merge/Done.
+No recovery event references either attempt. The retained 14:09:41–14:34:09 UTC
+window contains 100 successful workflow polls, no recorded error/crashed/canceled
+execution, and final inspection found no blockers. See
+`evidence/product-runs-44-45-2026-12-16.md`, `evidence/issue-44-tile-points.json`
+and `evidence/issue-45-desktop-view.json`. No live state or GitHub writes were
+performed to collect these records; browser-related unchecked criteria remain.
+
+The owner pushed the preceding implementation/deployment work. The actual occupied
+restart observation is deferred until a natural occurrence; neither new task
+exercised it. Reporting stays parked and the simplification plan stays open.
+
 Latest selected work: completed-task restart correction `519045f` is deployed
 under explicit owner authorization. Idle maintenance pause/drain, Compose rebuild,
 qualification, resume, exact installed-source and workflow-publication readback,
