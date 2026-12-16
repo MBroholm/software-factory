@@ -1,12 +1,14 @@
 # Software Factory evidence index
 
-**Question-publication correction — local source, not adopted, 2026-12-16:**
+**Question-publication correction — adopted, 2026-12-16:**
 [Validation evidence](question-publication-fix.json) records an old-code failure
 with corrected question/refinement chronology and a narrow exact-terminal-question
 publication exception. Fresh initial admission, foreign/edited/duplicate questions,
 missing markers and source/approval edits remain refused. The existing question,
 Waiting, release and answer-derived approval journey is covered. No workflow
-import is needed; live maintenance adoption remains pending.
+import was needed. [Owner-authorized adoption](question-publication-adoption-2026-12-16.json)
+verified installed source, current-package qualification, exact publication
+restoration and fresh polls. No genuine live question handoff was injected.
 
 **Latest completed task — #50 / PR #62, 2026-12-16:**
 [Scoring task evidence](issue-50-complete-scoring-20261216.json) records one
@@ -15,8 +17,7 @@ The retained Flagged warning reflects existing-test changes; no new code/browser
 review is claimed by this recording. The owner also moved closed historical #35
 to Done; Track subsequently succeeds and current inspection has no blockers.
 The question-publication bug was still unfixed at that recording checkpoint;
-prior #49 recovery was a workaround. A subsequent local fix is recorded above,
-with deployment still pending.
+prior #49 recovery was a workaround. The subsequent source fix and owner-authorized adoption are recorded above.
 
 **Earlier completed product tasks — #48 and #49, 2026-12-16:**
 [Final completion evidence](issues-48-49-completion-20261216.json) verifies

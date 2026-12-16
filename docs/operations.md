@@ -737,11 +737,12 @@ was needed. Unpublished
 workflows do not run, and the correction never resumes admission automatically.
 
 
-## Question publication correction — local source, not deployed
+## Question publication correction — adopted 2026-12-16
 
 `docs/question-publication-fix.md` describes the narrow authorization correction
 for a terminal task publishing its own Waiting question. It keeps normal source,
 approval, marker, effect and stopped-proof checks; no new task is admitted or
-approved. The source change is isolated-tested and awaits owner-authorized idle
-pause/rebuild/qualify/resume adoption. No workflow graph import is needed, and
-old denied requests are not automatically replayed.
+approved. The source change passed 297 runner tests and owner-authorized idle
+pause/rebuild/qualify/resume adoption, installed-source readback and fresh polls.
+See `evidence/question-publication-adoption-2026-12-16.json`. No graph import was
+needed, and old denied requests are not automatically replayed.

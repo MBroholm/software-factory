@@ -1,6 +1,7 @@
 # Refinement reliability follow-ups — 2026-12-16
 
-These are outstanding tasks, not implemented fixes. The owner explicitly asked
+This file tracks outstanding tasks and dated resolution updates; each section
+distinguishes open work from adopted corrections. The owner explicitly asked
 that the Gemini 503 failure be retained for follow-up after the recovery of
 execution 18964 / issue #57. Reporting remains parked.
 
@@ -51,12 +52,13 @@ Likely affected files: `factory/scripts/refinement-runtime.cjs`,
 checks. Keep one task at a time, owner approval and merge, and normal history.
 Do not add another service, store or mode merely to retry a provider request.
 
-## Question publication authorization — fixed locally, adoption pending
+## Question publication authorization — deployed 2026-12-16
 
 Inspection after #50 completed confirmed the original guard in source and the
 installed runner. The owner then requested the source fix: it is now implemented
-and regression-tested locally, but not deployed. #49 used a manual Waiting-label
-workaround. See `docs/question-publication-fix.md` and
+and regression-tested, then adopted under explicit owner authorization with
+qualification, installed-source readback and successful fresh polls. #49 used a
+manual Waiting-label workaround. See `docs/question-publication-fix.md` and
 `evidence/question-publication-fix.json`.
 
 A separate source bug blocked issue #49's Building → Waiting for you transition:
@@ -72,7 +74,8 @@ Collect independently read it back and released the stopped attempt.
 - [x] Add a full broker question-publication and Waiting-transition regression,
   plus negative tests for stale/foreign questions, source changes and renewed
   initial approval. Do not waive source validation for all publication writes.
-- [ ] Deploy through the normal owner-approved maintenance process.
+- [x] Deploy through normal owner-approved maintenance; see
+  `evidence/question-publication-adoption-2026-12-16.json`. No graph import was needed.
 
 Committing a dictionary to main does not update a retained question workspace.
 The owner's changed-scope answer requests new refinement and explicit approval

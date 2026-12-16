@@ -1,13 +1,15 @@
 # Current handoff — 2026-12-16
 
-Latest local work: the owner-requested question-publication authorization fix is
-implemented and regression-tested, not deployed. The broker derives the exact
-current terminal question body for Waiting publication; new admission, source,
-owner/approval lineage and immutable marker checks remain enforced. See
-`docs/question-publication-fix.md` and `evidence/question-publication-fix.json`.
-Next adoption step is idle maintenance pause/rebuild/qualify/resume; no graph
-import or existing-history repair is required. Gemini 503 and failure-log
-retention follow-ups remain separate open work.
+Latest adoption: question-publication correction 925b1a1 is deployed under explicit
+owner authorization. Idle maintenance pause/drain, rebuild, qualification, resume,
+installed-source verification and fresh scheduled polls passed. The same four
+workflow versions were restored; no graph import was needed despite authorization
+for this deployment. See `docs/question-publication-fix.md` and
+`evidence/question-publication-adoption-2026-12-16.json`.
+Native reuse was validated for the unchanged execution package; no new model calls
+or live question were injected. The 297 runner regressions cover the handoff.
+Gemini 503 exhaustion/global holds and failure-log retention remain separate open
+work. No task approval, merge, history deletion or failed-request replay occurred.
 
 Current completion: #50 / PR #62 is owner-merged as eb71850 and labelled Done.
 Its single attempt 725f394a-3768-5fae-a920-cf9e0390ff1f passed 596 independent
@@ -22,8 +24,7 @@ At the #50 recording checkpoint the question-publication bug was still unfixed
 in source and deployed runner; the subsequent local correction is recorded above.
 We manually recovered #49's Waiting transition; that workaround and separate
 Gemini guard recovery did not change github.py's broad initial-question guard.
-The focused authorization source correction is now complete locally and awaits
-adoption, as recorded above. Gemini 503
+The focused authorization correction was subsequently adopted as recorded above. Gemini 503
 exhaustion/global holds and failure-log retention also remain open. No new task
 approval or live mutation was performed during this evidence collection.
 

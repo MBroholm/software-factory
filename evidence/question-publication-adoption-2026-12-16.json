@@ -1,0 +1,108 @@
+{
+  "observed_at": "2026-12-16T17:56:27.990273+00:00",
+  "source_commit": "925b1a1",
+  "authorization": "Owner explicitly requested deployment of the question-publication correction and authorized workflow import if needed; no graph import was needed.",
+  "status": "deployed_qualified_and_resumed",
+  "procedure": "Regular maintenance pause/drain; Compose rebuild; qualify; resume preview/apply; installed-source and workflow-publication readback.",
+  "installed": {
+    "native": {
+      "reusable": true,
+      "collection_id": "69271769-d5f3-4191-9bf7-c171b87a79cb",
+      "package_hash": "7bc10902e41800ec8db7a34afeb62cfa699959e049ef46706dbae516ca3b27a0",
+      "boot_id": "43324980-b244-40f4-ac5c-9cbff16e8c00",
+      "evidence_hash": "dc201d20c06555dd12ef2b26ffe3845a721e8ba75d9d45e06bdd23b08dd2a242",
+      "checked_at": 1797418900.4603589,
+      "qualified_at": 1797418931.397629
+    },
+    "source_hashes": {
+      "factory_runner/github.py": "56d4ffc2b20364bc159aec8f8d40f706a94443582ed414f9cb683d7c1e12881b",
+      "factory_runner/broker_policy.py": "fc894ee464a6e19aab7a13df2dfe8fdded78442e5bbd190bf5efdc4139ec7e5c"
+    }
+  },
+  "qualification": [
+    {
+      "native_evidence_reused": true,
+      "collection_id": "69271769-d5f3-4191-9bf7-c171b87a79cb",
+      "checked_at": 1797418900.4603589,
+      "qualified_at": 1797418931.397629,
+      "new_model_calls": 0
+    },
+    {
+      "qualified_for_current_package_and_boot": true,
+      "runner_paused": true,
+      "workflows_active": false
+    }
+  ],
+  "publication": {
+    "versions": {
+      "refine": "33d61791-a174-400a-bfee-7f1e3cf45470",
+      "reserve": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+      "collect": "201b3727-3a7e-4507-8650-94b11d8c169b",
+      "track": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+    },
+    "same_previously_published_versions": true,
+    "graph_import_performed": false,
+    "maintenance_phase": "complete",
+    "receipt_id": "24d4885cdfeb41b4a91527fe69bd3deb"
+  },
+  "runner": {
+    "paused": false,
+    "schema_version": 2,
+    "slot": {
+      "id": 1,
+      "attempt_id": null,
+      "generation": 11,
+      "reserved_at": 1797442003.9042466,
+      "hold_reason": null,
+      "release_evidence": "{\"generation\":11,\"publication\":{\"pr_number\":62,\"state\":\"Your QA\"},\"stopped_proof\":{\"backend\":\"docker-v1\",\"container_id\":\"dc962c4432cc9e07139868753af5726969e8ecd3618a8a6e45196fd3f6ffecb9\",\"daemon_id\":\"8441f4ef-2fe9-4e76-a73d-91ed746fecf6\",\"daemon_session\":\"3db3664f6dfafaa7c3bbf9ddb4b8fa4277cc31ee59fafcefee15f907ed91cd14\",\"descendants_terminated\":true,\"evidence_path\":\"normal\",\"execution\":{\"attempt_id\":\"725f394a-3768-5fae-a920-cf9e0390ff1f\",\"configuration_hash\":\"990f9af117a20b8125412dc8ee0637ab867e9103b451237af40cdcf77ce2ac18\",\"deployment_id\":\"532e4ce3-3e53-4955-a556-166f4e5407f8\",\"generation\":11,\"job_id\":\"5d984ca6-ba8d-4af3-9315-4eb3cbb888a8\",\"stage\":\"agent\"},\"inspection\":{\"exit_code\":0,\"finished_at\":\"2026-12-16T17:29:02.919801446Z\",\"oom_killed\":false,\"running\":false,\"sha256\":\"135ecf652b1e693acc3723a0316f6c5951825285b346ef5ba1900af43ed2617f\"},\"supervisor_receipt\":{\"configuration_hash\":\"990f9af117a20b8125412dc8ee0637ab867e9103b451237af40cdcf77ce2ac18\",\"descendants_terminated\":true,\"job_id\":\"5d984ca6-ba8d-4af3-9315-4eb3cbb888a8\",\"sha256\":\"0bc19d79d3f3f6432f5cab32e0d75701cc5cf0ff4894402864ee35b3bbe29d10\"}},\"stopped_proofs\":[{\"backend\":\"docker-v1\",\"container_id\":\"dc962c4432cc9e07139868753af5726969e8ecd3618a8a6e45196fd3f6ffecb9\",\"daemon_id\":\"8441f4ef-2fe9-4e76-a73d-91ed746fecf6\",\"daemon_session\":\"3db3664f6dfafaa7c3bbf9ddb4b8fa4277cc31ee59fafcefee15f907ed91cd14\",\"descendants_terminated\":true,\"evidence_path\":\"normal\",\"execution\":{\"attempt_id\":\"725f394a-3768-5fae-a920-cf9e0390ff1f\",\"configuration_hash\":\"990f9af117a20b8125412dc8ee0637ab867e9103b451237af40cdcf77ce2ac18\",\"deployment_id\":\"532e4ce3-3e53-4955-a556-166f4e5407f8\",\"generation\":11,\"job_id\":\"5d984ca6-ba8d-4af3-9315-4eb3cbb888a8\",\"stage\":\"agent\"},\"inspection\":{\"exit_code\":0,\"finished_at\":\"2026-12-16T17:29:02.919801446Z\",\"oom_killed\":false,\"running\":false,\"sha256\":\"135ecf652b1e693acc3723a0316f6c5951825285b346ef5ba1900af43ed2617f\"},\"supervisor_receipt\":{\"configuration_hash\":\"990f9af117a20b8125412dc8ee0637ab867e9103b451237af40cdcf77ce2ac18\",\"descendants_terminated\":true,\"job_id\":\"5d984ca6-ba8d-4af3-9315-4eb3cbb888a8\",\"sha256\":\"0bc19d79d3f3f6432f5cab32e0d75701cc5cf0ff4894402864ee35b3bbe29d10\"}},{\"backend\":\"docker-v1\",\"container_id\":\"b9fa4b41d226cf2c601da809f1f108cc4fdd418543b8b9d74b971ba7a7bce60e\",\"daemon_id\":\"8441f4ef-2fe9-4e76-a73d-91ed746fecf6\",\"daemon_session\":\"3db3664f6dfafaa7c3bbf9ddb4b8fa4277cc31ee59fafcefee15f907ed91cd14\",\"descendants_terminated\":true,\"evidence_path\":\"normal\",\"execution\":{\"attempt_id\":\"725f394a-3768-5fae-a920-cf9e0390ff1f\",\"configuration_hash\":\"113b3cd3a0a452ddd896195cd9378dff803c7637c2baabacb7983eb35259b72d\",\"deployment_id\":\"532e4ce3-3e53-4955-a556-166f4e5407f8\",\"generation\":11,\"job_id\":\"f45fc016-f7c5-4e52-b9ba-303c1a8f381e\",\"stage\":\"verification\"},\"inspection\":{\"exit_code\":0,\"finished_at\":\"2026-12-16T17:31:34.500344166Z\",\"oom_killed\":false,\"running\":false,\"sha256\":\"6d680e2867290cd10daf45e33b95aa254b00aab027d24f645a823ecb28e619a9\"},\"supervisor_receipt\":{\"configuration_hash\":\"113b3cd3a0a452ddd896195cd9378dff803c7637c2baabacb7983eb35259b72d\",\"descendants_terminated\":true,\"job_id\":\"f45fc016-f7c5-4e52-b9ba-303c1a8f381e\",\"sha256\":\"bf66e24a5a02e1b1b87d28801b99dbb6f6467dd9fc4b9389aa590d8351b5c6e5\"}}]}"
+    },
+    "attempt": null
+  },
+  "guard": [
+    {
+      "key": "global",
+      "busy": 0,
+      "execution_id": "19564",
+      "issue_number": null,
+      "started_at": "2026-12-16T17:55:30.640Z"
+    }
+  ],
+  "latest_finished_polls": [
+    {
+      "id": 19564,
+      "workflowId": "5XGHsvt7GPIeMx8S",
+      "status": "success",
+      "startedAt": "2026-12-16 17:55:29.731",
+      "stoppedAt": "2026-12-16 17:55:39.876"
+    },
+    {
+      "id": 19565,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success",
+      "startedAt": "2026-12-16 17:55:39.936",
+      "stoppedAt": "2026-12-16 17:55:40.805"
+    },
+    {
+      "id": 19566,
+      "workflowId": "8jcFVWeKV2qoqzCh",
+      "status": "success",
+      "startedAt": "2026-12-16 17:55:40.834",
+      "stoppedAt": "2026-12-16 17:55:40.955"
+    },
+    {
+      "id": 19567,
+      "workflowId": "bedFRxpAiNZpAxcu",
+      "status": "success",
+      "startedAt": "2026-12-16 17:55:41.036",
+      "stoppedAt": "2026-12-16 17:55:42.436"
+    }
+  ],
+  "all_four_fresh_successful_polls": true,
+  "inspection_findings": [],
+  "limits": [
+    "Deployment was performed while idle; no genuine live question handoff was injected for this adoption.",
+    "Question publication and Waiting/answer handoff are supported by 297 offline runner tests, including real SQLite and trusted Node planning with fake GitHub responses.",
+    "No graph import, task approval, merge, history deletion, cancellation clearing or guard reset. Restored scheduling may perform ordinary authorized work.",
+    "Maintenance qualification and polls do not count as additional genuine issue-driven tasks."
+  ]
+}

@@ -342,5 +342,6 @@
     "No automatic repair of old denied broker requests or existing holds. The earlier #49 workaround and completion remain historical evidence.",
     "Gemini 503 exhaustion/global blocking and missing failure-group diagnostics remain separate unfixed follow-ups.",
     "Source/gate and test changes only; no agent networking, container isolation, executor or gateway behavior changed. Their native probes were not rerun."
-  ]
+  ],
+  "subsequent_adoption": "Owner-authorized idle deployment completed on 2026-12-16; see question-publication-adoption-2026-12-16.json. Earlier local-validation status retains its dated scope; no live question was injected."
 }

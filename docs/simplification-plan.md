@@ -30,8 +30,10 @@ These are open work, not implemented corrections; see
 - [x] Fix initial-authorization question detection locally for the same terminal
   attempt's exact question; retain initial-admission, source and marker checks.
   See `docs/question-publication-fix.md` and `evidence/question-publication-fix.json`.
-- [ ] Adopt the question-publication correction through normal idle maintenance;
-  no workflow import required. Source validation does not imply live adoption.
+- [x] Adopt question-publication correction 925b1a1 through owner-authorized idle
+  maintenance: pause/drain, rebuild, qualify, resume, installed-source readback
+  and fresh polls passed. No graph import needed; see
+  `evidence/question-publication-adoption-2026-12-16.json`. No live question was injected.
 - [x] Verify #49 reached Ready for approval with ENABLE file, updated-main and
   source/licence constraints; fresh run 19253 retried 503 twice, then succeeded.
 - [x] Owner reviewed and approved #49, retried the safely stopped verifier failure,

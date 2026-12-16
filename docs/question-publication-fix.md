@@ -1,6 +1,9 @@
 # Question publication authorization correction
 
-Implemented locally on 2026-12-16; not yet deployed. The correction addresses
+Deployed under explicit owner authorization on 2026-12-16 as source `925b1a1`.
+Pause/drain, rebuild, qualification, resume, installed-source readback and fresh
+polls passed; see `evidence/question-publication-adoption-2026-12-16.json`.
+No workflow graph import was needed. The correction addresses
 issue #49's blocked Building → Waiting for you transition, not the separate
 Gemini 503 exhaustion or missing verification-log problems.
 
@@ -56,3 +59,11 @@ Adopt while idle using normal maintenance pause/drain, rebuild, qualification an
 resume preview/apply. No workflow import is required. Existing failed requests or
 old holds are not rewritten or retried by this code change. #49's historical
 manual recovery and subsequent owner merge remain recorded separately.
+
+
+Owner-authorized idle adoption completed on 2026-12-16 with the same four workflow
+versions restored and installed Python source matching the reviewed fix. Native
+evidence reuse was validated for the unchanged execution package; this did not
+collect new model observations. No genuine live question was injected to test the
+handoff during adoption. The 297 isolated runner tests remain the behavior evidence
+until a natural issue-driven question exercises the deployed correction.
