@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-12-16T16:53:41.530149+00:00",
+  "issue": "https://github.com/MBroholm/software-factory/issues/49",
+  "attempt": "04a10e91-f020-5fc2-a02b-3534531747cf",
+  "approved_base_sha": "9b51c56ddf84989d109945ad55bf7cc37e89ea71",
+  "status": "original_attempt_failed_and_safely_released; diagnostic_rerun_passed; owner_retry_not_granted",
+  "original_failure": {
+    "outcome": "stuck",
+    "reason": "RuntimeError: repository-regression: suite failed, timed out or has unknown exit state",
+    "counts": {
+      "passed": 584,
+      "failed": 0,
+      "errored": 1,
+      "skipped": 0
+    },
+    "nonpassing_events": [
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "outcome": "errored"
+      }
+    ],
+    "report_sha256": "f435140693dd0d7416297cb73bb7cdd3626d889bff15f2881401307ce4afd663",
+    "verification_job": "6dac8673-fe7d-4987-bb7c-cb0ce0a30b9c",
+    "output_artifact": "7cadda9b-5a89-5747-94a7-3e1115ea7fb1",
+    "output_bundle_sha256": "7ee01b16eca56f718e2c915ee5875a0d3a29d5e61ee929e1b137ac00751f6330",
+    "pushed_sha": null,
+    "status": "released",
+    "publication": "Failure comment and Stuck confirmed; no successful review handoff."
+  },
+  "diagnostic_reproduction": {
+    "method": "Retrieve exact stopped output using LocalExecution identity/proof/receipt checks; safely unpack inert snapshot; run unchanged candidate in pinned verifier image with network disabled, read-only source, non-root UID 1000, capabilities dropped. Full rerun used one CPU, 512 MiB memory and 256 MiB temporary filesystem.",
+    "image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+    "individual_command": "node factory/tests/check-refinement.cjs",
+    "individual_result": "40 scenario groups passed",
+    "full_command": "python -I -B /opt/factory/regression.py --report /output/regression.json --summary /output/groups.json",
+    "full_result": "16 groups, zero failed",
+    "counts": {
+      "passed": 585,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0
+    },
+    "report_sha256": "d1b259edb43e694379fc4f88a976b3d360a6ef14d72348932754e71f903bce11"
+  },
+  "conclusion": "The original refinement-test process error did not reproduce, both alone and in a full regression run against the same candidate. Exact original exception is unknown; no specific VM timeout, dictionary defect or provider failure is established.",
+  "remaining": [
+    "Owner may authorize a normal Stuck-to-Approved retry, which retains partial work and performs fresh independent verification.",
+    "Keep original failed result immutable; a diagnostic pass does not publish or promote it.",
+    "Retain bounded sanitized failing-group diagnostics with verifier output before workspace cleanup removes payload.log; follow-up recorded in docs/refinement-reliability-follow-ups.md."
+  ],
+  "limits": [
+    "Original result report remains available, but its detailed supervisor payload log was no longer present in the released workspace and its container had been removed.",
+    "This diagnostic is not a new successful issue-driven task, task approval, live retry, code fix or proof that acceptance criteria are met.",
+    "No live workflow, task state or GitHub mutation performed during diagnosis."
+  ]
+}

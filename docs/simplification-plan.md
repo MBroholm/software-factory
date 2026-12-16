@@ -34,6 +34,19 @@ These are open work, not implemented corrections; see
 - [ ] Owner review and fresh approval of #49. No task approval is implied by
   maintenance recovery.
 
+## Issue #49 verification diagnostic — 2026-12-16
+
+- [x] Inspect safely released failed attempt 04a10e91: 584 passed, one errored
+  factory refinement check, no pushed result. Preserve its work and failure.
+- [x] Reproduce the exact candidate in the pinned offline verifier: the individual
+  refinement checker and all 16 regression groups pass (585 passing events).
+- [ ] Owner authorizes a normal retry if desired, by Stuck → Approved. No retry
+  or successful publication is implied by the diagnostic rerun.
+- [ ] Improve bounded, sanitized failure-log retention; original detailed error
+  was unavailable after workspace cleanup. Exact cause remains unproven.
+  See `evidence/issue-49-verification-error-20261216.json` and
+  `docs/refinement-reliability-follow-ups.md`.
+
 ## Latest product-load observations — 2026-12-16
 
 - [x] Record issue #44 / PR #46 and issue #45 / PR #47 through owner merge and Done:

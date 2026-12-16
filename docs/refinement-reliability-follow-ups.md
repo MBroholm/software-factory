@@ -69,3 +69,30 @@ Committing a dictionary to main does not update a retained question workspace.
 The owner's changed-scope answer requests new refinement and explicit approval
 so a future initial attempt can use updated main. No task approval is implied by
 this recovery or by the presence of the dictionary.
+
+
+## Verification failure diagnostics — issue #49 follow-up
+
+The fresh dictionary attempt `04a10e91-f020-5fc2-a02b-3534531747cf` safely reached
+Stuck after independent regression reported 584 passed, zero failed and one errored
+check (`factory/tests/check-refinement.cjs`). The public reason combines several verifier failure cases; the summary alone
+does not establish a timeout or exact cause.
+The same check passed against the preserved candidate in the pinned offline image.
+The detailed original supervisor log was no longer present in the released job's
+workspace, although the exact candidate snapshot and report remained retrievable.
+
+- [ ] Retain bounded, sanitized failure-group diagnostics with stopped verifier
+  output before ordinary workspace retention removes its detailed log. Keep
+  secrets and raw model responses out of public evidence.
+- [ ] Investigate timing sensitivity only if reproduced or supported by retained
+  diagnostics; do not describe an unproven VM timeout as the established cause.
+- [ ] Preserve independent verification and normal owner-approved retry. A manual
+  diagnostic pass must not promote the failed attempt or bypass publication gates.
+
+
+The full diagnostic rerun against the same candidate also passed: 16 groups,
+585 passed, no failed/errored/skipped checks. See
+`evidence/issue-49-verification-error-20261216.json`. This does not overwrite the
+original failed attempt, establish its precise root cause, or grant a retry.
+The supported next step is owner Stuck → Approved authorization, retaining work
+and repeating independent verification through the ordinary factory path.

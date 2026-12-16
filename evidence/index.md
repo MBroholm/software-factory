@@ -1,5 +1,13 @@
 # Software Factory evidence index
 
+**Issue #49 verification error — diagnostic, 2026-12-16:**
+[The retained failure and rerun](issue-49-verification-error-20261216.json)
+record 584 passed and one errored factory refinement check in the safely released
+attempt. The exact candidate subsequently passed that checker alone and all 16
+offline groups (585 passing events). Original detailed diagnostics were no longer
+retained; no precise cause is asserted. The original failure remains immutable,
+and normal owner-approved retry is separate from this diagnostic pass.
+
 **Exhausted Gemini 503 recovery and open reliability work — 2026-12-16:**
 Execution 18964 / issue #57 received three HTTP 503 / UNAVAILABLE generation
 responses and retained the global guard. That subsequently blocked #49's owner

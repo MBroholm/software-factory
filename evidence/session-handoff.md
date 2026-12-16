@@ -1,5 +1,16 @@
 # Current handoff — 2026-12-16
 
+Latest task state: issue #49's new attempt 04a10e91-f020-5fc2-a02b-3534531747cf
+safely became Stuck and released its slot after verification found 584 passing
+checks and one errored refinement test. It pushed no result. The exact preserved
+candidate passed that checker alone and all 16 pinned offline regression groups
+on diagnostic rerun (585 passing events). The original detailed exception is
+unavailable after workspace cleanup, so the precise cause remains unproven.
+See `evidence/issue-49-verification-error-20261216.json`.
+Owner may authorize the ordinary Stuck → Approved retry; no live retry, code fix,
+task approval or failure promotion was performed during diagnosis. Retain the
+work and original failure; do not clear a guard or slot for this released task.
+
 Current recovery: the owner authorized retiring failed Refine execution 18964's
 unpublished issue #57 lease and releasing only its matching guard, with temporary
 unpublish/drain and exact-version restore. Three Gemini 503 / UNAVAILABLE
