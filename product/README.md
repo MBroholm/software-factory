@@ -1,7 +1,7 @@
 # Letter Table
 
 A small Scrabble-style browser prototype for two people sharing one computer.
-No dependencies, word checking, or placement rules.
+No dependencies or word checking.
 
 Both players' running scores remain visible, including during handoff. Ending a
 turn adds the English Scrabble values of that turn's placed letters to its
@@ -21,9 +21,17 @@ opening the HTML as a local file.
 
 1. Player 1 selects one of seven tiles, then an empty board square.
 2. Place more tiles if desired. **Undo this turn** returns all uncommitted tiles.
-3. **End turn** keeps placed tiles and replenishes the rack. **Pass turn** also
+3. **End turn** checks placement, keeps valid placed tiles and replenishes the rack. **Pass turn** also
    switches players without placing tiles.
 4. Pass the computer. Player 2 presses **I'm ready** to reveal their rack.
+
+The opening move must cover the centre star. Later moves must touch an existing
+committed tile above, below, left or right. All new tiles must lie in one row or
+column with no empty squares between them; existing tiles may fill the spaces.
+Tiles can be staged in any order. If **End turn** rejects a move, the status
+explains how to correct it; tiles stay staged and scores, racks, and the active
+player are not advanced. Add missing tiles or use **Undo this turn** to rearrange.
+Passing with no staged tiles is allowed, including before the opening move.
 
 The 15×15 board starts empty. Both players draw from a shuffled bag of 98 English
 letter tiles (no blanks). Tiles cannot overwrite occupied squares. When the bag
@@ -36,7 +44,9 @@ no automatic winner or game-over rule. Refresh starts over; nothing is saved.
 to native buttons: selecting a rack tile and a board square calls `placeTile`;
 rendering reads `turnScore` from the pending tiles, using the same calculation
 as `endTurn` to keep the preview and awarded points consistent;
-ending the turn calls `endTurn` and hides the next rack until the handoff is done.
+ending the turn calls `endTurn`, which uses `placementError` before changing any
+state. The app displays a returned explanation or hides the next rack until the
+handoff is done after a valid turn.
 `style.css` provides the layout; narrow screens can scroll the board horizontally.
 
 Run the logic checks with `node --test product/*.test.mjs`.
