@@ -14,7 +14,7 @@ test('all English letters have their standard tile values', () => {
 
 test('valid turns score full words, reset previews and preserve totals on pass', () => {
   const game = newGame();
-  game.racks = [['A', 'T', 'L'], ['E', 'R']];
+  game.racks = [['A', 'T', 'L', '?'], ['E', 'R', '?']];
   game.bag = [];
   for (const [cells, scores] of [[[112, 113], [4, 0]], [[114], [4, 3]], [[111], [8, 3]], [[115], [8, 8]]]) {
     for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);
@@ -88,6 +88,7 @@ test('passing preserves tiles and empty bag permits turns without undefined draw
   endTurn(game);
   assert.equal(game.racks[1].length, 0);
   assert.ok(game.board.every(cell => cell === null || /^[A-Z]$/.test(cell)));
-  endTurn(game);
+  assert.equal(game.result.reason, 'empty-rack');
+  assert.equal(typeof endTurn(game), 'string');
   assert.equal(game.player, 1);
 });

@@ -47,7 +47,13 @@ message and do not consume the turn or change scores, bag, racks or staged tiles
 The 15×15 board starts empty. Both players draw from a shuffled bag of 100 tiles: 98 English
 letter tiles and two blanks. Tiles cannot overwrite occupied squares. When the bag
 is empty, play can continue with remaining tiles or players can pass. There is
-no automatic winner or game-over rule. Refresh starts over; nothing is saved.
+an automatic ending when a player uses their last tile and cannot refill, or after six
+consecutive scoreless turns (passes, exchanges, or zero-point plays). A scoring
+play resets that count; rejected moves and undo do not count. Each player loses
+the value of their remaining rack (blanks are zero). When a player empties their
+rack, they also gain the opponent’s deduction. Adjusted totals determine the
+winner or draw; negative totals are allowed. The final result stays visible and
+further play is disabled. Refresh starts over; nothing is saved.
 
 ## Code and checks
 
@@ -56,7 +62,8 @@ to native buttons: selecting a rack tile and a board square calls `placeTile`;
 rendering reads `turnScore` from all words touching pending tiles, using the same calculation
 as `endTurn` to keep the preview and awarded points consistent;
 exchange mode collects rack indices and calls `exchangeTiles`, which validates the bag threshold, selection and absence of staged placements before replacing tiles and switching players;
-ending the turn calls `endTurn`, which uses `placementError` and then `wordError` before changing any
+completed plays and exchanges call `finishTurn` to count scoreless turns and settle
+final scores once; `resultMessage` supplies the winner/draw display. Ending the turn calls `endTurn`, which uses `placementError` and then `wordError` before changing any
 state. The shared `formedWords` traversal walks both board directions through each pending tile,
 keeps distinct board positions, and supplies both scoring and validation. `wordError`
 checks the complete words against `dictionary.mjs`. That module loads the bundled

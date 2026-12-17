@@ -31,8 +31,8 @@ test('blank assignment validates before mutation, and undo allows reassignment',
 
 test('chosen letters validate words and remain zero after commitment and later undo', () => {
   const game = newGame();
-  game.bag = [];
-  game.racks = [['?', 'T'], ['E']];
+  game.bag = ['?'];
+  game.racks = [['?', 'T', '?'], ['E']];
   placeTile(game, 0, 112, 'a');
   placeTile(game, 0, 113);
   assert.equal(turnScore(game), 2); // Blank on DW still doubles the word.

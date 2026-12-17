@@ -5,7 +5,7 @@ import { PREMIUMS, newGame, placeTile, turnScore, endTurn, undoTurn } from './ga
 function stage(word, cells, committed = []) {
   const game = newGame();
   game.bag = [];
-  game.racks[0] = [...word];
+  game.racks[0] = [...word, '?'];
   for (const [cell, letter] of committed) game.board[cell] = letter;
   for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);
   return game;
@@ -64,7 +64,7 @@ test('undo restores premium availability, rejected words award nothing, pass sco
   assert.equal(JSON.stringify(game), before);
   undoTurn(game);
   assert.equal(turnScore(game), 0);
-  game.racks[0] = [...'AT'];
+  game.racks[0] = [...'AT', '?'];
   placeTile(game, 0, 112);
   placeTile(game, 0, 113);
   award(game, 4);

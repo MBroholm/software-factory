@@ -35,7 +35,7 @@ export function newGame(random = Math.random) {
   }
   const game = {
     board: Array(SIZE * SIZE).fill(null), blankCells: [], bag, racks: [[], []],
-    player: 0, turn: 1, pending: [], scores: [0, 0],
+    player: 0, turn: 1, pending: [], scores: [0, 0], scorelessTurns: 0, result: null,
   };
   refill(game, 0);
   refill(game, 1);
@@ -49,6 +49,7 @@ function refill(game, player) {
 }
 
 export function placeTile(game, rackIndex, cell, chosenLetter) {
+  if (game.result) return false;
   const rack = game.racks[game.player];
   if (!Number.isInteger(cell) || cell < 0 || cell >= game.board.length ||
       game.board[cell] !== null || !Number.isInteger(rackIndex) ||
@@ -64,6 +65,7 @@ export function placeTile(game, rackIndex, cell, chosenLetter) {
 }
 
 export function undoTurn(game) {
+  if (game.result) return;
   for (const { cell, letter } of game.pending) {
     game.board[cell] = null;
     const blank = game.blankCells.includes(cell);
@@ -165,19 +167,45 @@ export function wordError(game) {
   return invalid.length ? `Not in the dictionary: ${invalid.join(', ')}. Add tiles or use Undo this turn to rearrange them.` : null;
 }
 
-export function endTurn(game) {
-  const error = placementError(game) || wordError(game);
-  if (error) return error;
-  game.scores[game.player] += turnScore(game);
-  refill(game, game.player);
-  game.pending = [];
+function finishTurn(game, score) {
+  game.scorelessTurns = score === 0 ? game.scorelessTurns + 1 : 0;
+  const emptied = game.bag.length === 0 && game.racks[game.player].length === 0;
+  if (emptied || game.scorelessTurns >= 6) {
+    const deductions = game.racks.map(rack => rack.reduce((sum, tile) => sum + (LETTER_VALUES[tile] || 0), 0));
+    game.scores = game.scores.map((total, player) => total - deductions[player]);
+    if (emptied) game.scores[game.player] += deductions[1 - game.player];
+    game.result = {
+      reason: emptied ? 'empty-rack' : 'scoreless-turns', deductions,
+      winner: game.scores[0] === game.scores[1] ? null : game.scores[0] > game.scores[1] ? 0 : 1,
+    };
+    return;
+  }
   game.player = 1 - game.player;
   game.turn++;
+}
+
+export function resultMessage(game) {
+  if (!game.result) return '';
+  const ending = game.result.reason === 'empty-rack' ? 'The bag and a rack are empty.' : 'Six consecutive scoreless turns.';
+  const outcome = game.result.winner === null ? 'Draw!' : `Player ${game.result.winner + 1} wins!`;
+  return `Game over. ${ending} ${outcome} Final scores: Player 1: ${game.scores[0]}, Player 2: ${game.scores[1]}.`;
+}
+
+export function endTurn(game) {
+  if (game.result) return 'The game is over. Refresh to start a new game.';
+  const error = placementError(game) || wordError(game);
+  if (error) return error;
+  const score = turnScore(game);
+  game.scores[game.player] += score;
+  refill(game, game.player);
+  game.pending = [];
+  finishTurn(game, score);
   return null;
 }
 
 // Draw replacements before returning tiles so none can be redrawn immediately.
 export function exchangeTiles(game, indices, random = Math.random) {
+  if (game.result) return 'The game is over. Refresh to start a new game.';
   if (game.pending.length) return 'Undo this turn before exchanging tiles.';
   if (game.bag.length < 7) return 'At least seven tiles must remain in the bag to exchange.';
   const rack = game.racks[game.player];
@@ -192,7 +220,6 @@ export function exchangeTiles(game, indices, random = Math.random) {
     const j = Math.floor(random() * (i + 1));
     [game.bag[i], game.bag[j]] = [game.bag[j], game.bag[i]];
   }
-  game.player = 1 - game.player;
-  game.turn++;
+  finishTurn(game, 0);
   return null;
 }

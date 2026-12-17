@@ -17,6 +17,8 @@ const final = {goal:'Document setup.',rationale:'Reason not supplied.',constrain
 const model = () => ({candidates:[{finishReason:'STOP',content:{role:'model',parts:[{text:JSON.stringify(final)}]}}],usageMetadata:{promptTokenCount:1000,candidatesTokenCount:100,totalTokenCount:1100},modelVersion:'fixture-model'});
 const template = fs.readFileSync('factory/templates/task.md','utf8');
 let count=0;
+// Native contexts retain cloned run history; ordinary behavioral checks do not need it.
+const collectNativeFixtures=process.argv.includes('--native-fixtures');
 const nativeFixtures=[];
 function test(name,fn) { fn(); count++; console.log(`PASS ${name}`); }
 function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manual isolated test',response=model(),generationResponses,countResponse={totalTokens:1000},nativeLabel,execution='test'}={}) {
@@ -31,7 +33,7 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
       assert(step<500,'unexpected graph cycle'); trace.push(name);
       const n=nodes.get(name), p=n.parameters;
       let result=input, branch=0;
-      if(nativeLabel) {
+      if(collectNativeFixtures && nativeLabel) {
         const collect=(value,path=[])=>{
           // Pagination expressions use the HTTP node's special response context, tested separately.
           if(path.includes('pagination')) return;
@@ -93,11 +95,13 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
       }
       if(fault?.at===name && fault.result) result=fault.result(result);
       outputs.set(name,result);
-      const main=Array.from({length:branch+1},()=>[]);main[branch]=clone(result);
-      nativeRunData[name]??=[];
-      nativeRunData[name].push({data:{main},executionStatus:'success',startTime:0,executionTime:0,source:[]});
+      if(collectNativeFixtures && nativeLabel) {
+        const main=Array.from({length:branch+1},()=>[]);main[branch]=clone(result);
+        nativeRunData[name]??=[];
+        nativeRunData[name].push({data:{main},executionStatus:'success',startTime:0,executionTime:0,source:[]});
+      }
       const next=graph.connections[name]?.main?.[branch]??[];
-      assert(next.length<=1,'unreviewed fanout');previous={name,branch,runIndex:nativeRunData[name].length-1};name=next[0]?.node;input=result;
+      assert(next.length<=1,'unreviewed fanout');previous={name,branch,runIndex:(nativeRunData[name]?.length??0)-1};name=next[0]?.node;input=result;
     }
   } catch(e) {error=e;}
   return {row,error,issues,comments,events,trace,calls,waits,outputs};
@@ -391,7 +395,7 @@ test('competing hold after discovery is not overwritten or released',()=>{
 });
 
 console.log(`${count} local refinement scenario groups passed; native/live T012/T014 checks UNRUN.`);
-if(process.argv.includes('--native-fixtures')) {
+if(collectNativeFixtures) {
   // Synthetic successful/no-work/held contexts for every parameter, never live issue/model data.
   good(run({nativeLabel:'initial-refinement'}));
   good(run({generationResponses:[unavailable(),unavailable(),accepted()],nativeLabel:'retry-twice'}));
