@@ -1,5 +1,15 @@
 # Software Factory evidence index
 
+**Issue #53 / PR #66 — verified Your QA, merge conflict, 2026-12-17:**
+[Conflict review](pr-66-conflict-review-20261217.json) records the third released
+attempt: all 619 independent checks passed, exact head 0e94998 and Your QA with
+Flagged. The new refinement captured repair comment 7799752538. Main and the
+agent implemented the same authorized harness fix differently; only that file
+conflicts. An exact main-version patch is prepared in
+`docs/pr-66-conflict-feedback.md` for owner issue-level QA feedback and fresh
+approval. It preserves product work; no remote patch, task approval or merge was
+performed. A corrected PR head still requires fresh runner verification.
+
 **Issue #53 second retry — repair comment excluded, 2026-12-17:**
 [Comment-capture diagnosis](issue-53-retry-comment-capture-20261217.json) records
 that the owner's repair comment preceded Ideas by 16 seconds, following incorrect

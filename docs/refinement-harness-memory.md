@@ -1,7 +1,9 @@
 # Refinement test-harness memory correction — 2026-12-17
 
-Source correction committed as `d1ae9dc`; neither observed #53 attempt included
-it in the retained retry input. No service, workflow, runtime isolation, resource limit or task
+Source correction committed as `d1ae9dc`; the first two #53 attempts did not
+include it in retained retry input. The third attempt implemented the repair and
+passed all 619 checks, publishing PR #66. An implementation-layout conflict with
+main remains; see `docs/pr-66-conflict-feedback.md`. No service, workflow, runtime isolation, resource limit or task
 approval changed. See `evidence/issue-53-refinement-harness-oom-20261217.json`.
 
 ## What failed

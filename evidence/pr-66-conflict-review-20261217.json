@@ -1,0 +1,159 @@
+{
+  "observed_at": "2026-12-17T08:34:42.029209+00:00",
+  "status": "conflict_diagnosed_exact_resolution_prepared_not_published",
+  "issue": 53,
+  "pr": 66,
+  "pr_url": "https://github.com/MBroholm/software-factory/pull/66",
+  "verified_head": "0e949987b375af5a7d700cc0acccf8ff12ea1c49",
+  "main_head": "d1ae9dc8034ddab32c12b73dc35871cd52c40a4f",
+  "conflicting_files": [
+    "factory/tests/check-refinement.cjs"
+  ],
+  "cause": "Main and the task independently implemented the same authorized native-fixture memory fix with different variable names and layout. Git three-way content merge conflicts only in that harness file.",
+  "prepared_resolution": {
+    "strategy": "Make the harness file exactly match main, preserving every other PR file.",
+    "file_sha256": "9c415f00bca6c9072fab12e17415d91899950957e943f1fd031cc57412669d41",
+    "patch_sha256": "7f4085124b9775f0aedf55a976c067c2dfd8534cb33d5329e06b6ec0956cfcf2",
+    "owner_feedback": "docs/pr-66-conflict-feedback.md",
+    "differences_in_file_contents_from_previously_passing_diagnostic": []
+  },
+  "verification_support": {
+    "prior_evidence": "issue-53-refinement-harness-oom-20261217.json",
+    "prior_passed_checks": 619,
+    "groups": 16,
+    "native_checks_also_passed": true,
+    "note": "Compared every extracted PR file after replacing the harness with the prior diagnostic tree. No differing file contents or missing prior source files (excluding generated native fixtures). No new factory verification receipt is created by this comparison."
+  },
+  "required_next_step": "Owner issue-level QA feedback and fresh Approved authorization; runner independently verifies and publishes the corrected candidate on the existing PR before owner merge.",
+  "limits": [
+    "No GitHub comment, task approval, PR push, operational workflow change or merge performed.",
+    "Prepared patch applies to the recorded head; changed head requires renewed inspection.",
+    "Product implementation was not independently reviewed here. Flagged warnings and owner browser acceptance remain relevant."
+  ],
+  "current_factory_result": {
+    "attempt": "e3b47ec4-5a3b-5ad8-ba1d-cc13555eb177",
+    "predecessor": "64a063f7-00ec-5451-98cf-68f757da01b8",
+    "status": "released",
+    "authorization": {
+      "approval_event": 39689838413,
+      "approved_entered_at": "2026-12-17T08:19:43Z",
+      "id": "retry:64a063f7-00ec-5451-98cf-68f757da01b8:39689838413",
+      "initial_approval_event": 39689838413,
+      "kind": "retry",
+      "references": [
+        39689838413,
+        39689838413
+      ]
+    },
+    "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+    "branch": "issue-53",
+    "source": {
+      "captured_comment_ids": [
+        7799752538
+      ],
+      "refinement_body_sha256": "6d484d4a961717ff5909507dc24c3eb5fb79cb07571b6cda96b987eff20293d2",
+      "refinement_comment_id": 7799771755,
+      "source_digest": "157fd9fa72dcd66fdc9824a52a1ec638782eed4a7489f98c1fb9bdc197fc569e",
+      "specification_digest": "18a2eb2969723a930c9887afc4256bd05b0fabfe376dc080a52041e2158c560e"
+    },
+    "review_feedback": [],
+    "outcome": "done",
+    "stuck_reason": null,
+    "pushed_sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49",
+    "verification": {
+      "candidate_sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49",
+      "content_hash": "7c1c0afad31d72354f19d0f90f2e1a91d308ab0c719508b43bb524c12f030479",
+      "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+      "verification_id": "803c6b87-bc92-42fd-b3f3-3cba85d256ef"
+    },
+    "runner_verdict": "passed",
+    "suite_counts": [
+      {
+        "discovered": 619,
+        "errored": 0,
+        "executed": 619,
+        "failed": 0,
+        "passed": 619,
+        "skipped": 0
+      }
+    ],
+    "cancelled": false,
+    "flagged": true,
+    "summary": "Preserved retained endgame work. Updated factory/tests/check-refinement.cjs so native fixtures and cloned native run history are collected only with --native-fixtures. Behavioral assertions and memory limits remain unchanged. Removed generated fixtures; no commits, pushes, PRs or service changes.",
+    "unchecked_criteria": [
+      "Browser interaction was not verified.",
+      "Native n8n expression evaluation was not run; required packages are unavailable."
+    ],
+    "registered_jobs": 2,
+    "stopped_job_proofs": 2,
+    "all_descendants_terminated": true,
+    "effects": [
+      {
+        "kind": "attempt",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7799817211
+        }
+      },
+      {
+        "kind": "building",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 53,
+          "state": "Building"
+        }
+      },
+      {
+        "kind": "comment",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7799954181
+        }
+      },
+      {
+        "kind": "flagged",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 53,
+          "label": "Flagged"
+        }
+      },
+      {
+        "kind": "pr",
+        "status": "confirmed",
+        "external": {
+          "number": 66,
+          "sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49"
+        }
+      },
+      {
+        "kind": "push",
+        "status": "confirmed",
+        "external": {
+          "sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49"
+        }
+      },
+      {
+        "kind": "state",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 53,
+          "state": "Your QA"
+        }
+      }
+    ],
+    "release": {
+      "generation": 16,
+      "publication": {
+        "pr_number": 66,
+        "state": "Your QA"
+      }
+    }
+  },
+  "current_issue_labels": [
+    "Your QA",
+    "Flagged"
+  ],
+  "attempt_count": 3,
+  "not_merged": true
+}

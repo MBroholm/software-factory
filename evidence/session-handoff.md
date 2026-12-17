@@ -1,17 +1,22 @@
 # Current handoff — 2026-12-17
 
-Latest task failure: #53 remains Stuck after two safely released attempts. The
-first confirmed verifier heap OOM is fixed locally in `d1ae9dc`; the second retry
-64a063f7-00ec-5451-98cf-68f757da01b8 did not contain the fix. The assistant gave
-incorrect ordering: the owner posted the repair at 07:14:57, then applied Ideas
-at 07:15:13. The deployed stage filter excluded the comment, reused the original
-refinement, and the same candidate content again hit OOM (618 passed/one errored).
-See `evidence/issue-53-retry-comment-capture-20261217.json` and corrected steps in
-`docs/refinement-harness-memory.md`: Stuck → Ideas → wait Ready → NEW repair
-comment while Ready → review NEW refinement → owner Approved. No live label,
-comment, approval, retry, workflow or history mutation was performed by diagnosis.
-The original local diagnostic copy plus the harness correction passed 619 checks
-and native checks; this does not certify either failed factory attempt.
+Latest task state: #53 reached Your QA on its third attempt
+(e3b47ec4-5a3b-5ad8-ba1d-cc13555eb177): 619 independent checks passed and exact
+candidate 0e949987b375af5a7d700cc0acccf8ff12ea1c49 was published to PR #66.
+Flagged remains. The fresh refinement captured owner comment 7799752538, so the
+harness repair finally entered approved scope. Two earlier OOM attempts remain
+recorded; the second followed the assistant's incorrect comment-before-Ideas
+instructions, now corrected in `docs/refinement-harness-memory.md`.
+
+PR #66 currently conflicts only in factory/tests/check-refinement.cjs: main's
+fix and the agent's equivalent repair use different names/layout. A precise patch
+to match main is prepared in `docs/pr-66-conflict-feedback.md`. Owner should post
+it on issue #53 while Your QA, then explicitly move to Approved for an unchanged-
+scope QA revision, independent verification and publication on the same PR. No
+comment, approval, branch push or merge was performed by this review. See
+`evidence/pr-66-conflict-review-20261217.json`. Local resolution file contents
+match the previously passing 619-check diagnostic; this is not a new verification
+receipt for a corrected PR head.
 
 Latest tracking observation: the owner moved closed, never-started #63 from Ready
 for approval to Done on 2026-12-16. Eleven later retained Track polls succeeded,

@@ -99,6 +99,17 @@ Items below distinguish completed adoption from observations still pending; see
   produces an updated refinement; consider simplifying this ordering dependency.
 
 
+## Issue #53 QA handoff and conflict — 2026-12-17
+
+- [x] New refinement captures repair comment 7799752538; third attempt passes 619
+  independent checks and publishes verified head 0e94998 to PR #66/Your QA.
+- [x] Identify the sole conflict: equivalent harness memory fixes on main and the
+  task branch. Prepare an exact main-version patch, preserving all product work.
+- [ ] Owner posts `docs/pr-66-conflict-feedback.md` feedback on issue #53 and grants
+  fresh QA reapproval, then reviews the newly verified candidate before merge.
+- Evidence: `evidence/pr-66-conflict-review-20261217.json`. No comment, task approval,
+  remote branch change or merge was performed by this conflict review.
+
 ## Track follow-up — confirmed 2026-12-17
 
 - [x] Verify owner changed closed Ready issue #63 to Done, followed by eleven
