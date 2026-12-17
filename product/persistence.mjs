@@ -1,3 +1,5 @@
+import { TURN_LIMITS } from './timer.mjs';
+
 // One versioned save slot on this browser origin; no server or account needed.
 export const SAVE_KEY = 'letter-table.saved-game.v1';
 
@@ -39,6 +41,12 @@ export function decodeSession(text) {
       (saved.exchanging && (saved.handingOff || game.result || game.pending.length > 0 || game.bag.length < 7)) ||
       (saved.handingOff && game.result)) {
     throw new Error('Invalid or unsupported saved game.');
+  }
+  if ((saved.starting !== undefined && typeof saved.starting !== 'boolean') ||
+      (saved.timer !== undefined && (!saved.timer || !TURN_LIMITS.includes(saved.timer.limit) ||
+        !Number.isFinite(saved.timer.remaining) || saved.timer.remaining < 0 ||
+        saved.timer.remaining > saved.timer.limit * 1000))) {
+    throw new Error('Invalid saved timer.');
   }
   // Check tile conservation, including blanks represented by chosen board letters.
   const counts = values => values.reduce((all, value) => (all[value] = (all[value] || 0) + 1, all), {});

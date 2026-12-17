@@ -67,7 +67,7 @@ class Element {
   click() { if (!this.disabled) this.listeners.click?.(); }
 }
 
-test('UI save/load/fresh confirmations, refresh recovery, and storage failures', async () => {
+test('UI save/load/fresh confirmations, refresh recovery, and storage failures', async t => {
   const elements = new Map();
   const get = id => {
     if (!elements.has(id)) elements.set(id, new Element());
@@ -77,8 +77,12 @@ test('UI save/load/fresh confirmations, refresh recovery, and storage failures',
   let confirmed = true;
   let prompts = 0;
   let unavailable = false;
-  globalThis.document = { getElementById: get, createElement: () => new Element() };
+  let tick;
+  let now = 0;
+  t.mock.method(performance, 'now', () => now);
+  globalThis.document = { getElementById: get, createElement: () => new Element(), querySelector: () => get('game') };
   globalThis.window = {
+    setInterval(callback) { tick = callback; },
     localStorage: {
       getItem(key) { if (unavailable) throw Error(); return storage.get(key) ?? null; },
       setItem(key, value) { if (unavailable) throw Error(); storage.set(key, value); },
@@ -87,6 +91,8 @@ test('UI save/load/fresh confirmations, refresh recovery, and storage failures',
   };
   try {
     await import('./app.mjs?save-test');
+    get('turn-limit').value = '0';
+    get('start').click();
     get('end').click();
     get('save').click();
     const saved = storage.get(SAVE_KEY);
@@ -116,6 +122,51 @@ test('UI save/load/fresh confirmations, refresh recovery, and storage failures',
     get('load').click();
     assert.match(get('status').textContent, /Could not load/);
     assert.equal(get('turn').textContent, 'Player 2 · Turn 2');
+    // Timed turns: expiry discards pending tiles, pauses at handoff, and resets on ready.
+    get('new').click();
+    get('turn-limit').value = '30';
+    get('start').click();
+    assert.equal(get('countdown').textContent, 'Time left: 0:30');
+    get('rack').children.find(tile => tile.textContent !== '◇').click();
+    get('board').children[0].click();
+    now = 5000;
+    tick();
+    assert.equal(get('countdown').textContent, 'Time left: 0:25');
+    get('save').click();
+    const timedSave = decodeSession(storage.get(SAVE_KEY));
+    assert.equal(timedSave.game.pending.length, 1);
+    assert.deepEqual(timedSave.timer, { limit: 30, remaining: 25000 });
+    now = 40000;
+    let blocked = false;
+    get('game').listeners.click({ preventDefault() {}, stopImmediatePropagation() { blocked = true; } });
+    assert.equal(blocked, true);
+    tick();
+    assert.equal(get('turn').textContent, 'Player 2 · Turn 2');
+    assert.equal(get('board').children[0].textContent, 'TW');
+    assert.equal(get('rack').children.length, 0);
+    now = 100000;
+    tick();
+    assert.equal(get('turn').textContent, 'Player 2 · Turn 2');
+    get('ready').click();
+    assert.equal(get('countdown').textContent, 'Time left: 0:30');
+    get('exchange').click();
+    now += 30000;
+    tick();
+    assert.equal(get('turn').textContent, 'Player 1 · Turn 3');
+    assert.equal(get('exchange-confirm').hidden, true);
+    get('load').click();
+    assert.equal(get('countdown').textContent, 'Time left: 0:25');
+    assert.equal(get('turn').textContent, 'Player 1 · Turn 1');
+    // Repeated expiries use the existing six-scoreless-turn game ending.
+    now += 25000;
+    tick();
+    for (let i = 0; i < 5; i++) {
+      get('ready').click();
+      now += 30000;
+      tick();
+    }
+    assert.equal(get('turn').textContent, 'Game over');
+    assert.equal(get('countdown').textContent, 'Timer stopped');
     unavailable = true;
     get('save').click();
     assert.match(get('status').textContent, /Could not save/);
