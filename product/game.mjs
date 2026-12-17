@@ -34,6 +34,8 @@ export function newGame(random = Math.random) {
     [bag[i], bag[j]] = [bag[j], bag[i]];
   }
   const game = {
+    id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}-${Math.random()}`,
+    highestMoves: [0, 0],
     board: Array(SIZE * SIZE).fill(null), blankCells: [], bag, racks: [[], []],
     player: 0, turn: 1, pending: [], scores: [0, 0], scorelessTurns: 0, result: null,
   };
@@ -196,6 +198,8 @@ export function endTurn(game) {
   const error = placementError(game) || wordError(game);
   if (error) return error;
   const score = turnScore(game);
+  game.highestMoves ??= [0, 0];
+  game.highestMoves[game.player] = Math.max(game.highestMoves[game.player], score);
   game.scores[game.player] += score;
   refill(game, game.player);
   game.pending = [];
