@@ -1,6 +1,8 @@
 # Candidate evidence size correction — 2026-12-17
 
-Implemented locally; not deployed. Issue #54 “Save and resume a game locally”
+Subsequent #54 retry confirms the corrected worker is installed and compact
+candidate evidence was stored successfully. The original implementation record
+below describes the first failure. Issue #54 “Save and resume a game locally”
 stopped after the agent completed, while the worker tried to save candidate
 evidence. Independent verification did not start and nothing was pushed. The
 attempt stopped and released safely with its candidate/partial work retained.
@@ -61,3 +63,8 @@ The task scope is unchanged and retained work/baseline are preserved. The fix is
 in the trusted running worker, so it does not depend on inserting a repository
 test repair into the old checkout as #53 did. No label change, task approval,
 retry or operational deployment was performed during this implementation.
+
+The later retry reached verification and failed separately in the refinement
+harness. Its retained checkout now needs the additional explicitly approved test
+repair in `docs/refinement-harness-memory.md`; the normal retry guidance above
+applies only to the trusted-worker correction in isolation.

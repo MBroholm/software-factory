@@ -383,3 +383,10 @@ the unchanged cap must still reject the old oversized representation.
 `test_candidate_evidence_refuses_conflicting_import_manifest` refuses loss of
 receipt/manifest identity. See `docs/candidate-evidence-size.md` and the dated #54
 evidence. These tests are isolated fixtures, not a new successful product run.
+
+#54 later exposed remaining intermittent heap growth despite snapshot gating.
+Code scripts are now compiled once and VM contexts are reused within each
+scenario, with a fresh context for the next scenario. Three 128 MiB heap runs,
+all 623 candidate regression checks and native VM checks passed. See the #54
+section of `docs/refinement-harness-memory.md`; these diagnostic results do not
+replace its failed factory receipt.

@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-17",
+  "issue": 54,
+  "status": "local diagnostic correction; no task retry or operational change",
+  "attempt": "97e5b36d-2585-52dd-9de5-fec577de7ee0",
+  "candidate": "e2188742caedaca6a7661ec2a2403a36ee45aa2b",
+  "verifier_job": "23481344-5425-4487-8441-62f18f84ec75",
+  "original_result": {
+    "passed": 622,
+    "errored": 1,
+    "cause": "V8 heap OOM in factory/tests/check-refinement.cjs near 244\u2013248 MiB"
+  },
+  "original_harness_sha256": "9c415f00bca6c9072fab12e17415d91899950957e943f1fd031cc57412669d41",
+  "corrected_harness_sha256": "b0334506fef42986579ed2ebc64487f93a8cfb72ea37ab40ad381fd1e2db72f6",
+  "installed_worker_sha256": "04c50d5ac3c282159a8ffde4bf26a3f0b02c5c0955db1b511cab96354c6ec125",
+  "candidate_size_fix": "installed worker hash and compact persisted candidate keys confirm earlier fix is in use; no deployment performed by this diagnosis",
+  "change": "Compile exported Code bodies once; one fresh VM context per scenario, updated inputs per execution. Preserve all behavior assertions and limits.",
+  "checks": {
+    "unchanged_candidate_diagnostic": "passed 45 scenarios; live OOM is intermittent",
+    "stress": "three independent runs, all 45 scenarios, 128 MiB Node heap, 512 MiB container, one CPU, no network",
+    "stress_memory": [
+      {
+        "heapUsed": 52564992,
+        "rssMaxKiB": 130180
+      },
+      {
+        "heapUsed": 51813624,
+        "rssMaxKiB": 131600
+      },
+      {
+        "heapUsed": 52157200,
+        "rssMaxKiB": 130356
+      }
+    ],
+    "full_regression": {
+      "passed": 623
+    },
+    "full_groups": 16,
+    "native": {
+      "checks": 542,
+      "parameter_contexts": 401,
+      "typed_parameters": {
+        "refine": 163,
+        "reserve": 54,
+        "collect": 184,
+        "track": 95
+      }
+    }
+  },
+  "limits": [
+    "Corrected retained-candidate diagnostic has one test source change; it is not official factory verification or publication authorization.",
+    "Original failed receipt remains failed. One genuine task, two failed attempts.",
+    "No product source, workflow, heap ceiling, history, task approval, label, push or merge changed.",
+    "Retained checkout needs explicit newly refined and owner-approved harness repair; main push alone does not update it."
+  ]
+}

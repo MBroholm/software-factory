@@ -105,3 +105,48 @@ checks and was owner-merged in PR #66 as `d12666faa3654ade887a5c5b5bc8416f13d27b
 The merged harness is byte-identical to main's repair; Done and retained Flagged
 are recorded. Four attempts count as one genuine issue-driven task, including
 the two failures. No new browser review is claimed by this record.
+
+
+## Issue #54: remaining intermittent VM heap growth (2026-12-17)
+
+The snapshot correction above was incomplete. #54's second attempt reached
+verification after the candidate-evidence fix, but its unchanged refinement
+harness exhausted V8's 256 MiB heap: 622 passed, zero failed, one errored.
+A separate unchanged diagnostic passed, so this is intermittent rather than a
+reliable failure on every invocation. It does not show a gameplay assertion failure.
+
+The simulator previously compiled the large exported runtime into a fresh VM
+for every node execution and expression. It now compiles each Code body once
+and uses one fresh context per scenario, updating inputs before each execution.
+All exported bodies, scenario assertions, fault cases, step/time limits and
+explicit native exports remain. No production workflow or resource limit changed.
+
+Three independent runs passed all 45 scenario groups with a stricter 128 MiB
+Node heap (about 49–50 MiB final heap, maximum RSS about 127–129 MiB).
+The corrected retained-candidate copy passed all 623 checks / 16 groups in the
+512 MiB, one-CPU verifier with a 256 MiB heap. Native checks passed: 542 checks,
+401 contexts and all 496 typed broker parameters. These are isolated diagnostics;
+the original failed factory receipt remains failed. See
+`evidence/issue-54-refinement-vm-memory-20261217.json`.
+
+### Applying the repair to retained #54 work
+
+No Compose rebuild or workflow import is needed for this test-only change.
+However, a normal retry retains #54's old checkout: pushing main alone will not
+insert this repair. Use the existing issue and preserve its product work:
+
+1. Replace Stuck with Ideas; wait for Ready for approval.
+2. While Ready, post a NEW owner comment requesting the retained save/resume work
+   plus the exact harness repair from `docs/issue-54-harness-repair.patch`.
+   Paste that patch into the comment so the model-only agent receives the bytes;
+   a path alone is unavailable in its old checkout.
+3. Wait for a new refinement explicitly including both changes, then review and
+   approve it. Do not approve the first reused refinement without the repair.
+4. Review the new verified PR normally; independent verification must pass again.
+
+Suggested comment introduction: “Keep the retained save/resume implementation.
+Also apply the exact test-harness patch below to factory/tests/check-refinement.cjs.
+Preserve all assertions, native fixture exports and resource limits. Include this
+repair in the refined task before I approve a retry.” Append the patch in a diff
+code block. This explicit scope update needs owner review and renewed approval.
+No comment, label change, task retry or approval was performed during diagnosis.

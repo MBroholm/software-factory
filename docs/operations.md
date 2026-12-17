@@ -765,13 +765,12 @@ Adoption needs the updated runner and existing-ID Refine import before qualifica
 and resume; this is not a Compose-only update.
 
 
-## Candidate evidence too large — local correction awaiting adoption
+## Issue #54 candidate evidence and later harness failure
 
-Issue #54 stopped safely before verification because duplicated candidate/baseline
-inventories exceeded the 256 KiB ledger-entry limit. Candidate work is retained;
-this is not a request to delete history or repeatedly reapprove the task.
-`docs/candidate-evidence-size.md` describes the local compaction fix and checks.
-Deploy it through normal idle pause/rebuild/qualify/resume before an owner-approved
-Stuck → Approved retry. No workflow import or task re-refinement is needed for
-this trusted-runner-only correction. An image rebuild alone does not grant task
-approval or certify the stopped candidate.
+The candidate-evidence compaction is observed installed: #54's next retry stored
+its candidate and reached verification. It then hit an intermittent refinement
+simulator heap OOM (622 passed, one errored). The local test-only correction and
+exact retained-work adoption steps are in `docs/refinement-harness-memory.md`.
+This repair must be explicitly included in a new refinement and owner approval;
+a runner rebuild or simple unchanged retry alone does not update the retained
+repository test file. Original failures/history remain intact.

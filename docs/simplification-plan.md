@@ -24,8 +24,12 @@ independently discover the Node game tests. See [current architecture](architect
   publication checks and original evidence/body ceilings. No history deletion.
 - [x] Validate a large real Git/SQLite candidate through verification/publication,
   refusal of the oversized old form, and refusal of conflicting import manifests.
-- [ ] Adopt runner source with pause/rebuild/qualify/resume, then owner-approved
-  normal Stuck → Approved retry. No graph import or scope re-refinement needed.
+- [x] Subsequent retry confirms installed worker hash and compact evidence;
+  verification started. No assistant deployment is claimed.
+- [x] Diagnose subsequent intermittent refinement VM OOM; cache scripts and share
+  one context per scenario. Three 128 MiB runs, native checks and 623 full checks pass.
+- [ ] Owner review/adoption of test repair into retained #54 work through new
+  refinement and explicit approval; see `docs/refinement-harness-memory.md`.
 - Evidence: `evidence/issue-54-candidate-evidence-limit-20261217.json`.
 
 ## Outstanding reliability follow-ups — 2026-12-16

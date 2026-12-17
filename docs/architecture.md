@@ -317,11 +317,12 @@ current deployment/package readiness, fresh stop proofs and normal broker policy
 no new execution or approval becomes available while paused.
 
 
-## Candidate evidence compaction — local source, not deployed
+## Candidate evidence compaction — observed installed
 
 `docs/candidate-evidence-size.md` describes the #54 worker correction. The full
 candidate remains available to verification, but persisted evidence keeps one
 candidate inventory and references the immutable baseline; import metadata no
 longer repeats that same inventory. This preserves existing identity/proof checks
-and the 256 KiB entry limit without deleting history. Adoption still requires a
-runner rebuild/qualification/resume; no workflow graph or public API changed.
+and the 256 KiB entry limit without deleting history. The subsequent #54 retry confirms the corrected worker hash and compact records;
+no workflow graph or public API changed. Its later test-harness failure is
+tracked separately in `docs/refinement-harness-memory.md`.
