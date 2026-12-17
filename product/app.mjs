@@ -2,10 +2,13 @@ import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, t
 
 import { SAVE_KEY, encodeSession, decodeSession } from './persistence.mjs';
 
+import { playComputerTurn } from './computer.mjs';
+
 import { createTimer } from './timer.mjs';
 
 const timer = createTimer();
 let starting = true;
+let computerOpponent = false;
 let game = newGame();
 const el = id => document.getElementById(id);
 let selected = null;
@@ -21,6 +24,17 @@ function addTileValue(button, letter, blank = false) {
   button.append(value);
 }
 
+let computerMessage = '';
+function finishPlayerTurn() {
+  computerMessage = '';
+  if (computerOpponent && game.player === 1 && !game.result) {
+    computerMessage = playComputerTurn(game) || '';
+    timer.configure(timer.snapshot().limit);
+    if (!game.result) timer.start();
+  }
+  handingOff = !computerOpponent && !game.result;
+}
+
 function render(message = 'Select a letter from your rack, then an empty square.') {
   el('timer-setup').hidden = !starting;
   renderClock();
@@ -33,7 +47,8 @@ function render(message = 'Select a letter from your rack, then an empty square.
     el(`score-${player}`).textContent = `Player ${player + 1}: ${score} points`;
   });
   el('turn-score').textContent = `This turn: ${turnScore(game)} points`;
-  el('status').textContent = resultMessage(game) || message;
+  el('status').textContent = resultMessage(game) || (computerMessage ? `${computerMessage} Your turn.` : message);
+  computerMessage = '';
   el('board').replaceChildren();
   game.board.forEach((letter, cell) => {
     const button = document.createElement('button');
@@ -124,7 +139,7 @@ el('end').addEventListener('click', () => {
   }
   timer.pause();
   selected = null;
-  handingOff = !game.result;
+  finishPlayerTurn();
   render('Turn finished. Pass the computer to the next player.');
   if (handingOff) el('ready').focus();
 });
@@ -151,7 +166,7 @@ el('exchange-confirm').addEventListener('click', () => {
   exchangeSelection.clear();
   timer.pause();
   selected = null;
-  handingOff = !game.result;
+  finishPlayerTurn();
   render('Tiles exchanged. Pass the computer to the next player.');
   if (handingOff) el('ready').focus();
 });
@@ -164,7 +179,7 @@ el('ready').addEventListener('click', () => {
 });
 // Persistence is explicit: ordinary play never overwrites the saved slot.
 function session() {
-  return { game, selected, handingOff, exchanging, exchangeSelection: [...exchangeSelection], starting, timer: timer.snapshot() };
+  return { computerOpponent, game, selected, handingOff, exchanging, exchangeSelection: [...exchangeSelection], starting, timer: timer.snapshot() };
 }
 
 el('save').addEventListener('click', () => {
@@ -191,6 +206,9 @@ el('load').addEventListener('click', () => {
     el('turn-limit').value = String(saved.timer?.limit || 0);
     if (!starting && !saved.handingOff && !saved.game.result) timer.start();
     game = saved.game;
+    computerOpponent = saved.computerOpponent ?? false;
+    computerMessage = '';
+    el('opponent').value = computerOpponent ? 'computer' : 'human';
     selected = saved.selected;
     handingOff = saved.handingOff;
     exchanging = saved.exchanging;
@@ -207,6 +225,9 @@ el('new').addEventListener('click', () => {
   timer.configure(0);
   starting = true;
   el('turn-limit').value = '0';
+  computerOpponent = false;
+  computerMessage = '';
+  el('opponent').value = 'human';
   game = newGame();
   selected = null;
   handingOff = false;
@@ -236,13 +257,14 @@ function expireTurn() {
   selected = null;
   exchanging = false;
   exchangeSelection.clear();
-  handingOff = !game.result;
+  finishPlayerTurn();
   render('Time expired. Staged tiles returned; turn passed. Pass the computer to the next player.');
   if (handingOff) el('ready').focus();
   return true;
 }
 
 el('start').addEventListener('click', () => {
+  computerOpponent = el('opponent').value === 'computer';
   timer.configure(Number(el('turn-limit').value));
   starting = false;
   timer.start();

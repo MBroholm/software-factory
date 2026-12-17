@@ -13,6 +13,8 @@
     <section class="game" aria-label="Letter game">
       <div class="actions" role="group" aria-label="Saved game"><button id="save" type="button">Save game</button><button id="load" type="button">Load game</button><button id="new" type="button">Start fresh</button></div>
       <div id="timer-setup" class="actions">
+        <label for="opponent">Opponent</label>
+        <select id="opponent"><option value="human">Human player</option><option value="computer">Easy computer</option></select>
         <label for="turn-limit">Time per turn</label>
         <select id="turn-limit"><option value="0">No limit</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select>
         <button id="start" class="primary" type="button">Start game</button>
