@@ -22,7 +22,7 @@ not implemented.
 *n8n, the runner and model gateway are long-running services. Agent and verifier
 containers run per job; initialization and image preparation are short-lived setup jobs.*
 
-GitHub holds issues, discussion, branches and PRs. Four n8n workflows handle
+GitHub holds issues, comments, branches and PRs. Four n8n workflows handle
 refinement, reservation, result collection and tracking. The runner manages GitHub
 access, Git operations, execution records and Docker jobs. Docker supervision was
 originally a separate executor service; combining it with the runner removed an
@@ -42,7 +42,7 @@ Qwen trial omitted constraints, invented requirements and, after revision,
 exhausted its output allowance. Small trials support suitability for these
 examples, not general superiority. Three primary 503 responses permit one Gemini
 3.1 Flash-Lite attempt; four confirmed 503s return the issue to Ideas. Uncertain
-errors remain held. Live fallback access and quality remain unobserved.
+errors require inspection before refinement can continue.
 
 **Cost and usage:** Gemini access was free. Factory coding and local Codex
 development shared one **ChatGPT Plus subscription at DKK 179/month**.
@@ -61,10 +61,9 @@ Acceptance criteria, Questions** and workflow-generated **Source** metadata.
 Goal states the outcome; Why preserves the supplied reason; Constraints make
 scope limits visible. Acceptance criteria should be observable. Questions expose
 missing decisions and contradictions instead of letting the model decide silently.
-Source identifies the issue revision and discussion being approved.
 
-The authored [refinement prompt v3](https://github.com/MBroholm/software-factory/blob/main/factory/prompts/refinement.md),
-embedded in the n8n workflow, is reproduced in full:
+The [refinement prompt v3](https://github.com/MBroholm/software-factory/blob/main/factory/prompts/refinement.md),
+embedded in the n8n workflow, is as follows:
 
 > Runtime refinement prompt v3.
 > Extract a plain task for owner review from the supplied issue and comments.
@@ -90,11 +89,14 @@ embedded in the n8n workflow, is reproduced in full:
 
 These rules prioritize faithful scope and explicit uncertainty over adding detail.
 The workflow attaches the task layout and output schema, validates the JSON and
-adds source metadata itself; the model cannot manufacture approval authority.
+adds source metadata itself. This records which issue text and comments were used
+to produce the proposal, so approval applies to a specific version of the task.
 
-An authentic example is [timer task #55](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071).
-This excerpt omits workflow metadata; the [complete content excerpt and explanation](https://github.com/MBroholm/software-factory/blob/main/docs/refinement-example.md)
-are retained separately:
+An example from the factory is [timer task #55](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071).
+The excerpt shows the task content; source identifiers and usage statistics are
+omitted to focus on what the coding agent is asked to build. The
+[linked explanation](https://github.com/MBroholm/software-factory/blob/main/docs/refinement-example.md)
+describes the additional fields in the original comment:
 
 ```text
 Goal: Add an optional turn timer that allows choosing a time limit before
@@ -108,9 +110,11 @@ Acceptance criteria:
 Questions for the project owner: None supplied.
 ```
 
-The output is concise and preserves the dependency, but does not repeat the earlier
-requirement that the game fit a desktop viewport without scrolling. This omission
-was raised during QA. Schema validation therefore does not guarantee complete
+The output is concise and preserves the dependency. An earlier task,
+[#45](https://github.com/MBroholm/software-factory/issues/45), had established that
+the game should fit a desktop viewport without scrolling. The timer specification
+does not include that requirement, and the added controls required a layout
+correction during QA. Schema validation therefore does not guarantee complete
 requirements across issues. The comment records 548 input and 76 output tokens: one refinement call,
 not the task's total usage.
 
@@ -118,8 +122,9 @@ not the task's total usage.
 
 An issue moves from **Ideas** through refinement to **Ready for approval**. The
 owner reviews the proposal and grants **Approved**. Reserve and the runner check ownership,
-approved input and the single available build slot. The runner answers its HTTP
-start request promptly while `Worker.run` works in the background on `issue-N`.
+approved input and the single available build slot. The task receives the
+**Building** label when reserved. The runner answers its HTTP start request
+promptly while coding runs in the background on branch `issue-N`.
 n8n polls for results instead of waiting throughout coding.
 
 The runner exports source files and the task into the agent container without
@@ -135,28 +140,30 @@ Failures, invalid reports and empty required suites are rejected. Only the exact
 passing candidate is pushed. Collect opens a PR with actual results and **Your QA**.
 Changes to existing tests or `.github/` trigger **Flagged** and a warning. The
 owner reviews the result, requests corrections when needed and decides whether
-to merge. Track then applies **Done**; this label does not necessarily mean the
-GitHub issue is closed.
+to merge. Track then applies **Done**.
 
-During task execution, GitHub tokens and Docker control stay in the trusted runner.
-The setup initializer has separate read access to the Engine during startup. The
+During task execution, GitHub access tokens and Docker control stay in the trusted runner.
+The setup initializer has separate read access to the Docker Engine during startup. The
 agent receives job files and limited gateway access, but no GitHub credentials,
 provider login, Docker socket or general internet access. The verifier has no
 external network access or credentials. n8n uses the runner API for GitHub effects
 and holds its separate Gemini credential. Untrusted tests therefore execute
 outside the credential-bearing runner process.
 
-Approval, one task at a time, the timeout, isolation and independent checks follow
-the assignment. Separate database layouts, history fences and qualification
-protocols are implementation choices, with additional state and recovery costs.
+The assignment requires owner approval, one task at a time, a timeout, isolation
+and independent checks. The implementation adds persistent execution records and
+checks that the installed factory matches the reviewed code. These help establish
+what ran and whether work can safely continue after a failure, but also make
+setup and recovery more complicated.
 
-Publication journals illustrate the trade-off: GitHub can accept a write before
-a connection fails. Recording intent and checking the outcome helps avoid duplicate
-comments or PRs, but uncertain outcomes block work and require inspection. This
+For example, the runner records intended GitHub updates and their confirmed
+outcomes. GitHub may accept a comment or PR before a connection fails, leaving
+the runner unsure whether it succeeded. Checking the outcome before retrying
+helps avoid duplicates, but unresolved updates block work and require inspection. This
 protection was retained after real publication interruptions, including #56, to
 recover verified work rather than retry blindly. Labels alone could not establish
 whether a write had taken effect. The control is useful, but operationally costly
-for a prototype; simplifying recovery should take priority over further automation.
+for a prototype.
 
 Workflow import, initial approval and merge remain owner decisions. Combining
 runner and executor reduces components but concentrates trusted authority in the
@@ -171,14 +178,14 @@ links to the full task list and supporting validation and maintenance records.
 Retries belong to their original task;
 fixtures and interactive maintenance do not count as additional tasks.
 
-| Task / PR | Coding attempts | Final independent checks | Outcome or intervention |
+| Task / PR | Coding attempts | Final independent checks | Intervention needed |
 | --- | ---: | ---: | --- |
-| [#44](https://github.com/MBroholm/software-factory/issues/44) / [#46](https://github.com/MBroholm/software-factory/pull/46): letter values | 1 | 574 passed | No recorded recovery. |
-| [#49](https://github.com/MBroholm/software-factory/issues/49) / [#61](https://github.com/MBroholm/software-factory/pull/61): dictionary | 4 | 587 passed | Question, recovery, test error and documentation QA. |
-| [#54](https://github.com/MBroholm/software-factory/issues/54) / [#67](https://github.com/MBroholm/software-factory/pull/67): save/load | 3 | 623 passed | Evidence-size and test-memory repairs. |
-| [#56](https://github.com/MBroholm/software-factory/issues/56) / [#69](https://github.com/MBroholm/software-factory/pull/69): easy computer opponent | 1 | 632 passed | Existing result preserved through supervised recovery. |
-| [#58](https://github.com/MBroholm/software-factory/issues/58) / [#71](https://github.com/MBroholm/software-factory/pull/71): local statistics | 2 | 645 passed | Desktop-fit QA revision on the same PR. |
-| [#59](https://github.com/MBroholm/software-factory/issues/59) / [#72](https://github.com/MBroholm/software-factory/pull/72): local ratings | 1 | 649 passed | Local, unofficial human-versus-human Elo. |
+| [#44](https://github.com/MBroholm/software-factory/issues/44) / [#46](https://github.com/MBroholm/software-factory/pull/46): letter values | 1 | 574 passed | No recovery or QA revision recorded. |
+| [#49](https://github.com/MBroholm/software-factory/issues/49) / [#61](https://github.com/MBroholm/software-factory/pull/61): dictionary | 4 | 587 passed | Supply dictionary, recover blocked workflow, retry after test error, revise documentation. |
+| [#54](https://github.com/MBroholm/software-factory/issues/54) / [#67](https://github.com/MBroholm/software-factory/pull/67): save/load | 3 | 623 passed | Repair test-harness memory use and duplicated evidence, then retry. |
+| [#56](https://github.com/MBroholm/software-factory/issues/56) / [#69](https://github.com/MBroholm/software-factory/pull/69): easy computer opponent | 1 | 632 passed | Recover publication of the verified result after a laptop reboot. |
+| [#58](https://github.com/MBroholm/software-factory/issues/58) / [#71](https://github.com/MBroholm/software-factory/pull/71): local statistics | 2 | 645 passed | Request desktop-layout correction on the same PR. |
+| [#59](https://github.com/MBroholm/software-factory/issues/59) / [#72](https://github.com/MBroholm/software-factory/pull/72): local ratings | 1 | 649 passed | No recovery or QA revision recorded. |
 
 Counts are regression checks at the respective revisions, not just new product
 tests; increasing counts are not a quality measure. Records retain candidate
@@ -208,14 +215,12 @@ after passing tests. Both candidates passed 645 checks; the final issue comment,
 rather than the original PR body, verifies the merged head. This demonstrates why
 automated tests do not replace visual acceptance and why verification must refer
 to the final revision. #56 completed coding and verification, but publishing its
-result required supervised recovery after reboot. Its original candidate was
+result required supervised recovery after a laptop reboot. Its original candidate was
 preserved, published as PR #69 and subsequently merged. This shows manual recovery
 of a terminal result, not automatic recovery or a restart during active coding.
 
 All merged tasks underwent manual review, including visual browser acceptance,
-before merging. This complements the automated checks; it is not automated
-browser coverage. Older runs before Node-test discovery still have weaker
-independent test coverage.
+before merging. This complements the automated checks.
 
 Of the six selected tasks, three used one recorded coding attempt (#44, #56 and
 #59), although #56 still required publication recovery. The later sequence of
@@ -229,10 +234,6 @@ three consecutive features through build, review, merge and Done. It provides
 practical coding automation while retaining independent checks and owner control.
 The remaining recovery complexity is a maintenance priority, rather than a barrier
 to the ordinary task flow demonstrated by these later runs.
-
-Tracking some old or closed issues, diagnostic retention and stage-dependent
-comment capture remain limitations. Synthetic tests, deployment checks, manual
-acceptance and observed task runs provide different kinds of evidence.
 
 ## 5. Reflection and future work
 
