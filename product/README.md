@@ -74,6 +74,30 @@ you explicitly save over it. A loaded handoff keeps the next rack hidden until
 replacing the current game. Saves belong to this browser profile and site address;
 clearing site data removes them, and private browsing may not retain them.
 
+## Local player statistics
+
+The statistics panel records completed games for the two local player slots,
+including games against the computer (Player 2). It shows games, wins, draws,
+average final score including rack deductions, and the highest committed move
+score across completed games. Unfinished games do not contribute. Player slots
+are shared on this browser, rather than named player accounts.
+
+Each new game has an identity retained by saves. After a human or computer turn
+finishes a game, `app.mjs` passes it to `statistics.mjs`, which adds a completed
+record only if that identity is absent. The records and duplicate detection are
+saved together in a separate local-storage entry. Reloading a finished save or
+finishing an earlier save of that game again keeps the first recorded result.
+Start fresh keeps statistics; clearing browser site data removes them. Storage
+errors display a message and do not silently replace damaged statistics. A failed
+write can be retried by saving the finished game and loading it when storage works.
+
+`game.mjs` tracks each player's highest move only after placement and dictionary
+validation, before final rack deductions; saves retain these values. Older saves
+have no earlier move history, so their highest-move tracking starts at zero when
+loaded. Their exact snapshot supplies a stable legacy identity: repeated loads
+of that same old snapshot count once, but distinct snapshots made before game
+identities existed cannot be recognized as the same game.
+
 ## Computer opponents
 
 The easy opponent tries the bundled dictionary’s two-letter words in alphabetical
@@ -123,10 +147,15 @@ inventory. The Save button passes the game and interaction state to that module
 and writes the result to local storage after any overwrite confirmation. Load
 validates the stored snapshot before confirmation and replaces the current state
 only after the user agrees. This single local slot needs no server or dependency.
-`style.css` provides the layout; narrow screens can scroll the board horizontally.
+`style.css` provides the layout; desktop board sizing reserves space for local
+statistics and the collapsed instructions. Open “How to play and save” to read
+the full instructions. Narrow screens can scroll the board horizontally.
 
 Run the logic checks with `node --test product/*.test.mjs`.
-For browser review, check two consecutive turns, hidden racks during handoff,
+For browser review, check that the board, statistics and controls fit without
+scrolling at desktop viewports of 1280 × 720 and 1366 × 768 with instructions
+collapsed, including setup, handoff and exchange. Check that the instructions
+expand with mouse and keyboard. Also check two consecutive turns, hidden racks during handoff,
 keyboard selection, undo, exchange selection/cancellation/confirmation, and horizontal board scrolling on a narrow screen.
 Check that the turn preview changes after each placement, clears on undo and
 handoff, and leaves both players' totals visible.

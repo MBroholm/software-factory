@@ -51,6 +51,15 @@ export function decodeSession(text) {
         saved.timer.remaining > saved.timer.limit * 1000))) {
     throw new Error('Invalid saved timer.');
   }
+  if ((game.id !== undefined && (typeof game.id !== 'string' || !game.id.length)) ||
+      (game.highestMoves !== undefined && (!Array.isArray(game.highestMoves) ||
+        game.highestMoves.length !== 2 || !game.highestMoves.every(value => integer(value) && value >= 0)))) {
+    throw new Error('Invalid saved statistics metadata.');
+  }
+  // Old snapshots have no identity. Keep their exact snapshot as a stable legacy key.
+  game.id ??= `legacy:${JSON.stringify(game)}`;
+  // Earlier committed move scores cannot be recovered from an old snapshot.
+  game.highestMoves ??= [0, 0];
   // Check tile conservation, including blanks represented by chosen board letters.
   const counts = values => values.reduce((all, value) => (all[value] = (all[value] || 0) + 1, all), {});
   const expected = counts([...'AAAAAAAAABBCCDDDDEEEEEEEEEEEEFFGGGHHIIIIIIIIIJKLLLLMMNNNNNNOOOOOOOOPPQRRRRRRSSSSTTTTTTUUUUVVWWXYYZ??']);

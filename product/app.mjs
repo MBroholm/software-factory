@@ -1,3 +1,4 @@
+import { recordCompletedGame, playerStatistics } from './statistics.mjs';
 import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, turnScore, exchangeTiles, resultMessage } from './game.mjs';
 
 import { SAVE_KEY, encodeSession, decodeSession } from './persistence.mjs';
@@ -37,6 +38,15 @@ function finishPlayerTurn() {
 }
 
 function render(message = 'Select a letter from your rack, then an empty square.') {
+  try {
+    const records = recordCompletedGame(window.localStorage, game);
+    el('statistics').textContent = [0, 1].map(player => {
+      const stats = playerStatistics(records, player);
+      return `Player ${player + 1}: ${stats.games} games, ${stats.wins} wins, ${stats.draws} draws, average score ${stats.average.toFixed(1)}, highest move ${stats.highestMove} points`;
+    }).join(' · ');
+  } catch {
+    el('statistics').textContent = 'Local statistics unavailable. Browser storage may be blocked, full or damaged; this result has not been confirmed recorded. Try saving the game to retry by loading it later.';
+  }
   el('timer-setup').hidden = !starting;
   renderClock();
   el('turn').textContent = game.result ? 'Game over' : `Player ${game.player + 1} · Turn ${game.turn}`;
