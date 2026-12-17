@@ -9,6 +9,7 @@ import { createTimer } from './timer.mjs';
 const timer = createTimer();
 let starting = true;
 let computerOpponent = false;
+let computerDifficulty = 'easy';
 let game = newGame();
 const el = id => document.getElementById(id);
 let selected = null;
@@ -28,7 +29,7 @@ let computerMessage = '';
 function finishPlayerTurn() {
   computerMessage = '';
   if (computerOpponent && game.player === 1 && !game.result) {
-    computerMessage = playComputerTurn(game) || '';
+    computerMessage = playComputerTurn(game, Math.random, computerDifficulty) || '';
     timer.configure(timer.snapshot().limit);
     if (!game.result) timer.start();
   }
@@ -179,7 +180,7 @@ el('ready').addEventListener('click', () => {
 });
 // Persistence is explicit: ordinary play never overwrites the saved slot.
 function session() {
-  return { computerOpponent, game, selected, handingOff, exchanging, exchangeSelection: [...exchangeSelection], starting, timer: timer.snapshot() };
+  return { computerOpponent, computerDifficulty, game, selected, handingOff, exchanging, exchangeSelection: [...exchangeSelection], starting, timer: timer.snapshot() };
 }
 
 el('save').addEventListener('click', () => {
@@ -208,7 +209,8 @@ el('load').addEventListener('click', () => {
     game = saved.game;
     computerOpponent = saved.computerOpponent ?? false;
     computerMessage = '';
-    el('opponent').value = computerOpponent ? 'computer' : 'human';
+    computerDifficulty = saved.computerDifficulty ?? 'easy';
+    el('opponent').value = computerOpponent ? (computerDifficulty === 'easy' ? 'computer' : computerDifficulty) : 'human';
     selected = saved.selected;
     handingOff = saved.handingOff;
     exchanging = saved.exchanging;
@@ -264,7 +266,8 @@ function expireTurn() {
 }
 
 el('start').addEventListener('click', () => {
-  computerOpponent = el('opponent').value === 'computer';
+  computerOpponent = ['computer', 'medium', 'hard'].includes(el('opponent').value);
+  computerDifficulty = ['medium', 'hard'].includes(el('opponent').value) ? el('opponent').value : 'easy';
   timer.configure(Number(el('turn-limit').value));
   starting = false;
   timer.start();

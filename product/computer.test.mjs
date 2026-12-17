@@ -69,3 +69,69 @@ test('pass can finish the game; finished games and staged turns are unchanged', 
   assert.equal(playComputerTurn(pending), null);
   assert.deepEqual(pending, before);
 });
+
+test('medium chooses a higher scoring legal opening than easy', t => {
+  t.mock.method(performance, 'now', () => 0);
+  const easy = position([...'ATXZENO']);
+  const medium = structuredClone(easy);
+  playComputerTurn(easy);
+  playComputerTurn(medium, () => 0.5, 'medium');
+  assert.equal(easy.scores[1], 4);
+  assert.equal(medium.scores[1], 18);
+  assert.equal(medium.player, 0);
+});
+
+test('hard breaks equal scores using the remaining rack balance', t => {
+  t.mock.method(performance, 'now', () => 0);
+  const medium = position([...'AEINRST']);
+  const hard = structuredClone(medium);
+  playComputerTurn(medium, () => 0.5, 'medium');
+  playComputerTurn(hard, () => 0.5, 'hard');
+  assert.equal(medium.scores[1], hard.scores[1]);
+  assert.equal(medium.board[112], 'E');
+  assert.equal(hard.board[112], 'N'); // Leaves two vowels rather than one.
+});
+
+test('hard avoids newly exposing a double-word square at equal score and rack leave', t => {
+  t.mock.method(performance, 'now', () => 0);
+  const medium = position(['A', 'T']);
+  medium.board[2] = 'A';
+  const hard = structuredClone(medium);
+  playComputerTurn(medium, () => 0.5, 'medium');
+  playComputerTurn(hard, () => 0.5, 'hard');
+  assert.equal(medium.scores[1], 6);
+  assert.equal(hard.scores[1], 6);
+  assert.deepEqual(medium.racks, hard.racks);
+  assert.equal(medium.board[16], 'A'); // Exposes DW at 32.
+  assert.equal(hard.board[18], 'T');
+  assert.equal(hard.board[16], null);
+});
+
+test('all difficulties stop searching at the deadline without leaking staged tiles', t => {
+  let calls = 0;
+  t.mock.method(performance, 'now', () => calls++ * 200);
+  for (const difficulty of ['easy', 'medium', 'hard']) {
+    calls = 0;
+    const game = position(['A', 'T']);
+    const board = [...game.board];
+    assert.equal(playComputerTurn(game, () => 0.5, difficulty), 'Computer exchanged its tiles.');
+    assert.equal(calls, 2);
+    assert.deepEqual(game.board, board);
+    assert.deepEqual(game.pending, []);
+    assert.equal(game.player, 0);
+  }
+});
+
+test('deadline commits the best legal candidate already found', t => {
+  let calls = 0;
+  const clock = t.mock.method(performance, 'now', () => { calls++; return 0; });
+  const easy = position(['A', 'T']);
+  const medium = structuredClone(easy);
+  playComputerTurn(easy, () => 0.5);
+  const firstMoveCalls = calls;
+  calls = 0;
+  clock.mock.mockImplementation(() => ++calls > firstMoveCalls ? 200 : 0);
+  assert.equal(playComputerTurn(medium, () => 0.5, 'medium'), 'Computer played a word.');
+  assert.deepEqual(medium, easy);
+  assert.deepEqual(medium.pending, []);
+});

@@ -42,7 +42,8 @@ export function decodeSession(text) {
       (saved.handingOff && game.result)) {
     throw new Error('Invalid or unsupported saved game.');
   }
-  if ((saved.computerOpponent !== undefined && typeof saved.computerOpponent !== 'boolean') ||
+  if ((saved.computerDifficulty !== undefined && !['easy', 'medium', 'hard'].includes(saved.computerDifficulty)) ||
+      (saved.computerOpponent !== undefined && typeof saved.computerOpponent !== 'boolean') ||
       (saved.computerOpponent === true && (game.player !== 0 || saved.handingOff) && !game.result) ||
       (saved.starting !== undefined && typeof saved.starting !== 'boolean') ||
       (saved.timer !== undefined && (!saved.timer || !TURN_LIMITS.includes(saved.timer.limit) ||

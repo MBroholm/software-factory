@@ -1,6 +1,6 @@
 # Letter Table
 
-A small Scrabble-style browser prototype for two people sharing one computer, or one person playing an easy computer opponent.
+A small Scrabble-style browser prototype for two people sharing one computer, or one person playing an easy, medium or hard computer opponent.
 No runtime dependencies. Words are checked against the bundled ENABLE dictionary.
 
 Both players' running scores remain visible, including during handoff. Ending a
@@ -23,7 +23,7 @@ Serve this directory with any static HTTP server, for example
 then open http://localhost:8000. JavaScript modules require HTTP rather than
 opening the HTML as a local file.
 
-Choose **Human player** or **Easy computer** before starting. The computer plays as Player 2 and replies automatically after a play, exchange, pass or timeout. Human mode retains the hidden-rack handoff. Saves retain the opponent choice; older saves load as human games.
+Choose **Human player**, **Easy computer**, **Medium computer** or **Hard computer** before starting. The computer plays as Player 2 and replies automatically after a play, exchange, pass or timeout. Human mode retains the hidden-rack handoff. Saves retain the opponent choice; older saves load as human games.
 
 1. Player 1 selects one of seven tiles, then an empty board square.
 2. Blanks show ◇ on the rack. When placing one, enter a letter A–Z in the prompt; cancel leaves it on the rack. Blanks have a purple, dashed appearance and always score zero, even on letter premiums or in later words. Word premiums still apply to the word. Undo returns an unassigned blank so you can choose again.
@@ -74,7 +74,7 @@ you explicitly save over it. A loaded handoff keeps the next rack hidden until
 replacing the current game. Saves belong to this browser profile and site address;
 clearing site data removes them, and private browsing may not retain them.
 
-## Easy computer
+## Computer opponents
 
 The easy opponent tries the bundled dictionary’s two-letter words in alphabetical
 order, horizontally then vertically in board order, and takes the first legal
@@ -82,6 +82,19 @@ placement. It can reuse board letters and assign blanks. This intentionally
 limited search has no score optimization or lookahead, and can miss legal longer
 plays. If no candidate works, it exchanges its whole rack when at least seven
 tiles remain in the bag; otherwise it passes.
+
+Medium searches the same two-letter candidates and chooses the highest-scoring
+legal move found. Hard ranks them by score minus 0.6 times a remaining-rack cost
+(tile values, vowel/consonant imbalance, and a credit for retained blanks), minus
+0.8 times newly exposed bonus-square weights (DL 1, TL 2, DW 3, TW 5). Exposure
+means an empty premium adjacent to a tile. These are simple heuristics, without
+opponent-rack knowledge or lookahead; all levels can miss longer plays.
+
+Every difficulty checks a 200 ms deadline before each candidate and stops after
+at most 60,000 attempts, committing the best legal move found so far or using the
+exchange/pass fallback. One in-progress candidate and committing the turn can add
+small overhead; browser scheduling can also delay the reply. Saves preserve the
+difficulty; previous computer saves default to easy.
 
 `computer.mjs` stages each candidate on a copy, calls the same `placementError`
 and `wordError` used by human turns (including all cross words), then commits
