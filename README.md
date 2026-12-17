@@ -55,11 +55,12 @@ their limits remain recorded. Runtime history was separately archived/reset with
 owner authorization for the poll-retention transition. That maintenance is not
 another genuine task. See [the dated handoff](evidence/session-handoff.md).
 
-**Latest recorded product completion, 2026-12-16:** issue #51 / PR #64 added blank
-tiles and reached owner merge and Done after 601 independent checks. Flagged is
-retained for existing-test changes. Issues #44, #45, #48, #49 and #50 are also
-recorded as merged/Done; preserved failures and supervised recoveries
-remain in [the evidence index](evidence/index.md).
+**Latest recorded product completion, 2026-12-17:** issue #53 / PR #66 added
+endgame/final scoring and reached owner merge and Done. Final verified head
+9f1df06 passed 619 checks after a QA conflict revision. Four attempts include two
+preserved factory-harness OOM failures; this was a supervised recovery. Flagged
+remains. See [completion and limitations](evidence/issue-53-endgame-completion-20261217.json)
+and [earlier task evidence](evidence/index.md).
 
 Regular pause/resume now uses the owner-selected 2026-12-14 contract: pause
 remembers the previously published workflow subset; resume previews the current

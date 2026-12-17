@@ -1,10 +1,12 @@
 # Refinement test-harness memory correction — 2026-12-17
 
-Source correction committed as `d1ae9dc`; the first two #53 attempts did not
-include it in retained retry input. The third attempt implemented the repair and
-passed all 619 checks, publishing PR #66. An implementation-layout conflict with
-main remains; see `docs/pr-66-conflict-feedback.md`. No service, workflow, runtime isolation, resource limit or task
-approval changed. See `evidence/issue-53-refinement-harness-oom-20261217.json`.
+Source correction `d1ae9dc` was incorporated into owner-reviewed #53 scope.
+The first two attempts did not contain the repair. The third passed 619 checks
+and published PR #66; a subsequent owner-approved QA revision aligned the harness
+with main exactly and again passed 619 checks. Owner merge d12666f and Done are
+verified. See `evidence/issue-53-endgame-completion-20261217.json`.
+No service, workflow, runtime isolation or resource limit changed in the harness
+repair. The steps below preserve the original failure and recovery rationale.
 
 ## What failed
 
@@ -41,9 +43,10 @@ The original verification remains failed. The corrected diagnostic copy is a
 new input and does not become an official factory verification receipt, approved
 candidate or publication authorization. Browser acceptance remains separate.
 
-## Adoption and retry
+## Adoption and retry — completed #53 example
 
-This is a repository test fix, not a workflow or service change. Future task
+The #53 adoption/QA revision is complete. This is a repository test fix, not a
+workflow or service change. Future task
 checkouts need the committed fix on their approved source. No Compose rebuild,
 workflow import or model-boundary qualification is required for this file alone.
 
@@ -74,7 +77,8 @@ A suitable owner comment:
 > task before I approve a retry.
 
 The owner posted this request at 07:14:57 UTC, before applying Ideas at 07:15:13;
-that ordering excluded it. This diagnosis did not post another comment. Retained work must not be silently
+that ordering excluded it. The owner later posted a new Ready-stage repair comment, which was captured.
+The assistant did not post either comment. Retained work must not be silently
 edited, its fingerprint bypassed, or its failed verification rewritten. No retry, new task,
 GitHub comment or label change was performed by this diagnosis.
 
@@ -91,3 +95,13 @@ Candidate content is identical to the first failed attempt. See
 `evidence/issue-53-retry-comment-capture-20261217.json`, including a read-only
 source-planner reproduction and a synthetic Ready-stage comment capture check.
 This corrects the instructions; it does not change deployed filtering behavior.
+
+
+## Final completion
+
+Owner feedback applied the prepared conflict patch through the normal QA-return
+flow. Final head `9f1df06543f3b6f309c2364c97f22fd08a77048b` passed 619 independent
+checks and was owner-merged in PR #66 as `d12666faa3654ade887a5c5b5bc8416f13d27bfd`.
+The merged harness is byte-identical to main's repair; Done and retained Flagged
+are recorded. Four attempts count as one genuine issue-driven task, including
+the two failures. No new browser review is claimed by this record.

@@ -162,7 +162,7 @@ This differs from historical #35's unknown archived attempt (HTTP 404). A separa
 was clear; this does not establish a root cause for that transient connection error.
 
 
-## Issue #53 verifier heap exhaustion — local correction, 2026-12-17
+## Issue #53 verifier heap exhaustion — correction adopted, 2026-12-17
 
 The stopped/released attempt cb74df7e-d7b1-5459-9bdb-3763942d6fbd reported 618
 passed and one errored refinement-harness check, with no pushed candidate. Unlike
@@ -175,9 +175,10 @@ ordinary verifier mode. Capture is now explicitly gated by `--native-fixtures`.
   one-file memory fix under the same cap and pinned native n8n engine.
 - [x] Diagnostic full regression: 619 passed, no failed/errored/skipped checks,
   16 groups; only the harness file changed and product files remained unchanged.
-- [ ] Push/adopt the source fix into owner-reviewed task input before approving a
-  new attempt. A regular retry retains the old baseline; main-only changes do
-  not repair it automatically. No operational retry or source override occurred.
+- [x] Source correction entered newly approved scope after the Ready-stage
+  comment; the QA revision aligned it exactly with main and passed 619 checks.
+  Owner merge d12666f/Done is recorded in
+  `evidence/issue-53-endgame-completion-20261217.json`. Original failed runs remain.
 
 See `docs/refinement-harness-memory.md` and
 `evidence/issue-53-refinement-harness-oom-20261217.json`. The original failed run
@@ -198,7 +199,8 @@ that the local harness correction failed.
   candidate content hashes; correct the recovery instructions.
 - [x] Offline source planning reproduces exclusion before Ideas and capture of a
   new comment while Ready, requiring a new refinement rather than reuse.
-- [ ] Owner performs the corrected Ready-stage comment/review/approval sequence.
+- [x] Owner completed the corrected Ready-stage comment/review/approval sequence;
+  refinement captured 7799752538, followed by successful build and QA revision.
 - [ ] Consider simplifying explicit re-refinement comment selection while retaining
   source integrity and deliberate exclusion of old QA/session discussion. No
   filter, graph import or scheduling change is implemented here.

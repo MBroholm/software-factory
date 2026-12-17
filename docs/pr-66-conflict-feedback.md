@@ -1,4 +1,10 @@
-# PR #66 conflict — owner QA feedback
+# PR #66 conflict — completed owner QA revision
+
+**Completed 2026-12-17:** the owner posted this feedback on issue #53 and granted
+fresh QA approval. The new head 9f1df06 passed all 619 independent checks; PR #66
+was owner-merged as d12666f and issue #53 reached Done. See
+`evidence/issue-53-endgame-completion-20261217.json`. The remaining text is the
+prepared feedback and procedure retained for provenance, not a pending action.
 
 Only `factory/tests/check-refinement.cjs` conflicts. Main's d1ae9dc and PR head
 0e949987 implement the same memory correction with different names/layout.
@@ -16,7 +22,8 @@ not an official verification receipt for a new PR head.
 3. Wait for fresh independent verification and return to Your QA. Confirm the
    conflict is gone, inspect the current diff/Flagged warning, then decide merge.
 
-The feedback is prepared but has not been posted. No task approval, remote branch
+At preparation time the feedback had not been posted; the owner subsequently
+posted it as comment 7800318080 and completed the QA-return flow. No task approval, remote branch
 update or merge was performed by this review. A direct unverified head change
 would need verification before the exact-candidate publication/merge handoff.
 

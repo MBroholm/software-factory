@@ -1,14 +1,20 @@
 # Software Factory evidence index
 
-**Issue #53 / PR #66 — verified Your QA, merge conflict, 2026-12-17:**
-[Conflict review](pr-66-conflict-review-20261217.json) records the third released
-attempt: all 619 independent checks passed, exact head 0e94998 and Your QA with
-Flagged. The new refinement captured repair comment 7799752538. Main and the
-agent implemented the same authorized harness fix differently; only that file
-conflicts. An exact main-version patch is prepared in
-`docs/pr-66-conflict-feedback.md` for owner issue-level QA feedback and fresh
-approval. It preserves product work; no remote patch, task approval or merge was
-performed. A corrected PR head still requires fresh runner verification.
+**Latest completed task — #53 / PR #66, 2026-12-17:**
+[Endgame completion](issue-53-endgame-completion-20261217.json) records owner merge
+d12666f and verified Done/Flagged. One genuine task spans four attempts: two
+retained OOM failures, a successful repaired build, and the owner-approved QA
+conflict revision. The final head 9f1df06 passed all 619 independent checks and
+matches the merged PR head. Its harness matches main's exact repair. Original
+failures and the incorrect assistant comment-order guidance remain recorded;
+this is not a no-intervention run or new browser acceptance review.
+
+**Earlier #53 conflict review — resolved through QA revision:**
+[Conflict diagnosis](pr-66-conflict-review-20261217.json) and
+`docs/pr-66-conflict-feedback.md` retain the prepared main-version patch. Owner
+feedback comment 7800318080 and fresh QA approval produced a new verified head
+on the same branch/PR before owner merge; no stale-head verification exception
+is needed for the final recorded head.
 
 **Issue #53 second retry — repair comment excluded, 2026-12-17:**
 [Comment-capture diagnosis](issue-53-retry-comment-capture-20261217.json) records

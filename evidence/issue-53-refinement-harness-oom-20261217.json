@@ -178,5 +178,6 @@
     "This is one genuine issue-driven task with a failed first attempt, not an additional successful task from diagnostic reruns.",
     "The earlier issue 49 failure was in the same check, but its original detailed log was unavailable; this issue 53 evidence does not establish issue 49 root cause.",
     "No task retry, approval, push, PR, workflow import, guard reset, resource-limit increase, history deletion or failed-execution replay."
-  ]
+  ],
+  "subsequent_completion": "Owner-approved retry and QA conflict revision completed; final head 9f1df06543f3b6f309c2364c97f22fd08a77048b passed 619 checks, PR 66 owner-merged as d12666faa3654ade887a5c5b5bc8416f13d27bfd and Done verified. See issue-53-endgame-completion-20261217.json. Earlier failure/review statuses retain their dated scope."
 }

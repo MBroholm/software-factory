@@ -155,5 +155,6 @@
     "Flagged"
   ],
   "attempt_count": 3,
-  "not_merged": true
+  "not_merged": true,
+  "subsequent_completion": "Owner-approved retry and QA conflict revision completed; final head 9f1df06543f3b6f309c2364c97f22fd08a77048b passed 619 checks, PR 66 owner-merged as d12666faa3654ade887a5c5b5bc8416f13d27bfd and Done verified. See issue-53-endgame-completion-20261217.json. Earlier failure/review statuses retain their dated scope."
 }

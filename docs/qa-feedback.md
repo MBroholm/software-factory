@@ -7,6 +7,12 @@ subsequently reached Your QA with supervised publication
 recovery; see `evidence/qa-feedback-recovery-2026-12-16.json`. Owner visual QA and
 merge remain.
 
+A later genuine example, #53 / PR #66, resolved an equivalent harness-fix merge
+conflict through owner issue feedback and fresh QA approval. The revised head
+9f1df06 passed 619 checks, was owner-merged as d12666f and reached Done. See
+`evidence/issue-53-endgame-completion-20261217.json`; earlier OOM attempts and
+supervised recovery remain part of that one task's history.
+
 ## Owner steps after adoption
 
 1. On an open issue in **Your QA**, write the requested corrections as issue

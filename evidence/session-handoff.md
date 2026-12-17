@@ -1,22 +1,22 @@
 # Current handoff — 2026-12-17
 
-Latest task state: #53 reached Your QA on its third attempt
-(e3b47ec4-5a3b-5ad8-ba1d-cc13555eb177): 619 independent checks passed and exact
-candidate 0e949987b375af5a7d700cc0acccf8ff12ea1c49 was published to PR #66.
-Flagged remains. The fresh refinement captured owner comment 7799752538, so the
-harness repair finally entered approved scope. Two earlier OOM attempts remain
-recorded; the second followed the assistant's incorrect comment-before-Ideas
-instructions, now corrected in `docs/refinement-harness-memory.md`.
+Latest task completion: #53 End the game and calculate final scores / PR #66
+is owner-merged as d12666faa3654ade887a5c5b5bc8416f13d27bfd and labelled Done,
+with Flagged retained. Final attempt 7f59150f-166a-5b0c-a738-47d2b1ac3e0a passed
+619 independent checks and published exact verified head
+9f1df06543f3b6f309c2364c97f22fd08a77048b, which matches the merged PR head.
+Owner QA feedback 7800318080 and approval 39691895203 aligned the harness with
+main's repair. The final merged/verified harness blob is d242847a8c2ccd620b939424ef4c7b0fe8b18de9.
 
-PR #66 currently conflicts only in factory/tests/check-refinement.cjs: main's
-fix and the agent's equivalent repair use different names/layout. A precise patch
-to match main is prepared in `docs/pr-66-conflict-feedback.md`. Owner should post
-it on issue #53 while Your QA, then explicitly move to Approved for an unchanged-
-scope QA revision, independent verification and publication on the same PR. No
-comment, approval, branch push or merge was performed by this review. See
-`evidence/pr-66-conflict-review-20261217.json`. Local resolution file contents
-match the previously passing 619-check diagnostic; this is not a new verification
-receipt for a corrected PR head.
+This is one genuine task across four attempts: two original OOM failures, a
+successful repaired build, and the verified QA conflict revision. The assistant's
+incorrect comment-before-Ideas guidance and the corrected Ready-stage capture
+remain in the earlier evidence. See `evidence/issue-53-endgame-completion-20261217.json`.
+No merge, task approval, comment or operational change was performed by this
+recording. The final sampled coding slot was empty/unheld with no unresolved
+writes/effects/leases; an active Refine poll and pending scheduled executions were
+preserved in inspection rather than claiming the whole factory idle. Browser
+acceptance was not independently repeated during recording.
 
 Latest tracking observation: the owner moved closed, never-started #63 from Ready
 for approval to Done on 2026-12-16. Eleven later retained Track polls succeeded,

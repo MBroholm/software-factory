@@ -1,0 +1,1110 @@
+{
+  "observed_at": "2026-12-17T09:00:33.449968+00:00",
+  "status": "issue53_owner_merged_and_Done",
+  "tasks": [
+    {
+      "issue": 53,
+      "attempts": [
+        {
+          "attempt": "cb74df7e-d7b1-5459-9bdb-3763942d6fbd",
+          "predecessor": null,
+          "status": "released",
+          "authorization": {
+            "approved_entered_at": "2026-12-17T06:38:35Z",
+            "id": "initial:53:39681181130",
+            "initial_approval_event": 39681181130,
+            "kind": "initial",
+            "references": [
+              39681181130
+            ]
+          },
+          "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+          "branch": "issue-53",
+          "source": {
+            "captured_comment_ids": [],
+            "refinement_body_sha256": "d191714abee7aa7d43b258db5fc98c8190b338e0403752da4e0790068d7f0f97",
+            "refinement_comment_id": 7775565194,
+            "source_digest": "8302b122be58db72cc4ae8b3d6e5b073dc3957060b945405c5078f69e7ae2304",
+            "specification_digest": "3cf3d072631b72ada192667ff0308aa00ea818865c4be0013562b014a697886b"
+          },
+          "review_feedback": [],
+          "outcome": "stuck",
+          "stuck_reason": "RuntimeError: repository-regression: suite failed, timed out or has unknown exit state",
+          "pushed_sha": null,
+          "verification": {
+            "candidate_sha": "6561f5deb120d84fab929dd7803745efe3c891f6",
+            "content_hash": "a6c3461d76a3989f1a1394124fb441f64c6cc79d55ec44f6041720c1b6e0dc37",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "d621b392-dde4-4dae-9c15-69e3ba09c701"
+          },
+          "runner_verdict": "failed",
+          "suite_counts": [
+            {
+              "discovered": 619,
+              "errored": 1,
+              "executed": 619,
+              "failed": 0,
+              "passed": 618,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Execution stopped without a reviewable result.",
+          "unchecked_criteria": [
+            "Task acceptance remains unchecked."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7797567956
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7797686898
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Stuck"
+              }
+            }
+          ],
+          "release": {
+            "generation": 14,
+            "publication": {
+              "state": "Stuck"
+            }
+          }
+        },
+        {
+          "attempt": "64a063f7-00ec-5451-98cf-68f757da01b8",
+          "predecessor": "cb74df7e-d7b1-5459-9bdb-3763942d6fbd",
+          "status": "released",
+          "authorization": {
+            "approval_event": 39684557802,
+            "approved_entered_at": "2026-12-17T07:20:24Z",
+            "id": "retry:cb74df7e-d7b1-5459-9bdb-3763942d6fbd:39684557802",
+            "initial_approval_event": 39681181130,
+            "kind": "retry",
+            "references": [
+              39681181130,
+              39684557802
+            ]
+          },
+          "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+          "branch": "issue-53",
+          "source": {
+            "captured_comment_ids": [],
+            "refinement_body_sha256": "d191714abee7aa7d43b258db5fc98c8190b338e0403752da4e0790068d7f0f97",
+            "refinement_comment_id": 7775565194,
+            "source_digest": "8302b122be58db72cc4ae8b3d6e5b073dc3957060b945405c5078f69e7ae2304",
+            "specification_digest": "3cf3d072631b72ada192667ff0308aa00ea818865c4be0013562b014a697886b"
+          },
+          "review_feedback": [],
+          "outcome": "stuck",
+          "stuck_reason": "RuntimeError: repository-regression: suite failed, timed out or has unknown exit state",
+          "pushed_sha": null,
+          "verification": {
+            "candidate_sha": "83616a80f87839cd18319b0346fa3e2d9ad0bb09",
+            "content_hash": "a6c3461d76a3989f1a1394124fb441f64c6cc79d55ec44f6041720c1b6e0dc37",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "15e4b13d-9fea-496b-be19-84d0e0141c2e"
+          },
+          "runner_verdict": "failed",
+          "suite_counts": [
+            {
+              "discovered": 619,
+              "errored": 1,
+              "executed": 619,
+              "failed": 0,
+              "passed": 618,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Execution stopped without a reviewable result.",
+          "unchecked_criteria": [
+            "Task acceptance remains unchecked."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7798441916
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7798542109
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Stuck"
+              }
+            }
+          ],
+          "release": {
+            "generation": 15,
+            "publication": {
+              "state": "Stuck"
+            }
+          }
+        },
+        {
+          "attempt": "e3b47ec4-5a3b-5ad8-ba1d-cc13555eb177",
+          "predecessor": "64a063f7-00ec-5451-98cf-68f757da01b8",
+          "status": "released",
+          "authorization": {
+            "approval_event": 39689838413,
+            "approved_entered_at": "2026-12-17T08:19:43Z",
+            "id": "retry:64a063f7-00ec-5451-98cf-68f757da01b8:39689838413",
+            "initial_approval_event": 39689838413,
+            "kind": "retry",
+            "references": [
+              39689838413,
+              39689838413
+            ]
+          },
+          "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+          "branch": "issue-53",
+          "source": {
+            "captured_comment_ids": [
+              7799752538
+            ],
+            "refinement_body_sha256": "6d484d4a961717ff5909507dc24c3eb5fb79cb07571b6cda96b987eff20293d2",
+            "refinement_comment_id": 7799771755,
+            "source_digest": "157fd9fa72dcd66fdc9824a52a1ec638782eed4a7489f98c1fb9bdc197fc569e",
+            "specification_digest": "18a2eb2969723a930c9887afc4256bd05b0fabfe376dc080a52041e2158c560e"
+          },
+          "review_feedback": [],
+          "outcome": "done",
+          "stuck_reason": null,
+          "pushed_sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49",
+          "verification": {
+            "candidate_sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49",
+            "content_hash": "7c1c0afad31d72354f19d0f90f2e1a91d308ab0c719508b43bb524c12f030479",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "803c6b87-bc92-42fd-b3f3-3cba85d256ef"
+          },
+          "runner_verdict": "passed",
+          "suite_counts": [
+            {
+              "discovered": 619,
+              "errored": 0,
+              "executed": 619,
+              "failed": 0,
+              "passed": 619,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Preserved retained endgame work. Updated factory/tests/check-refinement.cjs so native fixtures and cloned native run history are collected only with --native-fixtures. Behavioral assertions and memory limits remain unchanged. Removed generated fixtures; no commits, pushes, PRs or service changes.",
+          "unchecked_criteria": [
+            "Browser interaction was not verified.",
+            "Native n8n expression evaluation was not run; required packages are unavailable."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7799817211
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7799954181
+              }
+            },
+            {
+              "kind": "flagged",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "label": "Flagged"
+              }
+            },
+            {
+              "kind": "pr",
+              "status": "confirmed",
+              "external": {
+                "number": 66,
+                "sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49"
+              }
+            },
+            {
+              "kind": "push",
+              "status": "confirmed",
+              "external": {
+                "sha": "0e949987b375af5a7d700cc0acccf8ff12ea1c49"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Your QA"
+              }
+            }
+          ],
+          "release": {
+            "generation": 16,
+            "publication": {
+              "pr_number": 66,
+              "state": "Your QA"
+            }
+          }
+        },
+        {
+          "attempt": "7f59150f-166a-5b0c-a738-47d2b1ac3e0a",
+          "predecessor": "e3b47ec4-5a3b-5ad8-ba1d-cc13555eb177",
+          "status": "released",
+          "authorization": {
+            "approval_event": 39691895203,
+            "approved_entered_at": "2026-12-17T08:42:16Z",
+            "id": "rework:e3b47ec4-5a3b-5ad8-ba1d-cc13555eb177:39691895203",
+            "initial_approval_event": 39689838413,
+            "kind": "rework",
+            "references": [
+              39689838413,
+              39691895203
+            ]
+          },
+          "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+          "branch": "issue-53",
+          "source": {
+            "captured_comment_ids": [
+              7799752538
+            ],
+            "refinement_body_sha256": "6d484d4a961717ff5909507dc24c3eb5fb79cb07571b6cda96b987eff20293d2",
+            "refinement_comment_id": 7799771755,
+            "source_digest": "157fd9fa72dcd66fdc9824a52a1ec638782eed4a7489f98c1fb9bdc197fc569e",
+            "specification_digest": "18a2eb2969723a930c9887afc4256bd05b0fabfe376dc080a52041e2158c560e"
+          },
+          "review_feedback": [
+            {
+              "body": "Resolve the merge conflict in PR #66 by making factory/tests/check-refinement.cjs exactly match main's harness version from d1ae9dc. This is the same approved memory repair, with main's variable names/layout. Keep all retained endgame/product changes, all behavioral checks, and all memory limits unchanged.\n\nApply the following patch to the currently verified PR head 0e949987b375af5a7d700cc0acccf8ff12ea1c49. Then let the normal independent verifier check and publish the new candidate on the same branch/PR. Do not remove tests or change limits.\n\n```diff\ndiff --git a/factory/tests/check-refinement.cjs b/factory/tests/check-refinement.cjs\nindex e68774c..d242847 100644\n--- a/factory/tests/check-refinement.cjs\n+++ b/factory/tests/check-refinement.cjs\n@@ -17,14 +17,16 @@ const final = {goal:'Document setup.',rationale:'Reason not supplied.',constrain\n const model = () => ({candidates:[{finishReason:'STOP',content:{role:'model',parts:[{text:JSON.stringify(final)}]}}],usageMetadata:{promptTokenCount:1000,candidatesTokenCount:100,totalTokenCount:1100},modelVersion:'fixture-model'});\n const template = fs.readFileSync('factory/templates/task.md','utf8');\n let count=0;\n-// Native contexts retain cloned run history; ordinary behavioral checks do not need it.\n-const collectNativeFixtures=process.argv.includes('--native-fixtures');\n+// Full native parameter snapshots are an explicit diagnostic export, not part\n+// of ordinary verifier runs. Retaining them exhausts the verifier's Node heap.\n+const prepareNativeFixtures=process.argv.includes('--native-fixtures');\n const nativeFixtures=[];\n function test(name,fn) { fn(); count++; console.log(`PASS ${name}`); }\n function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manual isolated test',response=model(),generationResponses,countResponse={totalTokens:1000},nativeLabel,execution='test'}={}) {\n   const outputs=new Map(), trace=[], calls=[], waits=[];\n   let queue=[], current=null, name=from, input=[{json:{}}], error=null, previous=null;\n   const nativeRunData={};\n+  const captureNative=prepareNativeFixtures && Boolean(nativeLabel);\n   const environment = json => ({$json:json,$execution:{id:execution},$input:{all:()=>input,first:()=>input[0]},\n     $:ref=>({first:()=>outputs.get(ref)?.[0],all:()=>outputs.get(ref) ?? []})});\n   const evaluate = (s,json) => typeof s==='string' && s.startsWith('={{') ? vm.runInNewContext(`(${s.slice(3,-2).trim()})`,environment(json)) : s;\n@@ -33,7 +35,7 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu\n       assert(step<500,'unexpected graph cycle'); trace.push(name);\n       const n=nodes.get(name), p=n.parameters;\n       let result=input, branch=0;\n-      if(collectNativeFixtures && nativeLabel) {\n+      if(captureNative) {\n         const collect=(value,path=[])=>{\n           // Pagination expressions use the HTTP node's special response context, tested separately.\n           if(path.includes('pagination')) return;\n@@ -95,13 +97,14 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu\n       }\n       if(fault?.at===name && fault.result) result=fault.result(result);\n       outputs.set(name,result);\n-      if(collectNativeFixtures && nativeLabel) {\n+      if(captureNative){\n         const main=Array.from({length:branch+1},()=>[]);main[branch]=clone(result);\n         nativeRunData[name]??=[];\n         nativeRunData[name].push({data:{main},executionStatus:'success',startTime:0,executionTime:0,source:[]});\n+        previous={name,branch,runIndex:nativeRunData[name].length-1};\n       }\n       const next=graph.connections[name]?.main?.[branch]??[];\n-      assert(next.length<=1,'unreviewed fanout');previous={name,branch,runIndex:(nativeRunData[name]?.length??0)-1};name=next[0]?.node;input=result;\n+      assert(next.length<=1,'unreviewed fanout');name=next[0]?.node;input=result;\n     }\n   } catch(e) {error=e;}\n   return {row,error,issues,comments,events,trace,calls,waits,outputs};\n@@ -395,7 +398,7 @@ test('competing hold after discovery is not overwritten or released',()=>{\n });\n \n console.log(`${count} local refinement scenario groups passed; native/live T012/T014 checks UNRUN.`);\n-if(collectNativeFixtures) {\n+if(prepareNativeFixtures) {\n   // Synthetic successful/no-work/held contexts for every parameter, never live issue/model data.\n   good(run({nativeLabel:'initial-refinement'}));\n   good(run({generationResponses:[unavailable(),unavailable(),accepted()],nativeLabel:'retry-twice'}));\n```\n",
+              "body_sha256": "322f0c9bd9ff86bb585b2746513ab6e746fd2bf619784b99821f69a3a5cfd8af",
+              "created_at": "2026-12-17T08:41:59Z",
+              "id": 7800318080,
+              "updated_at": "2026-12-17T08:41:59Z"
+            }
+          ],
+          "outcome": "done",
+          "stuck_reason": null,
+          "pushed_sha": "9f1df06543f3b6f309c2364c97f22fd08a77048b",
+          "verification": {
+            "candidate_sha": "9f1df06543f3b6f309c2364c97f22fd08a77048b",
+            "content_hash": "cbd8e288464a680441342ea5801f4da7ed65e2c31abfda13619c48a4178de9ce",
+            "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+            "verification_id": "02f4d7c9-affc-43f5-b4d6-59edd21466b9"
+          },
+          "runner_verdict": "passed",
+          "suite_counts": [
+            {
+              "discovered": 619,
+              "errored": 0,
+              "executed": 619,
+              "failed": 0,
+              "passed": 619,
+              "skipped": 0
+            }
+          ],
+          "cancelled": false,
+          "flagged": true,
+          "summary": "Applied the exact approved harness patch in factory/tests/check-refinement.cjs. Preserved retained product changes, behavioral checks and memory limits. Removed generated fixtures; no commits, pushes or service actions.",
+          "unchecked_criteria": [
+            "Direct comparison with main commit d1ae9dc unavailable because Git is not installed.",
+            "Native n8n evaluation and independent runner verification were not performed."
+          ],
+          "registered_jobs": 2,
+          "stopped_job_proofs": 2,
+          "all_descendants_terminated": true,
+          "effects": [
+            {
+              "kind": "attempt",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7800349169
+              }
+            },
+            {
+              "kind": "building",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Building"
+              }
+            },
+            {
+              "kind": "comment",
+              "status": "confirmed",
+              "external": {
+                "comment_id": 7800458651
+              }
+            },
+            {
+              "kind": "flagged",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "label": "Flagged"
+              }
+            },
+            {
+              "kind": "pr",
+              "status": "confirmed",
+              "external": {
+                "number": 66,
+                "sha": "9f1df06543f3b6f309c2364c97f22fd08a77048b"
+              }
+            },
+            {
+              "kind": "push",
+              "status": "confirmed",
+              "external": {
+                "sha": "9f1df06543f3b6f309c2364c97f22fd08a77048b"
+              }
+            },
+            {
+              "kind": "state",
+              "status": "confirmed",
+              "external": {
+                "issue_number": 53,
+                "state": "Your QA"
+              }
+            }
+          ],
+          "release": {
+            "generation": 17,
+            "publication": {
+              "pr_number": 66,
+              "state": "Your QA"
+            }
+          }
+        }
+      ],
+      "title": "End the game and calculate final scores",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/53",
+      "issue_state": "OPEN",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": {
+        "baseRefName": "main",
+        "files": [
+          {
+            "path": "factory/tests/check-refinement.cjs",
+            "additions": 13,
+            "deletions": 6,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/README.md",
+            "additions": 9,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/app.mjs",
+            "additions": 14,
+            "deletions": 13,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/blanks.test.mjs",
+            "additions": 2,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/endgame.test.mjs",
+            "additions": 88,
+            "deletions": 0,
+            "changeType": "ADDED"
+          },
+          {
+            "path": "product/game.mjs",
+            "additions": 33,
+            "deletions": 6,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/game.test.mjs",
+            "additions": 3,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/scoring.test.mjs",
+            "additions": 2,
+            "deletions": 2,
+            "changeType": "MODIFIED"
+          },
+          {
+            "path": "product/turn-score.test.mjs",
+            "additions": 1,
+            "deletions": 1,
+            "changeType": "MODIFIED"
+          }
+        ],
+        "headRefName": "issue-53",
+        "headRefOid": "9f1df06543f3b6f309c2364c97f22fd08a77048b",
+        "mergeCommit": {
+          "oid": "d12666faa3654ade887a5c5b5bc8416f13d27bfd"
+        },
+        "mergedAt": "2026-12-17T08:56:31Z",
+        "mergedBy": {
+          "id": "U_kgDODBEiEA",
+          "is_bot": false,
+          "login": "MBroholm",
+          "name": "Mikkel N. Broholm"
+        },
+        "number": 66,
+        "state": "MERGED",
+        "title": "Issue #53: verified agent result",
+        "url": "https://github.com/MBroholm/software-factory/pull/66"
+      },
+      "timeline": [
+        {
+          "id": 39595835041,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:10:05Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39596220912,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:13:01Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39596228622,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-16T15:13:05Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39596255349,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-16T15:13:17Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39596262261,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-16T15:13:20Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681167058,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-17T06:38:25Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681167161,
+          "event": "labeled",
+          "label": "Done",
+          "at": "2026-12-17T06:38:25Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681181060,
+          "event": "unlabeled",
+          "label": "Done",
+          "at": "2026-12-17T06:38:35Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681181130,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-17T06:38:35Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681213614,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-17T06:39:00Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681218757,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-17T06:39:04Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681705612,
+          "event": "labeled",
+          "label": "Stuck",
+          "at": "2026-12-17T06:45:01Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39681710665,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-17T06:45:05Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684140479,
+          "event": "unlabeled",
+          "label": "Stuck",
+          "at": "2026-12-17T07:15:13Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684140586,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-17T07:15:13Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684185676,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-17T07:15:47Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684191886,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-17T07:15:51Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684201465,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-17T07:15:58Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684206869,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-17T07:16:02Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684557715,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-17T07:20:24Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684557802,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-17T07:20:24Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684607244,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-17T07:21:01Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39684615097,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-17T07:21:06Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39685022588,
+          "event": "labeled",
+          "label": "Stuck",
+          "at": "2026-12-17T07:26:04Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39685028081,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-17T07:26:08Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689308859,
+          "event": "unlabeled",
+          "label": "Stuck",
+          "at": "2026-12-17T08:14:03Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689308954,
+          "event": "labeled",
+          "label": "Ideas",
+          "at": "2026-12-17T08:14:03Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689380730,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-17T08:14:47Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689388992,
+          "event": "unlabeled",
+          "label": "Ideas",
+          "at": "2026-12-17T08:14:52Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689398510,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-17T08:14:58Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689406768,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-17T08:15:03Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689660780,
+          "event": "labeled",
+          "label": "Refining",
+          "at": "2026-12-17T08:17:48Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689668363,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-17T08:17:53Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689709070,
+          "event": "labeled",
+          "label": "Ready for approval",
+          "at": "2026-12-17T08:18:19Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689715607,
+          "event": "unlabeled",
+          "label": "Refining",
+          "at": "2026-12-17T08:18:23Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689838281,
+          "event": "unlabeled",
+          "label": "Ready for approval",
+          "at": "2026-12-17T08:19:43Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689838413,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-17T08:19:43Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689869467,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-17T08:20:04Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39689878051,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-17T08:20:09Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39690405368,
+          "event": "labeled",
+          "label": "Flagged",
+          "at": "2026-12-17T08:25:56Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39690435733,
+          "event": "labeled",
+          "label": "Your QA",
+          "at": "2026-12-17T08:26:17Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39690444208,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-17T08:26:22Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39691895093,
+          "event": "unlabeled",
+          "label": "Your QA",
+          "at": "2026-12-17T08:42:16Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39691895203,
+          "event": "labeled",
+          "label": "Approved",
+          "at": "2026-12-17T08:42:16Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39691971926,
+          "event": "labeled",
+          "label": "Building",
+          "at": "2026-12-17T08:43:06Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39691980324,
+          "event": "unlabeled",
+          "label": "Approved",
+          "at": "2026-12-17T08:43:12Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39692445222,
+          "event": "labeled",
+          "label": "Your QA",
+          "at": "2026-12-17T08:48:12Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39692455720,
+          "event": "unlabeled",
+          "label": "Building",
+          "at": "2026-12-17T08:48:19Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39693320392,
+          "event": "labeled",
+          "label": "Done",
+          "at": "2026-12-17T08:56:57Z",
+          "actor": "MBroholm"
+        },
+        {
+          "id": 39693326733,
+          "event": "unlabeled",
+          "label": "Your QA",
+          "at": "2026-12-17T08:57:01Z",
+          "actor": "MBroholm"
+        }
+      ],
+      "public_comments": [
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7775565194",
+          "created_at": "2026-12-16T15:13:13Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7797567956",
+          "created_at": "2026-12-17T06:39:10Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7797686898",
+          "created_at": "2026-12-17T06:44:55Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7798310577",
+          "created_at": "2026-12-17T07:14:57Z",
+          "kind": "owner_comment",
+          "body": "Keep the retained endgame work. Also fix the blocking factory test harness in factory/tests/check-refinement.cjs: collect native expression fixtures and cloned native run history only when --native-fixtures is explicitly supplied. Keep all behavioral checks and memory limits unchanged. Include this repair in the refined task before I approve a retry."
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7798441916",
+          "created_at": "2026-12-17T07:21:12Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7798542109",
+          "created_at": "2026-12-17T07:25:56Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7799752538",
+          "created_at": "2026-12-17T08:17:24Z",
+          "kind": "owner_comment",
+          "body": "Keep the retained endgame work. Also fix the blocking factory test harness in factory/tests/check-refinement.cjs: collect native expression fixtures and cloned native run history only when --native-fixtures is explicitly supplied. Keep all behavioral checks and memory limits unchanged. Include this repair in the refined task before I approve a retry."
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7799771755",
+          "created_at": "2026-12-17T08:18:14Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7799817211",
+          "created_at": "2026-12-17T08:20:15Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7799954181",
+          "created_at": "2026-12-17T08:26:11Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7800318080",
+          "created_at": "2026-12-17T08:41:59Z",
+          "kind": "owner_comment",
+          "body": "Resolve the merge conflict in PR #66 by making factory/tests/check-refinement.cjs exactly match main's harness version from d1ae9dc. This is the same approved memory repair, with main's variable names/layout. Keep all retained endgame/product changes, all behavioral checks, and all memory limits unchanged.\n\nApply the following patch to the currently verified PR head 0e949987b375af5a7d700cc0acccf8ff12ea1c49. Then let the normal independent verifier check and publish the new candidate on the same branch/PR. Do not remove tests or change limits.\n\n```diff\ndiff --git a/factory/tests/check-refinement.cjs b/factory/tests/check-refinement.cjs\nindex e68774c..d242847 100644\n--- a/factory/tests/check-refinement.cjs\n+++ b/factory/tests/check-refinement.cjs\n@@ -17,14 +17,16 @@ const final = {goal:'Document setup.',rationale:'Reason not supplied.',constrain\n const model = () => ({candidates:[{finishReason:'STOP',content:{role:'model',parts:[{text:JSON.stringify(final)}]}}],usageMetadata:{promptTokenCount:1000,candidatesTokenCount:100,totalTokenCount:1100},modelVersion:'fixture-model'});\n const template = fs.readFileSync('factory/templates/task.md','utf8');\n let count=0;\n-// Native contexts retain cloned run history; ordinary behavioral checks do not need it.\n-const collectNativeFixtures=process.argv.includes('--native-fixtures');\n+// Full native parameter snapshots are an explicit diagnostic export, not part\n+// of ordinary verifier runs. Retaining them exhausts the verifier's Node heap.\n+const prepareNativeFixtures=process.argv.includes('--native-fixtures');\n const nativeFixtures=[];\n function test(name,fn) { fn(); count++; console.log(`PASS ${name}`); }\n function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manual isolated test',response=model(),generationResponses,countResponse={totalTokens:1000},nativeLabel,execution='test'}={}) {\n   const outputs=new Map(), trace=[], calls=[], waits=[];\n   let queue=[], current=null, name=from, input=[{json:{}}], error=null, previous=null;\n   const nativeRunData={};\n+  const captureNative=prepareNativeFixtures && Boolean(nativeLabel);\n   const environment = json => ({$json:json,$execution:{id:execution},$input:{all:()=>input,first:()=>input[0]},\n     $:ref=>({first:()=>outputs.get(ref)?.[0],all:()=>outputs.get(ref) ?? []})});\n   const evaluate = (s,json) => typeof s==='string' && s.startsWith('={{') ? vm.runInNewContext(`(${s.slice(3,-2).trim()})`,environment(json)) : s;\n@@ -33,7 +35,7 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu\n       assert(step<500,'unexpected graph cycle'); trace.push(name);\n       const n=nodes.get(name), p=n.parameters;\n       let result=input, branch=0;\n-      if(collectNativeFixtures && nativeLabel) {\n+      if(captureNative) {\n         const collect=(value,path=[])=>{\n           // Pagination expressions use the HTTP node's special response context, tested separately.\n           if(path.includes('pagination')) return;\n@@ -95,13 +97,14 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu\n       }\n       if(fault?.at===name && fault.result) result=fault.result(result);\n       outputs.set(name,result);\n-      if(collectNativeFixtures && nativeLabel) {\n+      if(captureNative){\n         const main=Array.from({length:branch+1},()=>[]);main[branch]=clone(result);\n         nativeRunData[name]??=[];\n         nativeRunData[name].push({data:{main},executionStatus:'success',startTime:0,executionTime:0,source:[]});\n+        previous={name,branch,runIndex:nativeRunData[name].length-1};\n       }\n       const next=graph.connections[name]?.main?.[branch]??[];\n-      assert(next.length<=1,'unreviewed fanout');previous={name,branch,runIndex:(nativeRunData[name]?.length??0)-1};name=next[0]?.node;input=result;\n+      assert(next.length<=1,'unreviewed fanout');name=next[0]?.node;input=result;\n     }\n   } catch(e) {error=e;}\n   return {row,error,issues,comments,events,trace,calls,waits,outputs};\n@@ -395,7 +398,7 @@ test('competing hold after discovery is not overwritten or released',()=>{\n });\n \n console.log(`${count} local refinement scenario groups passed; native/live T012/T014 checks UNRUN.`);\n-if(collectNativeFixtures) {\n+if(prepareNativeFixtures) {\n   // Synthetic successful/no-work/held contexts for every parameter, never live issue/model data.\n   good(run({nativeLabel:'initial-refinement'}));\n   good(run({generationResponses:[unavailable(),unavailable(),accepted()],nativeLabel:'retry-twice'}));\n```\n"
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7800349169",
+          "created_at": "2026-12-17T08:43:18Z",
+          "kind": "factory_marker",
+          "body": null
+        },
+        {
+          "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7800458651",
+          "created_at": "2026-12-17T08:48:01Z",
+          "kind": "factory_marker",
+          "body": null
+        }
+      ]
+    }
+  ],
+  "run_summary": {
+    "genuine_issue_driven_tasks": 1,
+    "attempts": 4,
+    "failed_oom_attempts": 2,
+    "successful_verification_attempts": 2,
+    "qa_conflict_revisions": 1,
+    "final_passed": 619,
+    "final_failed": 0,
+    "final_errored": 0,
+    "final_skipped": 0
+  },
+  "conflict_resolution": {
+    "owner_feedback_comment": 7800318080,
+    "rework_approval_event": 39691895203,
+    "previous_verified_head": "0e949987b375af5a7d700cc0acccf8ff12ea1c49",
+    "final_verified_head": "9f1df06543f3b6f309c2364c97f22fd08a77048b",
+    "merged_harness_blob": "d242847a8c2ccd620b939424ef4c7b0fe8b18de9",
+    "verified_harness_blob": "d242847a8c2ccd620b939424ef4c7b0fe8b18de9",
+    "matches_main_repair": true,
+    "final_pr_head_matches_latest_runner_verification": true
+  },
+  "current_inspection": {
+    "findings": [
+      {
+        "code": "refinement_busy",
+        "message": "Refinement guard owner 20319 is listed active.",
+        "next_action": "Inspect that n8n execution and its effects. Wait for normal completion if progressing; never reset busy automatically."
+      },
+      {
+        "code": "polls_pending",
+        "message": "n8n pending executions: running=1, new=3",
+        "next_action": "Observe whether the queue drains and inspect n8n logs if it persists. Do not cancel or replay executions from a snapshot alone."
+      }
+    ],
+    "ledger": {
+      "paused": false,
+      "schema_version": 2,
+      "slot": {
+        "attempt_id": null,
+        "generation": 17,
+        "hold_reason": null
+      },
+      "unreleased_attempts": [],
+      "unreleased_count": 0,
+      "unresolved_effects": [],
+      "unresolved_effect_count": 0,
+      "unresolved_writes": [],
+      "unresolved_write_count": 0,
+      "active_issue_leases": [],
+      "active_issue_lease_count": 0
+    },
+    "n8n": {
+      "workflows": [
+        {
+          "id": "8jcFVWeKV2qoqzCh",
+          "active": 1,
+          "versionId": "201b3727-3a7e-4507-8650-94b11d8c169b",
+          "activeVersionId": "201b3727-3a7e-4507-8650-94b11d8c169b"
+        },
+        {
+          "id": "5XGHsvt7GPIeMx8S",
+          "active": 1,
+          "versionId": "e3bc4b26-848b-43b0-b2b0-fda4156096f0",
+          "activeVersionId": "e3bc4b26-848b-43b0-b2b0-fda4156096f0"
+        },
+        {
+          "id": "bedFRxpAiNZpAxcu",
+          "active": 1,
+          "versionId": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+          "activeVersionId": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f"
+        },
+        {
+          "id": "GW6jFFDL9X0gkIlM",
+          "active": 1,
+          "versionId": "27ecdc1a-4b49-47c9-b427-88c0ae06edda",
+          "activeVersionId": "27ecdc1a-4b49-47c9-b427-88c0ae06edda"
+        }
+      ],
+      "guard": [
+        {
+          "key": "global",
+          "busy": 1,
+          "execution_id": "20319",
+          "issue_number": null,
+          "started_at": "2026-12-17T08:58:40.276Z"
+        }
+      ],
+      "active": [
+        {
+          "id": 20319,
+          "workflowId": "5XGHsvt7GPIeMx8S",
+          "status": "running"
+        },
+        {
+          "id": 20320,
+          "workflowId": "GW6jFFDL9X0gkIlM",
+          "status": "new"
+        },
+        {
+          "id": 20321,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "new"
+        },
+        {
+          "id": 20322,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "new"
+        }
+      ],
+      "latest_finished": [
+        {
+          "id": 20315,
+          "workflowId": "5XGHsvt7GPIeMx8S",
+          "status": "success"
+        },
+        {
+          "id": 20316,
+          "workflowId": "GW6jFFDL9X0gkIlM",
+          "status": "success"
+        },
+        {
+          "id": 20317,
+          "workflowId": "8jcFVWeKV2qoqzCh",
+          "status": "success"
+        },
+        {
+          "id": 20318,
+          "workflowId": "bedFRxpAiNZpAxcu",
+          "status": "success"
+        }
+      ],
+      "active_count": 4,
+      "active_counts": {
+        "running": 1,
+        "new": 3
+      },
+      "guard_owner_active": true
+    }
+  },
+  "prior_evidence": [
+    "issue-53-refinement-harness-oom-20261217.json",
+    "issue-53-retry-comment-capture-20261217.json",
+    "pr-66-conflict-review-20261217.json"
+  ],
+  "methods": "Read-only GitHub issue/PR/merge/events/file identities and retained runner verification/publication/stop-proof records. No task approval, comment, push, merge or operational change performed during recording.",
+  "limits": [
+    "One genuine task across four attempts. Original failures, incorrect assistant retry ordering and subsequent explicit owner approvals remain in evidence; this is not a no-intervention run.",
+    "Final head was freshly verified by the runner with 619 checks, then owner-merged as d12666faa3654ade887a5c5b5bc8416f13d27bfd. Original diagnostic passes did not substitute for this verification.",
+    "Flagged remains for protected/existing-test changes. Recording did not rerun tests or conduct a new code/browser acceptance review.",
+    "At sampling the coding slot was empty/unheld with no unresolved effects/writes/leases; a Refine poll was active with scheduled executions pending. Those transient inspection findings are preserved rather than claiming the entire factory was idle.",
+    "No live fallback model or occupied-restart observation is established by this recording.",
+    "Issue remains open on GitHub with the factory Done label."
+  ]
+}

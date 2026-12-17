@@ -241,5 +241,6 @@
     "No automatic retry or publication. Both failed attempts remain historical evidence within one genuine issue-driven task.",
     "The corrected ordering was validated with the trusted source planner and an explicitly synthetic new owner comment, not a live model/refinement run. Owner review of the actual new refinement remains necessary.",
     "The local test-harness fix remains valid; this failure did not include that fix. Broader simplification of comment-stage filtering is not implemented."
-  ]
+  ],
+  "subsequent_completion": "Owner-approved retry and QA conflict revision completed; final head 9f1df06543f3b6f309c2364c97f22fd08a77048b passed 619 checks, PR 66 owner-merged as d12666faa3654ade887a5c5b5bc8416f13d27bfd and Done verified. See issue-53-endgame-completion-20261217.json. Earlier failure/review statuses retain their dated scope."
 }

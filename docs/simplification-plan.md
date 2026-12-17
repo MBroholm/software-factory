@@ -61,7 +61,7 @@ Items below distinguish completed adoption from observations still pending; see
   See `evidence/issue-49-verification-error-20261216.json` and
   `docs/refinement-reliability-follow-ups.md`.
 
-## Latest completion and tracking observations — 2026-12-16
+## Latest completion and tracking observations — updated 2026-12-17
 
 - [x] Record #48 / PR #60: placement validation, 580 passing checks, owner merge
   2cbedf4 and Done. One genuine task, one coding attempt.
@@ -82,21 +82,28 @@ Items below distinguish completed adoption from observations still pending; see
   approval and does not change current work. Live fallback and occupied-restart
   observations remain separate outstanding checks.
 
-## Issue #53 refinement-harness memory — local correction, 2026-12-17
+- [x] Record #53 / PR #66 through owner merge d12666f and Done: final verified
+  head 9f1df06 passed 619 checks, including the owner-approved QA conflict repair.
+  One task across four attempts; both initial OOM failures remain evidence.
+  See `evidence/issue-53-endgame-completion-20261217.json`.
+
+## Issue #53 refinement-harness memory — correction adopted, 2026-12-17
 
 - [x] Identify original verifier V8 heap OOM: 618 passed, one errored factory group,
   safely released Stuck with no pushed candidate.
 - [x] Gate native fixture/history capture behind explicit export, preserving all
   scenarios and operational memory limits. Diagnostic candidate plus this single
   harness correction passes 619 checks/16 groups and native n8n checks.
-- [ ] Push/adopt the correction into owner-reviewed retry input; normal Stuck
-  retries preserve their original baseline. No task approval or retry granted.
+- [x] Correction entered newly approved task scope, then the QA revision matched
+  main exactly. Final verified candidate was owner-merged; normal retries retain
+  their original baseline and all approval steps remain recorded.
 - Evidence: `evidence/issue-53-refinement-harness-oom-20261217.json`.
 - [x] Diagnose the second failed retry: earlier assistant comment-before-Ideas
   guidance missed the deployed stage filter, so the old refinement was reused.
   See `evidence/issue-53-retry-comment-capture-20261217.json`.
-- [ ] Complete owner review/approval after a new repair comment posted while Ready
-  produces an updated refinement; consider simplifying this ordering dependency.
+- [x] Owner posted a new repair comment while Ready, reviewed the new refinement
+  and approved the retry; captured comment 7799752538 is recorded.
+- [ ] Consider simplifying the comment/stage ordering dependency.
 
 
 ## Issue #53 QA handoff and conflict — 2026-12-17
@@ -105,8 +112,8 @@ Items below distinguish completed adoption from observations still pending; see
   independent checks and publishes verified head 0e94998 to PR #66/Your QA.
 - [x] Identify the sole conflict: equivalent harness memory fixes on main and the
   task branch. Prepare an exact main-version patch, preserving all product work.
-- [ ] Owner posts `docs/pr-66-conflict-feedback.md` feedback on issue #53 and grants
-  fresh QA reapproval, then reviews the newly verified candidate before merge.
+- [x] Owner posted the prepared feedback on #53 and granted fresh QA approval;
+  runner verified 9f1df06 with 619 checks before owner merge and Done.
 - Evidence: `evidence/pr-66-conflict-review-20261217.json`. No comment, task approval,
   remote branch change or merge was performed by this conflict review.
 
