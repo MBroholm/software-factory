@@ -47,7 +47,7 @@ errors require inspection before refinement can continue.
 **Cost and usage:** Gemini access was free. Factory coding and local Codex
 development shared one **ChatGPT Plus subscription at DKK 179/month**.
 [Retained coding logs](https://github.com/MBroholm/software-factory/blob/main/evidence/coding-token-usage-20261217.json)
-for #57–59 report approximately **208,000–435,000 input tokens** and **3,200–6,100
+for issues #57–59 report approximately **208,000–435,000 input tokens** and **3,200–6,100
 output tokens per task**, including both attempts for #58. These counts include
 repeated/cached context and exclude refinement and local development. They
 illustrate coding workload, not unique source size or a monetary price per task.
@@ -92,7 +92,7 @@ The workflow attaches the task layout and output schema, validates the JSON and
 adds source metadata itself. This records which issue text and comments were used
 to produce the proposal, so approval applies to a specific version of the task.
 
-An example from the factory is [timer task #55](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071).
+An example from the factory is [timer issue #55](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071).
 The excerpt shows the task content; source identifiers and usage statistics are
 omitted to focus on what the coding agent is asked to build. The
 [linked explanation](https://github.com/MBroholm/software-factory/blob/main/docs/refinement-example.md)
@@ -110,7 +110,7 @@ Acceptance criteria:
 Questions for the project owner: None supplied.
 ```
 
-The output is concise and preserves the dependency. An earlier task,
+The output is concise and preserves the dependency. An earlier issue,
 [#45](https://github.com/MBroholm/software-factory/issues/45), had established that
 the game should fit a desktop viewport without scrolling. The timer specification
 does not include that requirement, and the added controls required a layout
@@ -172,20 +172,21 @@ runner. Isolation limits access; it does not guarantee correct product code.
 ## 4. Evaluation
 
 Six selected tasks from eighteen completed game tasks illustrate successful builds,
-questions, failures, recovery and manual QA. All were reviewed, merged and labelled **Done**.
+questions, failures, recovery and manual QA. Each task is identified by its GitHub
+issue number. All were reviewed, merged and labelled **Done**.
 The [evidence index](https://github.com/MBroholm/software-factory/blob/main/evidence/index.md)
 links to the full task list and supporting validation and maintenance records.
 Retries belong to their original task;
 fixtures and interactive maintenance do not count as additional tasks.
 
-| Task / PR | Coding attempts | Final independent checks | Intervention needed |
+| Issue / PR | Coding attempts | Final independent checks | Intervention needed |
 | --- | ---: | ---: | --- |
-| [#44](https://github.com/MBroholm/software-factory/issues/44) / [#46](https://github.com/MBroholm/software-factory/pull/46): letter values | 1 | 574 passed | No recovery or QA revision recorded. |
+| [#44](https://github.com/MBroholm/software-factory/issues/44) / [#46](https://github.com/MBroholm/software-factory/pull/46): letter values | 1 | 574 passed | No recovery or QA revision needed. |
 | [#49](https://github.com/MBroholm/software-factory/issues/49) / [#61](https://github.com/MBroholm/software-factory/pull/61): dictionary | 4 | 587 passed | Supply dictionary, recover blocked workflow, retry after test error, revise documentation. |
 | [#54](https://github.com/MBroholm/software-factory/issues/54) / [#67](https://github.com/MBroholm/software-factory/pull/67): save/load | 3 | 623 passed | Repair test-harness memory use and duplicated evidence, then retry. |
 | [#56](https://github.com/MBroholm/software-factory/issues/56) / [#69](https://github.com/MBroholm/software-factory/pull/69): easy computer opponent | 1 | 632 passed | Recover publication of the verified result after a laptop reboot. |
 | [#58](https://github.com/MBroholm/software-factory/issues/58) / [#71](https://github.com/MBroholm/software-factory/pull/71): local statistics | 2 | 645 passed | Request desktop-layout correction on the same PR. |
-| [#59](https://github.com/MBroholm/software-factory/issues/59) / [#72](https://github.com/MBroholm/software-factory/pull/72): local ratings | 1 | 649 passed | No recovery or QA revision recorded. |
+| [#59](https://github.com/MBroholm/software-factory/issues/59) / [#72](https://github.com/MBroholm/software-factory/pull/72): local ratings | 1 | 649 passed | No recovery or QA revision needed. |
 
 Counts are regression checks at the respective revisions, not just new product
 tests; increasing counts are not a quality measure. Records retain candidate
@@ -197,7 +198,7 @@ identities, environments, outcomes and limitations: [#44](https://github.com/MBr
 
 **What worked:** #44 needed one attempt with no recorded recovery. Coding and
 verification took roughly four minutes, excluding refinement, queueing and manual
-review. The later ratings task, #59, also completed in one recorded coding attempt.
+review. The later ratings issue, #59, also completed in one recorded coding attempt.
 These demonstrate practical automation across different features, with independent
 verification and manual acceptance integrated into the workflow.
 
