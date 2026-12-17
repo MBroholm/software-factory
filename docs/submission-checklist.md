@@ -1,10 +1,14 @@
-# Submission checklist
+# Submission status and retained limitations
 
-Prepare the existing prototype and English report for the assignment. This pass
-changes documentation only: current guides explain the implemented factory;
-dated observations belong in [evidence](../evidence/index.md). Keep the editable
-report in `docs/report.md` and generated PDF previews in ignored `output/pdf/`.
-No new feature or operational change is part of submission preparation.
+The owner has confirmed that the report is submitted. The editable English source
+is [report.md](report.md); generated PDFs are local artifacts under ignored
+`output/pdf/`. Preserve the report as submitted unless a revision is explicitly
+requested. Submission confirmation is owner-reported; no WISEflow receipt or
+uploaded-file identity was independently inspected.
+
+The report evaluates six selected issues from eighteen completed game tasks.
+The [evidence index](../evidence/index.md) links the complete game-task list and
+supporting validation, maintenance and recovery records.
 
 ## Maintained documentation
 
@@ -16,7 +20,7 @@ record tests, deployments, incidents and completed increments separately under
 For documentation changes, check local links/section references, command and
 permission consistency, and preservation of unique historical observations.
 Runtime or workflow changes require their own affected checks and owner adoption.
-No deployment or publication is required for this documentation pass.
+Documentation maintenance does not require deployment or publication.
 
 ## Remaining limits
 
@@ -34,17 +38,17 @@ unattended reliability or portability to arbitrary hosts.
 
 See [reliability evidence](../evidence/maintenance/refinement-reliability-follow-ups.md)
 and [the dated handoff](../evidence/session-handoff.md) for observations supporting
-these limits. They are disclosed prototype limitations, not a new implementation
-campaign before submission.
+these limits. They are disclosed prototype limitations, not authorization for a new
+implementation campaign.
 
-## Before submission
+## Subsequent maintenance
 
-- [ ] Review the report, especially personal reflection, costs and the six selected task examples.
-- [ ] Commit and push the reviewed revision; verify that every report link is publicly accessible.
-- [ ] Regenerate the PDF after final report edits; check the maximum of five pages, diagram/caption spacing, tables and clickable links.
-- [ ] Confirm the submitted PDF matches the reviewed Markdown; generated PDFs are local artifacts, not tracked repository files.
-- [ ] Submit the final report and public repository link through WISEflow; ZIP is not accepted.
+Keep operating guides and new evidence current without silently changing the
+submitted report. If the owner requests a report revision, regenerate its PDF and
+check the five-page limit, diagram/caption spacing, table layout and clickable
+links. Report links must remain public absolute URLs; generated PDFs stay ignored.
 
 Only actual issue-driven tasks count toward run evidence. Keep failures, retries,
-owner intervention and completed history. Submission cleanup grants no workflow
-import/publication, scheduling change, task approval, merge or runtime-history reset.
+owner intervention and completed history. Documentation maintenance grants no
+workflow import/publication, scheduling change, task approval, merge or
+runtime-history reset.

@@ -17,12 +17,12 @@ unofficial ratings for completed human-versus-human games.
 Start with [the current guide index](docs/README.md); dated observations are kept
 in evidence rather than mixed into operating instructions.
 
-- [English report — editable Markdown](docs/report.md)
+- [Submitted English report — Markdown source](docs/report.md)
 - [Architecture, diagram and one task through the source](docs/architecture.md)
 - [Specification template](factory/templates/task.md), [refinement prompt](factory/prompts/refinement.md) and [real output example](docs/refinement-example.md)
 - [Real task evidence and failures](evidence/index.md)
 - [Assignment brief](project-brief.md)
-- [Submission checklist and remaining limits](docs/submission-checklist.md)
+- [Submission status and retained limitations](docs/submission-checklist.md)
 
 ## Run and maintain
 

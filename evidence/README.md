@@ -1,5 +1,9 @@
 # Evidence
 
+The [game-task inventory](game-task-completions-20261217.json) lists eighteen
+completed game issues and their merged PRs. The owner has submitted the report;
+see [submission status](../docs/submission-checklist.md).
+
 Latest product completions: [#57–59 / PRs #70–72](issues-57-59-completion-20261217.json),
 including #58 same-PR QA rework. See the [six-example report](../docs/report.md#4-evaluation)
 for the selected task evaluation; recorded check counts remain revision-specific.
@@ -29,7 +33,7 @@ Keep raw model responses, memory samples and server-local secrets under ignored 
 Review them before publishing any excerpts. Never commit database/volume backups or credentials.
 
 [The evidence index](index.md) traces the dated genuine tasks and separates native fixtures, actual
-checks, failures/interventions and remaining project obligations.
+checks, failures/interventions and retained limitations.
 
 The historical model decision and owner acceptance are complete; see [Gemini evaluation](gemini-evaluation.md)
 and [v3 owner review](gemini-v3-review.md). Historical local failures remain in

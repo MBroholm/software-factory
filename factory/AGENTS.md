@@ -4,12 +4,12 @@
 
 Constitution v3.1.0 and `../project-brief.md` govern the maintained scope: a small
 advanced factory retaining Basic B, independent verification and model-only
-isolated coding. Use `../docs/submission-checklist.md` for submission checks and
-`../docs/report.md` as the English report source. Follow the root priorities;
-generated PDF previews belong in ignored `../output/pdf/` and must match the
-reviewed Markdown before submission. Superseded specifications
-are design history, not an active backlog. Do not recreate SpecKit scaffolding,
-add features or change operations as part of submission preparation.
+isolated coding. Follow the root priorities and preserve the submitted English
+report in `../docs/report.md`; submission status and retained limitations are in
+`../docs/submission-checklist.md`. Generated PDFs belong in ignored `../output/pdf/`.
+Superseded specifications are design history, not an active backlog. Do not
+recreate SpecKit scaffolding or treat documentation maintenance as authorization
+for new features or operational changes.
 
 Keep the two trust boundaries that matter for this scope: trusted runner versus
 untrusted coding, and trusted runner versus untrusted tests. The runner includes
@@ -17,11 +17,11 @@ the Docker-job supervision module in the same process. Keep a model gateway wher
 provide model-only access without putting provider credentials in the agent.
 Keep GitHub tokens in the runner; n8n's GitHub effects may use a runner API.
 
-Do not preserve a separate executor service, bearer, HTTP client, artifact transfer
-protocol or deployment qualification ceremony merely to satisfy an old plan.
-Replace each removed responsibility explicitly and test changed behavior before
-removing the old path. Retain uncertainty blocking, normal persistence and history.
-Do not introduce a second maintained implementation or an operational mode switch.
+Docker-job supervision is already consolidated into the runner. Preserve its
+responsibilities and the agent/test isolation boundaries when maintaining it.
+Retain uncertainty blocking, normal persistence and history. Introduce a new
+service or protocol only for a demonstrated need; avoid duplicate implementations
+and operational mode switches.
 
 Explain meaningful changes to the owner using purpose, task flow, checks and limits.
 Use proportional checks. Generated workflow changes still need their generator

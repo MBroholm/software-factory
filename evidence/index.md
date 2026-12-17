@@ -502,11 +502,15 @@ US2 fixture evidence adds no real-run or operational-adoption claim.
 
 ## Submission documentation — 2026-12-17
 
-The current editable English report is [docs/report.md](../docs/report.md).
+The owner confirms that the English report has been submitted. Its Markdown
+source is [docs/report.md](../docs/report.md); see [submission status and retained
+limitations](../docs/submission-checklist.md). No submission receipt or uploaded
+file was independently inspected.
 The superseded 8 December report and its renderer/PDF were removed during
 [submission cleanup](submission-cleanup-20261217.md). Original dated run evidence
-remains; the report makes no new live verification claim. A five-page PDF preview
-has since been generated locally under `output/pdf/`; Markdown remains the editable source.
+remains; the report makes no new live verification claim. A five-page PDF was
+generated and visually checked locally under ignored `output/pdf/`. Preserve
+the report source rather than revising it to describe subsequent development.
 
 - [Issue #54 / PR #67 save/resume completion, 2026-12-17](issue-54-save-resume-completion-20261217.json):
   one genuine task across three attempts; 623 final checks, exact-head owner merge,

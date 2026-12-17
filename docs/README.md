@@ -13,7 +13,7 @@ are not deployment logs or a live health dashboard.
 | Understand refinement and review a task proposal | [Refinement design](refinement-design.md), [output example](refinement-example.md) and [fallback](gemini-fallback.md) |
 | Review results or request a revision | [Review](review.md) and [QA feedback](qa-feedback.md) |
 | Understand persistent records and recovery boundaries | [State records](state-records.md) |
-| Prepare the submission | [Submission checklist](submission-checklist.md) and [English report](report.md) |
+| Find the submitted report and remaining limitations | [Submission status](submission-checklist.md) and [English report](report.md) |
 
 The report evaluates historical runs, and the refinement example illustrates an
 actual output; their use of past events is intentional. Detailed deployment,

@@ -1,3 +1,18 @@
+# Submission completed — owner confirmation
+
+The owner has confirmed submitting the report. Preserve `docs/report.md` as the
+submitted report source; generated PDFs are ignored local artifacts under
+`output/pdf/`. No WISEflow receipt or uploaded-file identity was inspected.
+See [submission status](../docs/submission-checklist.md) for retained limitations.
+
+The report evaluates six selected issues from eighteen completed game tasks.
+The [full game-task inventory](game-task-completions-20261217.json) and
+[evidence index](index.md#completed-game-tasks) supersede earlier partial totals.
+Older report drafts, preparation instructions and pending submission statements
+below are historical checkpoints, not current work. Current maintenance guidance
+is in [the documentation index](../docs/README.md). No runtime change or live
+health/publication inspection is implied by submission or this documentation pass.
+
 # Acceptance evidence clarification — 2026-12-17
 
 Manual review, including visual browser acceptance, preceded every merge from

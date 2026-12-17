@@ -7,16 +7,16 @@ factory code or workflows.
 
 ## Development approach
 
-- Prepare submission before noon on 2026-12-18. Maintain accurate documentation
-  and the English report in `docs/report.md`. Generated PDF previews belong in
-  ignored `output/pdf/`; regenerate after report edits and check the five-page
-  limit, layout and clickable links before submission. Do not start new features or operational changes as part
-  of submission preparation; remove further material only when demonstrably obsolete.
+- The owner has submitted the report. Preserve `docs/report.md` as the submitted
+  report source; do not revise it for subsequent development unless explicitly asked.
+  Generated PDFs belong in ignored `output/pdf/`. Keep current guides accurate and
+  remove demonstrably stale content; this maintenance grants no new features or
+  operational changes.
 - SpecKit scaffolding and superseded specifications have been removed from the
   working tree. Do not recreate them or invoke SpecKit unless the owner asks.
   Prior design versions remain in Git; dated evidence remains under `evidence/`.
 - Prefer a short change checklist with purpose, affected files, checks and any
-  owner adoption step. Use `docs/submission-checklist.md` for submission checks.
+  owner adoption step. Use `docs/submission-checklist.md` for submission status and retained limitations.
 - Explain one task's path through the affected code in plain language. Introduce
   a service, protocol, store or dependency only for an assignment requirement or
   a demonstrated problem, and document why a simpler option does not suffice.
@@ -37,9 +37,9 @@ factory code or workflows.
 - Preserve unique historical observations, issue/PR links, failed attempts and
   source identities when removing log-like text. Distinguish source behavior,
   tested behavior, owner-reported acceptance and observed deployment state.
-- After genuine task completion, update evidence and adjust the report only when
-  the new result changes its evaluation or product description. Do not turn the
-  guides or agent instructions into a running completion log.
+- After genuine task completion, update evidence and affected current guides. Keep
+  the submitted report unchanged unless the owner explicitly requests a revision.
+  Do not turn guides or agent instructions into a running completion log.
 - When moving or renaming a guide, update current local references, index entries
   and GitHub URLs. Report links must be absolute public URLs for PDF use. Keep
   fixed-revision historical links and original evidence source identities intact.
