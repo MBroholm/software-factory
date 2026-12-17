@@ -6,9 +6,9 @@
 
 ## 1. Architecture and coding-agent choice
 
-This project is a software factory in which I describe tasks in GitHub Issues,
-let AI propose a clearer specification, and approve what the coding agent should
-build. The result is a pull request that I review and merge myself. The factory
+This project implements a software factory in which the owner describes tasks
+in GitHub Issues, reviews an AI-generated specification and approves what the coding
+agent should build. The result is a pull request for review and merge. The factory
 and its product share one repository. The product, Letter Table, is a Scrabble-like
 browser game for two people sharing a computer or playing easy, medium and hard
 computer opponents. It also stores local player statistics and unofficial
@@ -35,8 +35,8 @@ to the agent.
 
 The coding agent is **Codex CLI**, currently configured with **GPT-6.1-Sol and low
 reasoning effort**. Codex was available for both local development and automated
-execution through my ChatGPT subscription. It can change several files and write
-tests, but it can also misunderstand scope or declare completion before meeting
+execution through the same ChatGPT subscription. It can change several files and
+write tests, but it can also misunderstand scope or declare completion before meeting
 all requirements. Its completion message therefore starts verification rather
 than authorizing acceptance.
 
@@ -50,8 +50,8 @@ to Ideas for a later poll; uncertain errors remain held for inspection. Live
 fallback access and quality have not yet been observed.
 
 **Cost:** Refinement used free Gemini API access. Both factory coding and local
-Codex development used my **ChatGPT Plus subscription at DKK 179/month**. This is
-a shared subscription expense, not a measured project cost. Local usage records
+Codex development used the same **ChatGPT Plus subscription at DKK 179/month**.
+This is a shared subscription expense, not a measured project cost. Local usage records
 cover only part of the period and may contain overlapping contexts. They cannot
 establish total project tokens or cost per task. Subscription capacity and provider
 availability remain dependencies. The [cost note](https://github.com/MBroholm/software-factory/blob/main/evidence/submission-cost-and-usage-20261217.json)
@@ -97,33 +97,34 @@ Questions for the project owner: None supplied.
 ```
 
 The output is concise and preserves the dependency, but does not repeat the earlier
-requirement that the game fit a desktop viewport without scrolling. I raised this
-in QA. Schema validation therefore does not guarantee complete requirements across
-issues. The comment records 548 input and 76 output tokens: one refinement call,
+requirement that the game fit a desktop viewport without scrolling. This omission
+was raised during QA. Schema validation therefore does not guarantee complete
+requirements across issues. The comment records 548 input and 76 output tokens: one refinement call,
 not the task's total usage.
 
 ## 3. Implementation, permissions and safety
 
-An issue moves from **Ideas** through refinement to **Ready for approval**. I review
-the proposal and grant **Approved**. Reserve and the runner check ownership,
+An issue moves from **Ideas** through refinement to **Ready for approval**. The
+owner reviews the proposal and grants **Approved**. Reserve and the runner check ownership,
 approved input and the single available build slot. The runner answers its HTTP
 start request promptly while `Worker.run` works in the background on `issue-N`.
 n8n polls for results instead of waiting throughout coding.
 
 The runner exports source files and the task into the agent container without
 private Git metadata or credentials. The agent returns `done`, `question` or
-`stuck`. A question becomes an issue comment and **Waiting for you**; my answer
-can resume already approved work within the same scope. Expanded scope requires
-new approval. Failure or exceeding the 30-minute limit leads to **Stuck**.
+`stuck`. A question becomes an issue comment and **Waiting for you**. An owner
+response can resume already approved work within the same scope. Expanded scope
+requires new approval. Failure or exceeding the 30-minute limit leads to **Stuck**.
 
 For `done`, the runner fixes the exact candidate commit and checks for a qualifying
 change. It runs independent tests in a separate offline verifier container. These
 include factory regression and supported Python and named Node product tests.
 Failures, invalid reports and empty required suites are rejected. Only the exact
 passing candidate is pushed. Collect opens a PR with actual results and **Your QA**.
-Changes to existing tests or `.github/` trigger **Flagged** and a warning. I review
-the result, request corrections when needed and decide whether to merge. Track
-then applies **Done**; this label does not necessarily mean the GitHub issue is closed.
+Changes to existing tests or `.github/` trigger **Flagged** and a warning. The
+owner reviews the result, requests corrections when needed and decides whether
+to merge. Track then applies **Done**; this label does not necessarily mean the
+GitHub issue is closed.
 
 During task execution, GitHub tokens and Docker control stay in the trusted runner.
 The setup initializer has separate read access to the Engine during startup. The
@@ -136,14 +137,14 @@ outside the credential-bearing runner process.
 Execution and publication receipts distinguish new actions from completed ones
 across repeated polls. Uncertain jobs or external writes block new admission until
 inspection: a GitHub label cannot prove that a container stopped. Workflow import,
-initial approval and merge remain owner actions. Combining runner and executor
+initial approval and merge remain owner decisions. Combining runner and executor
 reduces components but concentrates trusted authority in the runner. Isolation
 limits access; it does not guarantee correct product code.
 
 ## 4. Evaluation
 
 Six representative tasks from 16–17 December illustrate successful builds,
-questions, failures, recovery and owner QA. All reached owner merge and **Done**.
+questions, failures, recovery and manual QA. All were reviewed, merged and labelled **Done**.
 The [evidence index](https://github.com/MBroholm/software-factory/blob/main/evidence/index.md)
 retains the complete eleven-task record. Retries belong to their original task;
 fixtures and interactive maintenance do not count as additional tasks.
@@ -166,21 +167,21 @@ identities, environments, outcomes and limitations: [#44](https://github.com/MBr
 [#58–59](https://github.com/MBroholm/software-factory/blob/main/evidence/issues-57-59-completion-20261217.json).
 
 **What worked:** #44 needed one attempt with no recorded recovery. Coding and
-verification took roughly four minutes, excluding refinement, queueing and owner
+verification took roughly four minutes, excluding refinement, queueing and manual
 review. The later ratings task, #59, also completed in one recorded coding attempt.
 These demonstrate useful automation across different features, not long-term
 unattended reliability.
 
 **Where it stopped:** #49 needed a dictionary that the agent's network restrictions
-prevented it from downloading. It asked rather than bypassing the boundary; I had
-to arrange for the dictionary to enter the input. The question journey also exposed
+prevented it from downloading. It asked rather than bypassing the boundary;
+providing the dictionary required manual intervention. The question journey also exposed
 factory publication and refinement-recovery bugs. A later verification failed,
 but retained diagnostics were insufficient to establish the exact cause. #54
 exhausted memory in the refinement test harness and exceeded a 256 KiB evidence
 limit because file inventories were stored repeatedly. Repairs reduced unnecessary
 collection and duplication rather than removing checks.
 
-**Where I intervened:** #58's statistics panel required desktop-layout feedback
+**Where intervention was needed:** #58's statistics panel required desktop-layout feedback
 after passing tests. Both candidates passed 645 checks; the final issue comment,
 rather than the original PR body, verifies the merged head. This demonstrates why
 automated tests do not replace visual acceptance and why verification must refer
@@ -189,36 +190,35 @@ result required supervised recovery after reboot. Its original candidate was
 preserved, published as PR #69 and subsequently merged. This shows manual recovery
 of a terminal result, not automatic recovery or a restart during active coding.
 
-I reviewed tasks in **Your QA**, including visual browser acceptance, before
-merging them ([owner confirmation](https://github.com/MBroholm/software-factory/blob/main/evidence/owner-review-confirmation-20261217.json)),
-even when no separate browser-test record exists. This complements the automated
+Review in **Your QA** included visual browser acceptance before merge, including
+runs without a separate browser-test record ([review confirmation](https://github.com/MBroholm/software-factory/blob/main/evidence/owner-review-confirmation-20261217.json)).
+This complements the automated
 checks; it is not automated browser coverage. Earlier records that say browser
 checks were not repeated describe the evidence collector's scope, not an absence
-of my review. Older runs before Node-test discovery still have weaker independent
+of owner review. Older runs before Node-test discovery still have weaker independent
 test coverage.
 
 The sample demonstrates a functioning loop with substantial supervision. It is
 not a controlled benchmark and does not establish a general success rate.
 Tracking some old or closed issues, diagnostic retention and stage-dependent
-comment capture remain limitations. Synthetic tests, deployment checks, owner
+comment capture remain limitations. Synthetic tests, deployment checks, manual
 acceptance and observed task runs provide different kinds of evidence.
 
 ## 5. Reflection and future work
 
-The hardest part was keeping AI within a scope I could understand and control.
-I started with SpecKit, which generated convincing plans that later proved
-excessive for a prototype. Their consequences were difficult to understand before
-the project accumulated many mechanisms and documents.
+The main difficulty was keeping AI-generated work within a scope I could understand
+and control. I initially used SpecKit, which produced convincing plans that later
+proved excessive for a prototype. Their consequences were difficult to assess
+before the project accumulated many mechanisms and documents.
 
-The experience suggests that a detailed plan is not sufficient justification for
-an architecture. I need to follow one task through the system and explain each
-component and check. Combining runner and executor and removing duplicated data
-provided concrete simplifications. Independent tests proved useful by rejecting
-failures, while passing tests still could not replace my assessment of layout and
+A key lesson was that a detailed plan does not by itself justify an architecture.
+I need to be able to follow one task through the system and explain each component
+and check. Combining runner and executor and removing duplicated data provided
+concrete simplifications. Independent tests proved useful by rejecting failures,
+but passing tests still could not replace manual assessment of layout and
 acceptance criteria.
 
-I would next improve understandable recovery, bounded failure diagnostics and
-requirements that span multiple issues. I would prioritize these demonstrated
-problems and observe more ordinary runs before adding memory or further AI steps.
-The prototype automates substantial work, but owner approval, review and
-responsibility remain necessary.
+I would next prioritize clearer recovery procedures, bounded failure diagnostics
+and requirements that span multiple issues, then observe more ordinary runs before
+adding memory or further AI steps. The prototype automates substantial work, but
+approval, review and responsibility remain with the owner.
