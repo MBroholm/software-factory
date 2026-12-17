@@ -2,6 +2,10 @@ import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, t
 
 import { SAVE_KEY, encodeSession, decodeSession } from './persistence.mjs';
 
+import { createTimer } from './timer.mjs';
+
+const timer = createTimer();
+let starting = true;
 let game = newGame();
 const el = id => document.getElementById(id);
 let selected = null;
@@ -18,6 +22,8 @@ function addTileValue(button, letter, blank = false) {
 }
 
 function render(message = 'Select a letter from your rack, then an empty square.') {
+  el('timer-setup').hidden = !starting;
+  renderClock();
   el('turn').textContent = game.result ? 'Game over' : `Player ${game.player + 1} · Turn ${game.turn}`;
   const bagTileCount = game.bag.length;
   el('bag').textContent = bagTileCount === 0 ? 'Bag empty' : `${bagTileCount} ${bagTileCount === 1 ? 'tile' : 'tiles'} in bag`;
@@ -42,7 +48,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
     button.textContent = letter || (cell === 112 ? '☆' : premium === '..' ? '' : premium);
     if (letter) addTileValue(button, letter, blank);
     button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter ? `${blank ? `Blank as ${letter}` : letter}, ${blank ? 0 : LETTER_VALUES[letter]} points` : `empty${premium === '..' ? '' : `, ${premium}`}`}`);
-    button.disabled = !!game.result || handingOff || exchanging || letter !== null;
+    button.disabled = !!game.result || starting || handingOff || exchanging || letter !== null;
     button.addEventListener('click', () => {
       if (selected === null) {
         el('status').textContent = 'Select a letter from your rack first.';
@@ -58,6 +64,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
           return;
         }
       }
+      if (expireTurn()) return;
       if (placeTile(game, selected, cell, chosenLetter)) {
         selected = null;
         render('Tile placed. Select another letter or end your turn.');
@@ -70,7 +77,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
     const button = document.createElement('button');
     button.type = 'button';
     button.className = letter === '?' ? 'rack-tile blank' : 'rack-tile';
-    button.disabled = !!game.result;
+    button.disabled = !!game.result || starting;
     button.textContent = letter === '?' ? '◇' : letter;
     addTileValue(button, letter);
     button.setAttribute('aria-label', `Tile ${index + 1}: ${letter === '?' ? 'Blank' : letter}, ${letter === '?' ? 0 : LETTER_VALUES[letter]} points`);
@@ -92,9 +99,9 @@ function render(message = 'Select a letter from your rack, then an empty square.
     el('rack').append(button);
   });
   el('rack-title').textContent = handingOff ? 'Tiles hidden' : `Player ${game.player + 1}'s tiles`;
-  el('undo').disabled = !!game.result || handingOff || exchanging || game.pending.length === 0;
-  el('end').disabled = !!game.result || handingOff || exchanging;
-  el('exchange').disabled = !!game.result || handingOff || game.pending.length > 0 || game.bag.length < 7;
+  el('undo').disabled = !!game.result || starting || handingOff || exchanging || game.pending.length === 0;
+  el('end').disabled = !!game.result || starting || handingOff || exchanging;
+  el('exchange').disabled = !!game.result || starting || handingOff || game.pending.length > 0 || game.bag.length < 7;
   el('exchange').hidden = exchanging;
   el('exchange-confirm').hidden = !exchanging;
   el('exchange-confirm').disabled = !!game.result || exchangeSelection.size === 0;
@@ -115,6 +122,7 @@ el('end').addEventListener('click', () => {
     el('status').textContent = error;
     return;
   }
+  timer.pause();
   selected = null;
   handingOff = !game.result;
   render('Turn finished. Pass the computer to the next player.');
@@ -141,6 +149,7 @@ el('exchange-confirm').addEventListener('click', () => {
   }
   exchanging = false;
   exchangeSelection.clear();
+  timer.pause();
   selected = null;
   handingOff = !game.result;
   render('Tiles exchanged. Pass the computer to the next player.');
@@ -148,12 +157,14 @@ el('exchange-confirm').addEventListener('click', () => {
 });
 el('ready').addEventListener('click', () => {
   handingOff = false;
+  timer.configure(timer.snapshot().limit);
+  timer.start();
   render();
   (el('rack').firstElementChild || el('end')).focus();
 });
 // Persistence is explicit: ordinary play never overwrites the saved slot.
 function session() {
-  return { game, selected, handingOff, exchanging, exchangeSelection: [...exchangeSelection] };
+  return { game, selected, handingOff, exchanging, exchangeSelection: [...exchangeSelection], starting, timer: timer.snapshot() };
 }
 
 el('save').addEventListener('click', () => {
@@ -175,6 +186,10 @@ el('load').addEventListener('click', () => {
     }
     const saved = decodeSession(text);
     if (!window.confirm('Replace the current game with the saved game? Unsaved progress will be lost.')) return;
+    timer.configure(saved.timer?.limit || 0, saved.timer?.remaining || 0);
+    starting = saved.starting ?? false;
+    el('turn-limit').value = String(saved.timer?.limit || 0);
+    if (!starting && !saved.handingOff && !saved.game.result) timer.start();
     game = saved.game;
     selected = saved.selected;
     handingOff = saved.handingOff;
@@ -189,6 +204,9 @@ el('load').addEventListener('click', () => {
 });
 el('new').addEventListener('click', () => {
   if (!window.confirm('Start fresh and replace the current game? Unsaved progress will be lost. The saved game will remain until you save over it.')) return;
+  timer.configure(0);
+  starting = true;
+  el('turn-limit').value = '0';
   game = newGame();
   selected = null;
   handingOff = false;
@@ -198,8 +216,45 @@ el('new').addEventListener('click', () => {
 });
 try {
   render(window.localStorage.getItem(SAVE_KEY) === null
-    ? 'New game ready. Select a tile to play; Save game keeps your progress on this browser.'
+    ? 'Choose a time limit or No limit, then Start game. Save game keeps your progress on this browser.'
     : 'A saved game is available. Choose Load game to resume it, Start fresh, or play this new game.');
 } catch {
   render('Browser storage is unavailable. You can play, but saving and loading may not work.');
 }
+
+function renderClock() {
+  const { limit, remaining } = timer.snapshot();
+  const seconds = Math.ceil(remaining / 1000);
+  el('countdown').textContent = !limit ? 'No turn timer' : starting ? 'Timer ready' : game.result ? 'Timer stopped' : handingOff ? 'Timer paused until ready' : `Time left: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+function expireTurn() {
+  if (starting || handingOff || game.result || !timer.expired()) return false;
+  timer.pause();
+  undoTurn(game);
+  endTurn(game);
+  selected = null;
+  exchanging = false;
+  exchangeSelection.clear();
+  handingOff = !game.result;
+  render('Time expired. Staged tiles returned; turn passed. Pass the computer to the next player.');
+  if (handingOff) el('ready').focus();
+  return true;
+}
+
+el('start').addEventListener('click', () => {
+  timer.configure(Number(el('turn-limit').value));
+  starting = false;
+  timer.start();
+  render();
+});
+// Enforce expiry before a late click can commit a move, even in a throttled tab.
+document.querySelector('.game').addEventListener('click', event => {
+  if (expireTurn()) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
+window.setInterval(() => {
+  if (!expireTurn()) renderClock();
+}, 200);
