@@ -92,6 +92,12 @@ Items below distinguish completed adoption from observations still pending; see
 - [ ] Push/adopt the correction into owner-reviewed retry input; normal Stuck
   retries preserve their original baseline. No task approval or retry granted.
 - Evidence: `evidence/issue-53-refinement-harness-oom-20261217.json`.
+- [x] Diagnose the second failed retry: earlier assistant comment-before-Ideas
+  guidance missed the deployed stage filter, so the old refinement was reused.
+  See `evidence/issue-53-retry-comment-capture-20261217.json`.
+- [ ] Complete owner review/approval after a new repair comment posted while Ready
+  produces an updated refinement; consider simplifying this ordering dependency.
+
 
 ## Track follow-up — confirmed 2026-12-17
 

@@ -183,3 +183,26 @@ See `docs/refinement-harness-memory.md` and
 `evidence/issue-53-refinement-harness-oom-20261217.json`. The original failed run
 remains evidence; this is not an accepted PR or another genuine task. Earlier
 #49's precise failure cause remains unproven.
+
+
+## Issue #53 repair comment excluded on retry — 2026-12-17
+
+The owner followed the assistant's comment-then-Ideas instructions. The deployed
+`analyze` filter excluded the comment because it was created 16 seconds before
+Ideas. It reused the old marked refinement; the second frozen task still had no
+captured comments, identical candidate content and the same verifier OOM. Both
+attempts stopped and released safely. This is a guidance/order failure, not proof
+that the local harness correction failed.
+
+- [x] Verify exact comment/event times, frozen source, retained OOM log and equal
+  candidate content hashes; correct the recovery instructions.
+- [x] Offline source planning reproduces exclusion before Ideas and capture of a
+  new comment while Ready, requiring a new refinement rather than reuse.
+- [ ] Owner performs the corrected Ready-stage comment/review/approval sequence.
+- [ ] Consider simplifying explicit re-refinement comment selection while retaining
+  source integrity and deliberate exclusion of old QA/session discussion. No
+  filter, graph import or scheduling change is implemented here.
+
+See `evidence/issue-53-retry-comment-capture-20261217.json` and
+`docs/refinement-harness-memory.md`. No label, comment, approval or task retry was
+performed by the assistant.

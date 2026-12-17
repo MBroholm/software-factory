@@ -1,16 +1,17 @@
 # Current handoff — 2026-12-17
 
-Latest task failure: #53 End the game and calculate final scores is Stuck after
-attempt cb74df7e-d7b1-5459-9bdb-3763942d6fbd. It stopped and released safely with
-618 passing checks and one errored refinement-harness group, no push/PR. The
-retained verifier log confirms V8 heap OOM. A local harness-only fix stops retaining
-native snapshots unless explicitly exporting them. All 45 scenarios pass under
-the same 256 MiB heap cap; a diagnostic copy with that one-file change passed 619
-checks/16 groups and native checks. Original verification remains failed. See
-`docs/refinement-harness-memory.md` and
-`evidence/issue-53-refinement-harness-oom-20261217.json`. Fix not pushed/adopted in
-#53 retry input; regular retry preserves its old baseline. No task retry, approval,
-GitHub comment, workflow change or limit increase occurred during diagnosis.
+Latest task failure: #53 remains Stuck after two safely released attempts. The
+first confirmed verifier heap OOM is fixed locally in `d1ae9dc`; the second retry
+64a063f7-00ec-5451-98cf-68f757da01b8 did not contain the fix. The assistant gave
+incorrect ordering: the owner posted the repair at 07:14:57, then applied Ideas
+at 07:15:13. The deployed stage filter excluded the comment, reused the original
+refinement, and the same candidate content again hit OOM (618 passed/one errored).
+See `evidence/issue-53-retry-comment-capture-20261217.json` and corrected steps in
+`docs/refinement-harness-memory.md`: Stuck → Ideas → wait Ready → NEW repair
+comment while Ready → review NEW refinement → owner Approved. No live label,
+comment, approval, retry, workflow or history mutation was performed by diagnosis.
+The original local diagnostic copy plus the harness correction passed 619 checks
+and native checks; this does not certify either failed factory attempt.
 
 Latest tracking observation: the owner moved closed, never-started #63 from Ready
 for approval to Done on 2026-12-16. Eleven later retained Track polls succeeded,

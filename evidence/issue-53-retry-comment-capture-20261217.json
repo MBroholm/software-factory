@@ -1,0 +1,245 @@
+{
+  "observed_at": "2026-12-17T08:13:09.721922+00:00",
+  "issue": 53,
+  "status": "second_released_Stuck_attempt_reused_original_refinement",
+  "attempts": [
+    {
+      "attempt": "cb74df7e-d7b1-5459-9bdb-3763942d6fbd",
+      "predecessor": null,
+      "status": "released",
+      "authorization": {
+        "approved_entered_at": "2026-12-17T06:38:35Z",
+        "id": "initial:53:39681181130",
+        "initial_approval_event": 39681181130,
+        "kind": "initial",
+        "references": [
+          39681181130
+        ]
+      },
+      "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+      "branch": "issue-53",
+      "source": {
+        "captured_comment_ids": [],
+        "refinement_body_sha256": "d191714abee7aa7d43b258db5fc98c8190b338e0403752da4e0790068d7f0f97",
+        "refinement_comment_id": 7775565194,
+        "source_digest": "8302b122be58db72cc4ae8b3d6e5b073dc3957060b945405c5078f69e7ae2304",
+        "specification_digest": "3cf3d072631b72ada192667ff0308aa00ea818865c4be0013562b014a697886b"
+      },
+      "review_feedback": [],
+      "outcome": "stuck",
+      "stuck_reason": "RuntimeError: repository-regression: suite failed, timed out or has unknown exit state",
+      "pushed_sha": null,
+      "verification": {
+        "candidate_sha": "6561f5deb120d84fab929dd7803745efe3c891f6",
+        "content_hash": "a6c3461d76a3989f1a1394124fb441f64c6cc79d55ec44f6041720c1b6e0dc37",
+        "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+        "verification_id": "d621b392-dde4-4dae-9c15-69e3ba09c701"
+      },
+      "runner_verdict": "failed",
+      "suite_counts": [
+        {
+          "discovered": 619,
+          "errored": 1,
+          "executed": 619,
+          "failed": 0,
+          "passed": 618,
+          "skipped": 0
+        }
+      ],
+      "cancelled": false,
+      "flagged": true,
+      "summary": "Execution stopped without a reviewable result.",
+      "unchecked_criteria": [
+        "Task acceptance remains unchecked."
+      ],
+      "registered_jobs": 2,
+      "stopped_job_proofs": 2,
+      "all_descendants_terminated": true,
+      "effects": [
+        {
+          "kind": "attempt",
+          "status": "confirmed",
+          "external": {
+            "comment_id": 7797567956
+          }
+        },
+        {
+          "kind": "building",
+          "status": "confirmed",
+          "external": {
+            "issue_number": 53,
+            "state": "Building"
+          }
+        },
+        {
+          "kind": "comment",
+          "status": "confirmed",
+          "external": {
+            "comment_id": 7797686898
+          }
+        },
+        {
+          "kind": "state",
+          "status": "confirmed",
+          "external": {
+            "issue_number": 53,
+            "state": "Stuck"
+          }
+        }
+      ],
+      "release": {
+        "generation": 14,
+        "publication": {
+          "state": "Stuck"
+        }
+      }
+    },
+    {
+      "attempt": "64a063f7-00ec-5451-98cf-68f757da01b8",
+      "predecessor": "cb74df7e-d7b1-5459-9bdb-3763942d6fbd",
+      "status": "released",
+      "authorization": {
+        "approval_event": 39684557802,
+        "approved_entered_at": "2026-12-17T07:20:24Z",
+        "id": "retry:cb74df7e-d7b1-5459-9bdb-3763942d6fbd:39684557802",
+        "initial_approval_event": 39681181130,
+        "kind": "retry",
+        "references": [
+          39681181130,
+          39684557802
+        ]
+      },
+      "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+      "branch": "issue-53",
+      "source": {
+        "captured_comment_ids": [],
+        "refinement_body_sha256": "d191714abee7aa7d43b258db5fc98c8190b338e0403752da4e0790068d7f0f97",
+        "refinement_comment_id": 7775565194,
+        "source_digest": "8302b122be58db72cc4ae8b3d6e5b073dc3957060b945405c5078f69e7ae2304",
+        "specification_digest": "3cf3d072631b72ada192667ff0308aa00ea818865c4be0013562b014a697886b"
+      },
+      "review_feedback": [],
+      "outcome": "stuck",
+      "stuck_reason": "RuntimeError: repository-regression: suite failed, timed out or has unknown exit state",
+      "pushed_sha": null,
+      "verification": {
+        "candidate_sha": "83616a80f87839cd18319b0346fa3e2d9ad0bb09",
+        "content_hash": "a6c3461d76a3989f1a1394124fb441f64c6cc79d55ec44f6041720c1b6e0dc37",
+        "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+        "verification_id": "15e4b13d-9fea-496b-be19-84d0e0141c2e"
+      },
+      "runner_verdict": "failed",
+      "suite_counts": [
+        {
+          "discovered": 619,
+          "errored": 1,
+          "executed": 619,
+          "failed": 0,
+          "passed": 618,
+          "skipped": 0
+        }
+      ],
+      "cancelled": false,
+      "flagged": true,
+      "summary": "Execution stopped without a reviewable result.",
+      "unchecked_criteria": [
+        "Task acceptance remains unchecked."
+      ],
+      "registered_jobs": 2,
+      "stopped_job_proofs": 2,
+      "all_descendants_terminated": true,
+      "effects": [
+        {
+          "kind": "attempt",
+          "status": "confirmed",
+          "external": {
+            "comment_id": 7798441916
+          }
+        },
+        {
+          "kind": "building",
+          "status": "confirmed",
+          "external": {
+            "issue_number": 53,
+            "state": "Building"
+          }
+        },
+        {
+          "kind": "comment",
+          "status": "confirmed",
+          "external": {
+            "comment_id": 7798542109
+          }
+        },
+        {
+          "kind": "state",
+          "status": "confirmed",
+          "external": {
+            "issue_number": 53,
+            "state": "Stuck"
+          }
+        }
+      ],
+      "release": {
+        "generation": 15,
+        "publication": {
+          "state": "Stuck"
+        }
+      }
+    }
+  ],
+  "repair_comment": {
+    "id": 7798310577,
+    "url": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7798310577",
+    "created_at": "2026-12-17T07:14:57Z"
+  },
+  "Ideas_event": {
+    "id": 39684140586,
+    "created_at": "2026-12-17T07:15:13Z"
+  },
+  "cause": "The assistant instructed posting the repair comment before relabelling Ideas. The deployed analyze filter only captures new ordinary owner discussion created at/after the current source-stage entry. The repair comment predated Ideas by 16 seconds and was excluded, so the existing marked refinement was reused. The retry kept captured_comment_ids empty, the same source/refinement and identical candidate content; the old harness again exhausted Node heap.",
+  "responsibility": "Earlier assistant guidance used the wrong order for the deployed filter. The owner followed that guidance.",
+  "retained_log": {
+    "verification_job": "517d10a7-25da-4110-b93a-5be00b69aa5f",
+    "original_log_retained": true,
+    "log_sha256": "5f7935dffcdcd18954f066d827eadc4153debc02616fc9028556eeaa346015ae",
+    "heap_oom": true,
+    "failing_group_refinement": true,
+    "status": "released",
+    "all_effects_confirmed": true,
+    "stopped_proofs": 2
+  },
+  "offline_source_planning": {
+    "observed": {
+      "repair_comment": 7798310577,
+      "repair_posted_at": "2026-12-17T07:14:57Z",
+      "captured_comments": [],
+      "reused_refinement": 7775565194,
+      "source_digest": "8302b122be58db72cc4ae8b3d6e5b073dc3957060b945405c5078f69e7ae2304"
+    },
+    "corrected_fixture": {
+      "state": "Ready for approval",
+      "posted_at": "2026-12-17T07:30:01Z",
+      "synthetic_comment_id": 7798542110,
+      "captured_comments": [
+        7798542110
+      ],
+      "reuses_old_output": false,
+      "new_refinement_required": true
+    },
+    "limits": "Read-only source planning with owner-authored synthetic comment. No GitHub write, model call, task approval or retry."
+  },
+  "corrected_procedure": [
+    "Replace Stuck with Ideas.",
+    "Wait for Ready for approval; this initial pass can reuse the old task.",
+    "While Ready, post the repair request again as a NEW comment, rather than editing the earlier comment.",
+    "Wait for a NEW refinement comment and return to Ready; confirm the text explicitly includes the harness repair and retains the endgame work.",
+    "Only then grant fresh owner approval by moving to Approved."
+  ],
+  "limits": [
+    "No task/issue label, comment, approval, runtime record, workflow or scheduling was changed by this diagnosis.",
+    "No automatic retry or publication. Both failed attempts remain historical evidence within one genuine issue-driven task.",
+    "The corrected ordering was validated with the trusted source planner and an explicitly synthetic new owner comment, not a live model/refinement run. Owner review of the actual new refinement remains necessary.",
+    "The local test-harness fix remains valid; this failure did not include that fix. Broader simplification of comment-stage filtering is not implemented."
+  ]
+}

@@ -1,7 +1,7 @@
 # Refinement test-harness memory correction — 2026-12-17
 
-Implemented and tested locally; not pushed or applied to issue #53's retained
-retry input. No service, workflow, runtime isolation, resource limit or task
+Source correction committed as `d1ae9dc`; neither observed #53 attempt included
+it in the retained retry input. No service, workflow, runtime isolation, resource limit or task
 approval changed. See `evidence/issue-53-refinement-harness-oom-20261217.json`.
 
 ## What failed
@@ -47,12 +47,23 @@ workflow import or model-boundary qualification is required for this file alone.
 
 Regular Stuck retries preserve their original baseline and partial workspace.
 Pushing the fix to main alone therefore does not insert it into #53's retry input.
-Before reapproving, choose an owner-reviewed backport into the authorized retry
-scope or a fresh task from updated main. For the existing issue, the ordinary owner-controlled route is to add an issue
-comment explicitly including the factory harness repair in scope, return #53 to
-Ideas for fresh refinement, review the resulting Ready task and explicitly approve.
-The retry preserves the prior product work and baseline; the agent must apply the
-newly authorized harness repair to that retained checkout. A suitable owner comment:
+Before reapproving, the retained checkout must receive the authorized harness
+repair. The deployed refinement filter excludes ordinary owner comments posted
+before entry into the current Ideas/Ready stage. The earlier comment-before-Ideas
+instructions were wrong for that filter and caused #53's second failed attempt.
+
+Use this order on the existing issue:
+
+1. Replace Stuck with Ideas.
+2. Wait for Ready for approval. This first pass may reuse the old refinement.
+3. While Ready, post the repair request below as a **new comment**. Editing the
+   earlier comment does not give it a new creation timestamp.
+4. Wait for a **new refinement comment** and return to Ready. Check that the task
+   text explicitly includes both the endgame work and the harness repair.
+5. Only then move it to Approved. The retained product work/baseline is preserved;
+   the agent must apply the newly approved repair to that checkout.
+
+A suitable owner comment:
 
 > Keep the retained endgame work. Also fix the blocking factory test harness in
 > factory/tests/check-refinement.cjs: collect native expression fixtures and cloned
@@ -60,9 +71,21 @@ newly authorized harness repair to that retained checkout. A suitable owner comm
 > behavioral checks and memory limits unchanged. Include this repair in the refined
 > task before I approve a retry.
 
-This comment is a draft only and was not posted. Retained work must not be silently
+The owner posted this request at 07:14:57 UTC, before applying Ideas at 07:15:13;
+that ordering excluded it. This diagnosis did not post another comment. Retained work must not be silently
 edited, its fingerprint bypassed, or its failed verification rewritten. No retry, new task,
 GitHub comment or label change was performed by this diagnosis.
 
 The earlier issue #49 failed in the same factory group, but its original detailed
 log was unavailable. #53's confirmed OOM does not establish #49's original cause.
+
+
+## Second retry diagnosis
+
+Attempt `64a063f7-00ec-5451-98cf-68f757da01b8` again reported 618 passed and one
+errored check. Its retained log confirms the same harness OOM, and its frozen
+source contains no captured owner comments and the original refinement ID.
+Candidate content is identical to the first failed attempt. See
+`evidence/issue-53-retry-comment-capture-20261217.json`, including a read-only
+source-planner reproduction and a synthetic Ready-stage comment capture check.
+This corrects the instructions; it does not change deployed filtering behavior.

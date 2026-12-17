@@ -1,5 +1,14 @@
 # Software Factory evidence index
 
+**Issue #53 second retry — repair comment excluded, 2026-12-17:**
+[Comment-capture diagnosis](issue-53-retry-comment-capture-20261217.json) records
+that the owner's repair comment preceded Ideas by 16 seconds, following incorrect
+assistant instructions. The stage filter excluded it, reused the old refinement,
+and the retry again hit the same OOM with identical candidate content. Both
+attempts are stopped/released; this is one task with two failed attempts. Corrected
+instructions require a new repair comment while Ready, then review of a new
+refinement before owner approval. No live retry, label or comment change performed.
+
 **Issue #53 Stuck — confirmed verifier OOM, local correction, 2026-12-17:**
 [Failure and diagnostic evidence](issue-53-refinement-harness-oom-20261217.json)
 records 618 passed/one errored in original verification, retained V8 heap-OOM logs,
