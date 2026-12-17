@@ -23,7 +23,7 @@ test('turn preview follows placements and undo without changing player totals', 
 
 test('ending valid words awards the preview and resets it, including passes', () => {
   const game = newGame();
-  game.racks = [['A', 'T', 'L'], ['E', 'R']];
+  game.racks = [['A', 'T', 'L', '?'], ['E', 'R', '?']];
   game.bag = [];
   for (const [cells, scores] of [[[112, 113], [4, 0]], [[114], [4, 3]], [[111], [8, 3]], [[115], [8, 8]]]) {
     for (const cell of cells) assert.equal(placeTile(game, 0, cell), true);

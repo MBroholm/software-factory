@@ -1,4 +1,4 @@
-import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, turnScore, exchangeTiles } from './game.mjs';
+import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, turnScore, exchangeTiles, resultMessage } from './game.mjs';
 
 const game = newGame();
 const el = id => document.getElementById(id);
@@ -16,7 +16,7 @@ function addTileValue(button, letter, blank = false) {
 }
 
 function render(message = 'Select a letter from your rack, then an empty square.') {
-  el('turn').textContent = `Player ${game.player + 1} · Turn ${game.turn}`;
+  el('turn').textContent = game.result ? 'Game over' : `Player ${game.player + 1} · Turn ${game.turn}`;
   const bagTileCount = game.bag.length;
   el('bag').textContent = bagTileCount === 0 ? 'Bag empty' : `${bagTileCount} ${bagTileCount === 1 ? 'tile' : 'tiles'} in bag`;
   const rackTileCount = game.racks.reduce((total, rack) => total + rack.length, 0);
@@ -25,7 +25,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
     el(`score-${player}`).textContent = `Player ${player + 1}: ${score} points`;
   });
   el('turn-score').textContent = `This turn: ${turnScore(game)} points`;
-  el('status').textContent = message;
+  el('status').textContent = resultMessage(game) || message;
   el('board').replaceChildren();
   game.board.forEach((letter, cell) => {
     const button = document.createElement('button');
@@ -40,7 +40,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
     button.textContent = letter || (cell === 112 ? '☆' : premium === '..' ? '' : premium);
     if (letter) addTileValue(button, letter, blank);
     button.setAttribute('aria-label', `Row ${Math.floor(cell / SIZE) + 1}, column ${cell % SIZE + 1}: ${letter ? `${blank ? `Blank as ${letter}` : letter}, ${blank ? 0 : LETTER_VALUES[letter]} points` : `empty${premium === '..' ? '' : `, ${premium}`}`}`);
-    button.disabled = handingOff || exchanging || letter !== null;
+    button.disabled = !!game.result || handingOff || exchanging || letter !== null;
     button.addEventListener('click', () => {
       if (selected === null) {
         el('status').textContent = 'Select a letter from your rack first.';
@@ -68,6 +68,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
     const button = document.createElement('button');
     button.type = 'button';
     button.className = letter === '?' ? 'rack-tile blank' : 'rack-tile';
+    button.disabled = !!game.result;
     button.textContent = letter === '?' ? '◇' : letter;
     addTileValue(button, letter);
     button.setAttribute('aria-label', `Tile ${index + 1}: ${letter === '?' ? 'Blank' : letter}, ${letter === '?' ? 0 : LETTER_VALUES[letter]} points`);
@@ -77,7 +78,7 @@ function render(message = 'Select a letter from your rack, then an empty square.
         if (exchangeSelection.has(index)) exchangeSelection.delete(index);
         else exchangeSelection.add(index);
         [...el('rack').children].forEach((tile, i) => tile.setAttribute('aria-pressed', String(exchangeSelection.has(i))));
-        el('exchange-confirm').disabled = exchangeSelection.size === 0;
+        el('exchange-confirm').disabled = !!game.result || exchangeSelection.size === 0;
         el('status').textContent = `${exchangeSelection.size} tiles selected for exchange.`;
         return;
       }
@@ -89,12 +90,12 @@ function render(message = 'Select a letter from your rack, then an empty square.
     el('rack').append(button);
   });
   el('rack-title').textContent = handingOff ? 'Tiles hidden' : `Player ${game.player + 1}'s tiles`;
-  el('undo').disabled = handingOff || exchanging || game.pending.length === 0;
-  el('end').disabled = handingOff || exchanging;
-  el('exchange').disabled = handingOff || game.pending.length > 0 || game.bag.length < 7;
+  el('undo').disabled = !!game.result || handingOff || exchanging || game.pending.length === 0;
+  el('end').disabled = !!game.result || handingOff || exchanging;
+  el('exchange').disabled = !!game.result || handingOff || game.pending.length > 0 || game.bag.length < 7;
   el('exchange').hidden = exchanging;
   el('exchange-confirm').hidden = !exchanging;
-  el('exchange-confirm').disabled = exchangeSelection.size === 0;
+  el('exchange-confirm').disabled = !!game.result || exchangeSelection.size === 0;
   el('exchange-cancel').hidden = !exchanging;
   el('end').textContent = game.pending.length ? 'End turn' : 'Pass turn';
   el('handoff').hidden = !handingOff;
@@ -113,9 +114,9 @@ el('end').addEventListener('click', () => {
     return;
   }
   selected = null;
-  handingOff = true;
+  handingOff = !game.result;
   render('Turn finished. Pass the computer to the next player.');
-  el('ready').focus();
+  if (handingOff) el('ready').focus();
 });
 el('exchange').addEventListener('click', () => {
   exchanging = true;
@@ -139,9 +140,9 @@ el('exchange-confirm').addEventListener('click', () => {
   exchanging = false;
   exchangeSelection.clear();
   selected = null;
-  handingOff = true;
+  handingOff = !game.result;
   render('Tiles exchanged. Pass the computer to the next player.');
-  el('ready').focus();
+  if (handingOff) el('ready').focus();
 });
 el('ready').addEventListener('click', () => {
   handingOff = false;
