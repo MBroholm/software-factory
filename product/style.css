@@ -43,30 +43,39 @@ footer { line-height: 1.6; }
     grid-template-columns: minmax(0, 1fr) 320px;
     align-items: start;
     column-gap: 20px;
-    grid-template-rows: repeat(6, min-content) auto;
+    grid-template-rows: repeat(10, min-content);
     padding: 12px;
   }
   .game > * { grid-column: 2; }
-  .game > .board-scroll { grid-column: 1; grid-row: 1 / span 7; }
+  .game > .board-scroll { grid-column: 1; grid-row: 1 / span 10; }
   .board {
-    width: min(100%, calc(100dvh - 220px));
+    width: min(100%, calc(100dvh - 250px));
     min-width: 0;
     margin: auto;
     gap: 2px;
     padding: 5px;
   }
-  .square { font-size: clamp(.75rem, 2vh, 1.3rem); }
+  /* Ten control rows, including setup and countdown, stay beside the board.
+     Leave room below the game for the complete instructions. */
+  .game button { padding: 6px 9px; font-size: .875rem; }
+  .game .square, .game .rack-tile { padding: 0; }
+  .game .square { font-size: clamp(.75rem, 2vh, 1.3rem); }
+  .game .rack-tile { font-size: 1.4rem; }
+  .actions { gap: 6px; }
+  #timer-setup { margin-top: 8px; }
+  #turn-limit { font: inherit; max-width: 100%; }
+  #countdown { margin: 6px 0; font-variant-numeric: tabular-nums; }
   .turn-bar { gap: 8px; }
-  .turn-bar p, #turn-score { margin: 8px 0; }
-  #status { margin: 8px 0; }
-  .rack-area h3 { margin: 12px 0; }
+  .turn-bar p, #turn-score { margin: 4px 0; }
+  #status { margin: 6px 0; }
+  .rack-area h3 { margin: 8px 0; }
   .rack { gap: 5px; margin-bottom: 12px; }
   .rack:empty { min-height: 0; margin-bottom: 0; }
   .rack-tile { width: 38px; height: 42px; }
   .handoff { margin-top: 12px; padding: 10px; }
   .handoff h3, .handoff p { margin: 0 0 8px; }
-  footer { line-height: 1.4; }
-  footer p { margin: 8px 0; }
+  footer { font-size: .75rem; line-height: 1.35; }
+  footer p { margin: 6px 0; }
 }
 
 .square.DL { background: #b6dce9; }
