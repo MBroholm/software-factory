@@ -1,5 +1,13 @@
 # Software Factory evidence index
 
+**Track label cleanup — observed 2026-12-16; confirmed 2026-12-17:**
+[Issue #63 resolution](track-issue63-label-resolution-20261216.json) records the
+owner's Done label change and eleven successful subsequent Track polls. Earlier
+alternate failures selected closed Ready issue #63 and requested a nonexistent
+attempt (`null`, HTTP 422). Generic closed never-started handling remains open.
+A separate discovery connection failure the next morning was followed by success;
+current inspection was clear. No source fix or additional genuine task is claimed.
+
 **Gemini fallback — adopted, 2026-12-16:**
 `gemini-refinement-retry-validation.json` records isolated workflow, runner/broker
 and native n8n checks of three primary calls plus one separately counted fallback,

@@ -1,4 +1,14 @@
-# Current handoff — 2026-12-16
+# Current handoff — 2026-12-17
+
+Latest tracking observation: the owner moved closed, never-started #63 from Ready
+for approval to Done on 2026-12-16. Eleven later retained Track polls succeeded,
+resolving the alternating `/v2/attempts/null` HTTP 422 symptom. Generic handling
+of closed tasks without an attempt marker remains unfixed. A separate discovery
+connection failure 19872 on 2026-12-17 preceded successful Track 19876; inspection
+then had no findings. See `evidence/track-issue63-label-resolution-20261216.json`
+and `docs/refinement-reliability-follow-ups.md`. No workflow, guard or task
+approval was changed by the assistant. Earlier task/slot observations below retain
+their dated scope; this readback does not establish another product completion.
 
 Latest adoption: Gemini fallback and checked provider-exhaustion Ideas return
 are deployed as source `21eb516` under owner authorization. Idle pause/drain,

@@ -82,6 +82,15 @@ Items below distinguish completed adoption from observations still pending; see
   approval and does not change current work. Live fallback and occupied-restart
   observations remain separate outstanding checks.
 
+## Track follow-up — confirmed 2026-12-17
+
+- [x] Verify owner changed closed Ready issue #63 to Done, followed by eleven
+  successful retained Track polls. This resolves the observed alternating errors.
+  See `evidence/track-issue63-label-resolution-20261216.json`.
+- [ ] Handle closed never-started tasks without requesting `/v2/attempts/null`,
+  while retaining checks for real/unknown attempt ownership. No source fix or
+  workflow import was performed by the label-cleanup observation.
+
 ## Latest product-load observations — 2026-12-16
 
 - [x] Record issue #44 / PR #46 and issue #45 / PR #47 through owner merge and Done:

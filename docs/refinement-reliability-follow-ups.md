@@ -134,3 +134,29 @@ This operational symptom is resolved; generic archived-task handling remains ope
   without silently forgetting uncertain ownership or blocking unrelated tracking.
 - [ ] Record any owner-approved reconciliation; no automatic deletion, fabricated
   result, label reset or new task approval is authorized by this note.
+
+
+## Closed, never-started task tracking — observed 2026-12-16; confirmed 2026-12-17
+
+Track alternated between current work (#51, then #52) and closed issue #63,
+“run instructions”, which retained Ready for approval. #63 had a refinement marker
+but no coding-attempt marker. The candidate filter admits closed non-Done tasks;
+association produced `runner_id=null`, and `/v2/attempts/null` returned HTTP 422
+`invalid attempt UUID`. The failure surfaced at Read attach ledger.
+
+The owner changed #63 to Done at 2026-12-16 19:03:26 UTC. Eleven retained later
+Track executions that day succeeded (19829–19869); #63 was no longer selected.
+This is label cleanup, not a generic source fix. See
+`evidence/track-issue63-label-resolution-20261216.json`.
+
+- [x] Verify owner label correction and successful subsequent polls.
+- [ ] Design/test closed never-started task handling before requesting a runner
+  attempt. Preserve conservative handling of actual or unknown attempt ownership;
+  do not infer stopped work or fabricate a result from issue closure.
+- [ ] Owner review/import any eventual Track graph change. No graph, scheduling,
+  guard, task approval or ledger-history change was made during this diagnosis.
+
+This differs from historical #35's unknown archived attempt (HTTP 404). A separate
+2026-12-17 discovery connection failure, execution 19872, returned typed-read HTTP
+503 before selecting an issue. Track 19876 subsequently succeeded and inspection
+was clear; this does not establish a root cause for that transient connection error.

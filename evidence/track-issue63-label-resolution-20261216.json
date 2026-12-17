@@ -1,0 +1,262 @@
+{
+  "observed_at": "2026-12-17T06:36:13.667798+00:00",
+  "status": "owner_label_cleanup_followed_by_successful_Track_polls",
+  "issue": {
+    "number": 63,
+    "title": "run instructions",
+    "state": "CLOSED",
+    "prior_label": "Ready for approval",
+    "current_labels": [
+      "Done"
+    ],
+    "url": "https://github.com/MBroholm/software-factory/issues/63"
+  },
+  "diagnosis": "Track rotates sorted candidates by UTC minute. Closed non-Done issue 63 had no factory attempt marker, so runner_id was null; GET /v2/attempts/null returned HTTP 422 invalid attempt UUID at Read attach ledger. Alternate polls selected current tasks and succeeded.",
+  "owner_action": {
+    "event_id": 39623032052,
+    "at": "2026-12-16T19:03:26Z",
+    "actor": "MBroholm",
+    "action": "Owner replaced Ready for approval with Done; assistant only read back."
+  },
+  "recent_executions": [
+    {
+      "id": 19872,
+      "status": "error",
+      "started_at": "2026-12-17 06:34:51.753",
+      "stopped_at": "2026-12-17 06:34:52.059",
+      "selected_issue": null,
+      "last_node": "Select tracked issue",
+      "error": {
+        "message": "Invalid paginated response [line 41]",
+        "description": null
+      }
+    },
+    {
+      "id": 19869,
+      "status": "success",
+      "started_at": "2026-12-16 19:26:47.543",
+      "stopped_at": "2026-12-16 19:26:48.529",
+      "selected_issue": null,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19865,
+      "status": "success",
+      "started_at": "2026-12-16 19:25:47.454",
+      "stopped_at": "2026-12-16 19:25:48.623",
+      "selected_issue": null,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19861,
+      "status": "success",
+      "started_at": "2026-12-16 19:24:47.618",
+      "stopped_at": "2026-12-16 19:24:48.737",
+      "selected_issue": null,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19857,
+      "status": "success",
+      "started_at": "2026-12-16 19:23:47.333",
+      "stopped_at": "2026-12-16 19:23:48.410",
+      "selected_issue": null,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19853,
+      "status": "success",
+      "started_at": "2026-12-16 19:22:47.310",
+      "stopped_at": "2026-12-16 19:22:48.278",
+      "selected_issue": null,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19849,
+      "status": "success",
+      "started_at": "2026-12-16 19:21:47.537",
+      "stopped_at": "2026-12-16 19:21:48.468",
+      "selected_issue": null,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19845,
+      "status": "success",
+      "started_at": "2026-12-16 19:20:48.584",
+      "stopped_at": "2026-12-16 19:20:49.748",
+      "selected_issue": null,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19841,
+      "status": "success",
+      "started_at": "2026-12-16 19:19:48.440",
+      "stopped_at": "2026-12-16 19:20:08.589",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19837,
+      "status": "success",
+      "started_at": "2026-12-16 19:06:12.093",
+      "stopped_at": "2026-12-16 19:06:16.174",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19833,
+      "status": "success",
+      "started_at": "2026-12-16 19:05:12.664",
+      "stopped_at": "2026-12-16 19:05:17.504",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19829,
+      "status": "success",
+      "started_at": "2026-12-16 19:04:11.955",
+      "stopped_at": "2026-12-16 19:04:15.957",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19825,
+      "status": "error",
+      "started_at": "2026-12-16 19:03:11.951",
+      "stopped_at": "2026-12-16 19:03:14.997",
+      "selected_issue": 63,
+      "last_node": "Read attach ledger",
+      "error": {
+        "message": "Runner result read failed [line 41]",
+        "description": null
+      }
+    },
+    {
+      "id": 19821,
+      "status": "success",
+      "started_at": "2026-12-16 19:02:12.549",
+      "stopped_at": "2026-12-16 19:02:16.458",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19817,
+      "status": "error",
+      "started_at": "2026-12-16 19:01:12.129",
+      "stopped_at": "2026-12-16 19:01:15.474",
+      "selected_issue": 63,
+      "last_node": "Read attach ledger",
+      "error": {
+        "message": "Runner result read failed [line 41]",
+        "description": null
+      }
+    },
+    {
+      "id": 19813,
+      "status": "success",
+      "started_at": "2026-12-16 19:00:16.834",
+      "stopped_at": "2026-12-16 19:00:22.579",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19809,
+      "status": "error",
+      "started_at": "2026-12-16 18:59:12.216",
+      "stopped_at": "2026-12-16 18:59:15.460",
+      "selected_issue": 63,
+      "last_node": "Read attach ledger",
+      "error": {
+        "message": "Runner result read failed [line 41]",
+        "description": null
+      }
+    },
+    {
+      "id": 19805,
+      "status": "success",
+      "started_at": "2026-12-16 18:58:12.011",
+      "stopped_at": "2026-12-16 18:58:15.639",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    },
+    {
+      "id": 19801,
+      "status": "error",
+      "started_at": "2026-12-16 18:57:12.417",
+      "stopped_at": "2026-12-16 18:57:15.984",
+      "selected_issue": 63,
+      "last_node": "Read attach ledger",
+      "error": {
+        "message": "Runner result read failed [line 41]",
+        "description": null
+      }
+    },
+    {
+      "id": 19797,
+      "status": "success",
+      "started_at": "2026-12-16 18:56:12.287",
+      "stopped_at": "2026-12-16 18:56:17.246",
+      "selected_issue": 52,
+      "last_node": "Require acknowledged completion",
+      "error": null
+    }
+  ],
+  "successful_post_change_execution_ids": [
+    19869,
+    19865,
+    19861,
+    19857,
+    19853,
+    19849,
+    19845,
+    19841,
+    19837,
+    19833,
+    19829
+  ],
+  "confirmation_window": "2026-12-16 19:03:26Z through the last retained 2026-12-16 Track poll",
+  "separate_later_failure": {
+    "id": 19872,
+    "started_at": "2026-12-17T06:34:51.753Z",
+    "node": "Select tracked issue",
+    "discovery_status": 503,
+    "failure_code": "connection",
+    "message": "typed read failed",
+    "selected_issue": null,
+    "note": "Different read-connection failure before issue selection, not the issue 63 invalid-UUID problem. Later inspection was clear.",
+    "next_successful_execution": 19876
+  },
+  "source_sha256": {
+    "factory/scripts/tracking-runtime.cjs": "a60809d979081eae717fdc2a4feaaa5a48646df0b22e1049c07accfdcd37e25b",
+    "factory/scripts/build-track.cjs": "7f86f26429d7872eb5b57f4fd1daba32a27ee30d0fce75d0cdfdfc71ce205b89"
+  },
+  "limits": [
+    "Operational label cleanup, not a generic tracking code fix. Closed never-started tasks with other managed labels can still reproduce this bug.",
+    "Separate from closed historical issue 35, whose marker referred to an archived/unknown attempt (HTTP 404). Issue 63 had no attempt marker and produced invalid UUID (HTTP 422).",
+    "No scheduling, workflow graph, guard, ledger history, task approval or merge changed by the assistant.",
+    "Read-only monitoring/maintenance is not another genuine issue-driven task or additional product verification."
+  ],
+  "subsequent_inspection": {
+    "observed_at": "2026-12-17T06:36:00.502256+00:00",
+    "findings": [],
+    "latest_track": {
+      "id": 19876,
+      "workflowId": "GW6jFFDL9X0gkIlM",
+      "status": "success"
+    }
+  }
+}
