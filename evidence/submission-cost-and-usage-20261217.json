@@ -30,5 +30,7 @@
     "Input includes cached/repeated context. Reasoning output is a component, not an extra value to add to total.",
     "No reliable task-attributed or marginal cost; subscription price is owner-reported, not a researched current tariff.",
     "No raw chats, private paths or account identifiers published."
-  ]
+  ],
+  "subsequent_task_attributed_coding_sample": "coding-token-usage-20261217.json",
+  "subsequent_sample_note": "Retained factory coding logs supply task-attributed counters for issues 57–59. The local interactive-session sums above remain a separate partial observation, not a billing total."
 }

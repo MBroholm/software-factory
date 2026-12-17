@@ -1,3 +1,8 @@
+> Manual review, including visual browser acceptance, preceded every owner merge
+> from Your QA. Completion records incorporate this owner-reported acceptance;
+> older statements about unperformed browser checks refer to the agent or evidence
+> collector, not an absence of owner review. See [evidence conventions](README.md#review-and-acceptance).
+
 > For submission, start with [the six-task evaluation](../docs/report.md#4-evaluation)
 > and [cleanup/check results](submission-cleanup-20261217.md). The sections below
 > retain dated checkpoints; old pending statuses do not override newer records.
@@ -18,10 +23,10 @@ is confirmed; no fresh private runtime inspection or additional browser test is 
 [Completion](issue-56-completion-20261217.json) records owner merge `fd81ee4`, the
 original verified candidate `228d05b`, 632 passing independent checks and Done.
 Supervised reboot/publication recovery remains part of this one task's history.
-The [owner's review confirmation](owner-review-confirmation-20261217.json) covers
-review including visual browser acceptance before merging tasks from Your QA,
-even when not separately captured in the original records. No current live health
-or workflow-publication claim is inferred from merge/Done.
+The completion record includes manual review and visual browser acceptance before
+merge, based on the owner's clarification. This acceptance is recorded directly
+with the task, separately from automated verification. No current live health or
+workflow-publication claim is inferred from merge/Done.
 
 **Earlier completed task — #55 / PR #68, 2026-12-17:**
 [Turn timer completion](issue-55-turn-timer-completion-20261217.json) records owner
@@ -473,3 +478,12 @@ remains; the report makes no new live verification claim. PDF generation is defe
 - [Issue #54 / PR #67 save/resume completion, 2026-12-17](issue-54-save-resume-completion-20261217.json):
   one genuine task across three attempts; 623 final checks, exact-head owner merge,
   Done/Flagged and owner-reported browser acceptance; both factory failures preserved.
+
+## Coding token usage sample
+
+[Retained coding usage for #57–59](coding-token-usage-20261217.json) records
+Codex-reported input/output counters for four coding attempts across three tasks,
+including #58 QA rework. Each retained log hash matches its protected supervisor
+receipt and its attempt maps to the recorded task. This excludes refinement and
+interactive development; repeated/cached context and subscription billing remain
+separate concepts. No cost per task or complete project total is inferred.

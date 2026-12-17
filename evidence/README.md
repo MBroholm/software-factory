@@ -2,7 +2,23 @@
 
 Latest product completions: [#57–59 / PRs #70–72](issues-57-59-completion-20261217.json),
 including #58 same-PR QA rework. See the [six-example report](../docs/report.md#4-evaluation)
-and owner review confirmation; recorded check counts remain revision-specific.
+for the selected task evaluation; recorded check counts remain revision-specific.
+
+## Review and acceptance
+
+All tasks merged from Your QA underwent manual review, including visual browser
+acceptance, before merging, as clarified by the owner. Relevant completion records
+carry this acceptance directly, including retrospective clarification where it was
+not recorded at the time. This applies to earlier merged tasks too; it is not
+inferred solely from a merge event.
+
+Statements that an agent or evidence collector did not perform browser checks
+describe that actor's scope. They do not mean the owner omitted acceptance. Keep
+original agent checklists, test results and failed-attempt records unchanged;
+manual acceptance must not be presented as automated or independently repeated
+browser testing. No new viewport-specific checks or test results are invented.
+
+## Recording evidence
 
 Commit only sanitized observations and links; distinguish planned, passed, failed and unrun checks.
 Synthetic fixture exercises do not count as real issue/PR-linked task runs. The assignment minimum is five real runs. The evidence index records the

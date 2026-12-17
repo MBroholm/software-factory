@@ -1,0 +1,101 @@
+{
+  "observed_at": "2026-12-17T18:41:49.658581+00:00",
+  "kind": "retained_coding_usage_readback",
+  "source": "Codex turn.completed usage events in retained protected agent payload logs. Issue mapping from read-only runner ledger and job registry.",
+  "records": [
+    {
+      "issue": 57,
+      "attempt_id": "4055ba1c-347e-501b-a843-639de8c00695",
+      "job_id": "17e5479f-218b-4b8a-9480-32cb0ef8ebb2",
+      "payload_log_sha256": "075d55f78e2d6c9bf6e3e0fd0910baea24faf5daba69f695de16d3f09a0e89c1",
+      "log_hash_matches_protected_supervisor_receipt": true,
+      "completed_turn_records": 1,
+      "usage": {
+        "input_tokens": 305788,
+        "cached_input_tokens": 91264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4160,
+        "reasoning_output_tokens": 406
+      }
+    },
+    {
+      "issue": 58,
+      "attempt_id": "3662d8f8-3b70-52c2-8593-f4e5c898d7d2",
+      "job_id": "fe4926c3-6efb-488f-8e4b-9a7305f1c866",
+      "payload_log_sha256": "bd46eaa28f018be9611cc80ea32dd061413dd3051085fbba7a2717cbff8286d4",
+      "log_hash_matches_protected_supervisor_receipt": true,
+      "completed_turn_records": 1,
+      "usage": {
+        "input_tokens": 274840,
+        "cached_input_tokens": 91392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4558,
+        "reasoning_output_tokens": 273
+      }
+    },
+    {
+      "issue": 58,
+      "attempt_id": "45b4b9ef-39d0-581a-9d5d-da812926a1c2",
+      "job_id": "8c39d901-90f0-4fc9-a57e-6082821d677a",
+      "payload_log_sha256": "e026d5d4a6712c235433fd5fb948d2780a069028a251399c71af19e8f0ceb647",
+      "log_hash_matches_protected_supervisor_receipt": true,
+      "completed_turn_records": 1,
+      "usage": {
+        "input_tokens": 160438,
+        "cached_input_tokens": 83712,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1525,
+        "reasoning_output_tokens": 363
+      }
+    },
+    {
+      "issue": 59,
+      "attempt_id": "9e68ed00-c87f-5d8a-8e6a-486634c8440d",
+      "job_id": "2125d7fe-d3f1-4674-9162-629b445a88d6",
+      "payload_log_sha256": "765d739ed407409fcc19613db74c26b2962a8797b91a5f5fa834c90eb60b8ce7",
+      "log_hash_matches_protected_supervisor_receipt": true,
+      "completed_turn_records": 1,
+      "usage": {
+        "input_tokens": 207724,
+        "cached_input_tokens": 74112,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3151,
+        "reasoning_output_tokens": 79
+      }
+    }
+  ],
+  "task_totals": [
+    {
+      "issue": 57,
+      "coding_attempts": 1,
+      "reported_input_tokens": 305788,
+      "reported_cached_input_tokens": 91264,
+      "reported_output_tokens": 4160,
+      "reported_reasoning_output_tokens": 406
+    },
+    {
+      "issue": 58,
+      "coding_attempts": 2,
+      "reported_input_tokens": 435278,
+      "reported_cached_input_tokens": 175104,
+      "reported_output_tokens": 6083,
+      "reported_reasoning_output_tokens": 636
+    },
+    {
+      "issue": 59,
+      "coding_attempts": 1,
+      "reported_input_tokens": 207724,
+      "reported_cached_input_tokens": 74112,
+      "reported_output_tokens": 3151,
+      "reported_reasoning_output_tokens": 79
+    }
+  ],
+  "limits": [
+    "Coding agent usage only; excludes Gemini refinement, interactive development and non-model verification.",
+    "Task totals sum recorded coding attempts, including QA revision for issue 58.",
+    "Input counts cover model-call context and may count the same context repeatedly; they are not unique task-input size.",
+    "Cached-input and reasoning-output counters are retained separately; they are not added again to the input/output figures.",
+    "These are Codex-reported counters, not a provider billing export or subscription quota accounting. No monetary cost per task is inferred.",
+    "Private payload logs were read only and not copied; only task identifiers, numeric counts and receipt-checked hashes are published. No service state, workflow or task was changed."
+  ]
+}

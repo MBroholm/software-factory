@@ -1,3 +1,11 @@
+# Acceptance evidence clarification — 2026-12-17
+
+Manual review, including visual browser acceptance, preceded every merge from
+Your QA. Completion records now include that owner-reported acceptance directly;
+this supplements the original check records without changing tests or failed
+attempts. The report states the review practice directly. The redundant standalone
+confirmation was consolidated into task records and evidence conventions.
+
 # Latest product completions — 2026-12-17
 
 Owner-reviewed issues #57–59 are merged and Done. Read-only GitHub evidence confirms:
@@ -35,10 +43,10 @@ See [completion](issue-56-completion-20261217.json). Earlier statements that PR 
 is open refer to the recovery-time snapshot below and are now superseded.
 
 The owner also confirms reviewing tasks in Your QA, including visual browser
-acceptance, before merging, even without separate evidence records. This is
-[owner-reported review](owner-review-confirmation-20261217.json), not automated
-browser testing or an independent replay. Original evidence limitations remain
-as dated descriptions of what the evidence collector checked.
+acceptance, before merging, even without separate contemporary browser records.
+Acceptance is now included directly in the completion records, such as
+[#56](issue-56-completion-20261217.json). Original agent and collector check limits
+remain distinct from this owner-performed review.
 
 No new runtime health/publication inspection or operational action was performed.
 

@@ -58,7 +58,15 @@
       "limits": [
         "Flagged retained because existing tests or repository automation changed.",
         "One coding attempt does not erase the earlier refinement provider outage/guard recovery recorded separately on 16 December."
-      ]
+      ],
+      "acceptance": {
+        "status": "owner_reported_review_and_visual_acceptance_completed_before_merge",
+        "manual_review_before_merge": true,
+        "visual_browser_acceptance_before_merge": true,
+        "clarified_on": "2026-12-17",
+        "source": "Owner clarification in this conversation: all tasks merged from Your QA were reviewed, including visual browser acceptance, before merging.",
+        "independent_browser_replay": false
+      }
     },
     {
       "issue": 58,
@@ -139,7 +147,15 @@
         "One genuine task across two successful coding attempts; owner requested desktop-fit correction on the same PR.",
         "PR body retains initial candidate 2d4c4af; final verification is in issue comment 7810685776 and matches the merged head.",
         "Expanded instructions may scroll; agent browser checks were not run, while the owner confirms visual acceptance."
-      ]
+      ],
+      "acceptance": {
+        "status": "owner_reported_review_and_visual_acceptance_completed_before_merge",
+        "manual_review_before_merge": true,
+        "visual_browser_acceptance_before_merge": true,
+        "clarified_on": "2026-12-17",
+        "source": "Owner clarification in this conversation: all tasks merged from Your QA were reviewed, including visual browser acceptance, before merging.",
+        "independent_browser_replay": false
+      }
     },
     {
       "issue": 59,
@@ -195,7 +211,15 @@
       "limits": [
         "Local ratings apply only to completed human-versus-human games. Computer games and older records without mode metadata remain unrated.",
         "Agent did not perform browser review; owner confirms visual acceptance before merge."
-      ]
+      ],
+      "acceptance": {
+        "status": "owner_reported_review_and_visual_acceptance_completed_before_merge",
+        "manual_review_before_merge": true,
+        "visual_browser_acceptance_before_merge": true,
+        "clarified_on": "2026-12-17",
+        "source": "Owner clarification in this conversation: all tasks merged from Your QA were reviewed, including visual browser acceptance, before merging.",
+        "independent_browser_replay": false
+      }
     }
   ],
   "methods": [

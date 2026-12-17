@@ -402,5 +402,13 @@
     "No recorded recovery event on this attempt and no error/crashed/canceled execution in the retained observation window; this is bounded evidence, not proof of long-term unattended reliability.",
     "These runs did not exercise an occupied restart, cancellation, Flagged warning or QA-return cycle. They do not strengthen those separate claims.",
     "The GitHub issue is still open; Done refers to its factory label, not issue closure."
-  ]
+  ],
+  "acceptance": {
+    "status": "owner_reported_review_and_visual_acceptance_completed_before_merge",
+    "manual_review_before_merge": true,
+    "visual_browser_acceptance_before_merge": true,
+    "clarified_on": "2026-12-17",
+    "source": "Owner clarification in this conversation: all tasks merged from Your QA were reviewed, including visual browser acceptance, before merging.",
+    "independent_browser_replay": false
+  }
 }

@@ -310,7 +310,15 @@
           "kind": "factory_marker",
           "body": null
         }
-      ]
+      ],
+      "acceptance": {
+        "status": "owner_reported_review_and_visual_acceptance_completed_before_merge",
+        "manual_review_before_merge": true,
+        "visual_browser_acceptance_before_merge": true,
+        "clarified_on": "2026-12-17",
+        "source": "Owner clarification in this conversation: all tasks merged from Your QA were reviewed, including visual browser acceptance, before merging.",
+        "independent_browser_replay": false
+      }
     }
   ],
   "current_inspection": {

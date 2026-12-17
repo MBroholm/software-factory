@@ -73,9 +73,13 @@
     "Overall simplification remains open; report remains parked."
   ],
   "acceptance": {
-    "status": "owner_reported_visual_acceptance_completed",
+    "status": "owner_reported_review_and_visual_acceptance_completed_before_merge",
     "reported_on": "2026-12-17",
-    "source": "Owner confirmation in this session: \"i did visual acceptance\"",
-    "scope_limit": "Owner-performed visual acceptance; assistant did not independently repeat browser testing. Browser, viewport and individual checks were not specified."
+    "source": "Owner clarification in this conversation: all tasks merged from Your QA were reviewed, including visual browser acceptance, before merging.",
+    "scope_limit": "Owner-performed visual acceptance; assistant did not independently repeat browser testing. Browser, viewport and individual checks were not specified.",
+    "manual_review_before_merge": true,
+    "visual_browser_acceptance_before_merge": true,
+    "clarified_on": "2026-12-17",
+    "independent_browser_replay": false
   }
 }
