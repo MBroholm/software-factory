@@ -1,5 +1,13 @@
 # Software Factory evidence index
 
+**Issue #53 Stuck — confirmed verifier OOM, local correction, 2026-12-17:**
+[Failure and diagnostic evidence](issue-53-refinement-harness-oom-20261217.json)
+records 618 passed/one errored in original verification, retained V8 heap-OOM logs,
+a stopped/released attempt and no pushed candidate. Only the refinement harness
+was changed in the diagnostic copy; all 619 checks then passed. Native export
+still passes. Original failure is preserved and no task retry or approval occurred;
+the fix must reach the reviewed retry input, which retains its original baseline.
+
 **Track label cleanup — observed 2026-12-16; confirmed 2026-12-17:**
 [Issue #63 resolution](track-issue63-label-resolution-20261216.json) records the
 owner's Done label change and eleven successful subsequent Track polls. Earlier

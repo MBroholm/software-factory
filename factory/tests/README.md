@@ -356,3 +356,18 @@ synthetic checks do not establish live fallback credential access or quality.
 `evidence/gemini-refinement-adoption-2026-12-16.json` separately records import,
 installed-source readback, qualification/resume and fresh successful polls.
 No live four-503 cycle was injected and no additional genuine task is claimed.
+
+
+## Ordinary refinement checks versus native fixture export
+
+Ordinary `node factory/tests/check-refinement.cjs` runs all behavioral scenarios
+without retaining native expression snapshots. Only `--native-fixtures` enables
+those snapshots and their cloned per-node run history. The explicit export is
+for the separate native n8n checks, not the ordinary memory-limited verifier.
+
+Issue #53 exposed a heap OOM from keeping this unused export during ordinary
+checks. The local correction passed the same 45 scenarios under a 256 MiB Node
+heap and the retained candidate plus that one-file correction passed 619 checks.
+See `docs/refinement-harness-memory.md` and
+`evidence/issue-53-refinement-harness-oom-20261217.json`. This diagnostic pass does
+not replace the failed original verification or authorize a task retry.

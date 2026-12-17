@@ -1,5 +1,17 @@
 # Current handoff — 2026-12-17
 
+Latest task failure: #53 End the game and calculate final scores is Stuck after
+attempt cb74df7e-d7b1-5459-9bdb-3763942d6fbd. It stopped and released safely with
+618 passing checks and one errored refinement-harness group, no push/PR. The
+retained verifier log confirms V8 heap OOM. A local harness-only fix stops retaining
+native snapshots unless explicitly exporting them. All 45 scenarios pass under
+the same 256 MiB heap cap; a diagnostic copy with that one-file change passed 619
+checks/16 groups and native checks. Original verification remains failed. See
+`docs/refinement-harness-memory.md` and
+`evidence/issue-53-refinement-harness-oom-20261217.json`. Fix not pushed/adopted in
+#53 retry input; regular retry preserves its old baseline. No task retry, approval,
+GitHub comment, workflow change or limit increase occurred during diagnosis.
+
 Latest tracking observation: the owner moved closed, never-started #63 from Ready
 for approval to Done on 2026-12-16. Eleven later retained Track polls succeeded,
 resolving the alternating `/v2/attempts/null` HTTP 422 symptom. Generic handling

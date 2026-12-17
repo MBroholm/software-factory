@@ -82,6 +82,17 @@ Items below distinguish completed adoption from observations still pending; see
   approval and does not change current work. Live fallback and occupied-restart
   observations remain separate outstanding checks.
 
+## Issue #53 refinement-harness memory — local correction, 2026-12-17
+
+- [x] Identify original verifier V8 heap OOM: 618 passed, one errored factory group,
+  safely released Stuck with no pushed candidate.
+- [x] Gate native fixture/history capture behind explicit export, preserving all
+  scenarios and operational memory limits. Diagnostic candidate plus this single
+  harness correction passes 619 checks/16 groups and native n8n checks.
+- [ ] Push/adopt the correction into owner-reviewed retry input; normal Stuck
+  retries preserve their original baseline. No task approval or retry granted.
+- Evidence: `evidence/issue-53-refinement-harness-oom-20261217.json`.
+
 ## Track follow-up — confirmed 2026-12-17
 
 - [x] Verify owner changed closed Ready issue #63 to Done, followed by eleven

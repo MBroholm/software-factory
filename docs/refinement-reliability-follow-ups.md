@@ -160,3 +160,26 @@ This differs from historical #35's unknown archived attempt (HTTP 404). A separa
 2026-12-17 discovery connection failure, execution 19872, returned typed-read HTTP
 503 before selecting an issue. Track 19876 subsequently succeeded and inspection
 was clear; this does not establish a root cause for that transient connection error.
+
+
+## Issue #53 verifier heap exhaustion — local correction, 2026-12-17
+
+The stopped/released attempt cb74df7e-d7b1-5459-9bdb-3763942d6fbd reported 618
+passed and one errored refinement-harness check, with no pushed candidate. Unlike
+#49's diagnostic, its original protected payload log was available: V8 exhausted
+its JavaScript heap. Native-expression snapshots were being retained even in
+ordinary verifier mode. Capture is now explicitly gated by `--native-fixtures`.
+
+- [x] Reproduce the original OOM under a bounded heap using retained output.
+- [x] Keep all 45 behavioral scenarios and explicit native export; validate the
+  one-file memory fix under the same cap and pinned native n8n engine.
+- [x] Diagnostic full regression: 619 passed, no failed/errored/skipped checks,
+  16 groups; only the harness file changed and product files remained unchanged.
+- [ ] Push/adopt the source fix into owner-reviewed task input before approving a
+  new attempt. A regular retry retains the old baseline; main-only changes do
+  not repair it automatically. No operational retry or source override occurred.
+
+See `docs/refinement-harness-memory.md` and
+`evidence/issue-53-refinement-harness-oom-20261217.json`. The original failed run
+remains evidence; this is not an accepted PR or another genuine task. Earlier
+#49's precise failure cause remains unproven.

@@ -1,0 +1,182 @@
+{
+  "observed_at": "2026-12-17T06:55:23.402941+00:00",
+  "status": "cause_reproduced_harness_fix_local_task_still_Stuck",
+  "issue": {
+    "number": 53,
+    "title": "End the game and calculate final scores",
+    "url": "https://github.com/MBroholm/software-factory/issues/53",
+    "labels": [
+      "Stuck"
+    ],
+    "failure_comment": "https://github.com/MBroholm/software-factory/issues/53#issuecomment-7797686898"
+  },
+  "attempt": {
+    "attempt": "cb74df7e-d7b1-5459-9bdb-3763942d6fbd",
+    "predecessor": null,
+    "status": "released",
+    "authorization": {
+      "approved_entered_at": "2026-12-17T06:38:35Z",
+      "id": "initial:53:39681181130",
+      "initial_approval_event": 39681181130,
+      "kind": "initial",
+      "references": [
+        39681181130
+      ]
+    },
+    "base_sha": "01fc719d9b51bcae9da1078528789aaf2d4fec20",
+    "branch": "issue-53",
+    "source": {
+      "captured_comment_ids": [],
+      "refinement_body_sha256": "d191714abee7aa7d43b258db5fc98c8190b338e0403752da4e0790068d7f0f97",
+      "refinement_comment_id": 7775565194,
+      "source_digest": "8302b122be58db72cc4ae8b3d6e5b073dc3957060b945405c5078f69e7ae2304",
+      "specification_digest": "3cf3d072631b72ada192667ff0308aa00ea818865c4be0013562b014a697886b"
+    },
+    "review_feedback": [],
+    "outcome": "stuck",
+    "stuck_reason": "RuntimeError: repository-regression: suite failed, timed out or has unknown exit state",
+    "pushed_sha": null,
+    "verification": {
+      "candidate_sha": "6561f5deb120d84fab929dd7803745efe3c891f6",
+      "content_hash": "a6c3461d76a3989f1a1394124fb441f64c6cc79d55ec44f6041720c1b6e0dc37",
+      "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+      "verification_id": "d621b392-dde4-4dae-9c15-69e3ba09c701"
+    },
+    "runner_verdict": "failed",
+    "suite_counts": [
+      {
+        "discovered": 619,
+        "errored": 1,
+        "executed": 619,
+        "failed": 0,
+        "passed": 618,
+        "skipped": 0
+      }
+    ],
+    "cancelled": false,
+    "flagged": true,
+    "summary": "Execution stopped without a reviewable result.",
+    "unchecked_criteria": [
+      "Task acceptance remains unchecked."
+    ],
+    "registered_jobs": 2,
+    "stopped_job_proofs": 2,
+    "all_descendants_terminated": true,
+    "effects": [
+      {
+        "kind": "attempt",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7797567956
+        }
+      },
+      {
+        "kind": "building",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 53,
+          "state": "Building"
+        }
+      },
+      {
+        "kind": "comment",
+        "status": "confirmed",
+        "external": {
+          "comment_id": 7797686898
+        }
+      },
+      {
+        "kind": "state",
+        "status": "confirmed",
+        "external": {
+          "issue_number": 53,
+          "state": "Stuck"
+        }
+      }
+    ],
+    "release": {
+      "generation": 14,
+      "publication": {
+        "state": "Stuck"
+      }
+    }
+  },
+  "original_failure": {
+    "nonpassing_events": [
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "outcome": "errored"
+      }
+    ],
+    "counts": {
+      "passed": 618,
+      "failed": 0,
+      "errored": 1,
+      "skipped": 0
+    },
+    "product_events": 44,
+    "original_log_retained": true,
+    "protected_log_location": "executor retired/32177389-24f4-4b03-a782-0d48932def20/payload.log",
+    "fatal_message": "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory",
+    "cause": "Native-expression fixture snapshots and run-data clones were retained during ordinary verifier execution, even though no native fixture export was requested. Added retry scenarios increased retained snapshot volume."
+  },
+  "fix": {
+    "file": "factory/tests/check-refinement.cjs",
+    "behavior": "Capture native run data and snapshots only when --native-fixtures is explicitly requested and the run has a native label. All ordinary behavioral scenarios still execute. Runtime/graph/gates/limits unchanged.",
+    "original_sha256": "28d676d69e61e9617c43dbe8cbf907053dddb9d436349cd31982f567d1355229",
+    "fixed_sha256": "9c415f00bca6c9072fab12e17415d91899950957e943f1fd031cc57412669d41",
+    "only_changed_candidate_file": [
+      "factory/tests/check-refinement.cjs"
+    ]
+  },
+  "controlled_checks": {
+    "image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+    "isolation": "Non-root, no network, read-only workspace/root, cap-drop ALL, 512 MiB container memory, one CPU, pids 128, disabled core files, tmpfs; no deployment/credential mounts.",
+    "node_heap_mib": 256,
+    "original_reproducer": {
+      "exit_code": 139,
+      "heap_oom_reproduced": true
+    },
+    "fixed_refinement": {
+      "exit_code": 0,
+      "scenario_groups": 45
+    },
+    "full_diagnostic": {
+      "groups": 16,
+      "passed": 619,
+      "failed": 0,
+      "errored": 0,
+      "skipped": 0,
+      "changed_file": "factory/tests/check-refinement.cjs",
+      "product_files_unchanged": true
+    },
+    "native": {
+      "vm_contexts": 401,
+      "refinement_parameter_pagination_wait_checks": 542,
+      "typed_broker_checks": {
+        "refine": 163,
+        "reserve": 54,
+        "collect": 184,
+        "track": 95
+      },
+      "note": "Explicit synthetic native-fixture export used the separate offline diagnostic setup without the operational heap cap; native capture remains deliberately available only in that mode."
+    }
+  },
+  "log_sha256": {
+    "issue53-retained-log-check.txt": "a7391e9b78757e8baed6cb11a350b849707cd617809f44316ced8086d2385b5e",
+    "issue53-original-refinement.log": "d7fc659026011420acd4ea60b1c5e59556ffb10a55515c46ec0e07fb6eaf5327",
+    "issue53-fixed-refinement.log": "78eb48dc3a004314c4110b05b476509bc833151a569cfe2d4886cd0582c851f6",
+    "issue53-fixed-regression.log": "bff47ed6bb3f3d9327078b097e86f52316c7ef8f6c7c45ff8c0034889fc97985",
+    "regression.json": "42223e85f542ca2f1fb590f02b29f668623064e02ce3912340134c1ec46f6eda",
+    "groups.json": "d893c45010bb1b26cdf5b7c998f17b40c874c5f191607eb6e25e733ba7e3b6c7",
+    "issue53-fixed-native-vm.log": "11b2deb59b62726c1dd14bc9797756e05c8ab439f60e81c85e0064683b8ae565"
+  },
+  "retry_boundary": "Regular retries retain the original baseline and partial workspace. Pushing this main-branch fix alone does not insert it into issue 53 retry input. An owner-approved retry/adoption path must include the harness fix; no task approval or retry performed here.",
+  "limits": [
+    "Original verification remains failed and preserved. The diagnostic copy includes one harness-file change and is not the exact original candidate; it is not an official factory verification receipt or publication authorization.",
+    "No product code was changed by this repair or diagnostic run. Passing product tests do not establish browser acceptance or complete task correctness.",
+    "This is one genuine issue-driven task with a failed first attempt, not an additional successful task from diagnostic reruns.",
+    "The earlier issue 49 failure was in the same check, but its original detailed log was unavailable; this issue 53 evidence does not establish issue 49 root cause.",
+    "No task retry, approval, push, PR, workflow import, guard reset, resource-limit increase, history deletion or failed-execution replay."
+  ]
+}
