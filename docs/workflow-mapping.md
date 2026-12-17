@@ -1,20 +1,18 @@
 # Map factory workflows
 
-There is one workflow format and runner architecture. No mode or generation
-variable is required. In current source only Refine uses the existing control
-table; Reserve, Collect and Track have runner-owned coordination and no table
-references. The owner imported/published all four as one package; saved-version comparison
-and fresh scheduled polling passed. Future updates must not mix shared-guard and refinement-only
-versions.
+Map the matching four-workflow package. Only Refine uses the existing control
+table; Reserve, Collect and Track use runner-owned coordination with no table
+references. Do not mix these with retired shared-guard graphs.
 All use runner bearer references; Refine also uses Gemini. GitHub tokens belong
 only to runner, ChatGPT sign-in only to gateway.
 
-Use the [Compose mapper](compose-setup.md#5-map-and-import) with the saved n8n
+Use the [Compose mapper](installation.md#5-map-and-import) with the saved n8n
 IDs in the private `.env`. Initialization stores the runner origin in its mapping
 subvolume; no generated `.env` block is needed. Reserve discovers the current
 policy from `GET /v2/policy` on the authenticated runner and freezes that value
-into each new attempt. Runtime-only rebuilds do not change mapped workflow JSON. Regular pause/resume
-unpublishes and restores the recorded versions without remapping or reimport.
+into each new attempt. Runtime-only rebuilds do not change mapped workflow JSON. Regular pause records the active subset and unpublishes workflows; explicit
+resume apply publishes the current saved owner-reviewed versions for that subset.
+It does not remap or import graphs.
 Intentional graph or reference changes still need owner review and manual adoption.
 Existing attempts and continuations retain their pinned policy; stale reservations
 are rejected rather than silently moved to another policy.
@@ -53,4 +51,4 @@ node factory/tests/prepare-test-artifacts.cjs --isolated --env factory/local/tes
 ```
 
 Inactive copies are under `factory/local/mapped/test/`. Verify live identity,
-storage and destinations before native tests. See [owner setup](real-repository-setup.md).
+storage and destinations before native tests. See [owner setup](repository-policy.md).

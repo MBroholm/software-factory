@@ -367,7 +367,7 @@ passing events), plus 388 refinement native checks and native broker checks of
 142/54/184/95 in pinned n8n 2.48.8 VM evaluation. Final presentation-only trigger
 placement was checked by regeneration and executable comparison.
 
-See [the reading/review guide](../docs/workflow-review.md) and
+See [the reading/review guide](../docs/workflow-guide.md) and
 [validation evidence](workflow-clarity.json). A clickable offline canvas preview is
 in `factory/local/workflow-clarity-20261214/review.html`; it is not the live n8n UI.
 No operational changes or imports were performed. Owner visual feedback is the
@@ -916,7 +916,7 @@ versions are published. No new task approval, graph import or merge occurred.
 Initial observation is not long-term reliability proof.
 
 See [transition evidence](poll-retention-transition.json) and
-[the simplification plan](../docs/simplification-plan.md).
+[the simplification plan](../docs/submission-checklist.md).
 
 # Maintenance deployment completed; later health degradation observed — 2026-12-12
 
@@ -949,7 +949,7 @@ operation is not established by the successful maintenance receipt.
 
 See [adoption evidence](scheduling-maintenance-adoption.json),
 [queue recovery](queued-poll-recovery-2026-12-12.json) and the open
-[simplification plan](../docs/simplification-plan.md).
+[simplification plan](../docs/submission-checklist.md).
 
 # Queued-poll recovery — guard recovery approval pending, 2026-12-12
 
@@ -1013,7 +1013,7 @@ The helper must be rebuilt into the runner image through owner-controlled update
 before operational use; workflows need no reimport. Earlier manual repair audits
 and task evidence remain intact. See
 [source validation](ledger-device-recovery-command.json) and
-[operations](../docs/operations.md#ledger-device-recovery-deployed-2026-12-12).
+[operations](https://github.com/MBroholm/software-factory/blob/83917d14577d87469f11bd292db9ea8d0a00aa2b/docs/operations.md#ledger-device-recovery-deployed-2026-12-12).
 
 # Genuine task #40 merged and Done verified — 2026-12-12
 
@@ -1123,7 +1123,7 @@ plan. No genuine task or live refinement/build overlap was exercised. Prior
 successes `3822`–`3837` predated this publication and were excluded. Source/evidence
 remain uncommitted; save/review them before evaluating another factory task.
 See [the dated adoption evidence](runner-owned-workflow-coordination.json) and
-[the open working plan](../docs/simplification-plan.md).
+[the open working plan](../docs/submission-checklist.md).
 
 # Owner imports verified and runner resumed — publishing pending, 2026-12-09
 
@@ -1198,7 +1198,7 @@ of the four existing workflows, then owner publishing remain pending. No runner
 rebuild, qualification or remount is required for importing these graphs. Preserve
 IDs, credentials, the existing table/row, volumes and history. No ordinary task,
 GitHub publication or operational workflow import was performed by this work.
-See [adoption steps](../docs/operations.md#runner-coordination-update--2026-12-09)
+See [adoption steps](https://github.com/MBroholm/software-factory/blob/83917d14577d87469f11bd292db9ea8d0a00aa2b/docs/operations.md#runner-coordination-update--2026-12-09)
 and [source/check evidence](runner-owned-workflow-coordination.json). Report writing
 and further simplification remain open; the previous Collect-only candidate below
 was superseded before adoption.
@@ -1230,7 +1230,7 @@ Only source and private mapping changed. The tested import candidate is
 `factory/local/mapped/operational/collect.json`, generated but not imported.
 Owner review, unpublishing/drain/guard-and-slot checks, import into the existing
 Collect ID and manual publishing remain pending. No runner rebuild or remount is
-needed for this workflow-only adoption. See [the exact steps](../docs/operations.md#runner-coordination-update--2026-12-09)
+needed for this workflow-only adoption. See [the exact steps](https://github.com/MBroholm/software-factory/blob/83917d14577d87469f11bd292db9ea8d0a00aa2b/docs/operations.md#runner-coordination-update--2026-12-09)
 and [sanitized evidence](workflow-polling-simplification.json). The graph remains
 large; this is a bounded first increment, not a closed simplification plan.
 
@@ -1242,7 +1242,7 @@ when the core is understandable and stable. The earlier recommendation to close
 the overall simplification plan is superseded; completed implementation and run
 evidence remain valid. The report stays parked as reference material.
 
-Use [the working plan](../docs/simplification-plan.md) for next work,
+Use [the working plan](../docs/submission-checklist.md) for next work,
 [architecture](../docs/architecture.md) for the current design and
 [operations](../docs/operations.md) for owner commands. Next candidate: trace and
 simplify the local stage handoff before attempting a database migration or
@@ -1269,7 +1269,7 @@ stores, recovery, qualification and startup helpers. No runtime or workflow chan
 was made during this closeout. Architecture SVG, editable report HTML and a
 rendered/visually checked five-page PDF draft are prepared. Owner reflection,
 identity, actual cost information, manual QA confirmation and final submission
-review remain. See [the working plan, since reopened](../docs/simplification-plan.md)
+review remain. See [the working plan, since reopened](../docs/submission-checklist.md)
 and [report draft](submission-cleanup-20261217.md). No import/rebuild/publishing is required
 for these documentation edits. Earlier evidence below remains dated history.
 
@@ -1308,7 +1308,7 @@ published-workflow status is historical and does not override the current snapsh
 
 This is a dated observation, not a live health dashboard. Start future work with
 [operations](../docs/operations.md) and `manage.py status` / `manage.py inspect`.
-Fresh installation instructions are [Compose setup](../docs/compose-setup.md).
+Fresh installation instructions are [Compose setup](../docs/installation.md).
 
 ## Last verified operational state
 

@@ -1,6 +1,6 @@
-# Repository policy and adoption reference
+# Repository policy
 
-For installation, use [Compose setup](compose-setup.md); for daily use and
+For installation, use [Installation](installation.md); for daily use and
 updates, use [operations](operations.md). This page describes repository scope
 and review decisions, not a second setup procedure.
 
@@ -26,7 +26,7 @@ Python `product/tests/test*.py` and named Node `.test.js`, `.test.cjs`, `.test.m
 files under `product/`, not arbitrary package scripts or browser acceptance. No task-specific acceptance
 image or protected-file baseline is prepared for each issue. Missing product
 checks are reported explicitly; modified/deleted existing tests or `.github/`
-files are flagged for owner QA. No changes, missing mandatory suites, failures,
+files are flagged for owner QA. An unchanged candidate, missing mandatory suites, failures,
 errors or timeouts prevent successful handoff. Passing regression does not prove
 every acceptance criterion. See [the test guide](../factory/tests/README.md).
 
@@ -42,14 +42,13 @@ owner review and the appropriate manual import.
 
 Create n8n credentials/control row, map and manually import the four workflows,
 bind their saved IDs, qualify the exact runtime/boot, then resume and publish in
-the order specified by [setup](compose-setup.md). New settings use persistent
+the order specified by [setup](installation.md). New settings use persistent
 named volumes and host quota-backed workspaces; old deployments are not migrated.
 Startup never approves a task, imports/publishes workflows or clears a guard.
 For later runtime maintenance, regular pause unpublishes/drains schedules and
 pauses the idle runner. Resume previews; `resume --apply` validates and restores
 current saved versions for the previously active subset, after owner review of
-the preview. No paused-receipt retirement is needed for reviewed imports with the
-new implementation. This owner-invoked operation does not import graphs.
+the preview. Reviewed imports while paused do not require retiring the pause receipt. This owner-invoked operation does not import graphs.
 
 For the ordinary path and question replies, see [owner decisions](architecture.md#owner-decisions-along-that-path).
 

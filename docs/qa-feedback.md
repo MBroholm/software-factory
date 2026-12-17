@@ -1,19 +1,9 @@
 # Returning a QA task to the agent
 
-The extension was adopted under explicit owner authorization on 2026-12-16.
-Rebuild, existing-ID workflow imports, full native qualification and resume passed;
-see `evidence/qa-feedback-adoption-2026-12-16.json`. A genuine QA revision
-subsequently reached Your QA with supervised publication
-recovery; see `evidence/qa-feedback-recovery-2026-12-16.json`. Owner visual QA and
-merge remain.
+Owner issue comments and fresh approval can return a successful task from Your QA
+to the agent on the same branch and PR. The owner still reviews and decides merge.
 
-A later genuine example, #53 / PR #66, resolved an equivalent harness-fix merge
-conflict through owner issue feedback and fresh QA approval. The revised head
-9f1df06 passed 619 checks, was owner-merged as d12666f and reached Done. See
-`evidence/issue-53-endgame-completion-20261217.json`; earlier OOM attempts and
-supervised recovery remain part of that one task's history.
-
-## Owner steps after adoption
+## Owner steps
 
 1. On an open issue in **Your QA**, write the requested corrections as issue
    comments. Keep the issue body and approved refinement unchanged.
@@ -81,67 +71,16 @@ Its existing result-comment/state journals and all-job stopped-proof release rem
 Track understands that the historical PR body and new verified issue marker belong
 to the same retained PR; it still verifies the owner's merge before successful Done.
 
-No database migration, new service, credential or second operating mode is added.
-The existing reservation contract gains optional review context and the already
-reserved `rework` authorization kind now has concrete validation. Old task payloads
-remain valid. Missing or foreign predecessor responses fail closed.
+Missing or foreign predecessor responses fail closed. Review context is frozen
+with the authorization; it is not editable agent authority.
 
-## Adoption and evidence
+## Updating and supporting evidence
 
-See `evidence/qa-feedback-extension.json` for isolated tests, real disposable Git
-remotes, generated workflow journeys and pinned-n8n parameter evaluation. Fake
-execution/GitHub responses in journeys are explicitly fixtures; they are not a real
-model implementing a user's review or another genuine task.
+Changes to this path can affect the runner, coding prompt and workflow generators.
+Use [the update procedure](operations.md#intentional-workflow-changes), preserve
+existing volumes and task history, and qualify when package identity changes.
+Rebuilds or workflow imports do not approve a revision.
 
-For future owner-authorized updates: pause/drain, rebuild the runner, map/check and import the
-four updated graphs under their existing IDs, qualify and preview/apply resume.
-The coding instructions changed and are part of execution identity, so expect full
-native qualification for this package. Existing volumes, task records and branch
-history are preserved. The implementation and adoption are separately recorded in the evidence files.
-
-Finally exercise one genuine task: let it reach Your QA, post a small observable
-correction and reapprove, verify the same branch/PR receives the tested change,
-then perform owner review/merge. Record issue/PR links, both attempt IDs, old/new
-verified heads, the captured feedback and any intervention. Claim the extension
-as demonstrated only after that run; repeated attempts are not additional tasks.
-
-## First genuine QA return: publication incident (2026-12-16)
-
-Issue #42 / PR #43 captured the owner's feedback and produced an independently
-verified descendant on the same branch and PR. Collect then stopped: the broker
-serialized the full attempt twice, exceeding its 256 KiB policy-input limit.
-The request was denied before GitHub dispatch. Later polls correctly retained the
-pending comment rather than blindly repeating it. The source fix removes only the
-redundant tracking copy for attempt-scoped writes; guard-scoped tracking still gets
-its record. Fifteen offline broker tests and read-only reproduction against the
-real attempt passed. The runner fix was subsequently deployed under owner authorization, and occupied
-preflight passed with the unchanged executor package. The original blockage is
-recorded in `evidence/qa-feedback-publication-incident-2026-12-16.json`.
-Deployment readback: `evidence/qa-feedback-broker-fix-deployment-2026-12-16.json`.
-
-The owner then authorized exact result publication and QA handoff, plus temporary
-unpublish/drain and exact-version restore of all four workflows. Seven offline
-recovery controls passed before application. The original pre-dispatch denial was
-preserved, normal broker authorization was rechecked, and comment `7769885587`
-was published once and read back exactly. Label transitions and all-job stopped-
-proof release returned the issue to Your QA. Normal protected resume restored
-admission and the original workflow versions were restored.
-
-Restarting the runner had also applied its service-shutdown cancellation marker to
-this already-completed attempt. Recovery preserved that marker in an audit event
-and cleared only this exact maintenance marker after fresh stopped-job proofs and
-owner authorization to complete publication. Owner cancellation remains refused.
-This shutdown behavior remains a follow-up; it was not silently changed here.
-
-`evidence/qa-feedback-recovery-2026-12-16.json` records the real issue/PR-linked
-QA revision and its supervised recovery. This demonstrates retained feedback and
-the same branch/PR path with intervention, not autonomous end-to-end reliability.
-The recovery helper under `evidence/recovery/` is a dated, exact-attempt artifact;
-it is not an automatic retry or a general operator command.
-
-
-The completed-task shutdown correction was subsequently implemented and adopted
-on 2026-12-16. See `evidence/maintenance/completed-task-restart.md` and
-`evidence/completed-task-restart-adoption-2026-12-16.json`. This supersedes the
-pending-shutdown-follow-up status of the recovery account above, without changing
-its record of the intervention that was necessary at that time.
+[Dated task evidence](../evidence/index.md) includes genuine same-PR revisions,
+failures and supervised recovery. Those records retain their original attempt
+IDs and verified heads; an extra attempt is not an extra task.

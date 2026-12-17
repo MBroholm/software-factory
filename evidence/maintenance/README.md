@@ -7,6 +7,7 @@ may describe the source layout at that time. Follow [operations](../../docs/oper
 for maintained commands and [architecture](../../docs/architecture.md) for today's task flow.
 
 - [Issue #56 supervised reboot recovery](issue-56-reboot-recovery-20261217.md)
+- [Guide deployment/incident history](guide-history-20261217.md) and [documentation separation checks](documentation-separation-20261217.json)
 - [Runner consolidation and adoption](adopt-combined-runner.md)
 - [Simplification history through 17 December](simplification-history-through-20261217.md)
 - [Workflow/prompt adoption, 15 December](adoption-2026-12-15.md)

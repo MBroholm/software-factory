@@ -1,7 +1,8 @@
 # Software Factory permissions
 
-These are the combined-runner source boundaries; operational adoption and owner publishing are
-complete as recorded in [the adoption checklist](../evidence/maintenance/adopt-combined-runner.md). GitHub credentials remain in runner; provider sign-in remains in gateway.
+GitHub credentials and Docker job authority belong to the trusted runner;
+provider sign-in belongs to the gateway. The untrusted coding and test payloads
+receive neither. Setup and owner-maintenance access are separate roles.
 
 | Component | Private authority | Authorized behavior |
 |---|---|---|
@@ -21,8 +22,7 @@ Keep the two GitHub roles separate and restricted to the chosen repository.
 n8n stores neither GitHub credential. Only the gateway uses ChatGPT sign-in for provider requests; the trusted initializer
 copies the owner input into its private role subvolume.
 Task source and model interactions may be sent to that provider, but credentials
-and runner control files must not be included. Gemini refinement uses its own n8n credential. Combined-runner product examples
-include issues #36 and #38; issue #23 is historical retired-deployment evidence.
+and runner control files must not be included. Gemini refinement uses its own n8n credential.
 
 The owner grants initial approval, approves expanded scope and decides merges.
 The runner retains current and completed history to prevent duplicate work. It

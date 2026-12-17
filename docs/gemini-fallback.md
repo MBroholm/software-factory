@@ -1,18 +1,10 @@
-# Refinement provider fallback — 2026-12-16
+# Refinement provider fallback
 
-Deployed under owner authorization on 2026-12-16 as source `21eb516`.
-Idle pause/drain, runner rebuild, mapped existing-ID Refine import, qualification,
-resume and fresh polls passed. Saved graph, credential IDs and installed source
-were read back; the other three workflow versions stayed unchanged. See
-`evidence/gemini-refinement-adoption-2026-12-16.json`. No old execution was replayed
-or existing guard reset. Qualification validated reuse of accepted native evidence;
-no new native model observations were collected.
+Refine uses a fixed, bounded fallback for confirmed generation 503 responses.
+This handles refinement availability; coding and verification failures still
+use Stuck. Approval remains an owner decision.
 
-The owner subsequently selected Ideas return with ordinary scheduled retries,
-replacing the unadopted Stuck design in source commit `2acb234`. The project brief
-uses Stuck for coding-agent/verification failures; these remain unchanged.
-
-## One task through the change
+## Request and completion flow
 
 Refine acquires its existing table guard and enters Refining through the runner.
 It counts input, then tries Gemini 3.5 Flash-Lite up to three times. Explicit
@@ -40,26 +32,6 @@ changed source, partial state changes, conflicting ownership and uncertain write
 keep the hold for inspection. No exception handler resets a guard. A fallback can
 also fail; it is bounded to one call and cannot extend into an unbounded retry loop.
 
-## Change checklist
-
-- Purpose: reduce transient model failures and stop confirmed exhaustion from
-  blocking unrelated work indefinitely.
-- Source: `factory/scripts/refinement-runtime.cjs`, `build-refine.cjs`,
-  `refinement-notes.cjs`, `broker-policy.cjs`, `broker-workflows.cjs`, and runner
-  `broker_policy.py` / `github_broker.py`.
-- Packaged artifact: inactive `factory/workflows/refine.json`; other workflow
-  artifacts remain unchanged.
-- Checks and source hashes: `evidence/gemini-refinement-retry-validation.json`.
-- Adoption (completed; procedure for future reviewed changes): review the generated
-  Refine workflow, pause/drain while idle,
-  rebuild services, map/import the reviewed Refine artifact into its existing bound
-  workflow ID while unpublished, qualify, preview resume, then explicitly apply
-  resume. Preserve the existing runner/Gemini credentials and table mapping.
-  Imports remain manual unless separately authorized for this deployment.
-- [x] Adoption readback: fresh polls and installed source/publications verified.
-  A controlled provider fixture or natural issue-driven fallback must establish live
-  provider compatibility; offline fixtures are not a real Gemini response or genuine task.
-
 ## Repeated outages
 
 There is no persistent retry suppression, extra timer or new retry store. Each
@@ -69,16 +41,15 @@ its existing issue ordering; returning to Ideas does not guarantee fairness amon
 multiple eligible issues. Confirmed completion frees the guard for later polls;
 Reserve, Collect and Track retain their independent runner coordination.
 
-## Model choice and evidence limits
+## Model and review limits
 
-Google lists Gemini 3.1 Flash-Lite as a stable model with structured output and
-thinking support: https://aistudio.google.com/docs/models/gemini-3.1-flash-lite.
-Its bounded retry guidance is https://aistudio.google.com/docs/troubleshooting#retry-strategy.
-The fallback is a fixed source choice, not a caller-selected model or provider framework.
-Current credential access, live capacity and refinement quality on this fallback
-have not been measured. Existing primary-model quality evidence does not establish
-fallback quality; every produced refinement still requires owner review.
+The fallback is a fixed source choice, not a caller-selected model or provider
+framework. Its live credential access, capacity and refinement quality are not
+established by primary-model results. Every successful refinement needs owner
+review; deployment checks do not replace that review.
 
-Deployment updated only the bound Refine graph and restored the previously active
-workflow subset. No task approval, credential change, history deletion or old-hold
-repair occurred. The separate missing failure-log issue remains open.
+Prompt, schema and workflow edits follow [the prompt editing guide](../factory/prompts/README.md)
+and [the workflow-update procedure](operations.md#intentional-workflow-changes).
+[Dated validation](../evidence/gemini-refinement-retry-validation.json) and
+[adoption evidence](../evidence/gemini-refinement-adoption-2026-12-16.json) retain
+what was tested and observed; they do not authorize old-hold recovery or replay.

@@ -1,6 +1,6 @@
 > Historical development record preserved on 2026-12-17 before submission cleanup.
 > Status statements and unchecked items below are dated observations, not the current backlog.
-> See [the submission checklist](../../docs/simplification-plan.md) for current work.
+> See [the submission checklist](../../docs/submission-checklist.md) for current work.
 
 # Simplifying the advanced factory
 
@@ -170,7 +170,7 @@ Items below distinguish completed adoption from observations still pending; see
 ## Current owner focus — workflow comprehension (2026-12-14)
 
 Review unnecessary workflow elements and improve naming, layout and notes before
-further infrastructure work. The [workflow reading/review guide](../../docs/workflow-review.md)
+further infrastructure work. The [workflow reading/review guide](../../docs/workflow-guide.md)
 traces all four routes, distinguishes useful repeated checks from copy-only nodes,
 and records the first local canvas increment. This is the owner's selected next
 core improvement; reporting remains parked.
@@ -287,7 +287,7 @@ This supersedes the earlier Collect-only polling/layout adoption candidate.
 Purpose/files/checks/adoption details are in
 [architecture](../../docs/architecture.md#refinement-guard-versus-runner-coordination),
 [tests](../../factory/tests/README.md#collect-polling-and-guard-regression) and
-[operations](../../docs/operations.md#runner-coordination-update--2026-12-09).
+[operations](https://github.com/MBroholm/software-factory/blob/83917d14577d87469f11bd292db9ea8d0a00aa2b/docs/operations.md#runner-coordination-update--2026-12-09).
 
 ### Current source increment: simplify the local stage handoff — 2026-12-11
 
@@ -870,7 +870,7 @@ is `factory/setup/recovery.py`; `docs/operations.md` describes the owner sequenc
   resumed healthy and idle. Owner workflow publishing remains separate; no
   workflow reimport is needed. See [the evidence](../shared-task-snapshots.json).
 - [x] Review record consolidation against a concrete code/operator benefit.
-  [The updated inventory](../../docs/state-records.md#record-consolidation-review--2026-12-14)
+  [The updated inventory](https://github.com/MBroholm/software-factory/blob/83917d14577d87469f11bd292db9ea8d0a00aa2b/docs/state-records.md#record-consolidation-review--2026-12-14)
   traces pre-launch intent, actual job state, stopped-proof release and retention.
   One-file storage would retain both state machines and external-effect recovery;
   the existing inspect view already removes separate operator lookups. Keep formats

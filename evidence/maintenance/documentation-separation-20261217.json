@@ -1,0 +1,75 @@
+{
+  "observed_on": "2026-12-17",
+  "kind": "documentation_separation_not_a_factory_task",
+  "source_base": "83917d14577d87469f11bd292db9ea8d0a00aa2b",
+  "purpose": "Separate maintained current-state guides from dated deployment/adoption/incident observations.",
+  "changed_guides": [
+    "docs/real-repository-setup.md",
+    "docs/review.md",
+    "docs/state-records.md",
+    "docs/workflow-mapping.md",
+    "docs/daily-check.md",
+    "docs/gemini-fallback.md",
+    "docs/compose-setup.md",
+    "docs/operations.md",
+    "docs/permissions.md",
+    "docs/qa-feedback.md",
+    "docs/refinement-design.md",
+    "docs/refinement-example.md",
+    "docs/workflow-review.md",
+    "docs/architecture.md",
+    "docs/simplification-plan.md"
+  ],
+  "new_guide_index": "docs/README.md",
+  "preserved_history": {
+    "file": "evidence/maintenance/guide-history-20261217.md",
+    "excerpt_blocks": 47,
+    "reference_policy": "Historical links use the pre-edit Git revision; current links use current section names."
+  },
+  "meaningful_corrections": [
+    "Pause/resume consistently describes publication of current saved owner-reviewed versions for the previously active subset, rather than old version pins.",
+    "Setup distinguishes a fresh installation from updates of an existing deployment.",
+    "Initial Refine discovery errors leave the idle guard untouched; errors after acquisition can retain the hold.",
+    "Removed completed-adoption and pending-demo statements from maintained procedures; dated originals remain in evidence."
+  ],
+  "preservation_checks": {
+    "shell_and_dotenv_command_lines_removed": [],
+    "report_unchanged": true,
+    "report_sha256": "7201bd79c86cae73e06d300c0009cbf5e45097ca6527459878b6ea900d1976f2",
+    "runtime_product_workflow_source": "Unchanged; tracked edits in this pass are Markdown only.",
+    "retained_contracts": [
+      "Owner approval/review/merge",
+      "One build at a time",
+      "Issue branches and questions",
+      "30-minute limit",
+      "Independent offline verification",
+      "Exact verified candidate publication",
+      "Flagged review warnings",
+      "Uncertainty blocking",
+      "History preservation"
+    ]
+  },
+  "documentation_checks": {
+    "markdown_links": 753,
+    "missing_local_targets": [],
+    "local_fragments": 54,
+    "bad_local_fragments": [],
+    "historical_git_targets_verified": 54,
+    "missing_historical_git_targets": [],
+    "changed_new_text_files_secret_scanned": 24,
+    "credential_pattern_alert_paths": [],
+    "json_svg_parse": "passed",
+    "report_words": 1898,
+    "whitespace_check": "git diff --check passed"
+  },
+  "checks_not_run": "No runtime regression, native probes or live service inspection; documentation-only edits do not change executable behavior.",
+  "owner_action": "Review and publish the documentation commit as part of the submission revision. No operational adoption is required.",
+  "guide_renames": {
+    "docs/simplification-plan.md": "docs/submission-checklist.md",
+    "docs/real-repository-setup.md": "docs/repository-policy.md",
+    "docs/workflow-review.md": "docs/workflow-guide.md",
+    "docs/compose-setup.md": "docs/installation.md",
+    "docs/daily-check.md": "docs/health-checklist.md"
+  },
+  "reference_policy_after_rename": "Pinned Git revision links and original evidence source-path identities retain the names that existed at those revisions. Current relative links and main-branch GitHub URLs use the new names."
+}

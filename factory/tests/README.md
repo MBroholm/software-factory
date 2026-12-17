@@ -193,7 +193,7 @@ access. Existing job limits and stopped-output verification continue to apply.
 Compose builds the generic verifier alongside the runtime services. It inherits
 the locked Python dependencies, Node, Git and offline Docker/Compose CLI tooling;
 it never receives an Engine socket or credentials in a task job. There is no
-separate source-image release build script anymore. See [the setup guide](../../docs/compose-setup.md).
+separate source-image release build script anymore. See [the setup guide](../../docs/installation.md).
 
 The volume-based design is a clean-install change. It does not migrate the old
 host-configured deployment. Current n8n settings, keys and ledger history are

@@ -1,37 +1,13 @@
 # Software Factory architecture
 
-**Latest recorded product completions, 17 December:** [#57–59 / PRs #70–72](../evidence/issues-57-59-completion-20261217.json)
-reached owner merge and Done. #58 demonstrated same-PR desktop-layout rework;
-final verified heads match all three merges. This is task evidence, not a fresh
-runtime health or unattended-reliability claim.
+The factory has three long-running services: n8n, a combined runner and a model
+gateway. The executor is a Python module inside the runner. Agent and independent
+verifier containers are created per job; initialization and image preparation are
+short-lived setup jobs.
 
-**QA feedback adopted — 2026-12-16:** owner issue comments plus fresh Approved
-authorization continue the same branch and PR. Rebuild, existing-ID imports, full
-native qualification and resume passed under explicit owner authorization. See
-`qa-feedback.md` and `evidence/qa-feedback-adoption-2026-12-16.json`. Issue #42 / PR #43 later demonstrated a QA revision with supervised publication
-recovery; see `evidence/qa-feedback-recovery-2026-12-16.json`. Owner visual QA and
-merge remain; older observations below retain their dates.
-
-The source now uses three long-running services: n8n, runner and model gateway.
-The executor is a Python module inside the runner, rather than a separate service.
-Agent and verifier containers are created for each task. Initialization and image
-preparation are short-lived setup jobs.
-
-**Earlier recorded controls check, 2026-12-13:** regular owner pause/resume passed
-an operational cycle with exact workflow-version restoration and healthy resumed
-readback. The owner separately reported a successful Compose down/up and native
-qualification. Routine read responses are now bounded in memory; the previous
-runtime history and n8n executions were privately archived/reset with owner
-authorization on 2026-12-12. Task/write evidence remains durable in the fresh store.
-Issue #40/PR #41 reached owner merge and Done with eight independently discovered
-Node product tests before that reset. Earlier #36/PR #37 and #38/PR #39 predate the
-Node discovery correction; #29/PR #30 is separate-executor evidence. These dated
-observations are not a live health dashboard or proof of unattended reliability.
-See [the session handoff](../evidence/session-handoff.md) and
-[the adoption history](../evidence/maintenance/adopt-combined-runner.md).
-
-This describes the current implementation. See [the submission checklist](simplification-plan.md)
-for current checks and known limits, and [the English report](report.md) for the exam draft.
+This guide describes the implemented task path and trust boundaries. Use
+[operations](operations.md) for commands, [records](state-records.md) for persistence,
+and [the evidence index](../evidence/index.md) for dated runs and deployment checks.
 
 ```mermaid
 flowchart LR
@@ -72,14 +48,12 @@ See [the source walkthrough](#source-entry-points) for workflow entry points.
 
 ## Model instructions
 
-In current source, `factory/executor/prompts.py` reads
+`factory/executor/prompts.py` reads
 [`factory/prompts/coding-agent.md`](../factory/prompts/coding-agent.md), appends
 canonical approved-task JSON and supplies the combined text through standard
 input to `agent_launcher.py`. The native model issuer uses the same assembly.
 The runner image contains the prompt, and its bytes contribute to executor
 package identity, so editing it invalidates previous package-bound readiness.
-This extraction was deployed and fully native-qualified on 2026-12-15. Installed
-source hashes matched; see `evidence/maintenance/adoption-2026-12-15.md` for the adoption record.
 
 Refine's builder embeds [`factory/prompts/refinement.md`](../factory/prompts/refinement.md)
 in generated workflow JSON. Its request builder adds the trusted task layout,
@@ -143,8 +117,7 @@ owner decisions: none grants the others.
 
 ## Local stage handoff
 
-**Implemented 2026-12-11; owner rebuilt, qualified and resumed 2026-12-12.** A task reaches the agent as
-follows: the worker exports approved source, `StageExecution` validates those
+A task reaches the agent as follows: the worker exports approved source, `StageExecution` validates those
 entries and wraps them with trusted context in memory, and `LocalExecution`
 passes the bytes to the durable job registry. Storage verifies the job and
 context, then unpacks the accepted input into the quota workspace. Only `task/`
@@ -160,27 +133,18 @@ directory used solely to add context has been removed.
 | Output acknowledgement | Jobs confirms exact artifact/digest before workspace quota return; an unconfirmed return stays pending for retention retry. |
 | Candidate bundle or machine report | Agent adapter imports captured task files for candidate creation; verifier adapter reads actual reports and compares source manifests. |
 
-`task_files.stage_bundle` shares the ordinary archive writer and preserves the
-previous bundle bytes, including normalized implicit parent directories. The
-remaining output-side extraction/capture steps and input registration are current
-implementation, not declared redundant by this change. Existing database formats,
-container mounts and isolation controls are unchanged. All sixteen offline regression
-groups passed (450 events); see [the dated source evidence](../evidence/local-stage-handoff.json).
-Installed source hashes match commit `4bdac40`; all four workflows are owner-published
-and runner health is HTTP 200. See [adoption evidence](../evidence/local-stage-handoff-adoption.json).
-A genuine task observation remains open.
+`task_files.stage_bundle` validates task paths, links, counts and digests before
+wrapping them with trusted context. Only `task/` is mounted as the payload source.
+Input registration, stopped-output capture and acknowledgement serve different
+purposes: accepting an input does not establish that a job stopped or its output
+was safely returned.
 
 ## Refinement guard versus runner coordination
 
-**Owner-published and scheduled polling verified, 2026-12-09:** only Refine reads/writes the n8n
-control row. The existing table and `key: global` are retained as stored names;
-the row now belongs to refinement alone. No extra row or database is introduced.
-An uncertain refinement failure keeps its row held for inspection, stopping further
-refinement without stopping Reserve, Collect or Track. The adopted provider-only
-exception handles four confirmed generation 503s: post an execution-specific
-failure notice, confirm Refining → Ideas, complete the issue lease and release the
-owned table guard after readback. Later polls may retry Ideas. Other errors and
-unknown writes remain held; see [refinement fallback](gemini-fallback.md).
+Only Refine uses the n8n control-table row. It validates initial discovery before
+conditional acquisition and confirms owned completion before releasing the row.
+Four confirmed generation 503s have a checked Ideas-return route; other errors
+and uncertain writes retain the hold. See [refinement fallback](gemini-fallback.md).
 
 Reserve asks `GET /v2/slot` and atomically reserves an approved attempt in the
 runner's SQLite ledger. Collect reads that attempt, journals each publication
@@ -193,66 +157,37 @@ The runner's slot stays occupied while background coding and verification run.
 A Collect poll checks closure before skipping publication history for a running
 or uncertain result. Refine can process a different Ideas issue during that build.
 Production n8n still executes one workflow at a time; the background build is
-outside its execution queue. This change does not add parallel builds.
+outside its execution queue. Only one build runs at a time.
 
-A failed read ends its poll. For Refine, failure after guard acquisition can leave
-that guard held: later polls may take the already-held branch and report success
-without discovering new work. Execution `10727` demonstrated this; its specific
-owner-authorized release is recorded in [the stability evidence](../evidence/stability-window-2026-12-13.json).
-Reserve/Collect/Track do not own that row; inspect their attempt/effect records.
-A possibly issued write remains recorded and must not be blindly repeated.
-Removing the shared table guard from those workflows did not remove runner
-publication safety. Operator startup/rebuild
-checks still require all workflows unpublished, stopped work and a free refinement
-row before maintenance.
+A failed read stops its poll. After Refine acquires the guard, an error can leave
+it held: later polls may report success while skipping discovery. Inspect guard
+ownership as well as execution status. Reserve, Collect and Track use runner
+attempt/effect records and never release that row. A possibly issued write stays
+recorded until reconciled, rather than being repeated blindly.
 
-All four saved workflows now match this package after normalization of installed
-node defaults and credential display names. IDs, credential IDs and execution
-behavior match; only Refine has table nodes. The dated adoption readback found the runner healthy and resumed,
-and owner publishing plus fresh scheduled polls passed for all four. Traces
-`3838`–`3841` show table access only in Refine; this is normal polling evidence,
-not a real-task/build-overlap demonstration. The earlier
-Collect-only import candidate is superseded. Follow
-[the adoption steps](operations.md#runner-coordination-update--2026-12-09).
+## Workflow maintenance
 
-## Initial discovery ordering — adopted 2026-12-14
-
-Refine places initial read-only discovery and candidate validation
-before conditional guard acquisition. It still skips an existing hold. Successful
-discovery is restored after acquisition for the unchanged candidate loop; current
-issue/source/history checks still run before writes. An initial read failure stops
-without acquiring or releasing anything. Failures after acquisition retain the
-current conservative hold behavior. Owner import/publication and fresh polls are
-recorded in [adoption evidence](../evidence/discovery-before-guard-adoption.json).
-See [the current procedure](operations.md#discovery-read-failure-fix--adopted-2026-12-14).
-
-## Current-saved workflow maintenance — adopted 2026-12-14
-
-The owner selected a simpler contract on 2026-12-14: pause records which bound
-workflows were active, and resume apply publishes their currently saved versions
-after owner review. Previously inactive workflows stay inactive. Graph/old-version
-pins no longer block a reviewed paused import. Per-attempt target IDs and receipts
-still reconcile exact API outcomes; unknown publication is not retried blindly.
-This does not import graphs, approve tasks or merge PRs. Initial adoption without
-a pause record still leaves publishing manual. Operational adoption of this
-increment passed installed-code, publication and fresh-poll readback;
-earlier exact-version restoration is dated history.
+Regular pause records the previously published workflow subset, drains Refine,
+pauses the idle reconciled runner, then drains the other workflows. Resume previews
+the current saved versions. Explicit apply publishes the reviewed versions for
+that subset, with Reserve last; originally inactive workflows stay inactive.
+Publication intents and exact outcome checks remain necessary when API results
+are uncertain. This operation does not import graphs, approve tasks or merge PRs.
+See [the procedure](operations.md#owner-invoked-scheduling-maintenance).
 
 ## Trust and persistence
 
-The trusted runner now holds both GitHub credentials and the dedicated rootless
+The trusted runner holds both GitHub credentials and the dedicated rootless
 Docker socket. Combining those authorities is an intentional simplification.
 Only the gateway holds model sign-in. n8n holds its runner bearer and separate
 Gemini refinement credential; its GitHub changes go through the runner broker.
 The agent and test payloads receive neither credentials nor Docker authority.
 The agent reaches only the approved model route; tests have no external network.
 
-Run records still use SQLite for attempts/effects and a separate local job registry
-for container identities, deadlines and stopped evidence. Keeping these formats
-makes service consolidation independent of a later storage refactor. The settings
-volume retains `executor-private` and `executor-state` subdirectory names to
-preserve history, but only the runner mounts them. No executor URL or service
-bearer is used. Old unused bearer files are not automatically deleted.
+Run records use SQLite for attempts/effects and a separate local job registry
+for container identities, deadlines and stopped evidence. The settings
+volume uses `executor-private` and `executor-state` subdirectory names, mounted
+only by the runner. These names do not identify a separate service.
 
 One supervision lock prevents two serving runners from managing the same job
 store. Startup is paused and inspects existing jobs. Missing or uncertain stopped
@@ -266,18 +201,8 @@ checks, not a substitute for owner QA or proof of unattended reliability.
 
 See [the state inventory](state-records.md) for what each record answers and how
 an attempt, container jobs, verification and publication receipts fit together.
-The current source shares task snapshot handling through
-`factory/executor/task_files.py`; the runner's duplicate implementation has been
-removed. This increment does not change stored formats or require history
-migration. It is deployed, natively qualified and resumed as of 2026-12-08;
-the owner has published all four workflows and subsequent polls succeeded. Details are in
-the session handoff and [snapshot evidence](../evidence/shared-task-snapshots.json).
-
-The [standalone SVG](architecture.svg) shows the same service boundaries. The
-remaining design questions concern the local stage handoff, recovery/inspection,
-record responsibilities and startup procedure. Their current implementations are
-not permanent requirements; see [known limits](simplification-plan.md#remaining-limits).
-
+Task snapshot validation is shared in `factory/executor/task_files.py`.
+The [standalone SVG](architecture.svg) shows the same service boundaries.
 
 Routine GitHub polling responses are observations, not permanent factory history.
 The broker keeps them in an in-process cache for at most five minutes, 256 entries
@@ -296,46 +221,24 @@ label or comment, that separate write still records its intent before dispatch,
 checks owner/source/effect authorization, and retains the exact outcome. A lost
 write acknowledgement remains unknown and cannot be replayed as a fresh read.
 
-Owner controls use the existing scheduling-maintenance engine. Regular `pause`
-records the published versions, unpublishes/drains Refine, atomically pauses an
-idle reconciled runner, then unpublishes/drains the remaining workflows. `resume`
-previews; `resume --apply` validates current qualification/readiness and restores
-only those recorded versions, with Reserve last. Initial adoption without a
-receipt resumes only the runner and leaves first publication manual. Low-level
-runner pause and automatic shutdown do not themselves call the n8n API.
+## Qualification and shutdown
 
-## Qualification reuse — adopted (2026-12-14)
+Qualification checks the installed execution package, model route, container
+boundaries and stopped-workspace handling. An exact accepted collection can be
+reused only with matching protected identity and sign-in/bootstrap inputs;
+otherwise full probes are required. Reuse does not renew observation timestamps.
+See [qualification](operations.md#qualification-reuse).
 
-The host qualifier keeps pause/drain/guard/slot/job checks, then asks the installed
-`factory.setup.qualification` helper to validate existing protected acceptance.
-An exact native identity plus unchanged sign-in/bootstrap inputs can reuse that
-collection without launching jobs or renewing timestamps. Binding is added to the
-existing private full-run evidence after workspace return; no new store or service
-is introduced. Legacy evidence requires full probes. See the [operator procedure](operations.md#qualification-reuse--adopted-2026-12-14)
-for the verified full-then-reuse deployment trial.
+Shutdown preserves terminal task outcomes and publication state. Fresh all-job
+stop proofs, ownership, package readiness and independent GitHub policy are still
+required before an existing completed result can drain. New admission starts
+paused. Owner cancellations, unresolved holds and uncertain writes remain blocking;
+no service restart authorizes a task retry or publication replay.
 
-
-The completed-task restart correction in `evidence/maintenance/completed-task-restart.md`
-was adopted on 2026-12-16; installed-source readback, qualification, resume and
-fresh polls passed. It preserves terminal outcomes at shutdown and separates
-paused task admission from narrowly gated completion publication. It retains
-current deployment/package readiness, fresh stop proofs and normal broker policy;
-no new execution or approval becomes available while paused.
-
-
-## Candidate evidence compaction — observed installed
-
-`evidence/maintenance/candidate-evidence-size.md` describes the #54 worker correction. The full
-candidate remains available to verification, but persisted evidence keeps one
-candidate inventory and references the immutable baseline; import metadata no
-longer repeats that same inventory. This preserves existing identity/proof checks
-and the 256 KiB entry limit without deleting history. The subsequent #54 retry confirms the corrected worker hash and compact records;
-no workflow graph or public API changed. Its later test-harness failure is
-tracked separately in `evidence/maintenance/refinement-harness-memory.md`.
-
-The subsequent owner-approved #54 repair passed 623 checks and was merged in
-PR #67; Done and owner-reported browser acceptance are recorded in
-`evidence/issue-54-save-resume-completion-20261217.json`.
+Candidate evidence retains one complete candidate inventory and references its
+immutable baseline. Verification still consumes the full candidate, and publication
+must match the exact checked commit and content hash. Storage compaction does not
+weaken these checks or permit deleting completed history.
 
 ## Source entry points
 

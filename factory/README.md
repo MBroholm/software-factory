@@ -23,7 +23,7 @@ creates missing settings once in persistent volumes. There is one factory codeba
 `factory/executor/` is now an internal module. See
 [consolidation adoption status](../evidence/maintenance/adopt-combined-runner.md) before upgrading.
 
-Start with [the setup walkthrough](../docs/compose-setup.md). After the one-time
+Start with [the setup walkthrough](../docs/installation.md). After the one-time
 rootless Docker/dependency/storage prerequisites and owner `.env` inputs:
 
 ```sh
@@ -37,7 +37,7 @@ remain on the host. An update preserves stores and never migrates retired state.
 Verifier and gateway now have explicit build inputs instead of inheriting all
 runner source. The verifier retains offline Docker/Compose tools and tests the
 mounted checkout. The owner adopted these image inputs on 2026-12-13;
-see [image inputs](../docs/compose-setup.md#image-build-inputs).
+see [image inputs](../docs/installation.md#image-build-inputs).
 
 For ordinary work, read [one task and its owner decisions](../docs/architecture.md#follow-one-task):
 review refinement, grant task approval, answer questions if needed, then review
@@ -105,7 +105,7 @@ volume-based evidence; #23/PR #24 belongs to the retired deployment. See
 [the dated handoff](../evidence/session-handoff.md) and
 [verification evidence](../evidence/node-product-verification.json).
 
-The [submission checklist](../docs/simplification-plan.md) records cleanup,
+The [submission checklist](../docs/submission-checklist.md) records cleanup,
 reporting and remaining limitations. The [English report](../docs/report.md) is the
 editable submission draft. Successful checks and merged tasks do not establish
 unattended reliability.
@@ -121,12 +121,12 @@ and optional early manual expiry.
 
 Qualify can reuse an existing exact owner-accepted collection with matching private
 inputs, preserving timestamps and making no new model calls. Legacy evidence needs
-one full run. Pause/drain and normal resume gates remain. See [operations](../docs/operations.md#qualification-reuse--adopted-2026-12-14)
+one full run. Pause/drain and normal resume gates remain. See [operations](../docs/operations.md#qualification-reuse)
 for the verified full-then-reuse deployment trial; no workflow import is needed.
 
 
 For the owner's current canvas-comprehension work, see the
-[workflow reading/review guide](../docs/workflow-review.md). The new purpose bands
+[workflow reading/review guide](../docs/workflow-guide.md). The new purpose bands
 and Track's three removed copy nodes were imported on 2026-12-15 under the owner's
 explicit authorization. Existing workflow IDs were preserved; fresh polls passed.
 

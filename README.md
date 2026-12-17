@@ -14,19 +14,22 @@ unofficial ratings for completed human-versus-human games.
 
 ## Read and review
 
+Start with [the current guide index](docs/README.md); dated observations are kept
+in evidence rather than mixed into operating instructions.
+
 - [English report — editable Markdown](docs/report.md)
 - [Architecture, diagram and one task through the source](docs/architecture.md)
 - [Specification template](factory/templates/task.md), [refinement prompt](factory/prompts/refinement.md) and [real output example](docs/refinement-example.md)
 - [Real task evidence and failures](evidence/index.md)
 - [Assignment brief](project-brief.md)
-- [Submission checklist and remaining limits](docs/simplification-plan.md)
+- [Submission checklist and remaining limits](docs/submission-checklist.md)
 
 ## Run and maintain
 
-- [Installation and prerequisites](docs/compose-setup.md)
-- [Operations and recovery](docs/operations.md), [daily checks](docs/daily-check.md) and [owner review](docs/review.md)
+- [Installation and prerequisites](docs/installation.md)
+- [Operations and recovery](docs/operations.md), [health checklist](docs/health-checklist.md) and [owner review](docs/review.md)
 - [Permissions and credentials](docs/permissions.md)
-- [Workflow reading guide](docs/workflow-review.md) and [instance mapping](docs/workflow-mapping.md)
+- [Workflow reading guide](docs/workflow-guide.md) and [instance mapping](docs/workflow-mapping.md)
 - [Factory source and checks](factory/README.md)
 - [Letter Table: play, features and tests](product/README.md)
 

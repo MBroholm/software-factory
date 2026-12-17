@@ -1,11 +1,9 @@
 # Real refinement output
 
-Issue [#55](https://github.com/MBroholm/software-factory/issues/55) requested an
-optional turn timer. Its [actual refinement comment](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071)
-uses prompt v3, template v1 and Gemini 3.5 Flash-Lite. The excerpt below decodes
-HTML entities and omits the workflow-supplied Source and usage sections; it is
-not a new model generation. Read-only GitHub retrieval during submission cleanup
-confirmed the comment.
+The [timer refinement from issue #55](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071)
+illustrates the rendered task. It uses prompt v3, template v1 and Gemini 3.5
+Flash-Lite. This excerpt decodes HTML entities and omits the workflow-generated
+Source and usage sections; it is not a newly generated example.
 
 ```markdown
 ## Goal
@@ -32,12 +30,10 @@ This is one refinement, not the total usage or cost of the task. The workflow ad
 the issue URL, source digest, revision key, captured comment IDs and prompt/template
 versions, followed by a notice that explicit owner approval is required.
 
-The proposed criteria cover the main behavior but do not carry forward the
-previous desktop-fit requirement. Owner QA subsequently requested that the game
-still fit without scrolling. A second verified coding attempt updated the same
-branch/PR; both attempts passed 627 independent checks. The owner merged the
-final verified head and reported completing visual acceptance. See
-[the completion record](../evidence/issue-55-turn-timer-completion-20261217.json).
+The criteria describe the timer but do not repeat the prior desktop-fit
+requirement. Owner review must check requirements that span issues, as well as
+those explicitly supplied in the current task. The [dated completion record](../evidence/issue-55-turn-timer-completion-20261217.json)
+retains the actual QA revision and outcome.
 
-This demonstrates useful refinement and the need for review of requirements that
-span multiple issues. Passing automated checks did not replace browser acceptance.
+Passing automated checks does not replace owner acceptance of the requested
+behavior and browser usability.

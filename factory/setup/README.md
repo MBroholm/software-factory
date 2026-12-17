@@ -4,7 +4,7 @@ Create `factory_control` manually in n8n's Data Tables UI so each column has the
 type. Test and operational instances each use their own table. Current source
 uses this table only in Refine. Reserve, Collect and Track coordinate through
 the runner. The existing table name and `global` key are retained for continuity;
-no new row or data migration is needed. See [adoption](../../docs/operations.md#runner-coordination-update--2026-12-09).
+no new row or data migration is needed. See [adoption](../../docs/operations.md#workflow-package-and-mappings).
 
 With schedules paused, check whether the table already exists. Inspect and reuse an existing
 table rather than adding another row or replacing diagnostic context. Never clear an existing
@@ -46,7 +46,7 @@ its JSON output. The five user fields must be:
 
 If blank String cells become null, explicitly save empty strings in those two cells and
 recheck. Keep workflows inactive until the read output has the required types and values.
-Return to [fresh setup, step 5](../../docs/compose-setup.md#4-create-n8n-credentials-and-control-table) after creating the table.
+Return to [installation, step 4](../../docs/installation.md#4-create-n8n-credentials-and-control-table) after creating the table.
 Use [operations](../../docs/operations.md) for later maintenance and recovery.
 
 Copy the resulting table ID to `FACTORY_CONTROL_TABLE_ID` in `.env`, then regenerate the local workflow JSON using

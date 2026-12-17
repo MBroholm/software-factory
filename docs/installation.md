@@ -1,21 +1,14 @@
-# Compose setup
+# Installation
 
-For the combined runner refactor, first read [adoption status](../evidence/maintenance/adopt-combined-runner.md).
+Use this guide for a fresh installation. Existing installations use
+[the update procedure](#updating-code-later); preserve their settings volumes,
+credentials and completed history. Run commands from this checkout with the
+dedicated rootless `factory-isolated` Docker context.
 
-The factory now builds and starts with:
-
-```sh
-docker --context factory-isolated compose up -d --build
-```
-
-Run commands from this checkout. This is the new **clean-install** design; do not
-run it on the current deployment until that deployment has been retired. No state
-migration is provided. Keep your GitHub token files and ChatGPT sign-in.
-
-UI and workflow mapping can be tried from the local checkout. Before an ordinary
-task trial, put this implementation on the target repository's default branch so
-the agent's checkout contains the regression suite. Building local images does
-not put source files into GitHub; no commit hash is required by workflow binding.
+The target repository must contain the factory and regression source before an
+ordinary task can run it. Building local images does not publish repository code.
+There is no migration from retired installations; do not initialize over their
+state or delete resources as part of setup.
 
 ## 1. Prepare the host once
 
@@ -25,8 +18,8 @@ Use Fedora with Docker, Compose, rootless cgroup v2, and the dedicated context:
 docker context use factory-isolated
 ```
 
-The packaged runner/agent dependency layers must be available. On this laptop
-they already exist. Register their verified build aliases once:
+The pinned runner/agent dependency layers must be available. Register their
+verified build aliases once:
 
 ```sh
 python3 factory/containers/package-dependencies.py ensure
@@ -96,10 +89,9 @@ Do not use `docker --context factory-isolated compose down -v`, delete storage o
 
 ## 4. Create n8n credentials and control table
 
-Current source reserves this table for Refine alone. Its `global` key is a retained
-storage name; Reserve, Collect and Track use runner coordination without table
-nodes. Existing installations must adopt all four graphs together as described in
-[operations](operations.md#runner-coordination-update--2026-12-09).
+Only Refine uses this table. Its row uses the `global` key; Reserve, Collect and
+Track coordinate through runner records and have no Data Table nodes. Map the
+matching four-workflow package; do not mix it with older shared-guard graphs.
 
 Create the new n8n owner account. Create two **Header Auth** credentials:
 
@@ -175,25 +167,24 @@ python3 factory/scripts/manage.py resume --apply
 Run apply only after the plan succeeds. Then manually publish the four workflows
 in n8n. Initial task approval and PR merge remain your actions.
 
-Verification runs all repeatable factory checks and supported Python/Node
-product tests for every task. An absence of both product test types is explicit;
-modified/deleted existing tests
-or `.github/` files are flagged for your review. No hardcoded text-statistics
-acceptance suite remains. See [the test guide](../factory/tests/README.md).
+Verification runs all repeatable factory checks and supported Python/Node product
+tests for every task. Missing supported product tests are reported explicitly;
+modified/deleted existing tests or `.github/` files are flagged for owner review.
+See [the test guide](../factory/tests/README.md).
 
 ## Scheduling maintenance helper
 
-For a runtime-only update, regular `manage.py pause` and `manage.py resume`
-replace manual unpublishing/republishing. They preserve the original
-published versions and require an idle task slot, drained executions and free
-refinement guard. See [the complete maintenance procedure](operations.md#owner-invoked-scheduling-maintenance)
+For routine maintenance, `manage.py pause` records the active workflow subset,
+unpublishes/drains workflows and pauses the idle runner. `manage.py resume`
+previews; `resume --apply` publishes the current saved, owner-reviewed versions
+for that subset. An idle task slot, drained executions and free guard are required. See [the complete maintenance procedure](operations.md#owner-invoked-scheduling-maintenance)
 for API-key setup, `pause --plan`, `resume --apply` and failure handling. The old
 `maintenance` prefix remains a compatibility alias. Graph imports remain manual.
 
 ## Image build inputs
 
-The source now builds verifier and gateway from a cleaned, dependency-checked
-base rather than the full runner source layer. Verifier adds its immutable
+Verifier and gateway build from a cleaned, dependency-checked base, without
+inheriting the full runner source layer. Verifier adds its immutable
 supervisor, harness and regression entry, plus Docker CLI/Compose for offline
 configuration rendering. Test source comes from the mounted checkout. Gateway
 adds only its own Python modules. Initializer and runner retain the full trusted
@@ -203,18 +194,13 @@ A runner-only source edit therefore leaves verifier/gateway image artifacts
 unchanged. Compose disables automatic build attestations: their timestamps changed
 otherwise identical image references, and the factory never used them as admission
 proof. Immutable artifact digests and native evidence checks remain required.
-That image-input increment did not shorten qualification. The later reuse path
-below avoids recollection only when protected evidence and private inputs match;
-gateway identity, executor code and execution policy retain their admission checks. The owner adopted these image inputs on
-2026-12-13; installed artifacts, native evidence, exact publication restoration
-and fresh polls were read back. See [validation evidence](../evidence/independent-image-inputs.json)
-and [adoption evidence](../evidence/independent-image-inputs-adoption.json).
+Qualification can reuse protected evidence only when its identity and private
+inputs still match. Gateway identity, executor code and execution policy retain
+their checks; changing them can require full probes.
 
-The adopted 2026-12-15 prompt extraction adds `factory/prompts/` to the trusted
-runner/initializer image inputs, including the packaged runner build context.
-Coding instructions are read from that image, not from the task checkout. This
-change passed the Compose rebuild, installed-source readback and full native
-qualification. See `evidence/maintenance/adoption-2026-12-15.md`.
+`factory/prompts/` is part of the trusted runner/initializer build inputs. Coding
+instructions come from that image, not the task checkout. Changing those bytes
+requires an updated image and qualification. See [prompt editing](../factory/prompts/README.md).
 
 ## Updating code later
 
@@ -240,10 +226,9 @@ need no remapping/reimport: Reserve discovers the current policy automatically.
 If workflow behavior or saved-reference mappings changed, remap and manually
 replace the existing workflows, keeping them unpublished until resume succeeds.
 For workflow edits, map/import the reviewed changed graphs under their existing
-IDs while paused, then review `resume` and apply. The new current-saved maintenance
-contract restores the previous active subset using saved versions; no receipt
+IDs while paused, then review `resume` and apply. Resume publishes current saved versions for the previously active subset; no receipt
 retirement or manual republishing is needed. See [workflow updates](operations.md#intentional-workflow-changes)
-for source/adoption status and uncertainty handling.
+for review and uncertainty handling.
 `--force-recreate` is not normally needed.
 
 The target repository must contain the test suite/source changes before an
@@ -289,33 +274,19 @@ build checks installed package versions and refuses a stale layer. Public regist
 distribution/source-only dependency bootstrap is not
 provided by this project.
 
-## Validation evidence and limits
+## Qualification and installation limits
 
-The clean Compose path was first checked with isolated synthetic inputs, disabled
-task admission and no provider/GitHub calls. Cold start and rebuild preserved
-service keys, n8n settings/data and runner history. The owner then completed the
-volume-based clean-install trial on 2026-12-04: host quota setup, n8n credentials
-and manual import, native qualification/resume and issue #29/PR #30 through merge
-and Done. See [the dated handoff](../evidence/session-handoff.md) for the dated clean-install record.
-That is evidence of this installation, not portability to an arbitrary host.
+`manage.py qualify` can reuse an exact accepted native collection only when its
+protected identity and private inputs still match. Reuse preserves timestamps
+and makes no new model call. Missing/legacy evidence or changed inputs require
+full probes. See [qualification](operations.md#qualification-reuse) for conditions.
 
-The runner/executor consolidation and later Node verifier were adopted on that
-installation with separate regression and native checks. Issues #36/PR #37 and
-#38/PR #39 predate independent Node game-test discovery; historical results stay
-unchanged. Issue #40/PR #41 later reached owner merge and Done with eight Node
-product checks in its independent verifier; see [the task evidence](../evidence/issue-40-turn-score.json).
-The 2026-12-13 regular pause/resume cycle restored all four versions and passed
-healthy readback; see [controls evidence](../evidence/regular-pause-resume.json).
-Other historical lifecycle/isolation acceptance items are not closed
-by the clean trial. Current source updates preserve existing named volumes; they
-do not migrate or replace a retired deployment. Follow
-[the working plan](simplification-plan.md) for further simplification.
+This setup targets the documented Fedora/rootless Docker and quota environment;
+it is not a portable source-only installer for an arbitrary host. Review host
+prerequisites and dependency distribution before installing elsewhere. Initial
+qualification does not approve tasks, and successful tests do not establish
+browser acceptance or unattended reliability.
 
-## Qualification reuse — adopted (2026-12-14)
-
-After installing this change, the first `manage.py qualify` runs full native probes
-because older evidence does not bind private inputs. While still paused, repeat
-qualify: unchanged accepted evidence should report `native_evidence_reused: true`
-and `new_model_calls: 0`, retaining collection/timestamps. Then preview/apply resume.
-No workflow import is needed. See [operations](operations.md#qualification-reuse--adopted-2026-12-14)
-for invalidation and checks; the full-then-reuse deployment trial passed.
+[Dated setup and deployment observations](../evidence/maintenance/README.md) are
+separate from these instructions. They do not authorize replacing existing
+volumes, clearing history or repeating old one-time recovery steps.

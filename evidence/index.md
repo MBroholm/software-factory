@@ -204,7 +204,7 @@ and 184 pinned-n8n VM checks passed. This source checkpoint preceded the
 2026-12-15 import and verified deployment above.
 
 **Workflow comprehension — local source ready, 2026-12-14:**
-[Review guide](../docs/workflow-review.md) and [validation](workflow-clarity.json)
+[Review guide](../docs/workflow-guide.md) and [validation](workflow-clarity.json)
 record purpose-based canvas bands, clearer stage names/notes and removal of three
 Track copy nodes. All 16 groups / 556 events and pinned-n8n VM checks passed.
 Owner review/import was pending at this source checkpoint; the 2026-12-15

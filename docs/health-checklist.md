@@ -1,4 +1,4 @@
-# Daily health checklist
+# Health checklist
 
 Use the dedicated rootless `factory-isolated` Docker context. The current
 repository is `MBroholm/software-factory`; n8n is at <http://localhost:5678>.
@@ -46,8 +46,8 @@ that an old editor URL, fixture directory or credential still identifies one.
 7. Pause with `manage.py pause`; stop with `manage.py stop`; restart with
    `docker --context factory-isolated compose up -d`. A restarted runner starts
    paused. `manage.py resume` previews; `manage.py resume --apply` resumes and
-   restores the versions saved by pause. Follow [operations](operations.md).
+   publishes current saved, owner-reviewed versions for the previously active subset. Follow [operations](operations.md).
    Keep volumes and credentials; host provisioning is a one-time setup step.
 
-Use [Compose setup](compose-setup.md) for a fresh installation and
+Use [Installation](installation.md) for a fresh installation and
 [operations](operations.md) for the complete maintenance command sequence.

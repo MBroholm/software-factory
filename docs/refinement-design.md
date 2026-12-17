@@ -28,7 +28,7 @@ not establish semantic quality or complete acceptance coverage.
 The generated [Refine workflow](../factory/workflows/refine.json) packages the
 prompt, template and schema. Deterministic transforms live in
 `factory/scripts/refinement-runtime.cjs`; its generator and notes are maintained
-beside it. See [the workflow reading guide](workflow-review.md).
+beside it. See [the workflow reading guide](workflow-guide.md).
 
 Refine discovers eligible work, acquires its table guard and coordinates the
 issue lease through the runner. It rechecks owner, source and state around model
@@ -45,17 +45,13 @@ usage and unchanged source are checked before publication.
 After three confirmed primary HTTP 503 responses, one separately counted Gemini
 3.1 Flash-Lite call is allowed. Four confirmed 503s take a checked failure-notice
 and Ideas-return route; a later scheduled poll may retry. Other failures and
-uncertain writes keep the hold. The fallback is deployed, but actual live fallback
-access and quality remain unobserved. See [fallback behavior](gemini-fallback.md).
+uncertain writes keep the hold. Live fallback access and quality remain unobserved in the recorded evidence. See [fallback behavior](gemini-fallback.md).
 
 ## Evidence and limits
 
-The original local Qwen trial produced valid JSON but omitted constraints and
-invented policy; the revised trial hit its output cap. Gemini and targeted prompt
-revisions were then owner-accepted. These are small fixture evaluations, not a
-general model benchmark: [local trial](../evidence/ollama-evaluation.md),
-[Gemini comparison](../evidence/gemini-evaluation.md) and
-[owner review](../evidence/gemini-v3-review.md).
+Small [model-quality trials](../evidence/gemini-evaluation.md) and
+[owner review](../evidence/gemini-v3-review.md) support the prompt design; they
+are not a general benchmark. Schema validity does not establish semantic quality.
 
 The [real output example](refinement-example.md) shows that a concise refinement
 can still omit a useful acceptance condition. The owner must review scope and

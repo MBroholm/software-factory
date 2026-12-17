@@ -8,7 +8,7 @@ The [session handoff](../session-handoff.md) records later #36/PR #37,
 fresh-history transition and the 2026-12-13 regular pause/resume cycle. All four
 recorded versions were restored and resumed health passed in that latest cycle.
 That is dated evidence, not a fresh inspection performed by this documentation
-update. Submission work now follows [the checklist](../../docs/simplification-plan.md);
+update. Submission work now follows [the checklist](../../docs/submission-checklist.md);
 the report is maintained in [Markdown](../../docs/report.md).
 
 This source change merges Docker job management into the runner. It removes the

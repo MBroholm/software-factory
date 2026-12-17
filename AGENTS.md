@@ -16,7 +16,7 @@ factory code or workflows.
   working tree. Do not recreate them or invoke SpecKit unless the owner asks.
   Prior design versions remain in Git; dated evidence remains under `evidence/`.
 - Prefer a short change checklist with purpose, affected files, checks and any
-  owner adoption step. Use `docs/simplification-plan.md` for submission checks.
+  owner adoption step. Use `docs/submission-checklist.md` for submission checks.
 - Explain one task's path through the affected code in plain language. Introduce
   a service, protocol, store or dependency only for an assignment requirement or
   a demonstrated problem, and document why a simpler option does not suffice.

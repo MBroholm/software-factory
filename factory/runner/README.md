@@ -6,7 +6,7 @@ It directly manages Docker jobs for coding/offline verification, using separate 
 for orchestration and Git transport. Task code runs in separate agent/verifier containers, never in the trusted runner process.
 
 The supported deployment is root `compose.yml`. See
-[single-file setup](../../docs/compose-setup.md), [owner setup](../../docs/real-repository-setup.md)
+[installation](../../docs/installation.md), [repository policy](../../docs/repository-policy.md)
 and [operations](../../docs/operations.md). For routine owner maintenance use the
 host commands `python3 factory/scripts/manage.py pause`, `resume` and
 `resume --apply`. Pause manages both workflow scheduling and runner admission;
