@@ -45,6 +45,19 @@ test('computer mode replies automatically and survives save/load and timed expir
     get('new').click();
     get('load').click();
     assert.equal(get('opponent').value, 'computer');
+    for (const difficulty of ['medium', 'hard']) {
+      get('new').click();
+      get('opponent').value = difficulty;
+      get('turn-limit').value = '30';
+      get('start').click();
+      get('end').click();
+      assert.equal(get('turn').textContent, 'Player 1 · Turn 3');
+      get('save').click();
+      assert.equal(decodeSession(saved).computerDifficulty, difficulty);
+      get('new').click();
+      get('load').click();
+      assert.equal(get('opponent').value, difficulty);
+    }
     now += 30000;
     tick();
     assert.equal(get('turn').textContent, 'Player 1 · Turn 5');
