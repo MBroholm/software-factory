@@ -147,10 +147,15 @@ inventory. The Save button passes the game and interaction state to that module
 and writes the result to local storage after any overwrite confirmation. Load
 validates the stored snapshot before confirmation and replaces the current state
 only after the user agrees. This single local slot needs no server or dependency.
-`style.css` provides the layout; narrow screens can scroll the board horizontally.
+`style.css` provides the layout; desktop board sizing reserves space for local
+statistics and the collapsed instructions. Open “How to play and save” to read
+the full instructions. Narrow screens can scroll the board horizontally.
 
 Run the logic checks with `node --test product/*.test.mjs`.
-For browser review, check two consecutive turns, hidden racks during handoff,
+For browser review, check that the board, statistics and controls fit without
+scrolling at desktop viewports of 1280 × 720 and 1366 × 768 with instructions
+collapsed, including setup, handoff and exchange. Check that the instructions
+expand with mouse and keyboard. Also check two consecutive turns, hidden racks during handoff,
 keyboard selection, undo, exchange selection/cancellation/confirmation, and horizontal board scrolling on a narrow screen.
 Check that the turn preview changes after each placement, clears on undo and
 handoff, and leaves both players' totals visible.

@@ -30,6 +30,7 @@ button:disabled { cursor: default; }
 .handoff { margin-top: 20px; padding: 16px; background: #edf2eb; border-radius: 8px; text-align: center; }
 [hidden] { display: none !important; }
 footer { line-height: 1.6; }
+summary { cursor: pointer; }
 @media (max-width: 520px) { main { padding: 18px 10px; } .game { padding: 12px; } }
 
 /* Keep the board and every turn control together in a desktop viewport.
@@ -49,14 +50,14 @@ footer { line-height: 1.6; }
   .game > * { grid-column: 2; }
   .game > .board-scroll { grid-column: 1; grid-row: 1 / span 10; }
   .board {
-    width: min(100%, calc(100dvh - 250px));
+    width: min(100%, calc(100dvh - 270px));
     min-width: 0;
     margin: auto;
     gap: 2px;
     padding: 5px;
   }
   /* Ten control rows, including setup and countdown, stay beside the board.
-     Leave room below the game for the complete instructions. */
+     Reserve space below for statistics and the expandable instructions. */
   .game button { padding: 6px 9px; font-size: .875rem; }
   .game .square, .game .rack-tile { padding: 0; }
   .game .square { font-size: clamp(.75rem, 2vh, 1.3rem); }
@@ -74,6 +75,9 @@ footer { line-height: 1.6; }
   .rack-tile { width: 38px; height: 42px; }
   .handoff { margin-top: 12px; padding: 10px; }
   .handoff h3, .handoff p { margin: 0 0 8px; }
+  .statistics { margin-top: 8px; }
+  .statistics h2 { font-size: 1rem; }
+  #statistics { margin: 4px 0 8px; font-size: .875rem; line-height: 1.35; }
   footer { font-size: .75rem; line-height: 1.35; }
   footer p { margin: 6px 0; }
 }
