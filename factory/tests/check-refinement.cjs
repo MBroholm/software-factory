@@ -7,6 +7,9 @@ const crypto = require('node:crypto');
 const R = require('../scripts/refinement-runtime.cjs');
 const graph = JSON.parse(fs.readFileSync('factory/workflows/refine.json','utf8'));
 const nodes = new Map(graph.nodes.map(n=>[n.name,n]));
+// Execute every exported body, but compile it once and share one VM per scenario.
+const codeScripts=new Map(graph.nodes.filter(n=>n.type.endsWith('.code')).map(n=>
+  [n.name,new vm.Script(`(function(){${n.parameters.jsCode}\n})()`,{filename:'refine:'+n.name})]));
 const clone = value => JSON.parse(JSON.stringify(value));
 const idle = () => ({id:1,key:'global',busy:false,execution_id:'',issue_number:null,started_at:''});
 const issue = (number=1, labels=['Ideas','documentation']) => ({number,title:'Add a short guide',body:'Only document setup.',user:{id:R.OWNER_ID},state:'open',labels:labels.map(name=>({name}))});
@@ -25,11 +28,16 @@ function test(name,fn) { fn(); count++; console.log(`PASS ${name}`); }
 function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manual isolated test',response=model(),generationResponses,countResponse={totalTokens:1000},nativeLabel,execution='test'}={}) {
   const outputs=new Map(), trace=[], calls=[], waits=[];
   let queue=[], current=null, name=from, input=[{json:{}}], error=null, previous=null;
+  const context=vm.createContext({});
   const nativeRunData={};
   const captureNative=prepareNativeFixtures && Boolean(nativeLabel);
   const environment = json => ({$json:json,$execution:{id:execution},$input:{all:()=>input,first:()=>input[0]},
     $:ref=>({first:()=>outputs.get(ref)?.[0],all:()=>outputs.get(ref) ?? []})});
-  const evaluate = (s,json) => typeof s==='string' && s.startsWith('={{') ? vm.runInNewContext(`(${s.slice(3,-2).trim()})`,environment(json)) : s;
+  const evaluate = (s,json) => {
+    if(typeof s!=='string' || !s.startsWith('={{'))return s;
+    Object.assign(context,environment(json));
+    return vm.runInContext(`(${s.slice(3,-2).trim()})`,context,{timeout:1000});
+  };
   try {
     for(let step=0; name; step++) {
       assert(step<500,'unexpected graph cycle'); trace.push(name);
@@ -49,7 +57,8 @@ function run({issues=[issue()],comments={},events={},row=idle(),fault,from='Manu
       if(fault?.at===name && fault.before) fault.before({issues,comments,events,row});
       if(fault?.at===name && fault.throw) throw Error('Injected unexpected exception');
       if(n.type.endsWith('.code')) {
-        result=vm.runInNewContext(`(function(){${p.jsCode}\n})()`,environment(input[0]?.json),{timeout:1000});
+        Object.assign(context,environment(input[0]?.json));
+        result=codeScripts.get(name).runInContext(context,{timeout:1000});
       } else if(n.type.endsWith('.if')) {
         branch=evaluate(p.conditions.conditions[0].leftValue,input[0].json)?0:1;
       } else if(n.type.endsWith('.wait')) {

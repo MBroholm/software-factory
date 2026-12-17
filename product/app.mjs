@@ -1,6 +1,8 @@
 import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, turnScore, exchangeTiles, resultMessage } from './game.mjs';
 
-const game = newGame();
+import { SAVE_KEY, encodeSession, decodeSession } from './persistence.mjs';
+
+let game = newGame();
 const el = id => document.getElementById(id);
 let selected = null;
 let handingOff = false;
@@ -149,4 +151,55 @@ el('ready').addEventListener('click', () => {
   render();
   (el('rack').firstElementChild || el('end')).focus();
 });
-render();
+// Persistence is explicit: ordinary play never overwrites the saved slot.
+function session() {
+  return { game, selected, handingOff, exchanging, exchangeSelection: [...exchangeSelection] };
+}
+
+el('save').addEventListener('click', () => {
+  try {
+    if (window.localStorage.getItem(SAVE_KEY) !== null &&
+        !window.confirm('Replace the saved game with the current game?')) return;
+    window.localStorage.setItem(SAVE_KEY, encodeSession(session()));
+    el('status').textContent = 'Game saved on this browser. You can load it after refreshing or returning later.';
+  } catch {
+    el('status').textContent = 'Could not save the game. Browser storage may be blocked or full. Your current game is unchanged.';
+  }
+});
+el('load').addEventListener('click', () => {
+  try {
+    const text = window.localStorage.getItem(SAVE_KEY);
+    if (text === null) {
+      el('status').textContent = 'No saved game on this browser. Choose Start fresh or continue playing.';
+      return;
+    }
+    const saved = decodeSession(text);
+    if (!window.confirm('Replace the current game with the saved game? Unsaved progress will be lost.')) return;
+    game = saved.game;
+    selected = saved.selected;
+    handingOff = saved.handingOff;
+    exchanging = saved.exchanging;
+    exchangeSelection.clear();
+    saved.exchangeSelection.forEach(index => exchangeSelection.add(index));
+    render('Saved game loaded. Continue your turn.');
+    if (handingOff) el('ready').focus();
+  } catch {
+    el('status').textContent = 'Could not load the saved game. Storage may be unavailable, or the save is damaged or unsupported. Your current game is unchanged.';
+  }
+});
+el('new').addEventListener('click', () => {
+  if (!window.confirm('Start fresh and replace the current game? Unsaved progress will be lost. The saved game will remain until you save over it.')) return;
+  game = newGame();
+  selected = null;
+  handingOff = false;
+  exchanging = false;
+  exchangeSelection.clear();
+  render('New game started. Your saved game has been kept.');
+});
+try {
+  render(window.localStorage.getItem(SAVE_KEY) === null
+    ? 'New game ready. Select a tile to play; Save game keeps your progress on this browser.'
+    : 'A saved game is available. Choose Load game to resume it, Start fresh, or play this new game.');
+} catch {
+  render('Browser storage is unavailable. You can play, but saving and loading may not work.');
+}
