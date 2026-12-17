@@ -20,3 +20,6 @@ dist/
 build/
 *.egg-info/
 venv/
+
+# Generated report and export artifacts.
+/output/

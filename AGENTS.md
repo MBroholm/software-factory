@@ -8,8 +8,9 @@ factory code or workflows.
 ## Development approach
 
 - Prepare submission before noon on 2026-12-18. Maintain accurate documentation
-  and the English report in `docs/report.md`. PDF generation remains deferred
-  until owner review. Do not start new features or operational changes as part
+  and the English report in `docs/report.md`. Generated PDF previews belong in
+  ignored `output/pdf/`; regenerate after report edits and check the five-page
+  limit, layout and clickable links before submission. Do not start new features or operational changes as part
   of submission preparation; remove further material only when demonstrably obsolete.
 - SpecKit scaffolding and superseded specifications have been removed from the
   working tree. Do not recreate them or invoke SpecKit unless the owner asks.

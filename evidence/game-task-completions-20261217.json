@@ -1,0 +1,257 @@
+{
+  "observed_at": "2026-12-17T20:30:57.790893+00:00",
+  "kind": "public_game_task_completion_inventory",
+  "count": 18,
+  "tasks": [
+    {
+      "issue": 36,
+      "title": "Start a Scrabble-style game",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/36",
+      "labels": [
+        "Done"
+      ],
+      "pr": 37,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/37",
+      "merged_at": "2026-12-07T15:30:54Z",
+      "merged_head": "0471ab2c40007bb2fe5f6e104fb2156260f43151",
+      "merge_commit": "1c1adf32adac4624a54b394095a01e90643960de"
+    },
+    {
+      "issue": 38,
+      "title": "running score",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/38",
+      "labels": [
+        "Done"
+      ],
+      "pr": 39,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/39",
+      "merged_at": "2026-12-08T09:56:52Z",
+      "merged_head": "6acdc03683341b3d547127884a7db32683884aa1",
+      "merge_commit": "5e6eeea9356b72e5bbe510761ce79de0de807b25"
+    },
+    {
+      "issue": 40,
+      "title": "Show the points for the current turn",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/40",
+      "labels": [
+        "Done"
+      ],
+      "pr": 41,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/41",
+      "merged_at": "2026-12-12T17:16:41Z",
+      "merged_head": "8b485f51ed64365e900ae731d4ad85f30651bf4d",
+      "merge_commit": "1d624ed82a7e3f93e02398f234a7c77c7ee24a0d"
+    },
+    {
+      "issue": 42,
+      "title": "Show the remaining tiles",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/42",
+      "labels": [
+        "Done"
+      ],
+      "pr": 43,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/43",
+      "merged_at": "2026-12-16T13:45:42Z",
+      "merged_head": "3789d4a2359996b0c6107c67d917e5dd3409316d",
+      "merge_commit": "3440d59244284555a4ba47f2cc68ce82bd6ef070"
+    },
+    {
+      "issue": 44,
+      "title": "display tile point value",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/44",
+      "labels": [
+        "Done"
+      ],
+      "pr": 46,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/46",
+      "merged_at": "2026-12-16T14:23:15Z",
+      "merged_head": "284c84f4d93e41c9fb0d9bb5819fac04cda1b88b",
+      "merge_commit": "d8271d01dc36d7b8de043e3e3a799f1c0c1b5a43"
+    },
+    {
+      "issue": 45,
+      "title": "fit desktop view",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/45",
+      "labels": [
+        "Done"
+      ],
+      "pr": 47,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/47",
+      "merged_at": "2026-12-16T14:32:40Z",
+      "merged_head": "ce38f172f1f24e2fdde175ac731949f7ee133057",
+      "merge_commit": "fe7984df5a41e82e93d2ffb1fee1e68b259521d7"
+    },
+    {
+      "issue": 48,
+      "title": "Validate tile placement",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/48",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 60,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/60",
+      "merged_at": "2026-12-16T15:38:44Z",
+      "merged_head": "3d0ba08b3748b584d44d247210ec76168ae7e267",
+      "merge_commit": "2cbedf4a9728d8a9de76e154dc414a0ea6643222"
+    },
+    {
+      "issue": 49,
+      "title": "Validate words against an English dictionary",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/49",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 61,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/61",
+      "merged_at": "2026-12-16T17:20:40Z",
+      "merged_head": "5bf172772f5861f4d02951b8df09676e57e26fdd",
+      "merge_commit": "687f7c8277e743b9b4eada467977a329634f687f"
+    },
+    {
+      "issue": 50,
+      "title": "Implement complete Scrabble scoring",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/50",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 62,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/62",
+      "merged_at": "2026-12-16T17:37:35Z",
+      "merged_head": "b914bb0f4be4de18fd4735d1b4a2658f2ba7b0d8",
+      "merge_commit": "eb71850caf7850936b6fe174a6940b4c9100763b"
+    },
+    {
+      "issue": 51,
+      "title": "Add blank tiles",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/51",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 64,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/64",
+      "merged_at": "2026-12-16T18:50:51Z",
+      "merged_head": "2412104f95e6eeeb30472cc998271f85bed0528e",
+      "merge_commit": "e7a60981dcc98fb39475f22782b27a156d54b342"
+    },
+    {
+      "issue": 52,
+      "title": "Allow players to exchange tiles",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/52",
+      "labels": [
+        "Done"
+      ],
+      "pr": 65,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/65",
+      "merged_at": "2026-12-16T19:15:10Z",
+      "merged_head": "dbd042c5619f586c49c5283fd1bddec3a2210ed5",
+      "merge_commit": "169132b21ecd66003e6dc8fa11a55dd76930068c"
+    },
+    {
+      "issue": 53,
+      "title": "End the game and calculate final scores",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/53",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 66,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/66",
+      "merged_at": "2026-12-17T08:56:31Z",
+      "merged_head": "9f1df06543f3b6f309c2364c97f22fd08a77048b",
+      "merge_commit": "d12666faa3654ade887a5c5b5bc8416f13d27bfd"
+    },
+    {
+      "issue": 54,
+      "title": "Save and resume a game locally",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/54",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 67,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/67",
+      "merged_at": "2026-12-17T12:19:31Z",
+      "merged_head": "e750300f4cc759a048672366ecea34593b021e4a",
+      "merge_commit": "8e8a3c3776460c15cd23f44b31b13fd882fdf9b7"
+    },
+    {
+      "issue": 55,
+      "title": "Add an optional turn timer",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/55",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 68,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/68",
+      "merged_at": "2026-12-17T12:42:47Z",
+      "merged_head": "8612c886dfb26fd8d711ea519c73a495aff45de0",
+      "merge_commit": "edac14d1d4c3ecff8ed08c0ee70064d6c9eb5637"
+    },
+    {
+      "issue": 56,
+      "title": "Add an easy computer opponent",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/56",
+      "labels": [
+        "Done"
+      ],
+      "pr": 69,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/69",
+      "merged_at": "2026-12-17T14:31:58Z",
+      "merged_head": "228d05b7913ff04260067e3665dacb8f6588528b",
+      "merge_commit": "fd81ee4ee421a2b6aba98d1b21643633db32b0a1"
+    },
+    {
+      "issue": 57,
+      "title": "Add medium and hard computer opponents",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/57",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 70,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/70",
+      "merged_at": "2026-12-17T14:59:59Z",
+      "merged_head": "e09d23f2b071a14611d092f91e4a0aec7808e4bd",
+      "merge_commit": "526399f1ca368d927c80df8ed77e0c07286750a7"
+    },
+    {
+      "issue": 58,
+      "title": "Track local player statistics",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/58",
+      "labels": [
+        "Done"
+      ],
+      "pr": 71,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/71",
+      "merged_at": "2026-12-17T15:25:37Z",
+      "merged_head": "421bba334ebadc831af37b4e7f08701b2333915b",
+      "merge_commit": "c7bb899ed2e99cea8cb0b8bd6154dc421856a951"
+    },
+    {
+      "issue": 59,
+      "title": "Add local player ratings",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/59",
+      "labels": [
+        "Done"
+      ],
+      "pr": 72,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/72",
+      "merged_at": "2026-12-17T15:47:22Z",
+      "merged_head": "42a0a993f09a026d9c01405b3d0e2f746231ac2b",
+      "merge_commit": "911ca052705b29ec1b93042c2398aef8c8eb6cc1"
+    }
+  ],
+  "methods": [
+    "Read-only GitHub issue labels and merged PR metadata; matched issue-N branches."
+  ],
+  "limits": [
+    "Completion inventory only; no new tests, runtime inspection or browser acceptance performed.",
+    "Detailed verification, failures and recoveries remain in per-task records where available.",
+    "Closed superseded issue #35 and run-instructions issue #63 are not completed game builds and are excluded."
+  ]
+}

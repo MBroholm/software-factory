@@ -6,7 +6,8 @@ Constitution v3.1.0 and `../project-brief.md` govern the maintained scope: a sma
 advanced factory retaining Basic B, independent verification and model-only
 isolated coding. Use `../docs/submission-checklist.md` for submission checks and
 `../docs/report.md` as the English report source. Follow the root priorities;
-PDF generation remains deferred until owner review. Superseded specifications
+generated PDF previews belong in ignored `../output/pdf/` and must match the
+reviewed Markdown before submission. Superseded specifications
 are design history, not an active backlog. Do not recreate SpecKit scaffolding,
 add features or change operations as part of submission preparation.
 

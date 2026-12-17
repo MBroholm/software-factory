@@ -1,13 +1,45 @@
-> Manual review, including visual browser acceptance, preceded every owner merge
-> from Your QA. Completion records incorporate this owner-reported acceptance;
-> older statements about unperformed browser checks refer to the agent or evidence
-> collector, not an absence of owner review. See [evidence conventions](README.md#review-and-acceptance).
-
-> For submission, start with [the six-task evaluation](../docs/report.md#4-evaluation)
-> and [cleanup/check results](submission-cleanup-20261217.md). The sections below
-> retain dated checkpoints; old pending statuses do not override newer records.
-
 # Software Factory evidence index
+
+This index links to completed tasks and supporting validation, maintenance and
+recovery evidence. Entries retain their original dates; later completion records
+supersede earlier pending statuses. Manual review, including visual browser
+acceptance, preceded every merge from Your QA and is distinct from automated
+verification. See [evidence conventions](README.md#review-and-acceptance).
+
+## Completed game tasks
+
+Eighteen game tasks have merged PRs and the **Done** label, confirmed by a
+[read-only GitHub completion inventory](game-task-completions-20261217.json).
+The report discusses six selected tasks, not the full task history. This index
+also includes validation, deployment, maintenance and recovery evidence; those
+records and repeated attempts do not count as additional completed tasks.
+Closed superseded issue #35 and run-instructions issue #63 are excluded.
+
+| Game task | Merged PR | Supporting evidence |
+| --- | --- | --- |
+| [#36](https://github.com/MBroholm/software-factory/issues/36): Start a Scrabble-style game | [#37](https://github.com/MBroholm/software-factory/pull/37) | [Task record](issue-36-model-and-collection-failure.json) |
+| [#38](https://github.com/MBroholm/software-factory/issues/38): running score | [#39](https://github.com/MBroholm/software-factory/pull/39) | [Task record](issue-38-tracking-blocked.json) |
+| [#40](https://github.com/MBroholm/software-factory/issues/40): Show the points for the current turn | [#41](https://github.com/MBroholm/software-factory/pull/41) | [Task record](issue-40-turn-score.json) |
+| [#42](https://github.com/MBroholm/software-factory/issues/42): Show the remaining tiles | [#43](https://github.com/MBroholm/software-factory/pull/43) | [Task record](qa-feedback-recovery-2026-12-16.json) |
+| [#44](https://github.com/MBroholm/software-factory/issues/44): display tile point value | [#46](https://github.com/MBroholm/software-factory/pull/46) | [Task record](issue-44-tile-points.json) |
+| [#45](https://github.com/MBroholm/software-factory/issues/45): fit desktop view | [#47](https://github.com/MBroholm/software-factory/pull/47) | [Task record](issue-45-desktop-view.json) |
+| [#48](https://github.com/MBroholm/software-factory/issues/48): Validate tile placement | [#60](https://github.com/MBroholm/software-factory/pull/60) | [Task record](issues-48-49-completion-20261216.json) |
+| [#49](https://github.com/MBroholm/software-factory/issues/49): Validate words against an English dictionary | [#61](https://github.com/MBroholm/software-factory/pull/61) | [Task record](issues-48-49-completion-20261216.json) |
+| [#50](https://github.com/MBroholm/software-factory/issues/50): Implement complete Scrabble scoring | [#62](https://github.com/MBroholm/software-factory/pull/62) | [Task record](issue-50-complete-scoring-20261216.json) |
+| [#51](https://github.com/MBroholm/software-factory/issues/51): Add blank tiles | [#64](https://github.com/MBroholm/software-factory/pull/64) | [Task record](issue-51-blank-tiles-20261216.json) |
+| [#52](https://github.com/MBroholm/software-factory/issues/52): Allow players to exchange tiles | [#65](https://github.com/MBroholm/software-factory/pull/65) | [Public completion snapshot](game-task-completions-20261217.json) |
+| [#53](https://github.com/MBroholm/software-factory/issues/53): End the game and calculate final scores | [#66](https://github.com/MBroholm/software-factory/pull/66) | [Task record](issue-53-endgame-completion-20261217.json) |
+| [#54](https://github.com/MBroholm/software-factory/issues/54): Save and resume a game locally | [#67](https://github.com/MBroholm/software-factory/pull/67) | [Task record](issue-54-save-resume-completion-20261217.json) |
+| [#55](https://github.com/MBroholm/software-factory/issues/55): Add an optional turn timer | [#68](https://github.com/MBroholm/software-factory/pull/68) | [Task record](issue-55-turn-timer-completion-20261217.json) |
+| [#56](https://github.com/MBroholm/software-factory/issues/56): Add an easy computer opponent | [#69](https://github.com/MBroholm/software-factory/pull/69) | [Task record](issue-56-completion-20261217.json) |
+| [#57](https://github.com/MBroholm/software-factory/issues/57): Add medium and hard computer opponents | [#70](https://github.com/MBroholm/software-factory/pull/70) | [Task record](issues-57-59-completion-20261217.json) |
+| [#58](https://github.com/MBroholm/software-factory/issues/58): Track local player statistics | [#71](https://github.com/MBroholm/software-factory/pull/71) | [Task record](issues-57-59-completion-20261217.json) |
+| [#59](https://github.com/MBroholm/software-factory/issues/59): Add local player ratings | [#72](https://github.com/MBroholm/software-factory/pull/72) | [Task record](issues-57-59-completion-20261217.json) |
+
+The inventory establishes merges and Done labels, not equivalent verification
+coverage across all tasks. Earlier verifier limitations and interventions remain
+recorded below. For #52, the inventory and linked PR supersede the older
+in-progress observation; no separate detailed runtime completion record is claimed.
 
 **Latest completed tasks — #57–59 / PRs #70–72, 2026-12-17:**
 [Completion evidence](issues-57-59-completion-20261217.json) records owner merges
@@ -106,7 +138,7 @@ import was needed. [Owner-authorized adoption](question-publication-adoption-202
 verified installed source, current-package qualification, exact publication
 restoration and fresh polls. No genuine live question handoff was injected.
 
-**Latest completed task — #51 / PR #64, 2026-12-16:**
+**Earlier completed task — #51 / PR #64, 2026-12-16:**
 [Blank-tile evidence](issue-51-blank-tiles-20261216.json) records one released
 attempt, 601 passing independent checks with no failures/errors/skips, exact
 candidate 2412104, owner merge e7a6098 and verified Done. Flagged remains because
@@ -473,7 +505,8 @@ US2 fixture evidence adds no real-run or operational-adoption claim.
 The current editable English report is [docs/report.md](../docs/report.md).
 The superseded 8 December report and its renderer/PDF were removed during
 [submission cleanup](submission-cleanup-20261217.md). Original dated run evidence
-remains; the report makes no new live verification claim. PDF generation is deferred.
+remains; the report makes no new live verification claim. A five-page PDF preview
+has since been generated locally under `output/pdf/`; Markdown remains the editable source.
 
 - [Issue #54 / PR #67 save/resume completion, 2026-12-17](issue-54-save-resume-completion-20261217.json):
   one genuine task across three attempts; 623 final checks, exact-head owner merge,

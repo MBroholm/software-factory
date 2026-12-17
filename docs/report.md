@@ -164,10 +164,11 @@ runner. Isolation limits access; it does not guarantee correct product code.
 
 ## 4. Evaluation
 
-Six representative tasks from 16–17 December illustrate successful builds,
+Six selected tasks from eighteen completed game tasks illustrate successful builds,
 questions, failures, recovery and manual QA. All were reviewed, merged and labelled **Done**.
 The [evidence index](https://github.com/MBroholm/software-factory/blob/main/evidence/index.md)
-retains the complete eleven-task record. Retries belong to their original task;
+links to the full task list and supporting validation and maintenance records.
+Retries belong to their original task;
 fixtures and interactive maintenance do not count as additional tasks.
 
 | Task / PR | Coding attempts | Final independent checks | Outcome or intervention |

@@ -2,9 +2,9 @@
 
 Prepare the existing prototype and English report for the assignment. This pass
 changes documentation only: current guides explain the implemented factory;
-dated observations belong in [evidence](../evidence/index.md). PDF generation is
-deferred until report review. No new feature or operational change is part of
-submission preparation.
+dated observations belong in [evidence](../evidence/index.md). Keep the editable
+report in `docs/report.md` and generated PDF previews in ignored `output/pdf/`.
+No new feature or operational change is part of submission preparation.
 
 ## Maintained documentation
 
@@ -41,7 +41,8 @@ campaign before submission.
 
 - [ ] Review the report, especially personal reflection, costs and the six selected task examples.
 - [ ] Commit and push the reviewed revision; verify that every report link is publicly accessible.
-- [ ] Render the report when ready and check the maximum of five pages, diagram, tables and clickable links.
+- [ ] Regenerate the PDF after final report edits; check the maximum of five pages, diagram/caption spacing, tables and clickable links.
+- [ ] Confirm the submitted PDF matches the reviewed Markdown; generated PDFs are local artifacts, not tracked repository files.
 - [ ] Submit the final report and public repository link through WISEflow; ZIP is not accepted.
 
 Only actual issue-driven tasks count toward run evidence. Keep failures, retries,

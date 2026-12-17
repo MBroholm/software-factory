@@ -48,7 +48,8 @@ fallback. See [refinement design](docs/refinement-design.md) for behavior and li
 The [evidence index](evidence/index.md) links real tasks to their issues, pull
 requests and recorded verification results. It preserves successful runs,
 failures, retries and owner intervention. The [report](docs/report.md#4-evaluation)
-evaluates six representative tasks from that record.
+evaluates six selected tasks from eighteen completed game tasks. The index also
+links supporting validation, maintenance and recovery records.
 
 Use [maintenance history](evidence/maintenance/README.md) for dated deployment,
 validation and recovery accounts, and [the handoff](evidence/session-handoff.md)
