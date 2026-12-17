@@ -43,23 +43,15 @@ Coding is configured as GPT-6.1-Sol with low reasoning effort through ChatGPT
 sign-in. Refinement uses Gemini 3.5 Flash-Lite, with bounded Gemini 3.1 Flash-Lite
 fallback. See [refinement design](docs/refinement-design.md) for behavior and limits.
 
-## Evidence and project status
+## Evidence
 
-**Latest completions, 17 December:** [issues #57–59 / PRs #70–72](evidence/issues-57-59-completion-20261217.json)
-added medium/hard computer opponents, local statistics and local unofficial
-ratings. All reached owner merge and Done. Final candidates passed 639, 645 and
-649 independent checks respectively. #58 includes a successful owner-requested
-desktop-layout QA revision on the same PR; #57 retains Flagged. The owner confirms
-review, including visual browser acceptance, before merging.
+The [evidence index](evidence/index.md) links real tasks to their issues, pull
+requests and recorded verification results. It preserves successful runs,
+failures, retries and owner intervention. The [report](docs/report.md#4-evaluation)
+evaluates six representative tasks from that record.
 
-These later task completions supersede the earlier recovery-time stop in the task
-history. [#56 recovery](evidence/maintenance/issue-56-reboot-recovery-20261217.md)
-remains supervised intervention evidence. No fresh live health or exact workflow
-publication readback is claimed here; see [the dated handoff](evidence/session-handoff.md).
-
-`docs/` describes maintained behavior; `evidence/` contains dated observations.
-[Maintenance history](evidence/maintenance/README.md) is separated from current
-instructions. Superseded specifications and SpecKit tooling were removed from the
-working tree for submission; their original versions remain in Git history.
-The report is now `docs/report.md`; PDF generation is deferred until owner review.
-No deployment or workflow publication is part of this submission cleanup.
+Use [maintenance history](evidence/maintenance/README.md) for dated deployment,
+validation and recovery accounts, and [the handoff](evidence/session-handoff.md)
+for the latest recorded observations. Current instructions belong in
+[the documentation guides](docs/README.md); historical records are not a live
+health dashboard or instructions to repeat an old recovery.

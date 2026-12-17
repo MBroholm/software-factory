@@ -1060,3 +1060,123 @@ limits for the prototype, not a new pre-submission implementation campaign.
 
 No deployment, workflow import/publication, scheduling change, task approval,
 merge or runtime-history deletion is required or authorized by this cleanup.
+
+
+## factory/AGENTS.md — Implementation and completion snapshots
+
+Preserved when agent guidance was aligned with the documentation-maintenance
+rules. Original source: [factory/AGENTS.md](https://github.com/MBroholm/software-factory/blob/fb229c5d31d0d6e35d164956b62d3e56fd0d164f/factory/AGENTS.md).
+These statements are historical observations, not current live readiness.
+
+## Current implementation documentation
+
+Latest product completions are issues #57–59 / PRs #70–72, all owner-reviewed,
+merged and Done. Final candidates passed 639, 645 and 649 independent checks;
+#58 includes same-PR desktop-fit QA rework. See
+`../evidence/issues-57-59-completion-20261217.json`. Earlier deployment observations
+below retain their dates; these task results do not certify current live health.
+
+The current Fedora Compose coding MVP is documented in `README.md`,
+`../docs/installation.md`, `../docs/operations.md` and `../docs/architecture.md`.
+The current volume-based deployment completed issue #29 / PR #30 through merge
+and Done. Issue #23 / PR #24 is evidence from the retired earlier deployment.
+The source now combines GitHub custody and Docker job authority in the runner;
+gateway owns provider sign-in and initializer handles private startup inputs.
+The combined runner is deployed, qualified, resumed and owner-published. Readback
+confirmed successful scheduled polls and an idle healthy runner. Issues #36/PR #37
+and #38/PR #39 are later combined-runner product runs with supervised recovery;
+their earlier verifiers did not discover the Node game tests. The corrected Node
+verifier and JavaScript Flagged paths are adopted separately; see
+`../evidence/maintenance/adopt-combined-runner.md` for current checks, remount recovery and limits.
+The 2026-12-09 workflow source keeps the existing table row for Refine alone;
+Reserve/Collect/Track coordinate through runner records. The owner imported and saved readback verified all four graphs. Runner resume,
+health, owner publishing and fresh scheduled polls passed. Traces `3838`–`3841`
+confirmed that only Refine accessed the table. Issue #40 / PR #41 later reached
+owner merge and Done on these graphs and the adopted stage-handoff package.
+No live refinement/build overlap is claimed.
+See the current plan and operations guide before adoption.
+Automatic released-job retention and runtime policy discovery are adopted;
+`../evidence/session-handoff.md` records the latest observed state and limits.
+These accepted tasks are not evidence of unsupervised reliability.
+Factory backup/restore and retired-state migration are removed; normal persistence and completed history remain.
+Keep current instructions separate from historical evidence and preserve the
+owner approval, manual operational import and owner merge gates below.
+
+
+## Agent guidance — superseded scope and authorization wording
+
+These working-tree excerpts were preserved when current instructions were
+clarified. They do not grant new authority or override the current AGENTS files.
+The active rule remains owner control, reviewed current-saved publication for the
+previously active subset, and no reusable history-reset authorization.
+
+### AGENTS.md — Superseded maintenance authorization wording
+
+Local edits and isolated checks may proceed within the authorized scope. Do not
+change operational workflows, activate scheduling, approve tasks or merge on the
+owner's behalf without explicit session authorization. On 2026-12-12 the owner
+authorized the explicit maintenance pause/resume command to unpublish and restore
+only previously published versions of the four bound workflows, including its
+trial during the recovery-package deployment. This does not authorize graph
+imports, task approval or merging. On 2026-12-13 the owner requested folding
+this behavior into regular pause/resume; the same publication boundary applies.
+On 2026-12-14 the owner replaced the exact-version restoration contract: regular
+pause remembers which bound workflows were published; resume preview lists current
+saved versions, and explicit resume apply may publish those currently saved,
+owner-reviewed versions for the previously active subset. Imports remain manual.
+Keep publication intents/exact outcome readback for uncertainty, not old graph or
+version pins that block reviewed imports. No task approval or merge is granted.
+Report remaining manual adoption actions.
+Do not delete deployment volumes, completed history or evidence as part of source
+simplification. An uncertain old run must be confirmed stopped before new admission.
+
+Owner direction on 2026-12-12 additionally authorizes a one-time archived reset
+of factory runtime history and old n8n executions for the polling-retention
+transition. Stop all old work first, verify no unresolved effects, preserve a
+private archive, credentials, workflow definitions, GitHub issues/PRs and Git
+history. This exception does not add an automatic reset or authorize future
+history deletion. Record the reset and distinguish archived from live evidence.
+
+### factory/AGENTS.md — Dated submission-pass scope
+
+Constitution v3.1.0 and `../project-brief.md` govern current work. The target is a
+small advanced factory with independent verification and a model-only isolated
+agent. For the 2026-12-17 submission pass, use `../docs/submission-checklist.md` as
+the checklist and `../docs/report.md` as the English report source. Obsolete
+SpecKit tooling/plans and the old report have been removed. Keep dated evidence;
+historical task lists are not implementation obligations. PDF generation is
+deferred. Do not change operations or add features during submission cleanup.
+
+### factory/AGENTS.md — Historical adoption permissions and consumed reset exception
+
+Only the owner grants initial task approval. Unchanged-scope work may resume after the owner's
+answer; expanded scope requires renewed explicit owner approval. This is accepted project
+policy and requires no instructor confirmation. Preserve the earlier manual stage’s answer and
+recovery evidence. The owner retains review and merge authority. Preserve completed tasks and
+valid evidence and run missing or change-affected checks. On 2026-12-07 the owner
+approved the reviewed combined-runner package for adoption after local and native
+validation. Check the manual recovery and adoption steps in
+`../evidence/maintenance/adopt-combined-runner.md` before changing services. This does not authorize
+volume/history deletion, unrelated resource removal or automatic guard reset.
+Operational workflow import, credentials and initial task approval remain owner
+actions. Owner direction on 2026-12-12 permits the explicitly invoked maintenance
+pause/resume command to unpublish and restore the exact previously published
+versions of the four bound workflows, including its deployment trial. It does
+not import graphs, publish changed/unreviewed versions or grant task approval.
+Owner direction on 2026-12-13 folds this exact-version maintenance behavior into
+regular `manage.py pause` and `resume`; initial adoption without a pause receipt
+still leaves publishing manual. On 2026-12-14 the owner superseded exact-version
+restoration: pause remembers the active subset; resume preview shows current saved
+versions and explicit apply publishes those owner-reviewed versions for that subset.
+Manual imports remain owner actions. Keep bound IDs, admission/drain checks and
+exact per-attempt publication receipts/readback; remove old graph/version pins as
+an import barrier. No automatic task approval, merge or guard reset is authorized.
+Keep isolated test resources separate from the
+operational instance; this is an environment boundary, not a software mode.
+
+Owner direction on 2026-12-12 additionally authorizes a one-time archived reset
+of factory runtime history and old n8n executions for the polling-retention
+transition. Stop all old work first, verify no unresolved effects, preserve a
+private archive, credentials, workflow definitions, GitHub issues/PRs and Git
+history. This exception does not add an automatic reset or authorize future
+history deletion. Record the reset and distinguish archived from live evidence.

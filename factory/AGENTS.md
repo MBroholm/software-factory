@@ -1,18 +1,18 @@
 # Factory development instructions
 
-## Simplification scope
+## Scope and development priorities
 
-Constitution v3.1.0 and `../project-brief.md` govern current work. The target is a
-small advanced factory with independent verification and a model-only isolated
-agent. For the 2026-12-17 submission pass, use `../docs/submission-checklist.md` as
-the checklist and `../docs/report.md` as the English report source. Obsolete
-SpecKit tooling/plans and the old report have been removed. Keep dated evidence;
-historical task lists are not implementation obligations. PDF generation is
-deferred. Do not change operations or add features during submission cleanup.
+Constitution v3.1.0 and `../project-brief.md` govern the maintained scope: a small
+advanced factory retaining Basic B, independent verification and model-only
+isolated coding. Use `../docs/submission-checklist.md` for submission checks and
+`../docs/report.md` as the English report source. Follow the root priorities;
+PDF generation remains deferred until owner review. Superseded specifications
+are design history, not an active backlog. Do not recreate SpecKit scaffolding,
+add features or change operations as part of submission preparation.
 
 Keep the two trust boundaries that matter for this scope: trusted runner versus
-untrusted coding, and trusted runner versus untrusted tests. Runner and executor
-are now modules in one process. Keep a model gateway where it is needed to
+untrusted coding, and trusted runner versus untrusted tests. The runner includes
+the Docker-job supervision module in the same process. Keep a model gateway where it is needed to
 provide model-only access without putting provider credentials in the agent.
 Keep GitHub tokens in the runner; n8n's GitHub effects may use a runner API.
 
@@ -30,37 +30,24 @@ before operational use; fake transports alone cannot demonstrate isolation.
 
 ## Current implementation documentation
 
-Latest product completions are issues #57–59 / PRs #70–72, all owner-reviewed,
-merged and Done. Final candidates passed 639, 645 and 649 independent checks;
-#58 includes same-PR desktop-fit QA rework. See
-`../evidence/issues-57-59-completion-20261217.json`. Earlier deployment observations
-below retain their dates; these task results do not certify current live health.
+Follow the root `../AGENTS.md` documentation-maintenance rules. Use
+`../docs/README.md` to locate current architecture, installation, operations,
+permissions, workflow and review guides. Update the relevant guide with a changed
+behavior; keep deployment/run observations in `../evidence/` and its index/handoff.
+Do not infer live health or publication state from source or old successful runs.
 
-The current Fedora Compose coding MVP is documented in `README.md`,
-`../docs/installation.md`, `../docs/operations.md` and `../docs/architecture.md`.
-The current volume-based deployment completed issue #29 / PR #30 through merge
-and Done. Issue #23 / PR #24 is evidence from the retired earlier deployment.
-The source now combines GitHub custody and Docker job authority in the runner;
-gateway owns provider sign-in and initializer handles private startup inputs.
-The combined runner is deployed, qualified, resumed and owner-published. Readback
-confirmed successful scheduled polls and an idle healthy runner. Issues #36/PR #37
-and #38/PR #39 are later combined-runner product runs with supervised recovery;
-their earlier verifiers did not discover the Node game tests. The corrected Node
-verifier and JavaScript Flagged paths are adopted separately; see
-`../evidence/maintenance/adopt-combined-runner.md` for current checks, remount recovery and limits.
-The 2026-12-09 workflow source keeps the existing table row for Refine alone;
-Reserve/Collect/Track coordinate through runner records. The owner imported and saved readback verified all four graphs. Runner resume,
-health, owner publishing and fresh scheduled polls passed. Traces `3838`–`3841`
-confirmed that only Refine accessed the table. Issue #40 / PR #41 later reached
-owner merge and Done on these graphs and the adopted stage-handoff package.
-No live refinement/build overlap is claimed.
-See the current plan and operations guide before adoption.
-Automatic released-job retention and runtime policy discovery are adopted;
-`../evidence/session-handoff.md` records the latest observed state and limits.
-These accepted tasks are not evidence of unsupervised reliability.
-Factory backup/restore and retired-state migration are removed; normal persistence and completed history remain.
-Keep current instructions separate from historical evidence and preserve the
-owner approval, manual operational import and owner merge gates below.
+The runner combines GitHub custody and Docker job authority. The model gateway
+owns provider sign-in; the initializer prepares private startup inputs. Refine
+uses its n8n control-table row; Reserve, Collect and Track coordinate through
+runner records. Agent and independent verifier jobs remain isolated from trusted
+credentials and Docker authority. Current commands belong in the operations guide,
+not duplicated deployment snapshots here.
+
+These AGENTS files govern interactive repository maintenance. The isolated coding
+agent receives `prompts/coding-agent.md` plus the approved task; its launcher uses
+`--ignore-rules` and does not load repository AGENTS files. Changing that prompt
+is a separate runtime change requiring the checks/adoption described in
+`prompts/README.md`. Editing AGENTS files alone does not update that agent.
 
 ## Workflow documentation
 
@@ -97,15 +84,19 @@ When implementing or changing n8n workflows in this directory:
 
 Documentation/layout changes alone do not require new behavior tests. When intended to be
 documentation-only, verify that execution parameters and connections remain unchanged.
+
 ## Isolated testing and operational adoption
 
 Constitution v3.1.0 and `../project-brief.md` version 2 (2026-11-25) govern this work.
-The coding agent may automatically import, update, and execute workflow JSON only in a
-designated isolated development/test n8n instance, using test data and scoped test credentials.
+During interactive development, automated workflow imports, updates and execution
+are permitted only in a designated isolated development/test n8n instance, using
+test data and scoped test credentials. This does not grant the isolated task agent
+credentials or service-control access.
 External writes must target designated test resources. Testing must not replace or activate
 operational workflows or process ordinary factory tasks. Verify instance identity, separate
 storage/control tables, destinations and credential mappings before testing; an unknown
-boundary stops the test. Existing `factory-guard-test` fixtures may be reused after verification.
+boundary stops the test. Reuse an existing fixture instance only after verifying
+its current identity and isolation; a historical instance name is not proof.
 
 Operational adoption requires owner review of versioned JSON in its pull request and owner
 manual import of that reviewed revision into operational n8n. Record necessary instance-specific credential/table/workflow mappings. Per the
@@ -117,34 +108,21 @@ merge for final acceptance testing or after merge. Manual import does not requir
 execution of every test. Record tested source revision/hash, imported revision, environment,
 actual outcomes and test-copy deltas; distinguish fixture results from real factory runs.
 
-Only the owner grants initial task approval. Unchanged-scope work may resume after the owner's
-answer; expanded scope requires renewed explicit owner approval. This is accepted project
-policy and requires no instructor confirmation. Preserve the earlier manual stage’s answer and
-recovery evidence. The owner retains review and merge authority. Preserve completed tasks and
-valid evidence and run missing or change-affected checks. On 2026-12-07 the owner
-approved the reviewed combined-runner package for adoption after local and native
-validation. Check the manual recovery and adoption steps in
-`../evidence/maintenance/adopt-combined-runner.md` before changing services. This does not authorize
-volume/history deletion, unrelated resource removal or automatic guard reset.
-Operational workflow import, credentials and initial task approval remain owner
-actions. Owner direction on 2026-12-12 permits the explicitly invoked maintenance
-pause/resume command to unpublish and restore the exact previously published
-versions of the four bound workflows, including its deployment trial. It does
-not import graphs, publish changed/unreviewed versions or grant task approval.
-Owner direction on 2026-12-13 folds this exact-version maintenance behavior into
-regular `manage.py pause` and `resume`; initial adoption without a pause receipt
-still leaves publishing manual. On 2026-12-14 the owner superseded exact-version
-restoration: pause remembers the active subset; resume preview shows current saved
-versions and explicit apply publishes those owner-reviewed versions for that subset.
-Manual imports remain owner actions. Keep bound IDs, admission/drain checks and
-exact per-attempt publication receipts/readback; remove old graph/version pins as
-an import barrier. No automatic task approval, merge or guard reset is authorized.
-Keep isolated test resources separate from the
-operational instance; this is an environment boundary, not a software mode.
+Only the owner grants initial task approval. An answer can resume unchanged-scope
+approved work; expanded scope needs renewed owner approval. Preserve earlier
+questions, failures and valid evidence, and run missing or change-affected checks.
+The owner retains PR review and merge authority. Native qualification and workflow
+tests do not substitute for those decisions.
 
-Owner direction on 2026-12-12 additionally authorizes a one-time archived reset
-of factory runtime history and old n8n executions for the polling-retention
-transition. Stop all old work first, verify no unresolved effects, preserve a
-private archive, credentials, workflow definitions, GitHub issues/PRs and Git
-history. This exception does not add an automatic reset or authorize future
-history deletion. Record the reset and distinguish archived from live evidence.
+Use `../docs/operations.md` for current recovery and update procedures, not old
+adoption records. The root AGENTS file defines the existing narrow pause/resume
+publication authorization: preserve the prior active subset, preview current saved
+versions and require explicit apply for their reviewed publication. Manual imports,
+initial approval and merges remain owner actions. Keep bound IDs, admission/drain
+checks, exact per-attempt publication targets and outcome readback; uncertain
+publication or work blocks progress rather than silently switching versions.
+
+Preserve deployment volumes, completed history, credentials and evidence. The
+completed one-time history reset is historical, not permission to repeat it.
+Keep test resources separate from the operational instance; this is an environment
+boundary, not a second software mode.
