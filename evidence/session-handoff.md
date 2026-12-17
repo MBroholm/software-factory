@@ -1,3 +1,30 @@
+# Latest product completions — 2026-12-17
+
+Owner-reviewed issues #57–59 are merged and Done. Read-only GitHub evidence confirms:
+
+| Task / PR | Final verified head | Owner merge | Final checks | Done (UTC) |
+| --- | --- | --- | ---: | --- |
+| #57 / #70, medium/hard opponents | `e09d23f` | `526399f` | 639 passed | 15:00:32 |
+| #58 / #71, local statistics | `421bba3` | `c7bb899` | 645 passed | 15:26:27 |
+| #59 / #72, local ratings | `42a0a99` | `911ca05` | 649 passed | 15:48:26 |
+
+#58 took two successful coding attempts after owner desktop-layout feedback;
+final rework verification matches its merged head. #57 and #59 each have one
+recorded coding attempt; #57 retains Flagged. No old refinement outage is erased.
+The owner confirms review including visual browser acceptance before merging.
+The report now evaluates eleven distinct tasks; these three add three, not four.
+
+[The completion record](issues-57-59-completion-20261217.json) preserves full hashes,
+verification sources, approvals, Done events and limitations. No runtime operation,
+new test run, task approval or merge was performed while recording these results.
+The later task history supersedes the earlier snapshot where polling awaited
+owner publication; no fresh health or exact publication-state readback is claimed.
+
+The local clean checkout was fast-forwarded from #58 merge `c7bb899` to the
+owner's already-merged #59 revision `911ca05` before documentation review.
+Product documentation already covers all three features. Earlier dated records
+below remain historical observations.
+
 # Report language and #56 completion — 2026-12-17
 
 The owner requested an English report; `docs/report.md` is now the English source.

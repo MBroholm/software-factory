@@ -1,5 +1,9 @@
 # Evidence
 
+Latest product completions: [#57–59 / PRs #70–72](issues-57-59-completion-20261217.json),
+including #58 same-PR QA rework. See the [six-example report](../docs/report.md#4-evaluation)
+and owner review confirmation; recorded check counts remain revision-specific.
+
 Commit only sanitized observations and links; distinguish planned, passed, failed and unrun checks.
 Synthetic fixture exercises do not count as real issue/PR-linked task runs. The assignment minimum is five real runs. The evidence index records the
 historical Basic A/B tally and later combined-runner tasks separately; setup,

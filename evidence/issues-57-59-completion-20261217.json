@@ -1,0 +1,222 @@
+{
+  "observed_at": "2026-12-17T15:53:16.275516+00:00",
+  "run_date": "2026-12-17",
+  "kind": "genuine_issue_driven_factory_task_completions",
+  "tasks": [
+    {
+      "issue": 57,
+      "title": "Add medium and hard computer opponents",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/57",
+      "issue_state": "open",
+      "labels": [
+        "Done",
+        "Flagged"
+      ],
+      "pr": 70,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/70",
+      "status": "owner_merged_and_Done",
+      "merged_at": "2026-12-17T14:59:59Z",
+      "merge_commit": "526399f1ca368d927c80df8ed77e0c07286750a7",
+      "merged_head": "e09d23f2b071a14611d092f91e4a0aec7808e4bd",
+      "final_verified_head_matches_merged_head": true,
+      "done_event": {
+        "id": 39731986944,
+        "at": "2026-12-17T15:00:32Z",
+        "actor": "MBroholm"
+      },
+      "coding_attempts": 1,
+      "attempts": [
+        {
+          "id": "4055ba1c-347e-501b-a843-639de8c00695",
+          "initial_approval_event": 39729189788,
+          "reservation_comment": "https://github.com/MBroholm/software-factory/issues/57#issuecomment-7809458606",
+          "reserved_at": "2026-12-17T14:38:43Z",
+          "candidate_sha": "e09d23f2b071a14611d092f91e4a0aec7808e4bd",
+          "verification_id": "e3399289-76a6-474e-93aa-abe47efdd490",
+          "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+          "content_hash": "f221762121cf60f9e1c0b79210dc662591cc86edfbd06c3ab4814a74cdee279e",
+          "verification": {
+            "passed": 639,
+            "failed": 0,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verification_source": "https://github.com/MBroholm/software-factory/pull/70",
+          "result_comment": "https://github.com/MBroholm/software-factory/issues/57#issuecomment-7809629109",
+          "result_at": "2026-12-17T14:44:39Z"
+        }
+      ],
+      "final_verification": {
+        "passed": 639,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      },
+      "verification_environment": "Operational docker-v1 protected supervisor; offline verifier",
+      "verifier_image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+      "owner_review": "Owner confirms reviewed, including visual browser acceptance, before merge.",
+      "limits": [
+        "Flagged retained because existing tests or repository automation changed.",
+        "One coding attempt does not erase the earlier refinement provider outage/guard recovery recorded separately on 16 December."
+      ]
+    },
+    {
+      "issue": 58,
+      "title": "Track local player statistics",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/58",
+      "issue_state": "open",
+      "labels": [
+        "Done"
+      ],
+      "pr": 71,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/71",
+      "status": "owner_merged_and_Done",
+      "merged_at": "2026-12-17T15:25:37Z",
+      "merge_commit": "c7bb899ed2e99cea8cb0b8bd6154dc421856a951",
+      "merged_head": "421bba334ebadc831af37b4e7f08701b2333915b",
+      "final_verified_head_matches_merged_head": true,
+      "done_event": {
+        "id": 39735144566,
+        "at": "2026-12-17T15:26:27Z",
+        "actor": "MBroholm"
+      },
+      "coding_attempts": 2,
+      "attempts": [
+        {
+          "id": "3662d8f8-3b70-52c2-8593-f4e5c898d7d2",
+          "initial_approval_event": 39732372631,
+          "reservation_comment": "https://github.com/MBroholm/software-factory/issues/58#issuecomment-7810233046",
+          "reserved_at": "2026-12-17T15:04:42Z",
+          "candidate_sha": "2d4c4af2c5ab3669f02b7a1f195489ef4c4d8842",
+          "verification_id": "422bf3ff-39a4-4000-aa82-5194036d94e6",
+          "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+          "content_hash": "f4a7f1874fd7453cfb252e68645233bc71ca0c13a3114ec733f89f0787d1b485",
+          "verification": {
+            "passed": 645,
+            "failed": 0,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verification_source": "https://github.com/MBroholm/software-factory/pull/71",
+          "result_comment": "https://github.com/MBroholm/software-factory/issues/58#issuecomment-7810418437",
+          "result_at": "2026-12-17T15:10:44Z"
+        },
+        {
+          "id": "45b4b9ef-39d0-581a-9d5d-da812926a1c2",
+          "initial_approval_event": 39732372631,
+          "reservation_comment": "https://github.com/MBroholm/software-factory/issues/58#issuecomment-7810542464",
+          "reserved_at": "2026-12-17T15:14:49Z",
+          "candidate_sha": "421bba334ebadc831af37b4e7f08701b2333915b",
+          "verification_id": "9a7ba1da-abf7-4e1d-82db-1bc9d1d1f57f",
+          "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+          "content_hash": "9b5d6b20828223272c7f7b2cae81694020dd37fa16659e2f72ebbd42826697ff",
+          "verification": {
+            "passed": 645,
+            "failed": 0,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verification_source": "https://github.com/MBroholm/software-factory/issues/58#issuecomment-7810685776",
+          "result_comment": "https://github.com/MBroholm/software-factory/issues/58#issuecomment-7810685776",
+          "result_at": "2026-12-17T15:19:28Z"
+        }
+      ],
+      "final_verification": {
+        "passed": 645,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      },
+      "verification_environment": "Operational docker-v1 protected supervisor; offline verifier",
+      "verifier_image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+      "owner_review": "Owner confirms reviewed, including visual browser acceptance, before merge.",
+      "owner_qa_feedback": {
+        "url": "https://github.com/MBroholm/software-factory/issues/58#issuecomment-7810507195",
+        "body": "Please adjust to make game fit into desktop browser view with no scrolling needed."
+      },
+      "qa_approval_event": 39733622426,
+      "limits": [
+        "One genuine task across two successful coding attempts; owner requested desktop-fit correction on the same PR.",
+        "PR body retains initial candidate 2d4c4af; final verification is in issue comment 7810685776 and matches the merged head.",
+        "Expanded instructions may scroll; agent browser checks were not run, while the owner confirms visual acceptance."
+      ]
+    },
+    {
+      "issue": 59,
+      "title": "Add local player ratings",
+      "issue_url": "https://github.com/MBroholm/software-factory/issues/59",
+      "issue_state": "open",
+      "labels": [
+        "Done"
+      ],
+      "pr": 72,
+      "pr_url": "https://github.com/MBroholm/software-factory/pull/72",
+      "status": "owner_merged_and_Done",
+      "merged_at": "2026-12-17T15:47:22Z",
+      "merge_commit": "911ca052705b29ec1b93042c2398aef8c8eb6cc1",
+      "merged_head": "42a0a993f09a026d9c01405b3d0e2f746231ac2b",
+      "final_verified_head_matches_merged_head": true,
+      "done_event": {
+        "id": 39737764860,
+        "at": "2026-12-17T15:48:26Z",
+        "actor": "MBroholm"
+      },
+      "coding_attempts": 1,
+      "attempts": [
+        {
+          "id": "9e68ed00-c87f-5d8a-8e6a-486634c8440d",
+          "initial_approval_event": 39735729646,
+          "reservation_comment": "https://github.com/MBroholm/software-factory/issues/59#issuecomment-7811094011",
+          "reserved_at": "2026-12-17T15:32:45Z",
+          "candidate_sha": "42a0a993f09a026d9c01405b3d0e2f746231ac2b",
+          "verification_id": "a88402d5-8b5d-4e4b-9bbc-9bc4010b22f7",
+          "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+          "content_hash": "cc3910005d568a071ca066f24aee1548bc362a877a32b82754e1317272dada25",
+          "verification": {
+            "passed": 649,
+            "failed": 0,
+            "errored": 0,
+            "skipped": 0
+          },
+          "verification_source": "https://github.com/MBroholm/software-factory/pull/72",
+          "result_comment": "https://github.com/MBroholm/software-factory/issues/59#issuecomment-7811273808",
+          "result_at": "2026-12-17T15:38:38Z"
+        }
+      ],
+      "final_verification": {
+        "passed": 649,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      },
+      "verification_environment": "Operational docker-v1 protected supervisor; offline verifier",
+      "verifier_image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+      "owner_review": "Owner confirms reviewed, including visual browser acceptance, before merge.",
+      "limits": [
+        "Local ratings apply only to completed human-versus-human games. Computer games and older records without mode metadata remain unrated.",
+        "Agent did not perform browser review; owner confirms visual acceptance before merge."
+      ]
+    }
+  ],
+  "methods": [
+    "Read-only GitHub issue state/labels, paginated comments/events and merged PR metadata/body.",
+    "Matched every final result marker and verification candidate to merged PR head; retained original and QA-rework verification sources.",
+    "Owner confirmation in this session that issues 57–59 were successfully run, reviewed, merged and labelled Done; prior confirmation includes visual browser acceptance."
+  ],
+  "limits": [
+    "Three genuine tasks across four recorded coding attempts, not four tasks.",
+    "Public issue/PR evidence only; no new private ledger, job inventory, live health or workflow publication inspection.",
+    "No fresh tests, browser review, operational changes, external comments, task approval or merges performed by this recording.",
+    "Successful PR verification is not proof of unattended reliability or optimal opponent strength."
+  ],
+  "documentation_update_checks": {
+    "report_examples": 11,
+    "all_report_targets_absolute_https": true,
+    "local_links_and_heading_fragments": "No missing targets or invalid local fragments",
+    "historical_git_targets": "14 pinned source targets verified",
+    "evidence_json_and_svg": "Parsed successfully",
+    "git_diff_check": "Passed",
+    "runtime_changes": "None in this documentation update; clean checkout first fast-forwarded to owner-merged PR72.",
+    "regression": "Existing independent task checks reused; no new runtime suite or browser test claimed."
+  }
+}

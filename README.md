@@ -8,7 +8,9 @@ candidate and pushes only the verified commit. The owner approves tasks and merg
 The implemented scope is **Basic B plus both advanced foundations**: independent
 verification and an isolated coding agent. Owner-approved QA feedback can continue
 on the same branch and PR. Neo4j memory, MCP tools and AI review are not implemented.
-The product built by the factory is **Letter Table**, a two-player browser word game.
+The product built by the factory is **Letter Table**, a browser word game with
+two-player mode, easy/medium/hard computer opponents, local statistics and
+unofficial ratings for completed human-versus-human games.
 
 ## Read and review
 
@@ -40,16 +42,17 @@ fallback. See [refinement design](docs/refinement-design.md) for behavior and li
 
 ## Evidence and project status
 
-**Latest completed task, 17 December:** [issue #56 / PR #69](evidence/issue-56-completion-20261217.json)
-added an easy computer opponent. The original verified candidate passed 632 checks,
-was preserved through supervised reboot/publication recovery, then owner-merged
-and labelled Done. The owner confirms reviewing tasks, including visual browser
-acceptance, before merging from Your QA.
+**Latest completions, 17 December:** [issues #57–59 / PRs #70–72](evidence/issues-57-59-completion-20261217.json)
+added medium/hard computer opponents, local statistics and local unofficial
+ratings. All reached owner merge and Done. Final candidates passed 639, 645 and
+649 independent checks respectively. #58 includes a successful owner-requested
+desktop-layout QA revision on the same PR; #57 retains Flagged. The owner confirms
+review, including visual browser acceptance, before merging.
 
-The earlier [recovery-time snapshot](evidence/maintenance/issue-56-reboot-recovery-20261217.md)
-had a healthy resumed runner and four unpublished workflows. Subsequent merge/Done
-readback does not establish current workflow publication or live health. See the
-[dated handoff](evidence/session-handoff.md) for the observation sequence.
+These later task completions supersede the earlier recovery-time stop in the task
+history. [#56 recovery](evidence/maintenance/issue-56-reboot-recovery-20261217.md)
+remains supervised intervention evidence. No fresh live health or exact workflow
+publication readback is claimed here; see [the dated handoff](evidence/session-handoff.md).
 
 `docs/` describes maintained behavior; `evidence/` contains dated observations.
 [Maintenance history](evidence/maintenance/README.md) is separated from current

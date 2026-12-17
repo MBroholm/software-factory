@@ -1,5 +1,10 @@
 # Software Factory architecture
 
+**Latest recorded product completions, 17 December:** [#57–59 / PRs #70–72](../evidence/issues-57-59-completion-20261217.json)
+reached owner merge and Done. #58 demonstrated same-PR desktop-layout rework;
+final verified heads match all three merges. This is task evidence, not a fresh
+runtime health or unattended-reliability claim.
+
 **QA feedback adopted — 2026-12-16:** owner issue comments plus fresh Approved
 authorization continue the same branch and PR. Rebuild, existing-ID imports, full
 native qualification and resume passed under explicit owner authorization. See
@@ -12,7 +17,7 @@ The executor is a Python module inside the runner, rather than a separate servic
 Agent and verifier containers are created for each task. Initialization and image
 preparation are short-lived setup jobs.
 
-**Last recorded controls check, 2026-12-13:** regular owner pause/resume passed
+**Earlier recorded controls check, 2026-12-13:** regular owner pause/resume passed
 an operational cycle with exact workflow-version restoration and healthy resumed
 readback. The owner separately reported a successful Compose down/up and native
 qualification. Routine read responses are now bounded in memory; the previous

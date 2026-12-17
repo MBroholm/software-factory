@@ -10,8 +10,10 @@ This project is a software factory in which I describe tasks in GitHub Issues,
 let AI propose a clearer specification, and approve what the coding agent should
 build. The result is a pull request that I review and merge myself. The factory
 and its product share one repository. The product, Letter Table, is a Scrabble-like
-browser game for two people sharing a computer, now also with an easy computer
-opponent. It provides real tasks involving rules, interfaces, tests and dependencies.
+browser game for two people sharing a computer or playing easy, medium and hard
+computer opponents. It also stores local player statistics and unofficial
+human-versus-human ratings. These provide real tasks involving rules, interfaces,
+tests and dependencies.
 
 The implementation covers Basic B and both required advanced foundations:
 independent verification and isolated agent execution. It also supports approved
@@ -140,59 +142,56 @@ limits access; it does not guarantee correct product code.
 
 ## 4. Evaluation
 
-The eight real product tasks below are a selected sample from 16–17 December.
-All reached owner merge and **Done**, including #56 after supervised reboot
-recovery. Retries belong to their original task; fixtures and interactive
-maintenance do not count as additional tasks.
+Six representative tasks from 16–17 December illustrate successful builds,
+questions, failures, recovery and owner QA. All reached owner merge and **Done**.
+The [evidence index](https://github.com/MBroholm/software-factory/blob/main/evidence/index.md)
+retains the complete eleven-task record. Retries belong to their original task;
+fixtures and interactive maintenance do not count as additional tasks.
 
 | Task / PR | Coding attempts | Final independent checks | Outcome or intervention |
 | --- | ---: | ---: | --- |
 | [#44](https://github.com/MBroholm/software-factory/issues/44) / [#46](https://github.com/MBroholm/software-factory/pull/46): letter values | 1 | 574 passed | No recorded recovery. |
-| [#45](https://github.com/MBroholm/software-factory/issues/45) / [#47](https://github.com/MBroholm/software-factory/pull/47): desktop fit | 1 | 574 passed | No recorded recovery. |
-| [#48](https://github.com/MBroholm/software-factory/issues/48) / [#60](https://github.com/MBroholm/software-factory/pull/60): placement rules | 1 | 580 passed | Rules and tests; Flagged. |
 | [#49](https://github.com/MBroholm/software-factory/issues/49) / [#61](https://github.com/MBroholm/software-factory/pull/61): dictionary | 4 | 587 passed | Question, recovery, test error and documentation QA. |
-| [#53](https://github.com/MBroholm/software-factory/issues/53) / [#66](https://github.com/MBroholm/software-factory/pull/66): endgame | 4 | 619 passed | Two memory failures and QA conflict repair. |
 | [#54](https://github.com/MBroholm/software-factory/issues/54) / [#67](https://github.com/MBroholm/software-factory/pull/67): save/load | 3 | 623 passed | Evidence-size and test-memory repairs. |
-| [#55](https://github.com/MBroholm/software-factory/issues/55) / [#68](https://github.com/MBroholm/software-factory/pull/68): timer | 2 | 627 passed | Layout revision on the same branch and PR. |
 | [#56](https://github.com/MBroholm/software-factory/issues/56) / [#69](https://github.com/MBroholm/software-factory/pull/69): easy computer opponent | 1 | 632 passed | Existing result preserved through supervised recovery. |
+| [#58](https://github.com/MBroholm/software-factory/issues/58) / [#71](https://github.com/MBroholm/software-factory/pull/71): local statistics | 2 | 645 passed | Desktop-fit QA revision on the same PR. |
+| [#59](https://github.com/MBroholm/software-factory/issues/59) / [#72](https://github.com/MBroholm/software-factory/pull/72): local ratings | 1 | 649 passed | Local, unofficial human-versus-human Elo. |
 
 Counts are regression checks at the respective revisions, not just new product
 tests; increasing counts are not a quality measure. Records retain candidate
-identities, environments, outcomes and limitations: [#44–45](https://github.com/MBroholm/software-factory/blob/main/evidence/product-runs-44-45-2026-12-16.md),
-[#48–49](https://github.com/MBroholm/software-factory/blob/main/evidence/issues-48-49-completion-20261216.json),
-[#53](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-53-endgame-completion-20261217.json),
+identities, environments, outcomes and limitations: [#44](https://github.com/MBroholm/software-factory/blob/main/evidence/product-runs-44-45-2026-12-16.md),
+[#49](https://github.com/MBroholm/software-factory/blob/main/evidence/issues-48-49-completion-20261216.json),
 [#54](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-54-save-resume-completion-20261217.json),
-[#55](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-55-turn-timer-completion-20261217.json) and
-[#56](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-56-completion-20261217.json).
+[#56](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-56-completion-20261217.json) and
+[#58–59](https://github.com/MBroholm/software-factory/blob/main/evidence/issues-57-59-completion-20261217.json).
 
-**What worked:** #44 and #45 each needed one attempt with no recorded recovery.
-Their observation window contained 100 successful workflow polls. Coding and
-verification took roughly four and five minutes respectively, excluding refinement,
-queueing and owner review. This demonstrates a useful automatic route to a PR,
-not long-term unattended reliability.
+**What worked:** #44 needed one attempt with no recorded recovery. Coding and
+verification took roughly four minutes, excluding refinement, queueing and owner
+review. The later ratings task, #59, also completed in one recorded coding attempt.
+These demonstrate useful automation across different features, not long-term
+unattended reliability.
 
 **Where it stopped:** #49 needed a dictionary that the agent's network restrictions
 prevented it from downloading. It asked rather than bypassing the boundary; I had
 to arrange for the dictionary to enter the input. The question journey also exposed
 factory publication and refinement-recovery bugs. A later verification failed,
-but retained diagnostics were insufficient to establish the exact cause. #53 and
-#54 exhausted memory in the factory's refinement test harness. #54 also exceeded
-a 256 KiB evidence limit because file inventories were stored repeatedly. Repairs
-reduced unnecessary collection and duplication rather than removing checks.
+but retained diagnostics were insufficient to establish the exact cause. #54
+exhausted memory in the refinement test harness and exceeded a 256 KiB evidence
+limit because file inventories were stored repeatedly. Repairs reduced unnecessary
+collection and duplication rather than removing checks.
 
-**Where I intervened:** Following incorrect AI guidance, I initially posted a #53
-repair comment outside the stage in which the source filter captured it. The next
-attempt repeated the failure; I needed a new refinement and approval. #55 required
-layout feedback after passing tests. #56 completed coding and verification, but
-publishing its result required supervised recovery after reboot. Its original
-candidate was preserved, published as PR #69 and subsequently merged. This shows
-manual recovery of a terminal result, not automatic recovery or a restart during
-active coding.
+**Where I intervened:** #58's statistics panel required desktop-layout feedback
+after passing tests. Both candidates passed 645 checks; the final issue comment,
+rather than the original PR body, verifies the merged head. This demonstrates why
+automated tests do not replace visual acceptance and why verification must refer
+to the final revision. #56 completed coding and verification, but publishing its
+result required supervised recovery after reboot. Its original candidate was
+preserved, published as PR #69 and subsequently merged. This shows manual recovery
+of a terminal result, not automatic recovery or a restart during active coding.
 
 I reviewed tasks in **Your QA**, including visual browser acceptance, before
-merging them ([owner confirmation](https://github.com/MBroholm/software-factory/blob/main/evidence/owner-review-confirmation-20261217.json)).
-This is my confirmation of the review practice, including tasks
-without a separate browser-test record. It complements the recorded automated
+merging them ([owner confirmation](https://github.com/MBroholm/software-factory/blob/main/evidence/owner-review-confirmation-20261217.json)),
+even when no separate browser-test record exists. This complements the automated
 checks; it is not automated browser coverage. Earlier records that say browser
 checks were not repeated describe the evidence collector's scope, not an absence
 of my review. Older runs before Node-test discovery still have weaker independent

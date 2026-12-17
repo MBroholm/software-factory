@@ -2,9 +2,18 @@
   "reported_on": "2026-12-17",
   "source": "Owner confirmation in this conversation",
   "statement": "The owner reviewed tasks in Your QA, including visual browser acceptance, before merging, including cases without a separate recorded browser-test result.",
-  "applies_to": "Tasks the owner merged from Your QA, including the eight completed tasks evaluated in docs/report.md.",
+  "applies_to": "Tasks the owner merged from Your QA, including the eleven completed tasks in the evidence index; six are selected for evaluation in docs/report.md.",
   "limits": [
     "Owner-reported acceptance, not independent browser replay or automated browser coverage.",
     "Original dated evidence retains the evidence collector scope and historical limitations."
-  ]
+  ],
+  "follow_up_confirmation": {
+    "reported_on": "2026-12-17",
+    "tasks": [
+      57,
+      58,
+      59
+    ],
+    "statement": "Owner confirms all three tasks successfully run, reviewed, merged and labelled Done; prior visual browser acceptance confirmation applies."
+  }
 }

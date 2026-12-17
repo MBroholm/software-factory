@@ -194,3 +194,12 @@ https://wordlist.aspell.net/agid-readme/.
 ENABLE is released into the **public domain**, with no copyright restrictions
 on using, modifying or redistributing the list. This notice applies to the word
 list, independently of any licence for the application code.
+
+## Factory task evidence
+
+Medium/hard opponents, local statistics and local ratings were delivered through
+[issues #57–59 / PRs #70–72](../evidence/issues-57-59-completion-20261217.json).
+All were owner-reviewed, including visual browser acceptance, merged and labelled
+Done. The statistics task included desktop-layout QA rework on the same PR.
+Verification counts and final candidate identities remain in the dated record;
+this documentation update does not claim another test or browser run.

@@ -30,6 +30,12 @@ before operational use; fake transports alone cannot demonstrate isolation.
 
 ## Current implementation documentation
 
+Latest product completions are issues #57–59 / PRs #70–72, all owner-reviewed,
+merged and Done. Final candidates passed 639, 645 and 649 independent checks;
+#58 includes same-PR desktop-fit QA rework. See
+`../evidence/issues-57-59-completion-20261217.json`. Earlier deployment observations
+below retain their dates; these task results do not certify current live health.
+
 The current Fedora Compose coding MVP is documented in `README.md`,
 `../docs/compose-setup.md`, `../docs/operations.md` and `../docs/architecture.md`.
 The current volume-based deployment completed issue #29 / PR #30 through merge

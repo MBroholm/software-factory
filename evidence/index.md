@@ -1,10 +1,20 @@
-> For submission, start with [the eight-task evaluation](../docs/report.md#4-evaluation)
+> For submission, start with [the six-task evaluation](../docs/report.md#4-evaluation)
 > and [cleanup/check results](submission-cleanup-20261217.md). The sections below
 > retain dated checkpoints; old pending statuses do not override newer records.
 
 # Software Factory evidence index
 
-**Latest completed task — #56 / PR #69, 2026-12-17:**
+**Latest completed tasks — #57–59 / PRs #70–72, 2026-12-17:**
+[Completion evidence](issues-57-59-completion-20261217.json) records owner merges
+and Done for medium/hard opponents (639 checks), local statistics (645 checks)
+and local unofficial ratings (649 checks). Final verified heads match the merged
+PR heads. #58 has two passing attempts, including the owner's desktop-fit QA
+request; its final verification is in the rework comment, not the original PR
+body. #57 retains Flagged and its earlier refinement-outage history. These are
+three genuine tasks across four coding attempts. Owner review/visual acceptance
+is confirmed; no fresh private runtime inspection or additional browser test is claimed.
+
+**Earlier completed task — #56 / PR #69, 2026-12-17:**
 [Completion](issue-56-completion-20261217.json) records owner merge `fd81ee4`, the
 original verified candidate `228d05b`, 632 passing independent checks and Done.
 Supervised reboot/publication recovery remains part of this one task's history.

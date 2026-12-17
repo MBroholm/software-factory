@@ -1,5 +1,10 @@
 # Software Factory
 
+**Latest recorded product completions, 17 December:** [#57–59 / PRs #70–72](../evidence/issues-57-59-completion-20261217.json)
+reached owner merge and Done. #58 demonstrated same-PR desktop-layout rework;
+final verified heads match all three merges. This is task evidence, not a fresh
+runtime health or unattended-reliability claim.
+
 **Gemini fallback adopted — 2026-12-16:** bounded fallback and checked Ideas
 return are deployed after owner-authorized rebuild, existing-ID Refine import,
 qualification/resume and successful fresh polls. See `../docs/gemini-fallback.md`.
