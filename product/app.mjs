@@ -1,4 +1,4 @@
-import { recordCompletedGame, playerStatistics } from './statistics.mjs';
+import { recordCompletedGame, playerStatistics, playerRatings } from './statistics.mjs';
 import { SIZE, LETTER_VALUES, PREMIUMS, newGame, placeTile, undoTurn, endTurn, turnScore, exchangeTiles, resultMessage } from './game.mjs';
 
 import { SAVE_KEY, encodeSession, decodeSession } from './persistence.mjs';
@@ -39,12 +39,17 @@ function finishPlayerTurn() {
 
 function render(message = 'Select a letter from your rack, then an empty square.') {
   try {
-    const records = recordCompletedGame(window.localStorage, game);
+    const records = recordCompletedGame(window.localStorage, game, computerOpponent);
+    const { ratings, changes } = playerRatings(records, game.result ? game.id : undefined);
+    el('ratings').textContent = [0, 1].map(player =>
+      `Player ${player + 1}: ${ratings[player]}${changes ? ` (${changes[player] >= 0 ? '+' : ''}${changes[player]} this game)` : ''}`
+    ).join(' · ');
     el('statistics').textContent = [0, 1].map(player => {
       const stats = playerStatistics(records, player);
       return `Player ${player + 1}: ${stats.games} games, ${stats.wins} wins, ${stats.draws} draws, average score ${stats.average.toFixed(1)}, highest move ${stats.highestMove} points`;
     }).join(' · ');
   } catch {
+    el('ratings').textContent = 'Local ratings unavailable; this result has not been confirmed recorded.';
     el('statistics').textContent = 'Local statistics unavailable. Browser storage may be blocked, full or damaged; this result has not been confirmed recorded. Try saving the game to retry by loading it later.';
   }
   el('timer-setup').hidden = !starting;

@@ -98,6 +98,24 @@ loaded. Their exact snapshot supplies a stable legacy identity: repeated loads
 of that same old snapshot count once, but distinct snapshots made before game
 identities existed cannot be recognized as the same game.
 
+## Local unofficial ratings
+
+Both local player slots start at 1000. Completed human-versus-human games update
+ratings using Elo with K=32 and a rounded, equal-and-opposite change. Wins count
+as 1, draws as 0.5 and losses as 0. The statistics panel shows current ratings
+and each slot's signed change for the displayed completed rated game.
+These are local, unofficial ratings, not accounts or an online ranking.
+
+`app.mjs` passes the opponent mode to `recordCompletedGame` in `statistics.mjs`.
+The completed record stores whether it is rated; `playerRatings` replays rated
+results in recording order. This uses the existing single storage write and game
+identity, so re-rendering, loading a finished save or replaying an earlier save
+does not rate the same game twice. Computer games and unfinished games do not
+affect ratings. Existing statistics without opponent metadata remain unrated.
+Start fresh preserves ratings; clearing site data removes them. No additional
+store, service or dependency is needed. Storage failures show ratings as unavailable
+and can be retried by loading the finished save, as with statistics.
+
 ## Computer opponents
 
 The easy opponent tries the bundled dictionary’s two-letter words in alphabetical
