@@ -390,3 +390,8 @@ scenario, with a fresh context for the next scenario. Three 128 MiB heap runs,
 all 623 candidate regression checks and native VM checks passed. See the #54
 section of `docs/refinement-harness-memory.md`; these diagnostic results do not
 replace its failed factory receipt.
+
+The owner-approved #54 retry subsequently passed all 623 official factory checks
+and was merged in PR #67. The final harness is byte-identical to the reviewed
+repair; Done, retained Flagged and owner-reported browser acceptance are recorded
+in `evidence/issue-54-save-resume-completion-20261217.json`.

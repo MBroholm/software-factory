@@ -15,7 +15,7 @@ independently discover the Node game tests. See [current architecture](architect
 [verification evidence](../evidence/node-product-verification.json) and
 [dated deployment observations](../evidence/session-handoff.md).
 
-## Issue #54 candidate-evidence size — local correction, 2026-12-17
+## Issue #54 evidence and harness corrections — adopted, 2026-12-17
 
 - [x] Diagnose candidate record exceeding 256 KiB before verification: three
   manifest copies total at least 263,202 bytes; safely released Stuck, work retained.
@@ -28,8 +28,11 @@ independently discover the Node game tests. See [current architecture](architect
   verification started. No assistant deployment is claimed.
 - [x] Diagnose subsequent intermittent refinement VM OOM; cache scripts and share
   one context per scenario. Three 128 MiB runs, native checks and 623 full checks pass.
-- [ ] Owner review/adoption of test repair into retained #54 work through new
-  refinement and explicit approval; see `docs/refinement-harness-memory.md`.
+- [x] Owner reviewed/refined/approved the exact test repair in retained #54 work;
+  final head e750300 passed 623 checks, owner merged PR #67 as 8e8a3c3 and Done
+  was verified. Owner reported successful browser acceptance. One genuine task
+  across three attempts, both failures preserved. See
+  `evidence/issue-54-save-resume-completion-20261217.json`.
 - Evidence: `evidence/issue-54-candidate-evidence-limit-20261217.json`.
 
 ## Outstanding reliability follow-ups — 2026-12-16

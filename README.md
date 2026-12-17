@@ -55,11 +55,12 @@ their limits remain recorded. Runtime history was separately archived/reset with
 owner authorization for the poll-retention transition. That maintenance is not
 another genuine task. See [the dated handoff](evidence/session-handoff.md).
 
-**Latest recorded product completion, 2026-12-17:** issue #53 / PR #66 added
-endgame/final scoring and reached owner merge and Done. Final verified head
-9f1df06 passed 619 checks after a QA conflict revision. Four attempts include two
-preserved factory-harness OOM failures; this was a supervised recovery. Flagged
-remains. See [completion and limitations](evidence/issue-53-endgame-completion-20261217.json)
+**Latest recorded product completion, 2026-12-17:** issue #54 / PR #67 added
+explicit browser-local save/load and start-fresh confirmation. Final verified
+head e750300 passed 623 checks and was owner-merged as 8e8a3c3; Done and Flagged
+remain recorded. The owner reported successful browser testing. Three attempts
+include two preserved factory failures; this was supervised recovery. See
+[completion and limitations](evidence/issue-54-save-resume-completion-20261217.json)
 and [earlier task evidence](evidence/index.md).
 
 Regular pause/resume now uses the owner-selected 2026-12-14 contract: pause

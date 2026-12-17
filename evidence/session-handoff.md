@@ -1,21 +1,18 @@
 # Current handoff — 2026-12-17
 
-Latest failure/local work: #54's second attempt
-97e5b36d-2585-52dd-9de5-fec577de7ee0 reached verification but stopped with
-622 passing checks and one refinement-harness V8 heap OOM. The earlier candidate
-size fix is now observed installed and working (worker hash and compact records).
-The earlier snapshot fix was incomplete; local code now caches compiled scripts
-and uses one VM context per scenario. Three stricter 128 MiB runs, native checks
-and all 623 candidate regression checks passed. The unchanged diagnostic also
-passed, establishing intermittency. Original failed receipts remain unchanged;
-slot is released and no unresolved effects/jobs were found during diagnosis.
-See `evidence/issue-54-refinement-vm-memory-20261217.json` and the #54 recovery
-section in `docs/refinement-harness-memory.md`. This test-only repair requires
-explicit re-refinement/owner approval in #54's retained checkout; main push or
-runner rebuild alone does not insert it. No operational change, retry or approval
-was performed. Overall simplification remains open.
+Latest completion: Issue #54 / PR #67 is complete: owner merged verified head
+`e750300f4cc759a048672366ecea34593b021e4a` as
+`8e8a3c3776460c15cd23f44b31b13fd882fdf9b7` on 2026-12-17 at 12:19:31 UTC.
+The final attempt passed 623 checks; Done and retained Flagged were read back.
+The owner reported successful real-browser testing; the assistant did not repeat
+that browser acceptance. This is one genuine task across three attempts, including
+the preserved evidence-size and intermittent harness OOM failures. The new
+refinement captured owner repair comment 7805298298 and received fresh approval.
+The final harness matches main's exact reviewed patch. See
+`evidence/issue-54-save-resume-completion-20261217.json`.
+Overall simplification remains open; report writing remains parked.
 
-Latest task completion: #53 End the game and calculate final scores / PR #66
+Earlier task completion: #53 End the game and calculate final scores / PR #66
 is owner-merged as d12666faa3654ade887a5c5b5bc8416f13d27bfd and labelled Done,
 with Flagged retained. Final attempt 7f59150f-166a-5b0c-a738-47d2b1ac3e0a passed
 619 independent checks and published exact verified head

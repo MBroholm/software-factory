@@ -439,3 +439,7 @@ visually checked. The owner subsequently deferred report writing to continue
 simplification and documentation work. These artifacts are reference material,
 not the current design authority, a submitted report or a readiness decision.
 Preserve the original evidence; update the report later when the design settles.
+
+- [Issue #54 / PR #67 save/resume completion, 2026-12-17](issue-54-save-resume-completion-20261217.json):
+  one genuine task across three attempts; 623 final checks, exact-head owner merge,
+  Done/Flagged and owner-reported browser acceptance; both factory failures preserved.

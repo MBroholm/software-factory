@@ -326,3 +326,7 @@ longer repeats that same inventory. This preserves existing identity/proof check
 and the 256 KiB entry limit without deleting history. The subsequent #54 retry confirms the corrected worker hash and compact records;
 no workflow graph or public API changed. Its later test-harness failure is
 tracked separately in `docs/refinement-harness-memory.md`.
+
+The subsequent owner-approved #54 repair passed 623 checks and was merged in
+PR #67; Done and owner-reported browser acceptance are recorded in
+`evidence/issue-54-save-resume-completion-20261217.json`.

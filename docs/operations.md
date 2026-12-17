@@ -774,3 +774,20 @@ exact retained-work adoption steps are in `docs/refinement-harness-memory.md`.
 This repair must be explicitly included in a new refinement and owner approval;
 a runner rebuild or simple unchanged retry alone does not update the retained
 repository test file. Original failures/history remain intact.
+
+
+### #54 recovery completed — 2026-12-17
+
+Issue #54 / PR #67 is complete: owner merged verified head
+`e750300f4cc759a048672366ecea34593b021e4a` as
+`8e8a3c3776460c15cd23f44b31b13fd882fdf9b7` on 2026-12-17 at 12:19:31 UTC.
+The final attempt passed 623 checks; Done and retained Flagged were read back.
+The owner reported successful real-browser testing; the assistant did not repeat
+that browser acceptance. This is one genuine task across three attempts, including
+the preserved evidence-size and intermittent harness OOM failures. The new
+refinement captured owner repair comment 7805298298 and received fresh approval.
+The final harness matches main's exact reviewed patch. See
+`evidence/issue-54-save-resume-completion-20261217.json`.
+
+Earlier retry instructions describe the recovery sequence and are no longer
+pending adoption for #54.

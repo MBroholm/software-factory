@@ -1,0 +1,58 @@
+{
+  "observed_at": "2026-12-17T12:21:31.621856+00:00",
+  "status": "owner_merged_and_Done",
+  "issue": 54,
+  "issue_url": "https://github.com/MBroholm/software-factory/issues/54",
+  "issue_state": "OPEN",
+  "labels": [
+    "Done",
+    "Flagged"
+  ],
+  "pr": 67,
+  "pr_url": "https://github.com/MBroholm/software-factory/pull/67",
+  "merged_at": "2026-12-17T12:19:31Z",
+  "merge_commit": "8e8a3c3776460c15cd23f44b31b13fd882fdf9b7",
+  "verified_head": "e750300f4cc759a048672366ecea34593b021e4a",
+  "verification_id": "7f13a7cb-ae33-42e8-b750-8c83b38dbcbf",
+  "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+  "content_hash": "f4fb7f013e7f49c2888e788b167e8eca145d3d6a9c57dd378cb501ea522214bb",
+  "verification_source": "Runner verification section and exact marker in PR body, matching issue result comment reviewed before merge; no fresh private ledger inspection in this recording",
+  "verification": {
+    "passed": 623,
+    "failed": 0,
+    "errored": 0,
+    "skipped": 0
+  },
+  "attempts": [
+    {
+      "id": "8b7e8ebd-605a-5bbc-a175-5c204cbf18c5",
+      "outcome": "candidate evidence exceeded size limit; no verification"
+    },
+    {
+      "id": "97e5b36d-2585-52dd-9de5-fec577de7ee0",
+      "outcome": "622 passed, one errored: refinement harness V8 OOM"
+    },
+    {
+      "id": "c629f4cb-06eb-5dab-a2c7-4696525c8300",
+      "outcome": "623 checks passed; exact verified candidate published to PR67 and owner merged"
+    }
+  ],
+  "scope_repair": {
+    "owner_comment": 7805298298,
+    "refinement_comment": 7805332368,
+    "approval_event": 39712598190,
+    "harness": "byte-identical to reviewed main repair 105b869"
+  },
+  "acceptance": {
+    "owner_report": "real-browser test seems to work",
+    "scope_limit": "Owner-reported browser acceptance; assistant did not independently repeat browser testing. Separate product test run passed all nine test files before merge."
+  },
+  "feature": "One explicit browser-local save slot with complete game/interaction state, load/start-fresh confirmations and storage failure handling.",
+  "limits": [
+    "One genuine task across three attempts; failures preserved, supervised recovery.",
+    "Flagged retained because existing factory test code changed; exact approved patch reviewed.",
+    "GitHub issue remains OPEN with Done label.",
+    "No operational workflow import, scheduling change, task approval or merge by assistant.",
+    "Overall simplification remains open; report remains parked."
+  ]
+}

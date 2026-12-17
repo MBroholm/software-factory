@@ -129,7 +129,7 @@ The corrected retained-candidate copy passed all 623 checks / 16 groups in the
 the original failed factory receipt remains failed. See
 `evidence/issue-54-refinement-vm-memory-20261217.json`.
 
-### Applying the repair to retained #54 work
+### Applying the repair to retained work — completed #54 example
 
 No Compose rebuild or workflow import is needed for this test-only change.
 However, a normal retry retains #54's old checkout: pushing main alone will not
@@ -150,3 +150,20 @@ Preserve all assertions, native fixture exports and resource limits. Include thi
 repair in the refined task before I approve a retry.” Append the patch in a diff
 code block. This explicit scope update needs owner review and renewed approval.
 No comment, label change, task retry or approval was performed during diagnosis.
+
+
+### #54 completion
+
+Issue #54 / PR #67 is complete: owner merged verified head
+`e750300f4cc759a048672366ecea34593b021e4a` as
+`8e8a3c3776460c15cd23f44b31b13fd882fdf9b7` on 2026-12-17 at 12:19:31 UTC.
+The final attempt passed 623 checks; Done and retained Flagged were read back.
+The owner reported successful real-browser testing; the assistant did not repeat
+that browser acceptance. This is one genuine task across three attempts, including
+the preserved evidence-size and intermittent harness OOM failures. The new
+refinement captured owner repair comment 7805298298 and received fresh approval.
+The final harness matches main's exact reviewed patch. See
+`evidence/issue-54-save-resume-completion-20261217.json`.
+
+The instructions and patch above are retained as the completed recovery example,
+not a pending request to retry #54. No further rebuild/import is needed for it.

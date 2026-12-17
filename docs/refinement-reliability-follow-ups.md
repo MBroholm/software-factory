@@ -208,3 +208,15 @@ that the local harness correction failed.
 See `evidence/issue-53-retry-comment-capture-20261217.json` and
 `docs/refinement-harness-memory.md`. No label, comment, approval or task retry was
 performed by the assistant.
+
+
+## Issue #54 remaining VM heap growth — adopted, 2026-12-17
+
+Snapshot gating alone was insufficient: the second #54 attempt hit a confirmed
+intermittent V8 OOM. Compiled-script caching and one fresh VM context per scenario
+passed three stricter 128 MiB runs and native checks. The explicitly refined and
+owner-approved retry passed 623 official checks, and PR #67 was owner-merged and
+labelled Done. Both earlier failures remain recorded. See
+`docs/refinement-harness-memory.md` and
+`evidence/issue-54-save-resume-completion-20261217.json`. No live retry, guard
+reset or workflow change was performed by this completion recording.
