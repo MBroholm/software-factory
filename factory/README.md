@@ -101,7 +101,7 @@ volume-based evidence; #23/PR #24 belongs to the retired deployment. See
 [verification evidence](../evidence/node-product-verification.json).
 
 The [submission checklist](../docs/simplification-plan.md) records cleanup,
-reporting and remaining limitations. The [Danish report](../docs/report.md) is the
+reporting and remaining limitations. The [English report](../docs/report.md) is the
 editable submission draft. Successful checks and merged tasks do not establish
 unattended reliability.
 

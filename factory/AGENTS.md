@@ -5,7 +5,7 @@
 Constitution v3.1.0 and `../project-brief.md` govern current work. The target is a
 small advanced factory with independent verification and a model-only isolated
 agent. For the 2026-12-17 submission pass, use `../docs/simplification-plan.md` as
-the checklist and `../docs/report.md` as the Danish report source. Obsolete
+the checklist and `../docs/report.md` as the English report source. Obsolete
 SpecKit tooling/plans and the old report have been removed. Keep dated evidence;
 historical task lists are not implementation obligations. PDF generation is
 deferred. Do not change operations or add features during submission cleanup.

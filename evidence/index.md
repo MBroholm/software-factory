@@ -1,10 +1,19 @@
-> For submission, start with [the seven-task evaluation](../docs/report.md#4-evaluering)
+> For submission, start with [the eight-task evaluation](../docs/report.md#4-evaluation)
 > and [cleanup/check results](submission-cleanup-20261217.md). The sections below
 > retain dated checkpoints; old pending statuses do not override newer records.
 
 # Software Factory evidence index
 
-**Latest completed task — #55 / PR #68, 2026-12-17:**
+**Latest completed task — #56 / PR #69, 2026-12-17:**
+[Completion](issue-56-completion-20261217.json) records owner merge `fd81ee4`, the
+original verified candidate `228d05b`, 632 passing independent checks and Done.
+Supervised reboot/publication recovery remains part of this one task's history.
+The [owner's review confirmation](owner-review-confirmation-20261217.json) covers
+review including visual browser acceptance before merging tasks from Your QA,
+even when not separately captured in the original records. No current live health
+or workflow-publication claim is inferred from merge/Done.
+
+**Earlier completed task — #55 / PR #68, 2026-12-17:**
 [Turn timer completion](issue-55-turn-timer-completion-20261217.json) records owner
 merge edac14d and Done/Flagged. One genuine task spans two attempts: the initial
 timer implementation and owner-requested desktop layout QA revision. Both passed
@@ -446,7 +455,7 @@ US2 fixture evidence adds no real-run or operational-adoption claim.
 
 ## Submission documentation — 2026-12-17
 
-The current editable Danish report is [docs/report.md](../docs/report.md).
+The current editable English report is [docs/report.md](../docs/report.md).
 The superseded 8 December report and its renderer/PDF were removed during
 [submission cleanup](submission-cleanup-20261217.md). Original dated run evidence
 remains; the report makes no new live verification claim. PDF generation is deferred.

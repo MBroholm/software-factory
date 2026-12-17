@@ -1,0 +1,41 @@
+{
+  "observed_on": "2026-12-17",
+  "status": "owner_merged_and_Done",
+  "issue": 56,
+  "issue_url": "https://github.com/MBroholm/software-factory/issues/56",
+  "title": "Add an easy computer opponent",
+  "issue_state": "open",
+  "labels": [
+    "Done"
+  ],
+  "pr": 69,
+  "pr_url": "https://github.com/MBroholm/software-factory/pull/69",
+  "merged_at": "2026-12-17T14:31:58Z",
+  "merged_by": "MBroholm",
+  "merge_commit": "fd81ee4ee421a2b6aba98d1b21643633db32b0a1",
+  "verified_head": "228d05b7913ff04260067e3665dacb8f6588528b",
+  "done_event": {
+    "id": 39728610557,
+    "at": "2026-12-17T14:32:29Z",
+    "actor": "MBroholm"
+  },
+  "coding_attempts": 1,
+  "attempt_id": "d84b8507-83f2-5112-8249-c4654c2071de",
+  "verification": {
+    "passed": 632,
+    "source": "Original independent verification retained in issue-56-reboot-recovery-20261217.json; no new task verification executed for this recording."
+  },
+  "methods": [
+    "Read-only GitHub PR metadata, issue state/labels, issue title/body and Done label event.",
+    "PR head matches candidate preserved in the prior supervised recovery record.",
+    "Owner confirms merge and Done, and review including visual browser acceptance before merging."
+  ],
+  "prior_recovery": "issue-56-reboot-recovery-20261217.json",
+  "acceptance": "owner-review-confirmation-20261217.json",
+  "limits": [
+    "One task and one coding attempt; supervised publication/reboot recovery was maintenance, not another task or coding attempt.",
+    "No automatic outage-recovery or restart during active coding is established.",
+    "Merge/Done readback does not establish current workflow publication or live health.",
+    "No task approval, merge, workflow publication, operational changes or new browser tests were performed by this recording."
+  ]
+}

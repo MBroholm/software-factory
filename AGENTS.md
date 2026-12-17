@@ -9,7 +9,7 @@ factory code or workflows.
 
 - Current owner priority (2026-12-17): prepare submission before noon on
   2026-12-18. Keep documentation accurate, remove obsolete planning/scaffolding
-  and demonstrably unused code, and write the Danish report in `docs/report.md`.
+  and demonstrably unused code, and write the English report in `docs/report.md`.
   The old report is removed; PDF generation is deferred. Do not start new features
   or operational changes as part of submission cleanup.
 - SpecKit scaffolding and superseded specifications have been removed from the

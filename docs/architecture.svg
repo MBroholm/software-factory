@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" role="img" aria-labelledby="title desc">
-<title id="title">Software Factory: nuværende arkitektur</title>
-<desc id="desc">Ejeren godkender og reviewer i GitHub. n8n koordinerer med runneren og bruger Gemini til refinement. Kun runneren har GitHub-adgang og Docker-kontrol. Runneren starter agent og uafhængig verifier. Agenten når kun modellen gennem gatewayen; verifieren er offline.</desc>
+<title id="title">Software Factory: current architecture</title>
+<desc id="desc">The owner approves and reviews in GitHub. n8n coordinates through the runner and uses Gemini for refinement. The runner launches separate coding and verifier jobs. The agent reaches only the model gateway; the verifier is offline.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#37566c"/></marker></defs>
 <style>text{font-family:Arial,sans-serif;fill:#173044;text-anchor:middle} .title{font-size:16px;font-weight:bold}.detail{font-size:12px}.edge{fill:none;stroke:#37566c;stroke-width:1.6;marker-end:url(#arrow)}.both{marker-start:url(#arrow)}rect{stroke:#37566c;stroke-width:1;rx:7}</style>
-<rect x="14" y="18" width="150" height="56" fill="#fff0db"/><text x="89" y="42" class="title">Ejer</text><text x="89" y="61" class="detail">godkendelse og review</text>
-<rect x="223" y="18" width="172" height="56" fill="#eaf4f8"/><text x="309" y="42" class="title">GitHub</text><text x="309" y="61" class="detail">issues, branches og PR</text>
-<rect x="460" y="18" width="174" height="56" fill="#eaf4f8"/><text x="547" y="42" class="title">Runner</text><text x="547" y="61" class="detail">GitHub, state og Docker</text>
-<rect x="712" y="18" width="190" height="56" fill="#eaf4f8"/><text x="807" y="42" class="title">n8n</text><text x="807" y="61" class="detail">fire workflows</text>
-<rect x="253" y="133" width="165" height="56" fill="#f1ecf8"/><text x="335" y="157" class="title">Verifier</text><text x="335" y="176" class="detail">uafhængige offline-tests</text>
-<rect x="460" y="133" width="174" height="56" fill="#f1ecf8"/><text x="547" y="157" class="title">Codex-agent</text><text x="547" y="176" class="detail">kun jobfiler og modelrute</text>
+<rect x="14" y="18" width="150" height="56" fill="#fff0db"/><text x="89" y="42" class="title">Owner</text><text x="89" y="61" class="detail">approval and review</text>
+<rect x="223" y="18" width="172" height="56" fill="#eaf4f8"/><text x="309" y="42" class="title">GitHub</text><text x="309" y="61" class="detail">issues, branches and PRs</text>
+<rect x="460" y="18" width="174" height="56" fill="#eaf4f8"/><text x="547" y="42" class="title">Runner</text><text x="547" y="61" class="detail">GitHub, state and Docker</text>
+<rect x="712" y="18" width="190" height="56" fill="#eaf4f8"/><text x="807" y="42" class="title">n8n</text><text x="807" y="61" class="detail">four workflows</text>
+<rect x="253" y="133" width="165" height="56" fill="#f1ecf8"/><text x="335" y="157" class="title">Verifier</text><text x="335" y="176" class="detail">independent offline tests</text>
+<rect x="460" y="133" width="174" height="56" fill="#f1ecf8"/><text x="547" y="157" class="title">Codex agent</text><text x="547" y="176" class="detail">job files and model route</text>
 <rect x="712" y="133" width="190" height="56" fill="#f0f3f5"/><text x="807" y="157" class="title">Gemini API</text><text x="807" y="176" class="detail">refinement</text>
-<rect x="460" y="250" width="174" height="56" fill="#eaf4f8"/><text x="547" y="274" class="title">Modelgateway</text><text x="547" y="293" class="detail">provider-login</text>
-<rect x="712" y="250" width="190" height="56" fill="#f0f3f5"/><text x="807" y="274" class="title">Coding-model</text><text x="807" y="293" class="detail">GPT-6.1-Sol / low</text>
+<rect x="460" y="250" width="174" height="56" fill="#eaf4f8"/><text x="547" y="274" class="title">Model gateway</text><text x="547" y="293" class="detail">provider-login</text>
+<rect x="712" y="250" width="190" height="56" fill="#f0f3f5"/><text x="807" y="274" class="title">Coding model</text><text x="807" y="293" class="detail">GPT-6.1-Sol / low</text>
 <path d="M164 46H223" class="edge both"/><path d="M395 46H460" class="edge both"/><path d="M634 46H712" class="edge both"/>
 <path d="M807 74V133" class="edge both"/><path d="M547 74V133" class="edge"/><path d="M490 74L355 133" class="edge"/>
 <path d="M547 189V250" class="edge both"/><path d="M634 278H712" class="edge both"/>
-<text x="165" y="231" class="detail">Fast: n8n, runner og gateway</text><text x="165" y="250" class="detail">Pr. kørsel: agent og verifier</text><text x="165" y="269" class="detail">Setup-jobs er udeladt</text>
+<text x="165" y="231" class="detail">Persistent: n8n, runner, gateway</text><text x="165" y="250" class="detail">Per job: agent and verifier</text><text x="165" y="269" class="detail">Setup jobs omitted</text>
 </svg>

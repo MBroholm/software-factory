@@ -1,5 +1,9 @@
 # Issue #56 reboot recovery — 2026-12-17
 
+> Subsequent completion: the owner merged PR #69 and #56 reached Done. See
+> [the completion record](../issue-56-completion-20261217.json). Open-PR and
+> unpublished-workflow statements below describe the earlier recovery snapshot.
+
 Status: recovered and verified. Issue #56 is in Your QA with PR #69 open. The
 reconciler fix is deployed; current-boot native qualification and normal resume
 succeeded. Runner is healthy and resumed with an empty unheld slot. All four

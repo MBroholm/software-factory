@@ -26,7 +26,7 @@ See [the session handoff](../evidence/session-handoff.md) and
 [the adoption history](../evidence/maintenance/adopt-combined-runner.md).
 
 This describes the current implementation. See [the submission checklist](simplification-plan.md)
-for current checks and known limits, and [the Danish report](report.md) for the exam draft.
+for current checks and known limits, and [the English report](report.md) for the exam draft.
 
 ```mermaid
 flowchart LR

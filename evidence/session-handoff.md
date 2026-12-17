@@ -1,3 +1,20 @@
+# Report language and #56 completion — 2026-12-17
+
+The owner requested an English report; `docs/report.md` is now the English source.
+Read-only GitHub checks confirm #56 / PR #69 owner merge at 14:31:58 UTC, merge
+`fd81ee4ee421a2b6aba98d1b21643633db32b0a1`, and Done at 14:32:29 UTC.
+The PR head matches the original recovered candidate and its 632 passing checks.
+See [completion](issue-56-completion-20261217.json). Earlier statements that PR #69
+is open refer to the recovery-time snapshot below and are now superseded.
+
+The owner also confirms reviewing tasks in Your QA, including visual browser
+acceptance, before merging, even without separate evidence records. This is
+[owner-reported review](owner-review-confirmation-20261217.json), not automated
+browser testing or an independent replay. Original evidence limitations remain
+as dated descriptions of what the evidence collector checked.
+
+No new runtime health/publication inspection or operational action was performed.
+
 # Submission documentation — 2026-12-17
 
 The owner resumed report work and authorized repository cleanup. The current

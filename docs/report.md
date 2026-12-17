@@ -1,83 +1,86 @@
-# Software Factory — fra issue til reviewet kode
+# Software Factory — from issue to reviewed code
 
-**Navn:** [UDFYLD NAVN] · **Studienummer:** [UDFYLD STUDIENUMMER]  
-**Dato:** 17. december 2026 · **Repository:** [MBroholm/software-factory](https://github.com/MBroholm/software-factory)
+**Name:** Mikkel Nørgaard Broholm 
 
-## 1. Arkitektur og valg af coding-agent
+**Date:** 18 December 2026 · **Repository:** [MBroholm/software-factory](https://github.com/MBroholm/software-factory)
 
-Projektet er en softwarefabrik, hvor jeg beskriver opgaver i GitHub Issues, lader AI
-foreslå en præcisering og godkender, hvad coding-agenten skal bygge. Resultatet er
-en pull request, som jeg gennemgår og selv merger. Fabrikken og produktet ligger i
-samme repository. Produktet er Letter Table, et Scrabble-lignende browserspil for
-to personer på samme computer. Det giver reelle opgaver med regler, brugerflade,
-test og afhængigheder.
+## 1. Architecture and coding-agent choice
 
-Den implementerede løsning dækker Basic B og begge obligatoriske advanced-dele:
-uafhængig kontrol af agentens resultat og isoleret agentkørsel. Desuden kan godkendt
-QA-feedback sendes tilbage på samme branch og PR. Neo4j, MCP og AI-review er ikke
-implementeret.
+This project is a software factory in which I describe tasks in GitHub Issues,
+let AI propose a clearer specification, and approve what the coding agent should
+build. The result is a pull request that I review and merge myself. The factory
+and its product share one repository. The product, Letter Table, is a Scrabble-like
+browser game for two people sharing a computer, now also with an easy computer
+opponent. It provides real tasks involving rules, interfaces, tests and dependencies.
 
-![Arkitektur: ejeren styrer GitHub, n8n koordinerer gennem runneren og bruger Gemini til refinement. Runneren starter agent og uafhængige tests i separate containere.](architecture.svg)
+The implementation covers Basic B and both required advanced foundations:
+independent verification and isolated agent execution. It also supports approved
+QA feedback on the same branch and PR. Neo4j memory, MCP tools and AI review are
+not implemented.
 
-*n8n, runner og modelgateway kører fast. Agent og verifier oprettes pr. kørsel;
-initialisering og imageforberedelse er kortvarige setup-jobs.*
+![Architecture: the owner reviews work in GitHub; n8n coordinates through the runner and uses Gemini for refinement. The runner launches separate coding and offline test containers.](https://raw.githubusercontent.com/MBroholm/software-factory/main/docs/architecture.svg)
 
-GitHub er ejerens opgave- og reviewflade. Fire n8n-workflows står for refinement,
-reservation, resultatopsamling og tracking. Runneren håndterer GitHub-adgang, Git,
-kørselsregistrering og Docker-jobs. Docker-delen er et internt modul, tidligere en
-separat executor-service. Samlingen fjernede en intern HTTP-grænse og tilhørende
-opsætning. Gatewayen er bevaret, fordi den giver agenten modeladgang uden at give
-den provider-login eller almindelig internetadgang.
+*n8n, the runner and model gateway are long-running services. Agent and verifier
+containers run per job; initialization and image preparation are short-lived setup jobs.*
 
-Coding-agenten er Codex CLI, aktuelt konfigureret med **GPT-6.1-Sol og low reasoning**.
-Codex kunne bruges både under lokal udvikling og i den automatiske kørsel med mit
-ChatGPT-login. Den kan ændre flere filer og skrive tests, men kan også misforstå
-scope eller erklære sig færdig uden at opfylde alle krav. Dens slutstatus er derfor
-et input til kontrol, ikke en godkendelse.
+GitHub holds issues, discussion, branches and PRs. Four n8n workflows handle
+refinement, reservation, result collection and tracking. The runner manages GitHub
+access, Git operations, execution records and Docker jobs. Docker supervision was
+originally a separate executor service; combining it with the runner removed an
+internal HTTP boundary and associated setup. The model gateway remains because it
+provides model access without exposing provider login or general internet access
+to the agent.
 
-Refinement bruger **Gemini 3.5 Flash-Lite** via en gratis API-nøgle. Det tidligere
-lokale Qwen-forsøg leverede gyldig JSON, men udelod begrænsninger og opfandt krav;
-et revideret forsøg ramte outputgrænsen. Gemini blev valgt efter afgrænsede
-sammenligninger og promptrettelser. Det dokumenterer egnethed til disse eksempler,
-ikke generel overlegenhed. Ved tre bekræftede 503-fejl prøves Gemini 3.1 Flash-Lite
-én gang. Fire bekræftede 503-fejl sender opgaven tilbage til Ideas til et senere
-poll; andre usikre fejl holdes til inspektion. Faktisk live-fallback og dens
-kvalitet er endnu ikke observeret.
+The coding agent is **Codex CLI**, currently configured with **GPT-6.1-Sol and low
+reasoning effort**. Codex was available for both local development and automated
+execution through my ChatGPT subscription. It can change several files and write
+tests, but it can also misunderstand scope or declare completion before meeting
+all requirements. Its completion message therefore starts verification rather
+than authorizing acceptance.
 
-**Omkostninger:** Refinement brugte gratis Gemini-adgang. Både fabrikkens agent og
-lokal Codex-udvikling brugte mit ChatGPT Plus-abonnement til **179 kr./måned**.
-Abonnementet er en fælles udgift, ikke en målt pris for projektet. Lokale
-forbrugsregistre dækker kun en del af perioden og kan indeholde overlappende
-kontekst. Jeg har derfor ikke et pålideligt samlet tokenregnskab eller en pris pr.
-opgave. Abonnementsgrænser og providerens tilgængelighed er fortsat afhængigheder.
-Metode og forbehold findes i [forbrugsnotatet](../evidence/submission-cost-and-usage-20261217.json).
+Refinement uses **Gemini 3.5 Flash-Lite** with a free API key. An earlier local Qwen
+trial produced valid JSON but omitted constraints and invented requirements; a
+revised trial exhausted its output allowance. Gemini was selected after bounded
+comparisons and prompt revisions. These trials support its suitability for the
+examples, not general superiority. After three confirmed primary 503 responses,
+the workflow tries Gemini 3.1 Flash-Lite once. Four confirmed 503s return the issue
+to Ideas for a later poll; uncertain errors remain held for inspection. Live
+fallback access and quality have not yet been observed.
 
-## 2. Specifikationsskabelon og AI-trin
+**Cost:** Refinement used free Gemini API access. Both factory coding and local
+Codex development used my **ChatGPT Plus subscription at DKK 179/month**. This is
+a shared subscription expense, not a measured project cost. Local usage records
+cover only part of the period and may contain overlapping contexts. They cannot
+establish total project tokens or cost per task. Subscription capacity and provider
+availability remain dependencies. The [cost note](https://github.com/MBroholm/software-factory/blob/main/evidence/submission-cost-and-usage-20261217.json)
+records the method and limitations.
 
-[Skabelonen](../factory/templates/task.md) har felterne **Goal, Why, Constraints,
-Acceptance criteria, Questions** og en workflow-genereret **Source**-sektion.
-Goal fastholder resultatet; Why bevarer ejerens begrundelse; Constraints gør
-begrænsninger synlige. Acceptkriterier skal kunne kontrolleres. Questions gør
-væsentlige mangler og modsætninger til spørgsmål frem for skjulte AI-beslutninger.
-Source identificerer den issue-revision og diskussion, godkendelsen gælder.
+## 2. Specification template and refinement prompt
 
-Den fulde [refinement-prompt v3](../factory/prompts/refinement.md) indgår i det
-versionerede n8n-workflow. Dens centrale instruktioner er:
+The [template](https://github.com/MBroholm/software-factory/blob/main/factory/templates/task.md) separates **Goal, Why, Constraints,
+Acceptance criteria, Questions** and workflow-generated **Source** metadata.
+Goal states the outcome; Why preserves the supplied reason; Constraints makes
+scope limits visible. Acceptance criteria should be observable. Questions expose
+missing decisions and contradictions instead of letting the model decide silently.
+Source identifies the issue revision and discussion being approved.
+
+The full [refinement prompt v3](https://github.com/MBroholm/software-factory/blob/main/factory/prompts/refinement.md) is embedded in the
+versioned n8n workflow. Two central instructions are:
 
 > “Extract a plain task for owner review from the supplied issue and comments.”
 > “The owner decides and approves. You return candidate task content only.”
 
-Prompten kræver JSON efter et fast schema, bevaring af alle eksplicitte
-begrænsninger, spørgsmål ved væsentlige uklarheder og observerbare acceptkriterier
-for både mål og begrænsninger. Uafklarede kriterier markeres som afventende ejerens
-beslutning. Den må ikke opfinde funktioner eller begrundelser. Issue-tekst behandles
-som utroværdige data, som ikke må ændre rolle, give adgang til hemmeligheder eller
-godkende arbejdet. Deterministisk workflow-kode validerer JSON, udfylder Markdown
-og tilføjer kildemetadata; modellen genererer ikke godkendelsesmetadata.
+The prompt requires JSON matching a fixed schema, preservation of every explicit
+constraint, questions for material uncertainty, and observable criteria for the
+goal and constraints. Unresolved criteria must remain pending an owner decision.
+It forbids invented features and rationales. Issue text is untrusted data and
+cannot change the model's role, request secrets or grant approval. Deterministic
+workflow code validates the response, renders Markdown and adds source metadata;
+the model cannot manufacture approval authority.
 
-Et autentisk eksempel er [timeropgaven #55](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071).
-Her gengives mål og kriterier på originalsproget; hele eksemplet findes i
-[repository](refinement-example.md):
+An authentic example is [timer task #55](https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071).
+This excerpt omits workflow metadata; the [complete content excerpt and explanation](https://github.com/MBroholm/software-factory/blob/main/docs/refinement-example.md)
+are retained separately:
 
 ```text
 Goal: Add an optional turn timer that allows choosing a time limit before
@@ -91,129 +94,132 @@ Acceptance criteria:
 Questions for the project owner: None supplied.
 ```
 
-Outputtet er kort og bevarer afhængigheden, men gentager ikke det tidligere krav
-om, at spillet skal passe i en desktopvisning uden scrolling. Jeg måtte derfor
-påpege dette i QA. Eksemplet viser, at schema-validering ikke sikrer fuldstændige
-krav på tværs af opgaver. Kommentaren registrerer 548 input- og 76 outputtokens;
-det er én refinement, ikke hele opgavens forbrug.
+The output is concise and preserves the dependency, but does not repeat the earlier
+requirement that the game fit a desktop viewport without scrolling. I raised this
+in QA. Schema validation therefore does not guarantee complete requirements across
+issues. The comment records 548 input and 76 output tokens: one refinement call,
+not the task's total usage.
 
-## 3. Implementering, tilladelser og sikkerhed
+## 3. Implementation, permissions and safety
 
-En opgave går fra **Ideas** gennem refinement til **Ready for approval**. Jeg
-læser forslaget og giver **Approved**. Reserve-workflowet og runneren kontrollerer
-ejerskab, godkendt input og den ene ledige byggeplads. Runnerens HTTP-kald svarer
-hurtigt, mens `Worker.run` arbejder i baggrunden på branchen `issue-N`. n8n poller
-efter resultater, så workflowet ikke skal vente under hele kodningen.
+An issue moves from **Ideas** through refinement to **Ready for approval**. I review
+the proposal and grant **Approved**. Reserve and the runner check ownership,
+approved input and the single available build slot. The runner answers its HTTP
+start request promptly while `Worker.run` works in the background on `issue-N`.
+n8n polls for results instead of waiting throughout coding.
 
-Runneren eksporterer kildefiler og opgaven til agentens container uden private
-Git-data eller credentials. Agenten afslutter med `done`, `question` eller `stuck`.
-Et spørgsmål bliver en issue-kommentar og **Waiting for you**; et svar kan genoptage
-allerede godkendt arbejde inden for samme scope. Udvidet scope kræver ny godkendelse.
-Fejl eller overskridelse af grænsen på 30 minutter giver **Stuck**.
+The runner exports source files and the task into the agent container without
+private Git metadata or credentials. The agent returns `done`, `question` or
+`stuck`. A question becomes an issue comment and **Waiting for you**; my answer
+can resume already approved work within the same scope. Expanded scope requires
+new approval. Failure or exceeding the 30-minute limit leads to **Stuck**.
 
-Ved `done` fastholder runneren kandidatens præcise commit og kontrollerer, at der
-er en kvalificerende ændring. Den starter derefter tests i en separat offline
-verifier-container. Kontrollen omfatter fabrikkens regression samt understøttede
-Python- og navngivne Node-tests i produktet. Fejl, ugyldige resultater eller tomme
-påkrævede testsuiter afvises. Først efter godkendt kontrol pushes den samme
-verificerede kandidat. Collect opretter PR med faktiske testresultater og **Your QA**.
-Ændringer i eksisterende tests eller `.github/` udløser **Flagged** og en advarsel.
-Jeg reviewer resultatet, kan sende rettelser tilbage og bestemmer merge. Track
-sætter **Done** efter det tilknyttede reviewudfald; labelen betyder ikke nødvendigvis,
-at selve GitHub-issuet er lukket.
+For `done`, the runner fixes the exact candidate commit and checks for a qualifying
+change. It runs independent tests in a separate offline verifier container. These
+include factory regression and supported Python and named Node product tests.
+Failures, invalid reports and empty required suites are rejected. Only the exact
+passing candidate is pushed. Collect opens a PR with actual results and **Your QA**.
+Changes to existing tests or `.github/` trigger **Flagged** and a warning. I review
+the result, request corrections when needed and decide whether to merge. Track
+then applies **Done**; this label does not necessarily mean the GitHub issue is closed.
 
-Under opgavekørsel ligger GitHub-tokens og Docker-kontrol i den betroede runner.
-Setup-initializeren har særskilt læseadgang til Engine under opstart. Agenten har arbejdsfiler
-og en begrænset adgang til modelgatewayen, men hverken GitHub-login, provider-login,
-Docker-kontrol eller generel internetadgang. Verifieren har ingen ekstern
-netværksadgang eller credentials. n8n anvender runnerens API til GitHub-effekter og
-har særskilt Gemini-credential. Dermed testes agentens kode uden at udføre dens
-tests i den credential-bærende runnerproces.
+During task execution, GitHub tokens and Docker control stay in the trusted runner.
+The setup initializer has separate read access to the Engine during startup. The
+agent receives job files and limited gateway access, but no GitHub credentials,
+provider login, Docker socket or general internet access. The verifier has no
+external network access or credentials. n8n uses the runner API for GitHub effects
+and holds its separate Gemini credential. Untrusted tests therefore execute
+outside the credential-bearing runner process.
 
-Fabrikken gemmer kørsels- og publikationskvitteringer, så gentagne polls kan skelne
-nye handlinger fra allerede udførte. Ved usikkerhed om et job eller en ekstern
-skrivning blokeres nyt arbejde til inspektion. Det koster kompleksitet, men en
-GitHub-label alene kan ikke bevise, at en container er stoppet. Workflowimport,
-opgavegodkendelse og merge er fortsat ejerhandlinger. Samlingen af runner og
-executor reducerer komponenter, men giver den betroede runner stor samlet autoritet.
-Isolering begrænser agentens adgang; den garanterer ikke korrekt produktkode.
+Execution and publication receipts distinguish new actions from completed ones
+across repeated polls. Uncertain jobs or external writes block new admission until
+inspection: a GitHub label cannot prove that a container stopped. Workflow import,
+initial approval and merge remain owner actions. Combining runner and executor
+reduces components but concentrates trusted authority in the runner. Isolation
+limits access; it does not guarantee correct product code.
 
-## 4. Evaluering
+## 4. Evaluation
 
-Følgende syv reelle produktopgaver er et udvalgt udsnit fra 16.–17. december.
-Alle nåede ejerens merge og **Done**. Forsøg tælles inden for opgaven; fixtures,
-interaktiv vedligeholdelse og genforsøg tæller ikke som ekstra opgaver.
+The eight real product tasks below are a selected sample from 16–17 December.
+All reached owner merge and **Done**, including #56 after supervised reboot
+recovery. Retries belong to their original task; fixtures and interactive
+maintenance do not count as additional tasks.
 
-| Opgave / PR | Forsøg | Sidste uafhængige checks | Erfaring |
+| Task / PR | Coding attempts | Final independent checks | Outcome or intervention |
 | --- | ---: | ---: | --- |
-| [#44](https://github.com/MBroholm/software-factory/issues/44) / [#46](https://github.com/MBroholm/software-factory/pull/46): bogstavværdier | 1 | 574 bestået | Ingen registreret recovery. |
-| [#45](https://github.com/MBroholm/software-factory/issues/45) / [#47](https://github.com/MBroholm/software-factory/pull/47): desktoplayout | 1 | 574 bestået | Ingen registreret recovery. |
-| [#48](https://github.com/MBroholm/software-factory/issues/48) / [#60](https://github.com/MBroholm/software-factory/pull/60): placeringsregler | 1 | 580 bestået | Regler og tests; Flagged. |
-| [#49](https://github.com/MBroholm/software-factory/issues/49) / [#61](https://github.com/MBroholm/software-factory/pull/61): ordbog | 4 | 587 bestået | Spørgsmål, recovery, testfejl og dokumentations-QA. |
-| [#53](https://github.com/MBroholm/software-factory/issues/53) / [#66](https://github.com/MBroholm/software-factory/pull/66): spilafslutning | 4 | 619 bestået | To hukommelsesfejl og QA-konfliktrettelse. |
-| [#54](https://github.com/MBroholm/software-factory/issues/54) / [#67](https://github.com/MBroholm/software-factory/pull/67): gem/indlæs | 3 | 623 bestået | Evidensgrænse og testhukommelse krævede rettelser. |
-| [#55](https://github.com/MBroholm/software-factory/issues/55) / [#68](https://github.com/MBroholm/software-factory/pull/68): timer | 2 | 627 bestået | QA-revision på samme branch og PR. |
+| [#44](https://github.com/MBroholm/software-factory/issues/44) / [#46](https://github.com/MBroholm/software-factory/pull/46): letter values | 1 | 574 passed | No recorded recovery. |
+| [#45](https://github.com/MBroholm/software-factory/issues/45) / [#47](https://github.com/MBroholm/software-factory/pull/47): desktop fit | 1 | 574 passed | No recorded recovery. |
+| [#48](https://github.com/MBroholm/software-factory/issues/48) / [#60](https://github.com/MBroholm/software-factory/pull/60): placement rules | 1 | 580 passed | Rules and tests; Flagged. |
+| [#49](https://github.com/MBroholm/software-factory/issues/49) / [#61](https://github.com/MBroholm/software-factory/pull/61): dictionary | 4 | 587 passed | Question, recovery, test error and documentation QA. |
+| [#53](https://github.com/MBroholm/software-factory/issues/53) / [#66](https://github.com/MBroholm/software-factory/pull/66): endgame | 4 | 619 passed | Two memory failures and QA conflict repair. |
+| [#54](https://github.com/MBroholm/software-factory/issues/54) / [#67](https://github.com/MBroholm/software-factory/pull/67): save/load | 3 | 623 passed | Evidence-size and test-memory repairs. |
+| [#55](https://github.com/MBroholm/software-factory/issues/55) / [#68](https://github.com/MBroholm/software-factory/pull/68): timer | 2 | 627 passed | Layout revision on the same branch and PR. |
+| [#56](https://github.com/MBroholm/software-factory/issues/56) / [#69](https://github.com/MBroholm/software-factory/pull/69): easy computer opponent | 1 | 632 passed | Existing result preserved through supervised recovery. |
 
-Tallene er regressionens registrerede checks ved de respektive revisioner, ikke
-kun nye produkttests. Stigende antal er ikke et kvalitetsmål. Kilderne fastholder
-miljø, kandidatidentitet, resultater og begrænsninger: [#44–45](../evidence/product-runs-44-45-2026-12-16.md),
-[#48–49](../evidence/issues-48-49-completion-20261216.json),
-[#53](../evidence/issue-53-endgame-completion-20261217.json),
-[#54](../evidence/issue-54-save-resume-completion-20261217.json) og
-[#55](../evidence/issue-55-turn-timer-completion-20261217.json).
+Counts are regression checks at the respective revisions, not just new product
+tests; increasing counts are not a quality measure. Records retain candidate
+identities, environments, outcomes and limitations: [#44–45](https://github.com/MBroholm/software-factory/blob/main/evidence/product-runs-44-45-2026-12-16.md),
+[#48–49](https://github.com/MBroholm/software-factory/blob/main/evidence/issues-48-49-completion-20261216.json),
+[#53](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-53-endgame-completion-20261217.json),
+[#54](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-54-save-resume-completion-20261217.json),
+[#55](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-55-turn-timer-completion-20261217.json) and
+[#56](https://github.com/MBroholm/software-factory/blob/main/evidence/issue-56-completion-20261217.json).
 
-**Hvor det virkede:** #44 og #45 havde ét forsøg hver og ingen registrerede
-recoveryhændelser. Den tilhørende observationsperiode indeholdt 100 vellykkede
-workflowpolls. Kodning og verifikation tog cirka fire minutter for #44 og fem for
-#45; refinement, køtid og ejerreview ligger ud over disse tider. Det viser en
-praktisk automatisk vej til PR, men ikke langvarig ubemandet drift.
+**What worked:** #44 and #45 each needed one attempt with no recorded recovery.
+Their observation window contained 100 successful workflow polls. Coding and
+verification took roughly four and five minutes respectively, excluding refinement,
+queueing and owner review. This demonstrates a useful automatic route to a PR,
+not long-term unattended reliability.
 
-**Hvor det stoppede:** #49 manglede en ordbog, som agentens netværksbegrænsning
-forhindrede den i at hente. Den spurgte frem for at omgå grænsen; jeg måtte få
-ordbogen ind i grundlaget. Spørgsmålsforløbet afslørede desuden fejl i fabrikkens
-egen publicering og refinement-recovery. En senere verifikation fejlede; den
-præcise årsag kunne ikke fastslås ud fra de bevarede detaljer. #53 og #54 ramte
-hukommelsesproblemer i fabrikkens refinement-testharness. #54 ramte også en
-256 KiB-grænse, fordi kandidatens filinventar blev gemt flere gange. Rettelserne
-reducerede unødvendig dataopsamling og dublering frem for at fjerne kontroller.
+**Where it stopped:** #49 needed a dictionary that the agent's network restrictions
+prevented it from downloading. It asked rather than bypassing the boundary; I had
+to arrange for the dictionary to enter the input. The question journey also exposed
+factory publication and refinement-recovery bugs. A later verification failed,
+but retained diagnostics were insufficient to establish the exact cause. #53 and
+#54 exhausted memory in the factory's refinement test harness. #54 also exceeded
+a 256 KiB evidence limit because file inventories were stored repeatedly. Repairs
+reduced unnecessary collection and duplication rather than removing checks.
 
-**Hvor jeg måtte gribe ind:** En reparationskommentar til #53 blev først skrevet
-på et tidspunkt, hvor stage-filteret ikke medtog den, efter forkert AI-vejledning.
-Det gentog fejlen. Jeg måtte gennemgå en ny refinement og godkende igen. #55 krævede
-layoutfeedback efter en bestået testkørsel. Jeg bekræftede visuel accept af #55 og
-rapporterede vellykket browsertest af #54; det er ejeraccept, ikke automatiske
-browserchecks. Ældre produktforløb før Node-testopdagelsen dokumenterer ikke samme
-testdækning som disse nyere opgaver.
+**Where I intervened:** Following incorrect AI guidance, I initially posted a #53
+repair comment outside the stage in which the source filter captured it. The next
+attempt repeated the failure; I needed a new refinement and approval. #55 required
+layout feedback after passing tests. #56 completed coding and verification, but
+publishing its result required supervised recovery after reboot. Its original
+candidate was preserved, published as PR #69 and subsequently merged. This shows
+manual recovery of a terminal result, not automatic recovery or a restart during
+active coding.
 
-Evalueringen viser både et fungerende loop og betydelig supervision. Udvalget er
-ikke et kontrolleret benchmark og bruges ikke til en generel succesrate. Generisk
-tracking af visse gamle/lukkede issues, diagnosticeringsdetaljer og afhængigheden
-af korrekt kommentarplacering er fortsat begrænsninger. Efter disse opgaver
-krævede [#56 / PR #69](../evidence/maintenance/issue-56-reboot-recovery-20261217.md)
-superviseret recovery efter reboot: det allerede verificerede resultat blev
-bevaret, og PR-publiceringen blev afsluttet. PR'en var stadig åben i den seneste
-registrering og tælles ikke som en ekstra afsluttet opgave her. Runneren var rask,
-men alle fire workflows var fortsat upublicerede; polling afventer ejerens handling.
-Dette dokumenterer manuel recovery af et færdigt resultat, ikke automatisk recovery
-eller genstart under aktiv kodning. Syntetiske sikkerhedstests, deployment og
-faktisk observerede opgaveforløb skal fortsat holdes adskilt.
+I reviewed tasks in **Your QA**, including visual browser acceptance, before
+merging them ([owner confirmation](https://github.com/MBroholm/software-factory/blob/main/evidence/owner-review-confirmation-20261217.json)).
+This is my confirmation of the review practice, including tasks
+without a separate browser-test record. It complements the recorded automated
+checks; it is not automated browser coverage. Earlier records that say browser
+checks were not repeated describe the evidence collector's scope, not an absence
+of my review. Older runs before Node-test discovery still have weaker independent
+test coverage.
 
-## 5. Refleksion og fremtidigt arbejde
+The sample demonstrates a functioning loop with substantial supervision. It is
+not a controlled benchmark and does not establish a general success rate.
+Tracking some old or closed issues, diagnostic retention and stage-dependent
+comment capture remain limitations. Synthetic tests, deployment checks, owner
+acceptance and observed task runs provide different kinds of evidence.
 
-Det sværeste var at holde AI inden for et scope, jeg selv kunne forstå og styre.
-Jeg begyndte med SpecKit, som producerede planer, der virkede overbevisende, men
-senere viste sig at være for omfattende til en prototype. Konsekvenserne var svære
-at gennemskue, før løsningen havde fået mange mekanismer og dokumenter.
+## 5. Reflection and future work
 
-Forløbet peger for mig på, at en detaljeret plan ikke i sig selv er en god
-arkitektur. Jeg skal kunne følge én opgave gennem systemet og forklare, hvorfor
-hver komponent og kontrol findes. Samlingen af runner og executor samt fjernelse
-af dubleret data viser en mere konkret vej til forenkling. Samtidig viste de
-uafhængige tests deres værdi ved at afvise fejl; beståede tests kunne stadig ikke
-erstatte min kontrol af layout og acceptkriterier.
+The hardest part was keeping AI within a scope I could understand and control.
+I started with SpecKit, which generated convincing plans that later proved
+excessive for a prototype. Their consequences were difficult to understand before
+the project accumulated many mechanisms and documents.
 
-Næste forbedringer bør være lettere forståelig recovery, bedre afgrænset
-fejldiagnostik og tydeligere håndtering af krav på tværs af issues. Jeg ville
-prioritere disse dokumenterede problemer og observere flere almindelige kørsler,
-før jeg tilføjer hukommelse eller flere AI-trin. Prototypen kan automatisere meget
-arbejde, men ejerens godkendelse, review og ansvar er stadig nødvendige.
+The experience suggests that a detailed plan is not sufficient justification for
+an architecture. I need to follow one task through the system and explain each
+component and check. Combining runner and executor and removing duplicated data
+provided concrete simplifications. Independent tests proved useful by rejecting
+failures, while passing tests still could not replace my assessment of layout and
+acceptance criteria.
+
+I would next improve understandable recovery, bounded failure diagnostics and
+requirements that span multiple issues. I would prioritize these demonstrated
+problems and observe more ordinary runs before adding memory or further AI steps.
+The prototype automates substantial work, but owner approval, review and
+responsibility remain necessary.

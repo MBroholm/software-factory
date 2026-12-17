@@ -12,7 +12,7 @@ The product built by the factory is **Letter Table**, a two-player browser word 
 
 ## Read and review
 
-- [Danish report — editable Markdown](docs/report.md)
+- [English report — editable Markdown](docs/report.md)
 - [Architecture, diagram and one task through the source](docs/architecture.md)
 - [Specification template](factory/templates/task.md), [refinement prompt](factory/prompts/refinement.md) and [real output example](docs/refinement-example.md)
 - [Real task evidence and failures](evidence/index.md)
@@ -40,16 +40,16 @@ fallback. See [refinement design](docs/refinement-design.md) for behavior and li
 
 ## Evidence and project status
 
-**Latest recorded operational state, 17 December:** [#56 recovery](evidence/maintenance/issue-56-reboot-recovery-20261217.md)
-finished with the runner healthy and resumed, PR #69 open for review, and all four
-workflows **unpublished**. Scheduled polling still requires owner publication.
-This is the recovery record's readback, not a new live inspection by this cleanup.
+**Latest completed task, 17 December:** [issue #56 / PR #69](evidence/issue-56-completion-20261217.json)
+added an easy computer opponent. The original verified candidate passed 632 checks,
+was preserved through supervised reboot/publication recovery, then owner-merged
+and labelled Done. The owner confirms reviewing tasks, including visual browser
+acceptance, before merging from Your QA.
 
-Latest recorded completion: [issue #55 / PR #68](evidence/issue-55-turn-timer-completion-20261217.json),
-17 December 2026. The optional timer and owner-requested layout revision each
-passed 627 independent checks; the owner merged the final verified head and
-confirmed visual acceptance. This is a dated observation, not a live health check.
-The [handoff](evidence/session-handoff.md) retains earlier successes and interventions.
+The earlier [recovery-time snapshot](evidence/maintenance/issue-56-reboot-recovery-20261217.md)
+had a healthy resumed runner and four unpublished workflows. Subsequent merge/Done
+readback does not establish current workflow publication or live health. See the
+[dated handoff](evidence/session-handoff.md) for the observation sequence.
 
 `docs/` describes maintained behavior; `evidence/` contains dated observations.
 [Maintenance history](evidence/maintenance/README.md) is separated from current
