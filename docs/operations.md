@@ -1,10 +1,10 @@
 # Software Factory operations
 
-The source now combines runner and executor. Follow [the adoption checklist](adopt-combined-runner.md)
+The source now combines runner and executor. Follow [the adoption checklist](../evidence/maintenance/adopt-combined-runner.md)
 for dated qualification, remount recovery and owner publishing records. This is
 the maintained command guide, not a live health dashboard. The source still has
-substantial startup/recovery machinery; [further simplification](simplification-plan.md)
-is open. A documented responsibility does not require keeping its current implementation.
+substantial startup/recovery machinery; [remaining limits](simplification-plan.md#remaining-limits)
+are recorded for submission. A documented responsibility does not require keeping its current implementation.
 
 Use the dedicated rootless `factory-isolated` Docker context. See [Compose setup](compose-setup.md)
 for the clean installation. The retired server and earlier host-configured laptop
@@ -45,6 +45,12 @@ This command only inspects state. It refuses an occupied/held slot, unreleased
 attempts, uncertain GitHub writes, active containers, active n8n executions or a
 busy refinement guard. Read the refusal and investigate; do not clear a guard or
 replay its execution merely to make recovery pass.
+
+A completed result can still retain an unresolved Docker hold or publication.
+The terminal-result reconciler fix was deployed during the supervised
+[issue #56 reboot recovery](../evidence/maintenance/issue-56-reboot-recovery-20261217.md).
+That run required explicit stopped-container and original-request reconciliation;
+the fix does not make `recover` release held tasks or replay rejected writes.
 
 After reviewing the plan:
 
@@ -222,7 +228,7 @@ workflow import. Refinement prompt edits instead require regenerating and checki
 `factory/workflows/refine.json`, then owner review/manual import. See the
 [prompt editing guide](../factory/prompts/README.md). The 2026-12-15 coding prompt
 extraction was deployed with full native qualification and successful fresh polls;
-see `docs/adoption-2026-12-15.md`.
+see `evidence/maintenance/adoption-2026-12-15.md`.
 
 After a successful pause, rebuild and qualify as below, then resume:
 
@@ -724,7 +730,7 @@ A genuine QA-return demonstration remains. No task approval is implicit.
 
 ## Completed-result shutdown correction — adopted 2026-12-16
 
-`docs/completed-task-restart.md` describes the correction selected after issue
+`evidence/maintenance/completed-task-restart.md` describes the correction selected after issue
 #42 / PR #43 recovery. Terminal results retain their outcome and publication
 state at shutdown; fresh all-job stop proofs are still required. After startup,
 new admission remains paused, but existing Collect publication may drain that
@@ -739,7 +745,7 @@ workflows do not run, and the correction never resumes admission automatically.
 
 ## Question publication correction — adopted 2026-12-16
 
-`docs/question-publication-fix.md` describes the narrow authorization correction
+`evidence/maintenance/question-publication-fix.md` describes the narrow authorization correction
 for a terminal task publishing its own Waiting question. It keeps normal source,
 approval, marker, effect and stopped-proof checks; no new task is admitted or
 approved. The source change passed 297 runner tests and owner-authorized idle
@@ -770,7 +776,7 @@ and resume; this is not a Compose-only update.
 The candidate-evidence compaction is observed installed: #54's next retry stored
 its candidate and reached verification. It then hit an intermittent refinement
 simulator heap OOM (622 passed, one errored). The local test-only correction and
-exact retained-work adoption steps are in `docs/refinement-harness-memory.md`.
+exact retained-work adoption steps are in `evidence/maintenance/refinement-harness-memory.md`.
 This repair must be explicitly included in a new refinement and owner approval;
 a runner rebuild or simple unchanged retry alone does not update the retained
 repository test file. Original failures/history remain intact.

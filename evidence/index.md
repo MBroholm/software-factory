@@ -1,14 +1,28 @@
+> For submission, start with [the seven-task evaluation](../docs/report.md#4-evaluering)
+> and [cleanup/check results](submission-cleanup-20261217.md). The sections below
+> retain dated checkpoints; old pending statuses do not override newer records.
+
 # Software Factory evidence index
 
-**Issue #54 stopped before verification — local candidate-evidence fix, 2026-12-17:**
+**Latest completed task — #55 / PR #68, 2026-12-17:**
+[Turn timer completion](issue-55-turn-timer-completion-20261217.json) records owner
+merge edac14d and Done/Flagged. One genuine task spans two attempts: the initial
+timer implementation and owner-requested desktop layout QA revision. Both passed
+627 independent checks. Final verified head 8612c88 matches the merged PR head;
+its verification is in the rework issue comment, while the PR body retains the
+initial candidate. The owner subsequently confirmed completing visual acceptance
+in this session; the assistant did not repeat browser testing.
+
+**Earlier issue #54 failure — subsequently resolved, 2026-12-17:**
 [Size diagnosis](issue-54-candidate-evidence-limit-20261217.json) records the
 safely released failed attempt, retained candidate b130365 and measured duplicate
 inventory size above 256 KiB. No test suite or publication completed. The local
 worker correction keeps one candidate manifest, references the existing baseline
-and retains receipt metadata. Runner deployment and owner retry remain pending;
-no history deletion, limit increase or live task retry was performed.
+and retains receipt metadata. Subsequent retry and completion are recorded in
+[the #54 completion evidence](issue-54-save-resume-completion-20261217.json);
+this earlier diagnosis performed no history deletion or limit increase.
 
-**Latest completed task — #53 / PR #66, 2026-12-17:**
+**Earlier completed task — #53 / PR #66, 2026-12-17:**
 [Endgame completion](issue-53-endgame-completion-20261217.json) records owner merge
 d12666f and verified Done/Flagged. One genuine task spans four attempts: two
 retained OOM failures, a successful repaired build, and the owner-approved QA
@@ -112,7 +126,7 @@ responses and retained the global guard. That subsequently blocked #49's owner
 answer. [Recovery evidence](refinement-18964-503-recovery-20261216.json) records
 explicit owner-authorized unpublish/drain, exact lease/guard recovery and restored
 workflow versions. Fresh run 19253 then completed #49 refinement with generation
-responses 503, 503, 200; the owner subsequently approved and completed #49. [Follow-ups and resolution updates](../docs/refinement-reliability-follow-ups.md)
+responses 503, 503, 200; the owner subsequently approved and completed #49. [Follow-ups and resolution updates](maintenance/refinement-reliability-follow-ups.md)
 retain this failure history. This recovery did not implement either source fix;
 the later question-publication and Gemini corrections are adopted as recorded above.
 This maintenance event is not an additional genuine task.
@@ -397,7 +411,7 @@ operator records; their availability is not assumed for review of this index.
 [Architecture](../docs/architecture.md), [operations](../docs/operations.md),
 [permissions](../docs/permissions.md), [review](../docs/review.md) and the
 [current test guide](../factory/tests/README.md) identify supported operation.
-The [earlier quickstart](../specs/001-basic-a-factory/quickstart.md) is historical;
+The [earlier quickstart](https://github.com/MBroholm/software-factory/blob/7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691/specs/001-basic-a-factory/quickstart.md) is historical;
 the former manual-coding and US4 test-guide files were retired. Use actual source/imported hashes and environment in each
 record. Reuse valid unchanged-source evidence; rerun only missing/change-affected checks.
 
@@ -430,15 +444,12 @@ US2 fixture evidence adds no real-run or operational-adoption claim.
 
 - [Third operational Basic B run](basic-b-real-run.md#third-operational-basic-b-run). Issue #19 reached automatic PR #20, owner merge, and Done. Five genuine runs are recorded.
 
-## Parked report draft — 2026-12-08
+## Submission documentation — 2026-12-17
 
-The [editable draft](../docs/report.html) and
-[PDF](../output/pdf/software-factory-report.pdf) select seven genuine issue/PR
-pairs and discuss failures and owner intervention. Five pages were rendered and
-visually checked. The owner subsequently deferred report writing to continue
-simplification and documentation work. These artifacts are reference material,
-not the current design authority, a submitted report or a readiness decision.
-Preserve the original evidence; update the report later when the design settles.
+The current editable Danish report is [docs/report.md](../docs/report.md).
+The superseded 8 December report and its renderer/PDF were removed during
+[submission cleanup](submission-cleanup-20261217.md). Original dated run evidence
+remains; the report makes no new live verification claim. PDF generation is deferred.
 
 - [Issue #54 / PR #67 save/resume completion, 2026-12-17](issue-54-save-resume-completion-20261217.json):
   one genuine task across three attempts; 623 final checks, exact-head owner merge,

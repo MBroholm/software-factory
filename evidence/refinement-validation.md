@@ -2,7 +2,7 @@
 
 Historical `factory/tests/check-guard-skeletons.cjs` commands in this record refer to the
 then-current skeleton revision. That checker and T008 bridge tools are now in the
-[T008 archive](../factory/tests/historical/t008/README.md); they are not current test commands.
+[T008 archive](https://github.com/MBroholm/software-factory/blob/b0c0c4a40bd69d040d2f9c466695ce1e0d53c4fe/factory/tests/historical/t008/README.md); they are not current test commands.
 Recorded outcomes below are unchanged.
 
 **Date**: 2026-11-24; reconciled 2026-11-25. **Status: T010–T014 complete for US1.**
@@ -350,7 +350,7 @@ import/mapping reports are recorded above; native/live execution checks below ar
 
 The constitution requires reviewed JSON and **owner manual import**, including bootstrap.
 See [constitution III](../.specify/memory/constitution.md) and
-[owner activation contract](../specs/001-basic-a-factory/contracts/manual-handoff.md).
+[owner activation contract](https://github.com/MBroholm/software-factory/blob/7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691/specs/001-basic-a-factory/contracts/manual-handoff.md).
 No assistant import/activation, automatic deployment or bypass through a test bridge is authorized.
 
 1. Review the diff, runtime sources, source metadata format, request bounds and tests; record
@@ -728,8 +728,8 @@ open, sole state `Ideas`, zero comments. No assistant reset or workflow executio
 the owner is being guided to reset only busy, preserve diagnostic context and start a new
 whole-workflow execution. Successful runtime inference and the rest of T012/T014 remain pending.
 
-Follow [quickstart section 6](../specs/001-basic-a-factory/quickstart.md#6-end-to-end-and-edge-case-validation)
-and [guard fault setup](../factory/tests/guard-scenarios.md). Use isolated test copies for deliberate
+Follow [quickstart section 6](https://github.com/MBroholm/software-factory/blob/7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691/specs/001-basic-a-factory/quickstart.md#6-end-to-end-and-edge-case-validation)
+and [guard fault setup](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/factory/tests/guard-scenarios.md). Use isolated test copies for deliberate
 faults, not production. No fixture-only test below counts as a real owner issue/approval exercise.
 
 | Exercise | Required observation | Actual evidence / outcome |

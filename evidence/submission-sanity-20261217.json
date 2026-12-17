@@ -1,0 +1,121 @@
+{
+  "observed_on": "2026-12-17",
+  "kind": "sanity_review_of_combined_uncommitted_working_tree",
+  "source_base": "7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691",
+  "scope": "Submission cleanup plus separately supplied issue-56 reconciler recovery changes. No runtime source was changed by this sanity review.",
+  "runtime_product_compose": {
+    "files": 317,
+    "manifest_sha256": "f17c481e85df3285bd6aed9ab891ced10380c15ece05c568c94c09f8a2b1b031",
+    "changed_from_source_base": [
+      "factory/runner/factory_runner/reconciler.py",
+      "factory/runner/tests/test_docker_recovery.py"
+    ],
+    "changed_file_sha256": {
+      "factory/runner/factory_runner/reconciler.py": "be5b32460e59a375ff59b256eb126496f8d37ed7e98445f5884b146da3b5e696",
+      "factory/runner/tests/test_docker_recovery.py": "c1d5ee5c7fedc6c4b7ccaad5d17bce5bdae80d9e6b4ee6daa7e947b6306a64eb"
+    }
+  },
+  "regression": {
+    "command": "python factory/tests/run.py --report <new-temporary-report> --summary <new-temporary-summary>",
+    "environment": "Python 3.12.14 temporary virtual environment; uv installed all 20 hash-locked packages from factory/runner/requirements.lock. Offline fixtures with local test sockets permitted; no live service operations.",
+    "groups": 16,
+    "failed_groups": 0,
+    "events": {
+      "passed": 629
+    },
+    "group_results": [
+      {
+        "id": "runner",
+        "passed": true
+      },
+      {
+        "id": "executor",
+        "passed": true
+      },
+      {
+        "id": "gateway",
+        "passed": true
+      },
+      {
+        "id": "product",
+        "passed": true
+      },
+      {
+        "id": "compose.configuration",
+        "passed": true
+      },
+      {
+        "id": "generator.refine",
+        "passed": true
+      },
+      {
+        "id": "generator.reserve",
+        "passed": true
+      },
+      {
+        "id": "generator.collect",
+        "passed": true
+      },
+      {
+        "id": "generator.track",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-refinement.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/check-setup-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-mapping.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-workflows.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-isolated-boundary.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-publication.cjs",
+        "passed": true
+      },
+      {
+        "id": "factory/tests/integration/check-collector-journey.cjs",
+        "passed": true
+      }
+    ],
+    "report_sha256": "784a3d41dc2a22ad5c5e83cf76ceb0f608da0c8011c169161dfaf507d43338c0",
+    "summary_sha256": "c46b87c9374ee9d2c3f91bd4a7285463be25973fd931555cc4394afec1d5edbe"
+  },
+  "review_fixes": [
+    "Updated report and checklist to distinguish supervised post-reboot terminal-result recovery from unobserved restart during active coding.",
+    "Kept issue 56 outside seven completed tasks because PR 69 is still open in the recorded readback.",
+    "Surfaced the recorded unpublished-workflow status and remaining owner action without performing publication.",
+    "Clarified initializer setup-only Engine access in report.",
+    "Preserved newer reconciler/tests and recovery records as separate work."
+  ],
+  "previous_validation": "submission-validation-20261217.json retains the earlier 627-check cleanup snapshot; it does not certify the newer reconciler revision.",
+  "limits": [
+    "No live health or publication state was re-inspected; operational statements refer to issue-56 recorded readback.",
+    "No deployment, publication, task approval, merge or browser acceptance performed.",
+    "Markdown only; final page count remains unverified."
+  ],
+  "documentation_checks": {
+    "markdown_links": 671,
+    "missing_local_targets": [],
+    "local_fragments": 55,
+    "bad_local_fragments": [],
+    "historical_git_targets_verified": 14,
+    "missing_historical_git_targets": [],
+    "changed_new_text_files_secret_scanned": 55,
+    "credential_pattern_alert_paths": [],
+    "json_svg_parse": "passed",
+    "report_words": 1798,
+    "git_diff_check": "passed"
+  }
+}

@@ -70,7 +70,7 @@ evidence of model quality, memory consumption, n8n startup or workflow behavior.
 
 ## Pending T004
 
-The owner must perform the [server steps](../docs/operations.md#t004-step-1--preflight-and-transfer-owner-on-fedoraserver),
+The owner must perform the [server steps](https://github.com/MBroholm/software-factory/blob/8df9986022a1fdd2393153df576255e61a302ada/docs/operations.md#t004-step-1--preflight-and-transfer-owner-on-fedoraserver),
 record actual model/image digests, cold/warm results and sampled memory, then judge each output.
 No actual output example, schema-completion result from Ollama, semantic score, latency or server
 memory result exists yet. T004 stays unchecked, and full workflow implementation remains gated.

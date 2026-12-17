@@ -1,6 +1,52 @@
+# Submission documentation — 2026-12-17
+
+The owner resumed report work and authorized repository cleanup. The current
+Danish report is [docs/report.md](../docs/report.md); PDF generation is deferred.
+[Cleanup and validation](submission-cleanup-20261217.md) record the removed
+scaffolding, relocated history and checks. No new runtime inspection or operational
+change is claimed. The dated task/deployment observations below are retained.
+
+# Reboot recovery — 2026-12-17
+
+Owner-authorized supervised recovery completed issue #56's existing attempt
+`d84b8507-83f2-5112-8249-c4654c2071de`: original candidate
+`228d05b7913ff04260067e3665dacb8f6588528b`, 632 passing independent checks, now
+published in [PR #69](https://github.com/MBroholm/software-factory/pull/69) and
+Your QA. The original result is unchanged; reservation generation 23 is released.
+The earlier recorded 403 was a local broker authorization refusal before transport,
+not a GitHub HTTP response. Exact observed stopped containers and retained proofs
+were reconciled before continuing the original request once through trusted policy.
+
+The terminal-result Docker-hold reconciler fix is deployed; 23 recovery/lifecycle
+tests passed. Normal storage recovery verified eight quota limits and refreshed
+device receipts. All three native qualification stages passed for the rebuilt
+package/current boot. Normal resume succeeded and final health was HTTP 200,
+healthy, admission resumed, empty unheld slot, no unresolved effects/writes or
+unreleased attempts, and reconciled job inventory. The four workflows remain
+unpublished with no active executions and a free guard: **owner must manually
+publish them to restart polling**. PR #69 remains open for owner review/merge.
+No automatic recovery or fresh scheduled-poll success is claimed.
+
+See [recovery details](maintenance/issue-56-reboot-recovery-20261217.md) and
+[final readback](issue-56-reboot-recovery-20261217.json). Private pre-recovery
+backups and the one-time maintenance scripts are retained in the settings volume.
+No issue task was rerun and no task approval or merge was granted.
+
 # Current handoff — 2026-12-17
 
-Latest completion: Issue #54 / PR #67 is complete: owner merged verified head
+Latest completion: Issue #55 / PR #68 optional turn timer is owner-merged as
+`edac14d1d4c3ecff8ed08c0ee70064d6c9eb5637` at 12:42:47 UTC on 2026-12-17.
+Done was applied at 12:43:20 UTC; Flagged remains and the issue remains open.
+One genuine task spans two attempts, both with 627 independent passing checks.
+Owner QA requested the desktop game fit without scrolling; the revised verified
+head `8612c886dfb26fd8d711ea519c73a495aff45de0` matches the merged PR head.
+Final verification is in issue result comment 7806234868; the PR description
+retains the original candidate. The owner subsequently confirmed completing visual
+acceptance in this session; the assistant did not repeat browser testing.
+No runtime inspection or operational change was performed for this recording.
+See `evidence/issue-55-turn-timer-completion-20261217.json`.
+
+Earlier completion: Issue #54 / PR #67 is complete: owner merged verified head
 `e750300f4cc759a048672366ecea34593b021e4a` as
 `8e8a3c3776460c15cd23f44b31b13fd882fdf9b7` on 2026-12-17 at 12:19:31 UTC.
 The final attempt passed 623 checks; Done and retained Flagged were read back.
@@ -607,7 +653,7 @@ recovery, guard release, graph import, service restart or GitHub mutation was
 performed by the readback. This is a short observation, not multi-hour stability
 or a genuine product task. See [adoption evidence](packaged-refinement-recovery-adoption.json).
 
-The [startup/qualification review](../docs/startup-qualification-review.md) traces
+The [startup/qualification review](maintenance/startup-qualification-review.md) traces
 the current path and identifies two bounded candidates: stop unrelated trusted
 source changes from rebuilding verifier/gateway images, then replace native controller
 source rewriting with an explicit reviewed adapter. These are proposals; current
@@ -1180,7 +1226,7 @@ was made during this closeout. Architecture SVG, editable report HTML and a
 rendered/visually checked five-page PDF draft are prepared. Owner reflection,
 identity, actual cost information, manual QA confirmation and final submission
 review remain. See [the working plan, since reopened](../docs/simplification-plan.md)
-and [report draft](../docs/report.html). No import/rebuild/publishing is required
+and [report draft](submission-cleanup-20261217.md). No import/rebuild/publishing is required
 for these documentation edits. Earlier evidence below remains dated history.
 
 # Session handoff — 2026-12-07
@@ -1206,7 +1252,7 @@ and owner-resumed on `factory-isolated`, project `software-factory`, deployment
 - Source changes remain uncommitted. The owner completed workflow publishing; task approval and merge
   remain owner actions. No workflow reimport is needed for this runtime-only change.
 
-Start with [adoption and recovery details](../docs/adopt-combined-runner.md),
+Start with [adoption and recovery details](maintenance/adopt-combined-runner.md),
 [architecture](../docs/architecture.md) and [checks/evidence](runner-consolidation.json).
 Do not repeat provisioning or automatically reset a held guard. Device-number
 coupling after remount remains part of the next recovery simplification.
@@ -1280,7 +1326,7 @@ migration from retired installations. Historical plans/evidence are not commands
 or authorization to delete current deployment resources.
 
 The owner clean-install trial (T084) is complete. Other unchecked lifecycle and
-isolation acceptance items in [the feature task list](../specs/004-advanced-agent-foundations/tasks.md)
+isolation acceptance items in [the feature task list](https://github.com/MBroholm/software-factory/blob/7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691/specs/004-advanced-agent-foundations/tasks.md)
 remain open; the clean trial does not close those broader criteria.
 
 ## First product task after consolidation — 2026-12-07

@@ -10,7 +10,7 @@ merge remain; older observations below retain their dates.
 This 2026-12-14 review addresses the owner's current priority: understanding the
 n8n canvases. The revised graphs were imported under owner authorization on
 2026-12-15, rebuilt/qualified and resumed with successful fresh polls. Exported
-source artifacts remain inactive by default. See `docs/adoption-2026-12-15.md`.
+source artifacts remain inactive by default. See `evidence/maintenance/adoption-2026-12-15.md`.
 
 Each workflow performs one part of a task. A scheduled poll may find nothing;
 that is a normal end, not a completed product task.
@@ -93,7 +93,7 @@ hide the writes and checks rather than explain them.
 
 The adopted empty Refine follow-up lets validated empty discovery
 end read-only, while candidates still acquire the guard before inspection.
-`docs/refine-empty-poll.md` explains the separate no-work paths and concurrency
+`evidence/maintenance/refine-empty-poll.md` explains the separate no-work paths and concurrency
 checks. A fresh operational poll verified this read-only path on 2026-12-15.
 
 ## Review and adoption
@@ -112,7 +112,7 @@ the new bands remains welcome and is not an outstanding deployment gate.
 ## Collect successful-build follow-up
 
 The owner had no time for a joint walkthrough and authorized independent review.
-`docs/collect-success-path.md` traces one successful task through the revised bands.
+`evidence/maintenance/collect-success-path.md` traces one successful task through the revised bands.
 One redundant closure branch was removed; fresh reads and all write/receipt/release
 checks remain. `Done ready` is now `Successful build ready`. Collect's local source
 has 166 executable nodes and ten numbered bands. Import and post-import polling
@@ -121,7 +121,7 @@ were completed on 2026-12-15; no immediate owner action is required.
 
 ## Remaining-path review completed locally
 
-`docs/collect-other-paths.md` covers questions, failures and closure. Those
+`evidence/maintenance/collect-other-paths.md` covers questions, failures and closure. Those
 execution paths are unchanged; their checks have distinct responsibilities and
 notes now explain them. Closure Done records an owner-closed, stopped/reconciled
 task; it is not proof of a merged successful build. At that review checkpoint,

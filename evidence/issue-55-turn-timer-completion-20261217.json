@@ -1,0 +1,81 @@
+{
+  "observed_at": "2026-12-17T12:45:26.302036+00:00",
+  "status": "owner_merged_and_Done",
+  "issue": 55,
+  "issue_url": "https://github.com/MBroholm/software-factory/issues/55",
+  "feature": "Add an optional turn timer",
+  "issue_state": "open",
+  "labels": [
+    "Done",
+    "Flagged"
+  ],
+  "pr": 68,
+  "pr_url": "https://github.com/MBroholm/software-factory/pull/68",
+  "merged_at": "2026-12-17T12:42:47Z",
+  "merged_by": "MBroholm",
+  "merge_commit": "edac14d1d4c3ecff8ed08c0ee70064d6c9eb5637",
+  "verified_head": "8612c886dfb26fd8d711ea519c73a495aff45de0",
+  "done_event": {
+    "id": 39716264637,
+    "at": "2026-12-17T12:43:20Z"
+  },
+  "initial_approval_event": 39714329016,
+  "qa_approval_event": 39715353135,
+  "refinement_comment": "https://github.com/MBroholm/software-factory/issues/55#issuecomment-7775646071",
+  "owner_qa_feedback": {
+    "url": "https://github.com/MBroholm/software-factory/issues/55#issuecomment-7806075699",
+    "body": "Note the entire Letter Table game still need to fit in a desktop browser view, meaning no scrolling is required."
+  },
+  "attempts": [
+    {
+      "id": "65354ad2-9631-566e-8cf6-d84f22a170dc",
+      "verified_head": "dc84ec3622e984fea69c0080e4ee8e3f634f58a8",
+      "verification_id": "194907ad-0334-4f2a-b3fc-455480343712",
+      "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+      "content_hash": "ca09fd7ad49296077480c02b5200ae8db88443a1c4aa64fad88b51d5ab46031e",
+      "result_comment": "https://github.com/MBroholm/software-factory/issues/55#issuecomment-7805990814",
+      "published_at": "2026-12-17T12:30:45Z",
+      "verification": {
+        "passed": 627,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      },
+      "outcome": "Initial result returned to owner QA"
+    },
+    {
+      "id": "931fca94-5a34-5898-85e8-4e56e612aa68",
+      "verified_head": "8612c886dfb26fd8d711ea519c73a495aff45de0",
+      "verification_id": "43c6233e-a184-4f14-b29f-e5cfea474a6f",
+      "policy_hash": "04fbe691453fc446e391f37ce4809dd37e4c01f2b23270e6c3e317ed133184aa",
+      "content_hash": "375aee5c87ed10056ec50badd9f45380742f54294dfb47443ccceed2a0a3b71a",
+      "result_comment": "https://github.com/MBroholm/software-factory/issues/55#issuecomment-7806234868",
+      "published_at": "2026-12-17T12:40:28Z",
+      "verification": {
+        "passed": 627,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      },
+      "outcome": "Desktop layout QA revision returned to owner QA and merged"
+    }
+  ],
+  "verification_source": "Read-only GitHub issue comments, events and PR readback. Original verification is in PR body; final verification is in rework result comment 7806234868. No fresh private runner ledger inspection.",
+  "verification_environment": "Operational docker-v1 protected supervisor; offline verifier",
+  "verifier_image": "software-factory-verifier@sha256:e310403a89ab55a6d703250dc3c74760eab4e04502216e327df77c49918f9cef",
+  "limits": [
+    "One genuine task across two coding attempts, including owner-requested desktop layout QA rework; no failed attempt markers observed in the public issue history.",
+    "PR description retains the initial candidate; final issue result marker and rework verification match the merged PR head.",
+    "Flagged retained: existing tests or repository automation changed; passing checks do not replace owner review.",
+    "The agent report left browser checks unchecked; the owner subsequently confirmed completing visual acceptance in this session.",
+    "GitHub issue remains open with Done label.",
+    "No operational changes, task approval, merge or external comments performed by this recording.",
+    "Overall simplification remains open; report remains parked."
+  ],
+  "acceptance": {
+    "status": "owner_reported_visual_acceptance_completed",
+    "reported_on": "2026-12-17",
+    "source": "Owner confirmation in this session: \"i did visual acceptance\"",
+    "scope_limit": "Owner-performed visual acceptance; assistant did not independently repeat browser testing. Browser, viewport and individual checks were not specified."
+  }
+}

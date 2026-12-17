@@ -81,7 +81,7 @@ only system-prompt text changed; model/schema/fixtures/template/helpers/options 
 All five passed the existing conservative input-size screen. The owner then verified the
 transferred prompt hash, preserved v1 and generated five fresh server requests. The server
 inference result subsequently reported by the owner is recorded below; no successful v2
-semantic evaluation is claimed. [V2 trial steps](../docs/ollama-v2-trial.md) document the method.
+semantic evaluation is claimed. [V2 trial steps](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/docs/ollama-v2-trial.md) document the method.
 
 Stop dependent workflow integration pending a passing evaluation and owner decision. T004
 remains unchecked; no T005+ work, shared-flag tests, automated recovery or Basic B implementation
@@ -123,7 +123,7 @@ prepared offline in `factory/local/evaluation-qwen25-7b/`; comparison with the v
 confirmed only the `model` property changes. Prompt v2, template, schema, cases, helper code,
 context/output limits, temperature and deadline stay unchanged. No request has been executed
 against this candidate in the development workspace; no server result or model digest has yet
-been supplied. Follow the [candidate trial guide](../docs/ollama-qwen25-trial.md).
+been supplied. Follow the [candidate trial guide](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/docs/ollama-qwen25-trial.md).
 
 T004 remains unchecked and dependent integration remains stopped. Preserve all prior baseline
 results and judge the replacement using the original rubric, not merely JSON validity.

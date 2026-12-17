@@ -7,17 +7,16 @@ factory code or workflows.
 
 ## Development approach
 
-- Current owner priority (2026-12-08): accurate documentation and continued factory
-  simplification. Report writing is paused. A completed increment or passing run
-  does not close the overall simplification plan. Retain the report as a parked
-  draft; consider optional advanced features only after reviewing the core's
-  understandability and stability with the owner.
-
-- SpecKit is optional. Do not invoke its workflows or generate new specifications
-  unless the owner requests them. Historical `specs/` files explain previous design;
-  their extra mechanisms are not current implementation obligations.
+- Current owner priority (2026-12-17): prepare submission before noon on
+  2026-12-18. Keep documentation accurate, remove obsolete planning/scaffolding
+  and demonstrably unused code, and write the Danish report in `docs/report.md`.
+  The old report is removed; PDF generation is deferred. Do not start new features
+  or operational changes as part of submission cleanup.
+- SpecKit scaffolding and superseded specifications have been removed from the
+  working tree. Do not recreate them or invoke SpecKit unless the owner asks.
+  Prior design versions remain in Git; dated evidence remains under `evidence/`.
 - Prefer a short change checklist with purpose, affected files, checks and any
-  owner adoption step. Use `docs/simplification-plan.md` for the current refactor.
+  owner adoption step. Use `docs/simplification-plan.md` for submission checks.
 - Explain one task's path through the affected code in plain language. Introduce
   a service, protocol, store or dependency only for an assignment requirement or
   a demonstrated problem, and document why a simpler option does not suffice.

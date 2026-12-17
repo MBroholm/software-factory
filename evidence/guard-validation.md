@@ -2,7 +2,7 @@
 
 Historical `factory/tests/check-guard-skeletons.cjs` commands in this record refer to the
 then-current skeleton revision. That checker and T008 bridge tools are now in the
-[T008 archive](../factory/tests/historical/t008/README.md); they are not current test commands.
+[T008 archive](https://github.com/MBroholm/software-factory/blob/b0c0c4a40bd69d040d2f9c466695ce1e0d53c4fe/factory/tests/historical/t008/README.md); they are not current test commands.
 Recorded outcomes below are unchanged.
 
 Date: 2026-11-24. Branch: `001-basic-a-factory`. Local implementation based on
@@ -105,9 +105,9 @@ section supersedes their UNRUN statuses for the primary cases listed here.
 ## Initial implementation and owner gate — historical baseline
 
 - T005: exact isolated Data Tables provisioning instructions are in
-  [operations](../docs/operations.md#t005--isolated-control-row-provisioning). Owner provisioning
+  [operations](https://github.com/MBroholm/software-factory/blob/8df9986022a1fdd2393153df576255e61a302ada/docs/operations.md#t005--isolated-control-row-provisioning). Owner provisioning
   of the actual singleton row and real node output are now confirmed below; T005 is complete.
-- T006: [guard scenarios](../factory/tests/guard-scenarios.md) define setup, fault points,
+- T006: [guard scenarios](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/factory/tests/guard-scenarios.md) define setup, fault points,
   assertions, cleanup and future lifecycle/refinement/handoff fixtures. Complete as a test
   specification; no fixture expectation is presented as a real workflow result.
 - T007: inactive `refine`, `reserve`, `track` guard skeletons implemented. Same guarded entry,
@@ -452,7 +452,7 @@ loopback 5679; operational instance remains on 5678 and a different volume. Init
 historical workflows were inactive/drained; singleton idle at 1542. Three new credential-free
 copies raise the count to 25. All HTTP stays on synthetic container loopback 18768 and all
 source Code bodies are unchanged. Native Data Table/HTTP/IF/Code paths are used. Test-only
-adapters and exact edge changes are described in [the test guide](../factory/tests/us4-validation.md).
+adapters and exact edge changes are described in [the test guide](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/factory/tests/us4-validation.md).
 
 ### Coverage and evidence reuse
 

@@ -4,11 +4,11 @@
 
 Constitution v3.1.0 and `../project-brief.md` govern current work. The target is a
 small advanced factory with independent verification and a model-only isolated
-agent. SpecKit is optional; do not generate or execute historical task lists by
-default. Use `../docs/simplification-plan.md` as the current change checklist.
-The owner has deferred report writing in favor of accurate documentation and
-continued simplification. Do not equate adoption of one increment with completion
-of that plan. Optional extensions require a concrete need and owner selection.
+agent. For the 2026-12-17 submission pass, use `../docs/simplification-plan.md` as
+the checklist and `../docs/report.md` as the Danish report source. Obsolete
+SpecKit tooling/plans and the old report have been removed. Keep dated evidence;
+historical task lists are not implementation obligations. PDF generation is
+deferred. Do not change operations or add features during submission cleanup.
 
 Keep the two trust boundaries that matter for this scope: trusted runner versus
 untrusted coding, and trusted runner versus untrusted tests. Runner and executor
@@ -41,7 +41,7 @@ confirmed successful scheduled polls and an idle healthy runner. Issues #36/PR #
 and #38/PR #39 are later combined-runner product runs with supervised recovery;
 their earlier verifiers did not discover the Node game tests. The corrected Node
 verifier and JavaScript Flagged paths are adopted separately; see
-`../docs/adopt-combined-runner.md` for current checks, remount recovery and limits.
+`../evidence/maintenance/adopt-combined-runner.md` for current checks, remount recovery and limits.
 The 2026-12-09 workflow source keeps the existing table row for Refine alone;
 Reserve/Collect/Track coordinate through runner records. The owner imported and saved readback verified all four graphs. Runner resume,
 health, owner publishing and fresh scheduled polls passed. Traces `3838`–`3841`
@@ -118,7 +118,7 @@ recovery evidence. The owner retains review and merge authority. Preserve comple
 valid evidence and run missing or change-affected checks. On 2026-12-07 the owner
 approved the reviewed combined-runner package for adoption after local and native
 validation. Check the manual recovery and adoption steps in
-`../docs/adopt-combined-runner.md` before changing services. This does not authorize
+`../evidence/maintenance/adopt-combined-runner.md` before changing services. This does not authorize
 volume/history deletion, unrelated resource removal or automatic guard reset.
 Operational workflow import, credentials and initial task approval remain owner
 actions. Owner direction on 2026-12-12 permits the explicitly invoked maintenance

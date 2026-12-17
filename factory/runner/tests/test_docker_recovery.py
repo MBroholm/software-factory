@@ -93,6 +93,26 @@ class DockerRecovery(unittest.TestCase):
         ref=self.register();self.stopped(ref);self.ledger.hold(self.id,'unknown effect: push')
         self.assertFalse(self.reconciler.reconcile(self.id));self.assertEqual(self.ledger.slot()['hold_reason'],'unknown effect: push')
 
+    def test_terminal_result_docker_hold_requires_original_job_readback(self):
+        ref=self.register();self.stopped(ref)
+        self.assertTrue(self.reconciler.reconcile(self.id))
+        original=copy.deepcopy(self.ledger.get(self.id)['result'])
+        self.ledger.hold(self.id,'Docker reconciliation: exact ownership/termination unresolved')
+        self.client.values[ref['job_id']]['stopped_proof']=None
+        self.assertFalse(self.reconciler.reconcile(self.id))
+        self.assertIsNotNone(self.ledger.slot()['hold_reason'])
+        self.stopped(ref)
+        self.assertTrue(self.reconciler.reconcile(self.id))
+        self.assertIsNone(self.ledger.slot()['hold_reason'])
+        self.assertEqual(self.ledger.get(self.id)['result'],original)
+
+    def test_terminal_result_unknown_effect_hold_survives_stop_readback(self):
+        ref=self.register();self.stopped(ref)
+        self.assertTrue(self.reconciler.reconcile(self.id))
+        self.ledger.hold(self.id,'unknown effect: push')
+        self.assertFalse(self.reconciler.reconcile(self.id))
+        self.assertEqual(self.ledger.slot()['hold_reason'],'unknown effect: push')
+
     def test_factory_runner_graph_starts_paused_and_has_no_host_coding_adapter(self):
         from types import SimpleNamespace
         from support import ASGIClient

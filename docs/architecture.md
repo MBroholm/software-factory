@@ -23,15 +23,16 @@ Node product tests before that reset. Earlier #36/PR #37 and #38/PR #39 predate 
 Node discovery correction; #29/PR #30 is separate-executor evidence. These dated
 observations are not a live health dashboard or proof of unattended reliability.
 See [the session handoff](../evidence/session-handoff.md) and
-[the adoption history](adopt-combined-runner.md).
+[the adoption history](../evidence/maintenance/adopt-combined-runner.md).
 
-This describes the current implementation. Further simplification is open in
-[the working plan](simplification-plan.md); report writing is paused.
+This describes the current implementation. See [the submission checklist](simplification-plan.md)
+for current checks and known limits, and [the Danish report](report.md) for the exam draft.
 
 ```mermaid
 flowchart LR
     Owner[Owner: approve, review and merge] <--> GitHub[GitHub: issues, branches and PRs]
     n8n[n8n: refine, reserve, collect and track] <-->|authenticated task/result API| Runner[Runner: run records, GitHub and Docker jobs]
+    n8n <-->|refinement only| Gemini[Gemini API]
     Runner <--> GitHub
     Runner --> Agent[Untrusted coding container]
     Runner --> Verifier[Independent offline test container]
@@ -62,7 +63,7 @@ flowchart LR
 The main implementation is `factory/runner/factory_runner/worker.py`. Its
 `execution.py` adapts task stages to the job code in `factory/executor/`.
 That directory name is retained for now; it no longer means another service.
-See [the source walkthrough](simplification-plan.md) for workflow entry points.
+See [the source walkthrough](#source-entry-points) for workflow entry points.
 
 ## Model instructions
 
@@ -73,7 +74,7 @@ input to `agent_launcher.py`. The native model issuer uses the same assembly.
 The runner image contains the prompt, and its bytes contribute to executor
 package identity, so editing it invalidates previous package-bound readiness.
 This extraction was deployed and fully native-qualified on 2026-12-15. Installed
-source hashes matched; see `docs/adoption-2026-12-15.md` for the adoption record.
+source hashes matched; see `evidence/maintenance/adoption-2026-12-15.md` for the adoption record.
 
 Refine's builder embeds [`factory/prompts/refinement.md`](../factory/prompts/refinement.md)
 in generated workflow JSON. Its request builder adds the trusted task layout,
@@ -270,7 +271,7 @@ the session handoff and [snapshot evidence](../evidence/shared-task-snapshots.js
 The [standalone SVG](architecture.svg) shows the same service boundaries. The
 remaining design questions concern the local stage handoff, recovery/inspection,
 record responsibilities and startup procedure. Their current implementations are
-not permanent requirements; see [the next increments](simplification-plan.md#next-simplification-increments).
+not permanent requirements; see [known limits](simplification-plan.md#remaining-limits).
 
 
 Routine GitHub polling responses are observations, not permanent factory history.
@@ -309,7 +310,7 @@ is introduced. Legacy evidence requires full probes. See the [operator procedure
 for the verified full-then-reuse deployment trial.
 
 
-The completed-task restart correction in `docs/completed-task-restart.md`
+The completed-task restart correction in `evidence/maintenance/completed-task-restart.md`
 was adopted on 2026-12-16; installed-source readback, qualification, resume and
 fresh polls passed. It preserves terminal outcomes at shutdown and separates
 paused task admission from narrowly gated completion publication. It retains
@@ -319,14 +320,39 @@ no new execution or approval becomes available while paused.
 
 ## Candidate evidence compaction — observed installed
 
-`docs/candidate-evidence-size.md` describes the #54 worker correction. The full
+`evidence/maintenance/candidate-evidence-size.md` describes the #54 worker correction. The full
 candidate remains available to verification, but persisted evidence keeps one
 candidate inventory and references the immutable baseline; import metadata no
 longer repeats that same inventory. This preserves existing identity/proof checks
 and the 256 KiB entry limit without deleting history. The subsequent #54 retry confirms the corrected worker hash and compact records;
 no workflow graph or public API changed. Its later test-harness failure is
-tracked separately in `docs/refinement-harness-memory.md`.
+tracked separately in `evidence/maintenance/refinement-harness-memory.md`.
 
 The subsequent owner-approved #54 repair passed 623 checks and was merged in
 PR #67; Done and owner-reported browser acceptance are recorded in
 `evidence/issue-54-save-resume-completion-20261217.json`.
+
+## Source entry points
+
+| Stage | What happens | Start reading here |
+| --- | --- | --- |
+| Refine | n8n sends the rough issue through the refinement prompt and posts the proposed task. The owner approves it. | `factory/scripts/build-refine.cjs`, `factory/scripts/refinement-runtime.cjs` |
+| Reserve | n8n checks eligibility, obtains the current runner policy, reserves the single slot and marks Building. | `factory/scripts/build-reserve.cjs`, `factory/scripts/reservation-runtime.cjs` |
+| Start | The runner accepts a start request and schedules background work. n8n does not wait for coding to finish. | `factory/runner/factory_runner/api.py`: `accept_start`, `factory_start` |
+| Prepare | Worker checks authorization, fetches the source and exports task files. Its private Git metadata and credentials stay outside the task workspace. | `factory/runner/factory_runner/worker.py`: `Worker.run`; `git.py`: `CandidateRepository` |
+| Code | StageExecution calls the local Docker-job module, which creates the agent container. The agent reaches the model through the gateway. | `factory_runner/execution.py`: `StageExecution`; `factory/executor/runtime.py`, `engine.py`; `factory/gateway/app.py` |
+| Capture | After the agent stops, the runner imports its output and creates a candidate commit. A question retains partial work; a done claim proceeds to verification. | `worker.py`: `Worker.run`; `git.py`: `candidate` |
+| Verify | The runner checks for a qualifying change, runs its configured checks in an offline verifier container, checks outcomes and detects existing-test or automation changes. | `factory_runner/verification.py`: `VerificationService.verify`; `factory/verification/regression.py` |
+| Push | Only a passing candidate is eligible. The runner pushes that verified commit to the issue branch. | `worker.py`: `_push_guard`; `git.py`: `ScopedGitTransport.push_candidate` |
+| Collect | n8n polls the runner. A verified `done` result creates a PR in Your QA with check results; a question posts a comment; failure becomes Stuck. Flagged accompanies relevant changes. | `factory/scripts/build-collect.cjs`, `collection-runtime.cjs`, `publication-runtime.cjs` |
+| Review | The owner reviews and merges or sends work back. Track observes the outcome and updates the task. | `factory/scripts/build-track.cjs`, `tracking-runtime.cjs` |
+
+Paths abbreviated as `factory_runner/` above are under `factory/runner/`.
+The runner's GitHub broker performs authenticated GitHub effects requested by n8n;
+n8n remains responsible for orchestration. This preserves runner-only GitHub
+credential custody. Passing regression checks do not prove that the requested
+product works; the owner still checks acceptance criteria in QA.
+
+The central function is `Worker.run`. Read its main stages before following the
+helper implementations. Runner initialization below it mainly wires dependencies
+together; it is not another task flow.

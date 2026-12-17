@@ -67,7 +67,7 @@ test-import approval requirement.
 
 ## Initial pending acceptance (superseded by native closeout)
 
-All T023 native cases in [tracking-test.md](../factory/tests/tracking-test.md) remain UNRUN,
+All T023 native cases in [tracking-test.md](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/factory/tests/tracking-test.md) remain UNRUN,
 including native repeated polls, rework, merged/closed results, failures and scheduled entry.
 Use the prepared credential-free test copy only after T033 passes. Record tested source/imported
 revision, instance, mappings, actual traces/control rows/effects and shutdown state. Do not

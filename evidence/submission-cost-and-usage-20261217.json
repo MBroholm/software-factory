@@ -1,0 +1,34 @@
+{
+  "observed_on": "2026-12-17",
+  "source": "Local Codex session JSONL records; session_meta cwd equals this repository; last available info.total_token_usage per matching file. No conversation text, credentials or provider account access copied.",
+  "owner_reported_costs": {
+    "gemini_refinement": "Free API key",
+    "chatgpt_plus_dkk_per_month": 179,
+    "subscription_use": [
+      "Factory coding agent",
+      "Local Codex development"
+    ]
+  },
+  "files_examined": 26,
+  "project_session_files": 23,
+  "files_with_usage": 20,
+  "session_start_range_utc": {
+    "first": "2026-12-11T11:19:16.501Z",
+    "last": "2026-12-17T12:53:28.349Z"
+  },
+  "sum_last_cumulative_usage_not_a_billing_total": {
+    "input_tokens": 442201989,
+    "cached_input_tokens": 433409820,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1151534,
+    "reasoning_output_tokens": 516116,
+    "total_tokens": 443353523
+  },
+  "limits": [
+    "Partial local records, not account-wide or full-project statistics.",
+    "Cumulative counters may overlap through forked or replayed contexts; sums are not certified unique tokens.",
+    "Input includes cached/repeated context. Reasoning output is a component, not an extra value to add to total.",
+    "No reliable task-attributed or marginal cost; subscription price is owner-reported, not a researched current tariff.",
+    "No raw chats, private paths or account identifiers published."
+  ]
+}

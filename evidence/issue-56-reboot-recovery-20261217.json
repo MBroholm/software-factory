@@ -1,0 +1,184 @@
+{
+  "observed_at": "2026-12-17T14:07:37.771510+00:00",
+  "kind": "supervised_issue56_reboot_recovery",
+  "approved_by_owner_in_session": true,
+  "mount": {
+    "mounted": true
+  },
+  "runner": {
+    "status": 200,
+    "health": {
+      "alive": true,
+      "healthy": true,
+      "protocol_version": 2,
+      "execution_backend": "docker-v1",
+      "result_versions": [
+        3
+      ],
+      "schema_version": 2
+    },
+    "reconciler_sha256": "be5b32460e59a375ff59b256eb126496f8d37ed7e98445f5884b146da3b5e696"
+  },
+  "original_result_unchanged": true,
+  "attempt_status": "released",
+  "pr": {
+    "html_url": "https://github.com/MBroholm/software-factory/pull/69",
+    "merged_at": null,
+    "number": 69,
+    "sha": "228d05b7913ff04260067e3665dacb8f6588528b",
+    "state": "open"
+  },
+  "independent_task_checks_passed": 632,
+  "recovery_lifecycle_tests_passed": 23,
+  "all_native_stages_passed": true,
+  "sources": {
+    "services": {
+      "available": true,
+      "data": {
+        "runner": {
+          "state": "running",
+          "running": true,
+          "container_health": "healthy"
+        },
+        "n8n": {
+          "state": "running",
+          "running": true,
+          "container_health": "healthy"
+        },
+        "model-gateway": {
+          "state": "running",
+          "running": true,
+          "container_health": "healthy"
+        }
+      }
+    },
+    "ledger": {
+      "available": true,
+      "data": {
+        "paused": false,
+        "schema_version": 2,
+        "slot": {
+          "attempt_id": null,
+          "generation": 23,
+          "hold_reason": null
+        },
+        "unreleased_attempts": [],
+        "unreleased_count": 0,
+        "unresolved_effects": [],
+        "unresolved_effect_count": 0,
+        "unresolved_writes": [],
+        "unresolved_write_count": 0,
+        "active_issue_leases": [],
+        "active_issue_lease_count": 0
+      }
+    },
+    "jobs": {
+      "available": true,
+      "data": {
+        "states": {
+          "stopped": 80
+        },
+        "pending_jobs": [],
+        "pending_count": 0,
+        "inventory_recorded": true,
+        "inventory_uncertain": false,
+        "orphan_count": 0,
+        "orphan_fingerprints": []
+      }
+    },
+    "maintenance": {
+      "available": true,
+      "data": {
+        "phase": "complete",
+        "unresolved_publications": [],
+        "previously_published": {
+          "collect": false,
+          "refine": false,
+          "reserve": false,
+          "track": false
+        },
+        "targets": {
+          "collect": null,
+          "refine": null,
+          "reserve": null,
+          "track": null
+        }
+      }
+    },
+    "live_tasks": {
+      "available": true,
+      "data": {
+        "count": 0,
+        "container_ids": []
+      }
+    },
+    "n8n": {
+      "available": true,
+      "data": {
+        "workflows": [
+          {
+            "id": "8jcFVWeKV2qoqzCh",
+            "active": 0,
+            "versionId": "201b3727-3a7e-4507-8650-94b11d8c169b",
+            "activeVersionId": null
+          },
+          {
+            "id": "5XGHsvt7GPIeMx8S",
+            "active": 0,
+            "versionId": "e3bc4b26-848b-43b0-b2b0-fda4156096f0",
+            "activeVersionId": null
+          },
+          {
+            "id": "bedFRxpAiNZpAxcu",
+            "active": 0,
+            "versionId": "f9cf2322-69f6-4a48-88f3-1845da0a6c5f",
+            "activeVersionId": null
+          },
+          {
+            "id": "GW6jFFDL9X0gkIlM",
+            "active": 0,
+            "versionId": "27ecdc1a-4b49-47c9-b427-88c0ae06edda",
+            "activeVersionId": null
+          }
+        ],
+        "guard": [
+          {
+            "key": "global",
+            "busy": 0,
+            "execution_id": "21207",
+            "issue_number": null,
+            "started_at": "2026-12-17T13:35:05.481Z"
+          }
+        ],
+        "active": [],
+        "latest_finished": [
+          {
+            "id": 21231,
+            "workflowId": "5XGHsvt7GPIeMx8S",
+            "status": "error"
+          },
+          {
+            "id": 21235,
+            "workflowId": "GW6jFFDL9X0gkIlM",
+            "status": "error"
+          },
+          {
+            "id": 21236,
+            "workflowId": "8jcFVWeKV2qoqzCh",
+            "status": "error"
+          },
+          {
+            "id": 21237,
+            "workflowId": "bedFRxpAiNZpAxcu",
+            "status": "error"
+          }
+        ],
+        "active_count": 0,
+        "active_counts": {},
+        "guard_owner_active": false
+      }
+    }
+  },
+  "remaining_owner_action": "Manually publish the four existing reviewed workflows in n8n to restart polling. PR #69 remains for owner review/merge.",
+  "limits": "The earlier local readiness refusal was reconciled explicitly; no automatic outage-recovery or fresh scheduled-poll success is claimed."
+}

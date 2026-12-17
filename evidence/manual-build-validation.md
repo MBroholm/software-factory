@@ -2,7 +2,7 @@
 
 Historical `factory/tests/check-guard-skeletons.cjs` commands in this record refer to the
 then-current skeleton revision. That checker and T008 bridge tools are now in the
-[T008 archive](../factory/tests/historical/t008/README.md); they are not current test commands.
+[T008 archive](https://github.com/MBroholm/software-factory/blob/b0c0c4a40bd69d040d2f9c466695ce1e0d53c4fe/factory/tests/historical/t008/README.md); they are not current test commands.
 Recorded outcomes below are unchanged.
 
 **Date**: 2026-11-25. **Status**: T015–T019 complete for US2. Real reservation/build, native fault/interruption/restart, scheduled held-skip and owner shutdown checks pass.
@@ -90,11 +90,11 @@ approved environment; parameter evaluation is not a full-workflow execution.
    reviewed artifact. Separately inspect the active refine workflow revision and compare against
    its reviewed source; historical US1 evidence alone does not verify today's active deployment.
 5. Execute only the scenarios below in isolation or paused/drained live operation, following
-   [quickstart section 6](../specs/001-basic-a-factory/quickstart.md#6-end-to-end-and-edge-case-validation)
-   and the existing [guard fault protocol](../factory/tests/guard-scenarios.md). Record execution
+   [quickstart section 6](https://github.com/MBroholm/software-factory/blob/7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691/specs/001-basic-a-factory/quickstart.md#6-end-to-end-and-edge-case-validation)
+   and the existing [guard fault protocol](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/factory/tests/guard-scenarios.md). Record execution
    IDs, node traces, before/after singleton rows, issue/PR/comment URLs and owner interventions.
    Synthetic fault copies must be explicitly identified; never present them as real task runs.
-6. Owner manually launches the approved real task using [manual coding](../docs/manual-coding.md).
+6. Owner manually launches the approved real task using [manual coding](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/docs/manual-coding.md).
    Obtain one real result-changing session question, answer and sanitized issue decision summary,
    issue-specific branch and linked PR with actual checks/unchecked criteria. Do not invent a
    question or post comments without owner authorization. US3 review/tracking is separate.
@@ -326,7 +326,7 @@ manual launch/branch/question-summary/linked-result evidence, not US3 tracking o
 ## Native faults — initial preparation before owner import
 
 Prepared `factory/tests/reservation-bridge.json` and source/check/runner described in
-[reservation-bridge.md](../factory/tests/reservation-bridge.md). The concrete ignored import copy
+[reservation-bridge.md](https://github.com/MBroholm/software-factory/blob/0876317dd2d122e984f3edcd60eef38bbedad00b/factory/tests/reservation-bridge.md). The concrete ignored import copy
 is `factory/local/us2/native-bridge/workflow.json`, reusing only the inspected isolated table ID.
 Source reserve JSON and runtime are unchanged. All source Code/connections are preserved except
 two explicit unexpected-exception prefixes and replacement entry/operator fixture paths. Native

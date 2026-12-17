@@ -1,0 +1,72 @@
+{
+  "observed_on": "2026-12-17",
+  "kind": "interactive_submission_checks_not_a_genuine_factory_task",
+  "source_base": "7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691",
+  "working_tree": "Submission cleanup and Danish Markdown report; uncommitted. Runtime/product/Compose files checked against source base.",
+  "runtime_product_compose_manifest": {
+    "files": 317,
+    "sha256": "58a6f3590a05517af33ac57b781b1b0883a3ecae208c690e9193bc26538349f9",
+    "changed_from_source_base": []
+  },
+  "command": "python factory/tests/run.py --report <new temporary report> --summary <new temporary summary>",
+  "environment": {
+    "python": "3.12.14",
+    "node": "v24.19.0",
+    "dependencies": "All 20 pinned packages match factory/runner/requirements.lock in the temporary test virtual environment.",
+    "boundary": "Offline local fixtures with temporary socket binding allowed; no live Docker Engine, GitHub or model calls by regression suite."
+  },
+  "regression": {
+    "groups": 16,
+    "failed_groups": 0,
+    "events": {
+      "passed": 627
+    },
+    "groups_passed": [
+      "runner",
+      "executor",
+      "gateway",
+      "product",
+      "compose.configuration",
+      "generator.refine",
+      "generator.reserve",
+      "generator.collect",
+      "generator.track",
+      "factory/tests/check-refinement.cjs",
+      "factory/tests/check-setup-mapping.cjs",
+      "factory/tests/integration/check-mapping.cjs",
+      "factory/tests/integration/check-workflows.cjs",
+      "factory/tests/integration/check-isolated-boundary.cjs",
+      "factory/tests/integration/check-publication.cjs",
+      "factory/tests/integration/check-collector-journey.cjs"
+    ],
+    "report_sha256": "1aec18df95603f99d86b800624af188ee0e64cd3b48d4a007d1fa42e7a5fb839",
+    "summary_sha256": "06cd2337281d74fd7cf1d31b7743db7839478f841a2ecb5e905b1c0df3ade4db"
+  },
+  "initial_sandbox_run": {
+    "groups": 16,
+    "failed_groups": 6,
+    "limit": "Temporary socket binds refused; dependent fixtures timed out. Preserved as environment-limited failure, superseded by socket-capable local run; not a passing baseline."
+  },
+  "public_repository_readback": {
+    "visibility": "public",
+    "repository": "https://github.com/MBroholm/software-factory",
+    "method": "Read-only gh api repository metadata"
+  },
+  "limits": [
+    "No operational deployment, workflow import/publication, task approval, merge or live readiness inspection.",
+    "No browser acceptance repeated; SVG rendered to a temporary PNG and visually inspected.",
+    "Markdown only; PDF and final five-page layout remain for later."
+  ],
+  "documentation_checks": {
+    "markdown_links_examined": 659,
+    "missing_local_targets": [],
+    "local_heading_fragments_examined": 55,
+    "invalid_local_fragments": [],
+    "changed_or_new_text_files_secret_scanned": 50,
+    "credential_pattern_alert_paths": [],
+    "svg": "XML parsed; rendered PNG visually inspected",
+    "report_words_whitespace_split": 1731,
+    "pdf": "Not generated; page count unverified"
+  },
+  "later_working_tree_validation": "submission-sanity-20261217.json: subsequent issue-56 reconciler/test changes require the later result, not this earlier unchanged-runtime snapshot."
+}

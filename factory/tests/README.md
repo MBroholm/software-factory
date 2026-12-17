@@ -315,7 +315,7 @@ review and owner import remain separate from these synthetic checks.
 Collect's successful-build follow-up adds two generated-graph closure scenarios:
 an initially closed issue with stopped work, and closure after its initial read
 before publication. The latter must be detected by fresh pre-write evidence.
-See `evidence/collect-success-path.json` and `docs/collect-success-path.md`. These
+See `evidence/collect-success-path.json` and `evidence/maintenance/collect-success-path.md`. These
 fixtures do not operate n8n or prove new live cancellation/termination behavior.
 
 
@@ -368,7 +368,7 @@ for the separate native n8n checks, not the ordinary memory-limited verifier.
 Issue #53 exposed a heap OOM from keeping this unused export during ordinary
 checks. The local correction passed the same 45 scenarios under a 256 MiB Node
 heap and the retained candidate plus that one-file correction passed 619 checks.
-See `docs/refinement-harness-memory.md` and
+See `evidence/maintenance/refinement-harness-memory.md` and
 `evidence/issue-53-refinement-harness-oom-20261217.json`. This diagnostic pass does
 not replace the failed original verification or authorize a task retry.
 
@@ -381,14 +381,14 @@ boundary. A candidate exceeding the old duplicated 256 KiB representation must
 still pass verification and exact publication checks with one stored inventory;
 the unchanged cap must still reject the old oversized representation.
 `test_candidate_evidence_refuses_conflicting_import_manifest` refuses loss of
-receipt/manifest identity. See `docs/candidate-evidence-size.md` and the dated #54
+receipt/manifest identity. See `evidence/maintenance/candidate-evidence-size.md` and the dated #54
 evidence. These tests are isolated fixtures, not a new successful product run.
 
 #54 later exposed remaining intermittent heap growth despite snapshot gating.
 Code scripts are now compiled once and VM contexts are reused within each
 scenario, with a fresh context for the next scenario. Three 128 MiB heap runs,
 all 623 candidate regression checks and native VM checks passed. See the #54
-section of `docs/refinement-harness-memory.md`; these diagnostic results do not
+section of `evidence/maintenance/refinement-harness-memory.md`; these diagnostic results do not
 replace its failed factory receipt.
 
 The owner-approved #54 retry subsequently passed all 623 official factory checks

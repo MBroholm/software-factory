@@ -40,7 +40,7 @@ prompt prose. Approved task content remains dynamic.
 
 The 2026-12-15 extraction was deployed through the owner-authorized Compose rebuild,
 full native qualification and resume. Installed prompt/loader hashes matched and
-all four fresh workflow polls passed. See `docs/adoption-2026-12-15.md`. Future
+all four fresh workflow polls passed. See `evidence/maintenance/adoption-2026-12-15.md`. Future
 changes follow the [maintenance update procedure](../../docs/operations.md);
 preserve existing volumes and history.
 

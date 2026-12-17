@@ -53,7 +53,7 @@ imports available to the operator. The standalone evaluation key is a secret use
 helper; its retention is a separate operator decision.
 
 Subsequent test-setup remediation removes the historical US1 mapped-copy and US2 readback
-inputs from the builders. [Clean-checkout preparation](../factory/tests/test-preparation.md)
+inputs from the builders. [Clean-checkout preparation](https://github.com/MBroholm/software-factory/blob/73059ec931973f33cdbd563b09bec92b9f500e34/factory/tests/test-preparation.md)
 regenerates fixtures and test packages from versioned sources, with explicit configuration for
 mapped outputs. Native execution still requires fresh isolation verification, test credentials
 and a newly recorded import registry. Historical execution logs/registries remain records of

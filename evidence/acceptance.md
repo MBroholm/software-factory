@@ -45,7 +45,7 @@ separate test instance/storage. Synthetic HTTP responses are not real GitHub/mod
 
 ## Quickstart acceptance matrix
 
-Rows map [quickstart sections 1–8](../specs/001-basic-a-factory/quickstart.md) to actual evidence.
+Rows map [quickstart sections 1–8](https://github.com/MBroholm/software-factory/blob/7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691/specs/001-basic-a-factory/quickstart.md) to actual evidence.
 
 | Check | Status | Evidence / practical limit |
 |---|---|---|
@@ -152,7 +152,7 @@ This historical US3 closeout reuses unaffected US1/US2 results; T026 and T029 ar
 
 After the PR #8 review handoff at `0c13c6e`, the owner confirmed manual import and publication:
 refine **67fcc2fa**, reserve **399ebb5e**, track **943b51b9**. The
-[operations ledger](../docs/operations.md#t030-reviewed-artifacts-and-operational-adoption-ledger--2026-11-26)
+[operations ledger](https://github.com/MBroholm/software-factory/blob/8df9986022a1fdd2393153df576255e61a302ada/docs/operations.md#t030-reviewed-artifacts-and-operational-adoption-ledger--2026-11-26)
 records the owner report and its precision limits. T030 is complete on that owner-reported
 basis; no full version UUID, operational workflow ID, exact timestamp, independent imported-byte
 comparison, mapping readback or successful operational execution is inferred. No runtime change

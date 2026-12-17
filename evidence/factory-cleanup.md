@@ -289,7 +289,7 @@ The actual Btrfs prerequisite, owner-created n8n resources and new-package nativ
 model/job qualification still require the owner's clean trial. No current runtime
 resource was changed. A review-only retirement plan for deployment 41c9532e lists
 11 containers, five networks, its n8n volume and exact old host paths in
-`docs/clean-compose-retirement-plan.md`. It preserves input tokens, ChatGPT sign-in,
+[the historical retirement record](https://github.com/MBroholm/software-factory/blob/7662d27df8bd2aeb7c5ebc14c87c8b129d9cd691/docs/clean-compose-retirement-plan.md). It preserves input tokens, ChatGPT sign-in,
 source and unrelated resources. It is not approval to remove those resources.
 
 The final explicit-source Compose-built verifier also passed all 16 groups / 384

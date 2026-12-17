@@ -18,7 +18,10 @@ class Reconciler:
         slot=self.ledger.slot();id=id or slot['attempt_id']
         if not id:return True
         a=self.ledger.get(id)
-        if a['status']=='released' or (a['result'] and a['result']['stopped_proof']):return not bool(slot['hold_reason'])
+        if a['status']=='released':return not bool(slot['hold_reason'])
+        # A terminal result can acquire a Docker hold during shutdown. Recheck
+        # every original job before clearing that hold; keep the result intact.
+        if a['result'] and a['result']['stopped_proof'] and not slot['hold_reason']:return True
         if slot['attempt_id']!=id:return False
         if a['result'] and a['result'].get('not_dispatched') and not a['executions']:return not bool(slot['hold_reason'])
         return self._factory(a)

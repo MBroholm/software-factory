@@ -11,7 +11,7 @@ Review them before publishing any excerpts. Never commit database/volume backups
 [The evidence index](index.md) traces the dated genuine tasks and separates native fixtures, actual
 checks, failures/interventions and remaining project obligations.
 
-T004's model decision and owner acceptance are complete; see [Gemini evaluation](gemini-evaluation.md)
+The historical model decision and owner acceptance are complete; see [Gemini evaluation](gemini-evaluation.md)
 and [v3 owner review](gemini-v3-review.md). Historical local failures remain in
 [Ollama evaluation](ollama-evaluation.md). Guard-only native tests are recorded in
 [guard validation](guard-validation.md).
@@ -26,3 +26,9 @@ must include sanitized methods, identity, outcomes and limits or durable public 
 Private paths are optional supporting records or regeneration destinations, never the sole
 published justification for a PASS. Historical operator observations must be labeled as such;
 retaining a hash alone does not make an unavailable record independently verifiable.
+
+[Maintenance records](maintenance/README.md) are dated development history, separate
+from current guides. [Submission cleanup](submission-cleanup-20261217.md) records
+removed scaffolding, preserved evidence and current checks. Historical links to
+retired documents use fixed Git revisions; file paths and hashes inside original
+JSON observations retain their original meaning.

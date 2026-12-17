@@ -11,7 +11,7 @@ These are synthetic resource exercises, not real GitHub outage or task-run evide
 
 ## Pause, drain, inspect, record, repair, reset and resume
 
-The runbook in [operations](../docs/operations.md#t009--manual-failure-recovery) was followed
+The runbook in [operations](https://github.com/MBroholm/software-factory/blob/8df9986022a1fdd2393153df576255e61a302ada/docs/operations.md#t009--manual-failure-recovery) was followed
 through explicit test operator actions, separate from all workflow error paths:
 
 | Incident | Failed / resumed native execution | Actual outcome |

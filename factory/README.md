@@ -16,7 +16,7 @@ Root `compose.yml` builds the factory images and runs n8n, the combined runner a
 model gateway. Agent/verifier image jobs prepare task images; initialization
 creates missing settings once in persistent volumes. There is one factory codebase. Docker job management lives inside the runner;
 `factory/executor/` is now an internal module. See
-[consolidation adoption status](../docs/adopt-combined-runner.md) before upgrading.
+[consolidation adoption status](../evidence/maintenance/adopt-combined-runner.md) before upgrading.
 
 Start with [the setup walkthrough](../docs/compose-setup.md). After the one-time
 rootless Docker/dependency/storage prerequisites and owner `.env` inputs:
@@ -67,7 +67,7 @@ troubleshoot the factory.
 The main prompt sources are [coding-agent.md](prompts/coding-agent.md) and
 [refinement.md](prompts/refinement.md). See the [prompt editing guide](prompts/README.md)
 for assembly, checks and adoption steps. The coding prompt extraction was deployed
-and fully native-qualified on 2026-12-15; see `docs/adoption-2026-12-15.md`. Editing
+and fully native-qualified on 2026-12-15; see `evidence/maintenance/adoption-2026-12-15.md`. Editing
 these files alone does not update the running factory.
 
 ## Development checks
@@ -100,10 +100,10 @@ volume-based evidence; #23/PR #24 belongs to the retired deployment. See
 [the dated handoff](../evidence/session-handoff.md) and
 [verification evidence](../evidence/node-product-verification.json).
 
-Continue with [the simplification plan](../docs/simplification-plan.md). Report
-writing is paused; keeping a required boundary does not require keeping every
-current adapter, helper or startup step. Successful checks and merged tasks do
-not establish unattended reliability.
+The [submission checklist](../docs/simplification-plan.md) records cleanup,
+reporting and remaining limitations. The [Danish report](../docs/report.md) is the
+editable submission draft. Successful checks and merged tasks do not establish
+unattended reliability.
 
 Released jobs clean up automatically: stopped containers promptly, bundles/logs
 after seven days. Active/unresolved work, questions, compact history and Git
@@ -126,13 +126,13 @@ and Track's three removed copy nodes were imported on 2026-12-15 under the owner
 explicit authorization. Existing workflow IDs were preserved; fresh polls passed.
 
 
-The remaining local workflow review is complete: `docs/collect-other-paths.md`
-explains question/failure/closure responsibilities, and `docs/refine-empty-poll.md`
+The remaining local workflow review is complete: `evidence/maintenance/collect-other-paths.md`
+explains question/failure/closure responsibilities, and `evidence/maintenance/refine-empty-poll.md`
 explains the read-only empty discovery exit. These changes were adopted on
 2026-12-15, including live verification of empty Refine without guard updates.
-See `docs/adoption-2026-12-15.md`. Further visual feedback can follow when convenient.
+See `evidence/maintenance/adoption-2026-12-15.md`. Further visual feedback can follow when convenient.
 
 
 The completed-task shutdown correction was adopted on 2026-12-16; see
-`../docs/completed-task-restart.md` for paused-admission versus completion
+`../evidence/maintenance/completed-task-restart.md` for paused-admission versus completion
 publication behavior and adoption evidence. No workflow import was required.

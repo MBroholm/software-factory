@@ -1,7 +1,7 @@
 # Software Factory permissions
 
 These are the combined-runner source boundaries; operational adoption and owner publishing are
-complete as recorded in [the adoption checklist](adopt-combined-runner.md). GitHub credentials remain in runner; provider sign-in remains in gateway.
+complete as recorded in [the adoption checklist](../evidence/maintenance/adopt-combined-runner.md). GitHub credentials remain in runner; provider sign-in remains in gateway.
 
 | Component | Private authority | Authorized behavior |
 |---|---|---|
@@ -10,7 +10,7 @@ complete as recorded in [the adoption checklist](adopt-combined-runner.md). GitH
 | Trusted runner, Git role | Separate repository-scoped Contents read/write and Issues read | Fetch and push the verified issue branch without force. No merge. |
 | Owner inspection CLI | Read-only retained databases/receipt, dedicated owner Docker context, read-only SQL in existing n8n | Report diagnostic state and next actions, including when runner is stopped. No API key, recovery action, publication change, task approval or readiness grant. Unknown sources remain unknown. |
 | Owner targeted task recovery | Protected runner config, current package readiness, original ledger/job/GitHub evidence | Explicit verify/apply for no-create or unissued failure publication only. Recovery code is shipped in the runner image; the host sends bounded snapshot data, never Python source. Unknown effects remain held; no coding retry, new approval or guard reset. |
-| Owner maintenance CLI | Private owner n8n API key on the host; owner Docker context | Explicit regular pause unpublishes/drains bound workflows; resume validates and restores only recorded published versions. No graph import, new task approval, merge or automatic guard reset. The key stays out of runtime/task images. |
+| Owner maintenance CLI | Private owner n8n API key on the host; owner Docker context | Explicit regular pause unpublishes/drains bound workflows; resume previews and explicitly publishes the current saved, owner-reviewed versions for the previously active subset. No graph import, new task approval, merge or automatic guard reset. The key stays out of runtime/task images. |
 | Owner initializer | Input token/auth files, settings volume, read-only host process evidence, dedicated Engine socket | One-time settings and build-image discovery using read-only Engine requests; preserve identity/history. No task launch, model/GitHub request or workflow publication. Runs only during owner startup/update. |
 | Trusted runner, Docker job module | Dedicated rootless Engine socket, private registry/storage, read-only host process/cgroup evidence | Launch/stop only registered fixed profiles; enforce quotas/isolation; preserve immutable stopped output; return acknowledged quota slots; retire exact released stopped containers and expire acknowledged payloads after seven days. Shares the runner process and its GitHub custody; no ChatGPT sign-in. |
 | Trusted model gateway | Owner-provisioned ChatGPT sign-in; fixed GPT-6.1-Sol low model | Serve only job-bound approved model requests. No GitHub or Engine authority. |

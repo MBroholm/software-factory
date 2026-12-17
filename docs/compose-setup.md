@@ -1,6 +1,6 @@
 # Compose setup
 
-For the combined runner refactor, first read [adoption status](adopt-combined-runner.md).
+For the combined runner refactor, first read [adoption status](../evidence/maintenance/adopt-combined-runner.md).
 
 The factory now builds and starts with:
 
@@ -214,7 +214,7 @@ The adopted 2026-12-15 prompt extraction adds `factory/prompts/` to the trusted
 runner/initializer image inputs, including the packaged runner build context.
 Coding instructions are read from that image, not from the task checkout. This
 change passed the Compose rebuild, installed-source readback and full native
-qualification. See `docs/adoption-2026-12-15.md`.
+qualification. See `evidence/maintenance/adoption-2026-12-15.md`.
 
 ## Updating code later
 
@@ -296,8 +296,7 @@ task admission and no provider/GitHub calls. Cold start and rebuild preserved
 service keys, n8n settings/data and runner history. The owner then completed the
 volume-based clean-install trial on 2026-12-04: host quota setup, n8n credentials
 and manual import, native qualification/resume and issue #29/PR #30 through merge
-and Done. See [the dated handoff](../evidence/session-handoff.md) and
-[the recorded T084 completion](../specs/004-advanced-agent-foundations/tasks.md).
+and Done. See [the dated handoff](../evidence/session-handoff.md) for the dated clean-install record.
 That is evidence of this installation, not portability to an arbitrary host.
 
 The runner/executor consolidation and later Node verifier were adopted on that
