@@ -15,6 +15,19 @@ independently discover the Node game tests. See [current architecture](architect
 [verification evidence](../evidence/node-product-verification.json) and
 [dated deployment observations](../evidence/session-handoff.md).
 
+## Issue #54 candidate-evidence size — local correction, 2026-12-17
+
+- [x] Diagnose candidate record exceeding 256 KiB before verification: three
+  manifest copies total at least 263,202 bytes; safely released Stuck, work retained.
+- [x] Persist one candidate inventory, existing immutable baseline identity/hash
+  and receipt metadata; preserve the full in-memory verification context, all
+  publication checks and original evidence/body ceilings. No history deletion.
+- [x] Validate a large real Git/SQLite candidate through verification/publication,
+  refusal of the oversized old form, and refusal of conflicting import manifests.
+- [ ] Adopt runner source with pause/rebuild/qualify/resume, then owner-approved
+  normal Stuck → Approved retry. No graph import or scope re-refinement needed.
+- Evidence: `evidence/issue-54-candidate-evidence-limit-20261217.json`.
+
 ## Outstanding reliability follow-ups — 2026-12-16
 
 The owner explicitly requested retaining the Gemini 503 problem for follow-up.

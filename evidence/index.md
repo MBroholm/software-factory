@@ -1,5 +1,13 @@
 # Software Factory evidence index
 
+**Issue #54 stopped before verification — local candidate-evidence fix, 2026-12-17:**
+[Size diagnosis](issue-54-candidate-evidence-limit-20261217.json) records the
+safely released failed attempt, retained candidate b130365 and measured duplicate
+inventory size above 256 KiB. No test suite or publication completed. The local
+worker correction keeps one candidate manifest, references the existing baseline
+and retains receipt metadata. Runner deployment and owner retry remain pending;
+no history deletion, limit increase or live task retry was performed.
+
 **Latest completed task — #53 / PR #66, 2026-12-17:**
 [Endgame completion](issue-53-endgame-completion-20261217.json) records owner merge
 d12666f and verified Done/Flagged. One genuine task spans four attempts: two

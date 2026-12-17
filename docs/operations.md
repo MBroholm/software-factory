@@ -763,3 +763,15 @@ an unrefined failure or replay an old execution. Unknown writes, changed source,
 counting failures, long Retry-After and other errors still require inspection.
 Adoption needs the updated runner and existing-ID Refine import before qualification
 and resume; this is not a Compose-only update.
+
+
+## Candidate evidence too large — local correction awaiting adoption
+
+Issue #54 stopped safely before verification because duplicated candidate/baseline
+inventories exceeded the 256 KiB ledger-entry limit. Candidate work is retained;
+this is not a request to delete history or repeatedly reapprove the task.
+`docs/candidate-evidence-size.md` describes the local compaction fix and checks.
+Deploy it through normal idle pause/rebuild/qualify/resume before an owner-approved
+Stuck → Approved retry. No workflow import or task re-refinement is needed for
+this trusted-runner-only correction. An image rebuild alone does not grant task
+approval or certify the stopped candidate.

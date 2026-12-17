@@ -1,5 +1,18 @@
 # Current handoff — 2026-12-17
 
+Latest failure/local work: #54 Save and resume a game locally is Stuck after
+attempt 8b7e8ebd-605a-5bbc-a175-5c204cbf18c5. The agent stopped normally, but
+candidate evidence serialization exceeded 256 KiB before verification. Candidate
+b130365f39d32685b1218ce7a0c0822ef0b55753 and partial work are retained; the slot
+released safely, with no unresolved writes/effects. A local worker correction
+stores one inventory plus immutable baseline references and receipt metadata,
+without raising limits or changing verification/publication gates. See
+`docs/candidate-evidence-size.md` and
+`evidence/issue-54-candidate-evidence-limit-20261217.json`. It is not deployed;
+next adoption is normal idle runner rebuild/qualify/resume, then owner-approved
+Stuck → Approved retry. No workflow import or task re-refinement is required.
+No task approval, retry, history deletion or deployment was performed here.
+
 Latest task completion: #53 End the game and calculate final scores / PR #66
 is owner-merged as d12666faa3654ade887a5c5b5bc8416f13d27bfd and labelled Done,
 with Flagged retained. Final attempt 7f59150f-166a-5b0c-a738-47d2b1ac3e0a passed

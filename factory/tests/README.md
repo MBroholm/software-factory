@@ -371,3 +371,15 @@ heap and the retained candidate plus that one-file correction passed 619 checks.
 See `docs/refinement-harness-memory.md` and
 `evidence/issue-53-refinement-harness-oom-20261217.json`. This diagnostic pass does
 not replace the failed original verification or authorize a task retry.
+
+
+## Large candidate evidence
+
+`test_worker.FactoryJourney.test_large_candidate_reaches_verification_without_duplicate_manifest_evidence`
+uses real candidate Git objects and SQLite with the fake offline execution
+boundary. A candidate exceeding the old duplicated 256 KiB representation must
+still pass verification and exact publication checks with one stored inventory;
+the unchanged cap must still reject the old oversized representation.
+`test_candidate_evidence_refuses_conflicting_import_manifest` refuses loss of
+receipt/manifest identity. See `docs/candidate-evidence-size.md` and the dated #54
+evidence. These tests are isolated fixtures, not a new successful product run.

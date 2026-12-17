@@ -11,6 +11,20 @@ import uuid
 import time
 
 
+def candidate_evidence(candidate, baseline_id):
+    """Keep one candidate inventory; the immutable baseline already has its own row."""
+    receipt = candidate['import_receipt']
+    if receipt['manifest'] != candidate['manifest']:
+        raise ValueError('candidate/import manifest mismatch')
+    record = {key: value for key, value in candidate.items()
+              if key not in ('baseline_manifest', 'import_receipt')}
+    record['baseline_evidence_identity'] = baseline_id
+    record['baseline_content_hash'] = digest(candidate['baseline_manifest'])
+    record['import_receipt_metadata'] = {key: value for key, value in receipt.items()
+                                         if key != 'manifest'}
+    return record
+
+
 class Worker:
     """Factory orchestration over explicit executor/candidate/transport adapters.
 
@@ -189,7 +203,7 @@ class Worker:
                 snapshot_hash=packet["snapshot_hash"],
                 stopped_agent_proof=proof,
             )
-            self.ledger.append_evidence("candidate", id, candidate)
+            self.ledger.append_evidence("candidate", id, candidate_evidence(candidate, baseline_id))
             if (
                 proof.get("evidence_path") != "normal"
                 or proof["inspection"]["exit_code"] != 0

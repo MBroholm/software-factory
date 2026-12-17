@@ -315,3 +315,13 @@ fresh polls passed. It preserves terminal outcomes at shutdown and separates
 paused task admission from narrowly gated completion publication. It retains
 current deployment/package readiness, fresh stop proofs and normal broker policy;
 no new execution or approval becomes available while paused.
+
+
+## Candidate evidence compaction — local source, not deployed
+
+`docs/candidate-evidence-size.md` describes the #54 worker correction. The full
+candidate remains available to verification, but persisted evidence keeps one
+candidate inventory and references the immutable baseline; import metadata no
+longer repeats that same inventory. This preserves existing identity/proof checks
+and the 256 KiB entry limit without deleting history. Adoption still requires a
+runner rebuild/qualification/resume; no workflow graph or public API changed.

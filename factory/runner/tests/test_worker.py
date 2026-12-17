@@ -88,6 +88,45 @@ class FactoryJourney(unittest.TestCase):
         self.assertEqual(r['runner_checks']['suites'][0]['counts']['passed'],2)
         with self.assertRaises(Conflict):self.worker.run(self.id)
 
+    def test_large_candidate_reaches_verification_without_duplicate_manifest_evidence(self):
+        from factory_runner.contracts import canonical
+        original_run = self.execution.run_agent
+        def large_output(*args, **kwargs):
+            packet = original_run(*args, **kwargs)
+            task = self.root/'large-agent-output';task.mkdir()
+            folder=task/('x'*90);folder.mkdir()
+            for i in range(450):
+                (folder/(str(i).zfill(4)+'-'+'y'*85+'.py')).write_text('pass\n')
+            packet['bundle'],packet['receipt'] = export_bundle(task)
+            return packet
+        self.execution.run_agent = large_output
+        result = self.run_attempt()['result']
+        self.assertEqual(result['outcome'],'done',result['stuck_reason'])
+        self.assertEqual(self.push.calls,[result['pushed_sha']])
+        record = self.ledger.evidence_history('candidate',self.id)[0]['body']
+        baseline = self.ledger.evidence_history('baseline',record['baseline_evidence_identity'])[0]['body']
+        self.assertEqual(record['baseline_content_hash'],digest(baseline['manifest']))
+        self.assertEqual(record['content_hash'],digest(record['manifest']))
+        self.assertNotIn('baseline_manifest',record);self.assertNotIn('import_receipt',record)
+        self.assertNotIn('manifest',record['import_receipt_metadata'])
+        self.assertLess(len(canonical(record).encode()),256*1024)
+        duplicated = {**record,'baseline_manifest':baseline['manifest'],
+                      'import_receipt':{**record['import_receipt_metadata'],'manifest':record['manifest']}}
+        self.assertGreater(len(canonical(duplicated).encode()),256*1024)
+        with self.assertRaisesRegex(ValueError,'factory evidence too large'):
+            self.ledger.append_evidence('candidate','oversized-fixture',duplicated)
+        with self.ledger.tx() as c:
+            from factory_runner.effects import require_verification
+            verified = require_verification(c,self.ledger.get(self.id),result['pushed_sha'])
+        self.assertEqual(verified['verdict'],'passed')
+
+    def test_candidate_evidence_refuses_conflicting_import_manifest(self):
+        from factory_runner.worker import candidate_evidence
+        candidate = {'manifest':[{'path':'expected'}],'baseline_manifest':[],
+                     'import_receipt':{'manifest':[{'path':'different'}]}}
+        with self.assertRaisesRegex(ValueError,'candidate/import manifest mismatch'):
+            candidate_evidence(candidate,'fixture-baseline')
+
     def test_source_change_or_cancellation_during_import_prevents_model_launch(self):
         for change in ('source','cancellation'):
             with self.subTest(change=change):
