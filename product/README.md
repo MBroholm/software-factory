@@ -11,7 +11,7 @@ DL/TL squares double/triple a new letter; DW/TW squares multiply the whole word
 premiums. A new square's premium applies to each word formed through it, and
 never applies again after the tile is committed. Playing seven tiles in one turn
 adds 50 points. Undo and passing earn no points; undo, ending and passing clear
-the preview. Refresh resets both scores. The preview is provisional until placement
+the preview. Starting fresh resets both scores. The preview is provisional until placement
 and dictionary checks pass.
 Letter values: A/E/I/L/N/O/R/S/T/U = 1; D/G = 2; B/C/M/P = 3;
 F/H/V/W/Y = 4; K = 5; J/X = 8; Q/Z = 10.
@@ -53,7 +53,24 @@ play resets that count; rejected moves and undo do not count. Each player loses
 the value of their remaining rack (blanks are zero). When a player empties their
 rack, they also gain the opponent’s deduction. Adjusted totals determine the
 winner or draw; negative totals are allowed. The final result stays visible and
-further play is disabled. Refresh starts over; nothing is saved.
+further play is disabled. Use **Start fresh** to begin again, or save the finished game to retain its result.
+
+## Save and resume
+
+**Save game** stores one complete snapshot in this browser’s local storage for
+this site address (origin). It includes board tiles and blank assignments, rack
+and bag order, scores, player and turn, staged placements, scoreless-turn count,
+final result, rack selection, exchange selection and hidden-rack handoff state.
+Saving again asks before replacing the existing save. Saving is explicit; play
+after saving does not update that snapshot automatically.
+
+On returning or refreshing, choose **Load game** to resume the saved snapshot,
+or **Start fresh** to begin again. Both ask before replacing the current game;
+cancelling leaves it unchanged. Starting fresh keeps the saved snapshot until
+you explicitly save over it. A loaded handoff keeps the next rack hidden until
+**I'm ready**. Invalid saves or unavailable/full storage show an error without
+replacing the current game. Saves belong to this browser profile and site address;
+clearing site data removes them, and private browsing may not retain them.
 
 ## Code and checks
 
@@ -71,6 +88,11 @@ text once (HTTP in the browser, filesystem in Node) into a lookup set. Dictionar
 loading must succeed before the game module becomes available; it never silently
 accepts words if loading fails. The app displays a returned explanation or hides the next rack until the
 handoff is done after a valid turn.
+`persistence.mjs` encodes and validates a versioned snapshot, including tile
+inventory. The Save button passes the game and interaction state to that module
+and writes the result to local storage after any overwrite confirmation. Load
+validates the stored snapshot before confirmation and replaces the current state
+only after the user agrees. This single local slot needs no server or dependency.
 `style.css` provides the layout; narrow screens can scroll the board horizontally.
 
 Run the logic checks with `node --test product/*.test.mjs`.
@@ -78,6 +100,9 @@ For browser review, check two consecutive turns, hidden racks during handoff,
 keyboard selection, undo, exchange selection/cancellation/confirmation, and horizontal board scrolling on a narrow screen.
 Check that the turn preview changes after each placement, clears on undo and
 handoff, and leaves both players' totals visible.
+Also check Save → refresh → Load, pending blank undo after loading, exchange and
+handoff restoration, finished-game loading, cancelled replacement prompts, and
+browser storage denied/full.
 Owner review is required before merge; no deployment or service changes are needed.
 
 ## Dictionary source and licence

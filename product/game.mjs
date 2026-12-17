@@ -192,7 +192,7 @@ export function resultMessage(game) {
 }
 
 export function endTurn(game) {
-  if (game.result) return 'The game is over. Refresh to start a new game.';
+  if (game.result) return 'The game is over. Choose Start fresh to begin a new game.';
   const error = placementError(game) || wordError(game);
   if (error) return error;
   const score = turnScore(game);
@@ -205,7 +205,7 @@ export function endTurn(game) {
 
 // Draw replacements before returning tiles so none can be redrawn immediately.
 export function exchangeTiles(game, indices, random = Math.random) {
-  if (game.result) return 'The game is over. Refresh to start a new game.';
+  if (game.result) return 'The game is over. Choose Start fresh to begin a new game.';
   if (game.pending.length) return 'Undo this turn before exchanging tiles.';
   if (game.bag.length < 7) return 'At least seven tiles must remain in the bag to exchange.';
   const rack = game.racks[game.player];

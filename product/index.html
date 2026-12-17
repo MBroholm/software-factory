@@ -11,6 +11,7 @@
     <header><p class="eyebrow">A game for two, on one computer</p><h1>Letter Table</h1>
       <p>Build words together, one turn at a time.</p></header>
     <section class="game" aria-label="Letter game">
+      <div class="actions" role="group" aria-label="Saved game"><button id="save" type="button">Save game</button><button id="load" type="button">Load game</button><button id="new" type="button">Start fresh</button></div>
       <div class="turn-bar"><h2 id="turn"></h2><span id="bag" aria-live="polite" aria-atomic="true"></span><span id="rack-count" aria-live="polite" aria-atomic="true"></span></div>
       <div class="turn-bar" role="group" aria-label="Player scores" aria-live="polite">
         <p id="score-0">Player 1: 0 points</p><p id="score-1">Player 2: 0 points</p>
@@ -26,7 +27,7 @@
       <div id="handoff" class="handoff" hidden><h3 id="handoff-title"></h3><p>Pass the computer, then reveal your tiles.</p><button id="ready" class="primary" type="button">I'm ready</button></div>
     </section>
     <footer><p>Select a tile, then select an empty square. You can place several tiles before ending your turn, or pass without placing any. To exchange instead, undo any staged tiles, choose Exchange tiles, select one or more rack tiles, then confirm. Exchange uses your turn, earns no points, and requires at least seven tiles in the bag.</p>
-      <p>Every word formed scores when you end a valid turn. DL/TL double/triple a new letter; DW/TW double/triple its word (the centre star is DW). Premiums apply only on first placement. Playing seven tiles adds 50 points. Refresh to start a new game; games are not saved.</p></footer>
+      <p>Every word formed scores when you end a valid turn. DL/TL double/triple a new letter; DW/TW double/triple its word (the centre star is DW). Premiums apply only on first placement. Playing seven tiles adds 50 points. Save game stores your progress on this browser. Load game resumes that save; Start fresh begins a new game. You will be asked before replacing a game.</p></footer>
   </main>
   <script type="module" src="app.mjs"></script>
 </body>
